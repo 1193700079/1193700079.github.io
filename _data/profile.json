@@ -401,5 +401,27 @@
       "en": "Six university scholarships and one Encouragement Scholarship during undergraduate study.",
       "zh": "本科期间获得六次校级奖学金及一次励志奖学金。"
     }
+  ],
+  "contributions": [
+    {
+      "id": "cs2680-dev-pr-29",
+      "title": "Externalize shared slide images in Agent Design III deck",
+      "repo": "LudovicoYIN/CS2680-dev",
+      "status": {
+        "en": "Merged pull request",
+        "zh": "已合并的 Pull Request"
+      },
+      "date": "2026-12",
+      "description": {
+        "en": "Migrated the last courseware of 17 Chinese lecture decks that still embedded 4 shared brand images (Harvard SEAS logo, footer bar, dividers) as inline base64: images moved to slides/assets/6_agent_design_3/ byte-identical, HTML switched to relative paths, zero text or layout changes. Deck slimmed by 164 KB.",
+        "zh": "将 17 套中文讲稿中唯一仍以 base64 内嵌 4 张共用品牌图（哈佛 SEAS 徽标、页脚条、分隔图）的课件外置：图片逐字节一致地迁移至 slides/assets/6_agent_design_3/，HTML 改用相对路径引用，文字与排版零改动，课件瘦身 164 KB。"
+      },
+      "url": "https://github.com/LudovicoYIN/CS2680-dev/pull/29",
+      "tags": [
+        "Open Source",
+        "Pull Request",
+        "Courseware"
+      ]
+    }
   ]
 }

@@ -12,6 +12,7 @@ layout: blog
   <p class="intro-description">{{ page.description | escape }}</p></div>
   <div class="intro-index"><span>{% if posts.size < 10 %}0{% endif %}{{ posts | size }}</span><p>篇笔记 <span aria-hidden="true">/</span> 持续积累</p></div>
 </section>
+{% if page.series %}{% include series-loop.html %}{% endif %}
 <div class="blog-grid">
   <section class="posts-column" aria-label="文章列表" data-post-list>
     {% if page.view == 'categories' or page.view == 'tags' %}

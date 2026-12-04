@@ -1,0 +1,138 @@
+---
+layout: "blog-post"
+post_id: "loop-transformer-papers-2026"
+title: "2026 年 Loop Transformer 十篇论文：循环到底换来了什么"
+description: "同一组层反复跑几轮，模型会变聪明吗？2026 年智谱把循环架构放进旗舰模型，Thinking Machines 与商汤把开源循环模型做到了可本地部署的尺寸。这篇按「一次循环值多少参数 / 怎么训得稳 / 怎么省算力 / 怎么落地大模型 / 怎么把结果用尽」五条线，把今年十篇关键论文的结论和数字整理成一张地图。"
+---
+{% raw %}
+<p><strong>同一组 Transformer 层，反复计算两次、三次，模型会变得更聪明吗？</strong>2026 年，这个看起来简单的问题已经被用到了不同规模的真实模型上：智谱把循环架构引入约 750B 参数的旗舰模型 GLM-5.4，Thinking Machines Lab 与商汤分别推出开源循环模型 Inkling 2 Mini 和 SenseNova-Loop-9B。</p>
+<p>吸引力很直接——重复使用已有参数来增加内部计算深度，不必为每一轮配备全新的网络层。但参数共享不等于计算免费：循环次数上去，训练可能不稳定，推理成本跟着涨。多算几轮究竟值不值，怎么循环才能拿到更大收益，今年这批论文基本把这些问题拆开回答了一遍。</p>
+<p>下面按五条线索整理成十篇。每篇只留结论、机制和关键数字。</p>
+<span id="more"></span>
+
+<h1 id="cong-dui-shen-du-dao-xun-huan-ji-suan"><a href="#cong-dui-shen-du-dao-xun-huan-ji-suan" class="headerlink" title="从堆深度到循环计算"></a>从堆深度到循环计算</h1>
+<p>传统 Transformer 靠堆层增加深度，每加一层就多一组注意力和前馈参数，规模和显存跟着线性涨。循环模型允许同一组层重复执行：假设总共 8 层，其中 4 层重复执行 3 次，每个 token 实际经历的层计算次数从 8 次变成 16 次，而需要存储的参数量不变。</p>
+<p>额外的计算发生在隐藏状态里，不需要像延长思维链那样生成更多推理 token。这条思路可以追到 2018 年的 Universal Transformers；2025 年 Huginn 在 3.5B 参数上反复执行中间层，Ouro 用 7.7 万亿 token 训了 1.4B 和 2.6B 版本，证明小参数也能换来强推理。</p>
+<p>2026 年的进展集中在三件事上：训练稳定性、计算效率、以及规模化落地。</p>
+
+<h1 id="yi-ci-xun-huan-zhi-duo-shao-can-shu"><a href="#yi-ci-xun-huan-zhi-duo-shao-can-shu" class="headerlink" title="一次循环值多少参数"></a>一次循环值多少参数</h1>
+<p><strong>How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models</strong>（NeurIPS 2026 Spotlight，慕尼黑工大等，arXiv:2604.21106）</p>
+<p>这篇给"循环能替代多少独立层"造了一个可测量的指标：<strong>循环等效指数 φ</strong>（Recurrence-Equivalence Exponent）。做法是固定展开后的计算深度，比较循环 1、2、4、8 次的不同配置，再拟合统一的 Scaling Law。</p>
+<p>φ 越接近 1，说明重复使用参数越能接近增加独立参数的效果。实测结果是：</p>
+<ul>
+<li>φ = 0.46 —— 循环确实提升等效容量，但远不能完全替代增加层；</li>
+<li>截断反向传播（只回传最近几轮）会把 φ 压到 0.38；</li>
+<li>引入 Hyperconnections 后能抬到 0.65。</li>
+</ul>
+<p>配套的直觉数字：410M 参数的循环模型能达到约 580M 普通模型的性能，但它消耗的训练算力相当于约 1B 参数的普通模型。</p>
+<p>这篇的价值在于提供了一个新视角——以前只能看"性能涨了多少"，现在能看"多出来的那几轮计算，究竟换回了多少等效容量"。同样把验证损失降下来，两种方法对参数复用效率的影响可能完全不同。</p>
+
+<h1 id="rang-duo-lun-die-dai-bu-fa-san"><a href="#rang-duo-lun-die-dai-bu-fa-san" class="headerlink" title="让多轮迭代不发散"></a>让多轮迭代不发散</h1>
+<p><strong>Parcae: Scaling Laws For Stable Looped Language Models</strong>（COLM 2026，UCSD 等，arXiv:2604.12946）</p>
+<p>同一组层反复更新隐藏状态，残差状态可能在迭代中持续放大，最后训练损失突然飙升——循环越深，越难控制。Parcae 换了个视角，用动力系统的方式重新分析状态更新：部分循环架构的残差更新矩阵缺乏有效约束，谱范数过大会让隐藏状态在反复迭代中不断放大。</p>
+<p>解法是重新参数化循环的状态更新：约束相关矩阵的谱范数，同时对每轮注入的输入表示做归一化。</p>
+<p>效果：验证集困惑度最多降低 6.3%；训到 1.3B 参数后，在 CORE、Core-Extended 等评测上优于参数量与训练数据量相当的普通 Transformer，部分结果接近参数规模两倍的模型。</p>
+<p>它还给出了循环的 Scaling 规律：固定训练算力预算时，数据量和循环深度要配合着调；推理阶段继续加循环次数还能涨，但收益会逐渐饱和。</p>
+
+<h1 id="xun-huan-gai-zen-me-zuo-cai-dui"><a href="#xun-huan-gai-zen-me-zuo-cai-dui" class="headerlink" title="循环该怎么做才对"></a>循环该怎么做才对</h1>
+<p><strong>Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design</strong>（邢波、马学哲等参与，arXiv:2610.23036）</p>
+<p>Huginn 和 Ouro 同时改了好几处设计——循环位置、输入注入方式、循环状态——所以很难判断性能差异到底来自哪一项。这篇把因素逐个拆开，在匹配参数规模、实际计算深度和训练数据量的条件下做对照。</p>
+<p>结论很清楚：</p>
+<ul>
+<li><strong>保留首尾独立层、只循环中间模块</strong>，在上下文信息提取和推理任务上更好；</li>
+<li><strong>每轮重新注入输入表示</strong>，有助于持续利用题目和上下文信息；</li>
+<li>随机初始化循环状态、额外引入高低两级循环状态，<strong>没有稳定收益</strong>。</li>
+</ul>
+<p>规模实验：730M 参数、336B token 的预训练中，完整 Huginn 架构在全部十项基准上超过 Ouro。更大的证据来自 MoE——训了 8B 总参数、0.8B 激活的循环 MoE，对比展开后 112 层的普通 MoE。在训练和推理 FLOPs 匹配的前提下，循环 MoE 常驻参数量少 75%，DROP、GSM8K 更高，MATH-500 相近。</p>
+<p>还有一个有意思的副产品：Huginn 的专家负载分布更均衡，不同循环轮次会形成不同的专家使用模式——循环轮次本身成了一种隐式的专家分工。</p>
+
+<h1 id="tong-suan-li-yu-suan-xia-de-xun-huan-moe"><a href="#tong-suan-li-yu-suan-xia-de-xun-huan-moe" class="headerlink" title="同算力预算下的循环 MoE"></a>同算力预算下的循环 MoE</h1>
+<p><strong>SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers</strong>（清华、字节 Seed 等，arXiv:2609.01343）</p>
+<p>此前不少比较是在相同参数量下做的，但循环增加了实际执行的层数，FLOPs 天然更多。不控制计算成本，就分不清性能提升是来自架构还是来自"多花了算力"。</p>
+<p>SMELT 的做法：让中间一半的层循环两次，同时缩窄隐藏层宽度、增加专家数量、调整注意力头配置，使两种模型在<strong>非嵌入参数量、每 token 的 FLOPs、KV 缓存占用</strong>三方面尽可能对齐。</p>
+<p>然后在四种规模上（最高 54B 非嵌入参数）分别拟合 Scaling Law。结果：在计算最优前沿上，达到相同训练损失所需的 FLOPs 减少约 6.8%–18.0%。</p>
+<p>下游任务同样有提升，<strong>代码类任务收益最明显</strong>；样本越长、上下文示例越多，循环模型的优势越突出。注意力分布分析还发现，经过第二轮循环后，模型对少数固定位置的注意力集中现象减弱，更多注意力转向与当前内容相关的 token。</p>
+
+<h1 id="xun-huan-wei-zhi-yu-bing-xing-tui-li"><a href="#xun-huan-wei-zhi-yu-bing-xing-tui-li" class="headerlink" title="循环位置与并行推理"></a>循环位置与并行推理</h1>
+<p><strong>How to Loop Your Transformer: Loop Scaling, Specialization, and Parallel Inference</strong>（Meta FAIR，arXiv:2610.40325）</p>
+<p>系统比较了完整网络循环、中间层循环和逐层循环，覆盖最高 1B 参数、155B 训练 token、最多 32 轮循环。</p>
+<p>核心结论是"取决于约束条件"：</p>
+<ul>
+<li><strong>参数量固定</strong>时，完整网络循环通常质量更好；</li>
+<li><strong>训练 FLOPs 受限</strong>时，只循环中间层更划算。</li>
+</ul>
+<p>增加循环深度能改善表现，但收益不会一直增长，循环过多还会出现性能下降和训练不稳。为此 Meta 引入了循环专属的低秩适配器——主权重共享，每轮保留少量独立参数，缓解"所有轮次完全共享"带来的表达限制。</p>
+<p>推理效率是另一条主线：普通循环必须顺序执行多轮，解码延迟随循环次数增长。Meta 测试了并行循环方案，让相邻 token 的不同循环阶段同时执行，并通过调整输入表示的注入与归一化方式，降低并行化带来的性能损失。</p>
+
+<h1 id="yi-tao-quan-zhong-duo-zhong-shen-du"><a href="#yi-tao-quan-zhong-duo-zhong-shen-du" class="headerlink" title="一套权重多种深度"></a>一套权重多种深度</h1>
+<p><strong>Dory1.0-4B: A Looped Normalized-GPT</strong>（NVIDIA，arXiv:2611.03998）</p>
+<p>11 月发布的开源语言模型，4B 参数，支持<strong>弹性循环深度</strong>：同一份权重通过不同循环次数运行，在推理成本和任务表现之间灵活选择。</p>
+<p>结构上基于归一化 Transformer（nGPT），由输入模块、共享循环模块、输出模块组成，中间模块可重复执行多轮。</p>
+<p>训练配方分三段：约 4.5 万亿 token 的非循环预训练 → 约 1.5 万亿 token 继续预训练引入循环 → 约 3000 亿 token 扩展长上下文，累计约 6.3 万亿 token，之后再做 SFT 和 RLVR。训练过程中还采用了按任务难度调整循环次数的策略。</p>
+<p>MATH-500 上的成绩随循环次数单调上升：1 轮 60.6% → 2 轮 65.0% → 4 轮 69.4%。</p>
+<p>更值得注意的是反直觉现象：增加内部循环后，部分智能体评测中生成的 token 数<strong>反而减少</strong>——4 轮相比 1 轮，每次任务尝试的输出 token 数少了约 23%–60%。更多计算被投到隐藏状态更新里，需要写出来的内容反而更少。</p>
+<p>工程上 NVIDIA 也做了优化：KV 缓存只保留最后一轮的 Key/Value，缓存占用不随循环次数增长。</p>
+
+<h1 id="gei-yu-xun-lian-mo-xing-jia-xun-huan"><a href="#gei-yu-xun-lian-mo-xing-jia-xun-huan" class="headerlink" title="给预训练模型加循环"></a>给预训练模型加循环</h1>
+<p><strong>Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals（LoopRes）</strong>（新加坡国立大学尤洋团队，arXiv:2611.31094）</p>
+<p>Dory 是在继续预训练阶段引入循环，LoopRes 则直接改造已训好的模型。问题是：简单让预训练模型重复执行相同层，收益很有限——相邻循环经过同一组参数变换，产出的隐藏表示越来越相似，后面的循环用不上前面的计算结果。</p>
+<p>借鉴 Kimi 团队的 Attention Residuals，LoopRes 让每一轮循环能通过注意力直接读取此前轮次的表示，并加了两处关键设计：给不同轮次的表示加<strong>可学习的轮次标识</strong>，让注意力知道信息来自哪一轮；设置<strong>局部残差窗口</strong>，每层只读最近几轮，避免直接跳过大量中间步骤。</p>
+<p>在三个模型家族、六个预训练模型、九项数学与代码基准上验证，规模最高 30B。以 Qwen3-1.7B-Base 为例，在两倍计算预算下，相比普通监督微调取得 29.1% 的平均相对性能提升，是此前最佳循环方法收益的两倍以上。</p>
+
+<h1 id="kua-xun-huan-kv-ji-yi"><a href="#kua-xun-huan-kv-ji-yi" class="headerlink" title="跨循环 KV 记忆"></a>跨循环 KV 记忆</h1>
+<p><strong>Mixture-of-Loops Transformer（MoLT）</strong>（华中科技大学、字节 Seed、多伦多大学等，arXiv:2611.34923）</p>
+<p>传统循环把上一轮的隐藏状态传给下一轮。但 Transformer 做注意力时还会产生 Key/Value，如果后续循环能直接用上这些，就有机会省掉重复计算。MoLT 提出的 <strong>Mixture-of-Loops Attention（MoLA）</strong> 把 KV 当作跨循环记忆，让模型有选择地读取此前轮次的计算结果。</p>
+<p>围绕这个机制设计了三种架构：</p>
+<ul>
+<li><strong>MoLT-R</strong>：保留传统循环残差，额外读取跨循环 KV，重点增强表达；</li>
+<li><strong>MoLT-KV</strong>：每轮从输入嵌入重新开始，结合当前轮的局部 KV 与上一轮留下的历史 KV——不再依赖前一轮同一位置的输出，为减少串行解码步骤创造条件；</li>
+<li><strong>U-MoLT</strong>：把记忆构建与预测读取分开，可复用已构建的记忆，跳过不需要执行的部分解码器计算。</li>
+</ul>
+<p>基于 400B token 训练 700M、1.5B 稠密模型和 3B MoE。700M 规模上，U-MoLT 只用约 2328 亿训练 token 就达到非循环 OLMo3 用 4000 亿 token 时的验证集交叉熵，token 利用效率约 1.7 倍。3B MoE 在十项下游任务上平均准确率提高 2.1 个百分点。</p>
+<p>需要注意：这个收益主要体现在<strong>训练数据利用率</strong>上，循环模型的实际计算成本仍然更高。</p>
+
+<h1 id="yong-zao-qi-xun-huan-jie-guo-zeng-qiang-jie-ma"><a href="#yong-zao-qi-xun-huan-jie-guo-zeng-qiang-jie-ma" class="headerlink" title="用早期循环结果增强解码"></a>用早期循环结果增强解码</h1>
+<p><strong>Decoding Looped Transformers Better for (Almost) Free（LoopCD）</strong>（Apple，arXiv:2610.02185）</p>
+<p>循环模型每轮都产生新的隐藏状态，但常规解码只用最后一轮的结果，前面几轮算出来的东西直接丢掉。LoopCD 把它们捡回来做对比解码。</p>
+<p>观察起点：早期循环形成的预测通常弱于最后一轮。但因为它来自同一个模型、同一组共享参数，可以天然作为"弱模型参照"，不需要额外训练或加载另一个小模型——这正是对比解码通常最贵的部分。</p>
+<p>两种实现：<strong>LoopCD-Logits</strong> 分别算早期与最终循环的 logits 再对比调整，只需多一次输出层计算；<strong>LoopCD-Hidden</strong> 直接在隐藏状态空间组合两轮结果，只做一次输出层前向。</p>
+<p>在 Ouro、Huginn、Parcae、Looped-Qwen3 四类循环模型上验证，数学推理、代码生成、多项选择都有改善：</p>
+<ul>
+<li>Ouro-2.6B-Thinking 上，LoopCD-Logits 把 AIME 2024 的 pass@1 从 61.88% 提到 73.33%；</li>
+<li>Huginn 上，LoopCD-Hidden 把 HumanEval 的 pass@1 从 22.56% 提到 31.71%。</li>
+</ul>
+<p>更实用的是它还能<strong>省循环</strong>：六组测试中，用上 LoopCD 后把循环次数减半，仍能达到或超过原本完整循环的平均准确率，对应前向计算量减少 22.5%–48.2%。不增参数、不重训，纯解码侧改造。</p>
+
+<h1 id="shen-ceng-biao-shi-fan-kui-dao-hou-xu-token"><a href="#shen-ceng-biao-shi-fan-kui-dao-hou-xu-token" class="headerlink" title="深层表示反馈到后续 token"></a>深层表示反馈到后续 token</h1>
+<p><strong>Recirculation</strong>（Google DeepMind 等，arXiv:2608.17981）</p>
+<p>前面九篇都在"同一个 token 上多算几轮"，这篇换了方向：把前面 token 的深层表示，反馈到后面 token 的<strong>浅层</strong>网络。</p>
+<p>动机是：Transformer 可以靠注意力读历史信息，但每个 token 经过的层数有限。对于需要持续跟踪和更新状态的任务，深层网络已经算出来的结果，未必能被后续位置直接利用。Recirculation 沿序列建立递归连接，让后续 token 的浅层直接接收此前的深层表示，在此基础上继续更新状态。</p>
+<p>它可以直接用在已有预训练模型上：基础版只改推理阶段的计算结构，不更新权重；自适应版用一个小的 MLP 根据当前 token 的表示动态生成反馈混合权重，原模型参数冻结，只训新增的反馈模块。</p>
+<p>在 Gemma 3 系列上，Recirculation 降低了多项数据集的困惑度，自适应版在 GSM8K 上取得约 21% 的相对准确率提升。</p>
+
+<h1 id="shi-tiao-xian-suo-pin-qi-lai"><a href="#shi-tiao-xian-suo-pin-qi-lai" class="headerlink" title="十条线索拼起来"></a>十条线索拼起来</h1>
+<p>把这十篇按问题归位，会发现今年的重心已经变了。</p>
+<table>
+<thead><tr><th>要解决的问题</th><th>代表工作</th><th>核心 takeaway</th></tr></thead>
+<tbody>
+<tr><td>循环值多少参数</td><td>Iso-Depth Scaling Laws</td><td>等效指数 φ=0.46，能替代但替代不了</td></tr>
+<tr><td>怎么训得稳</td><td>Parcae</td><td>约束谱范数 + 输入归一化，PPL 最多降 6.3%</td></tr>
+<tr><td>循环哪里最好</td><td>Done Right / How to Loop</td><td>只循环中间层 + 每轮重注输入；参数固定时完整循环更好</td></tr>
+<tr><td>怎么省算力</td><td>SMELT / LoopCD</td><td>FLOPs 省 6.8%–18.0%；解码侧省 22.5%–48.2%</td></tr>
+<tr><td>怎么落地</td><td>Dory1.0-4B / LoopRes</td><td>弹性深度；预训练模型可直接改造，+29.1% 相对提升</td></tr>
+<tr><td>怎么榨干中间结果</td><td>MoLT / Recirculation</td><td>KV 当跨循环记忆，token 效率 1.7×；深层反馈浅层</td></tr>
+</tbody>
+</table>
+<p>研究重点已经从"多循环几次能不能变强"，转向"怎样分配内部计算，才能让额外的 FLOPs 真正发挥价值"。同样一组权重，循环哪些层、跑几轮、怎么利用此前的隐藏状态和 KV 缓存，结果可以差很多——模型内部的计算深度，正在变成一项可以灵活调整的资源。</p>
+<p>这也给 Scaling 开了新口子：除了加参数、加数据，还能靠改变计算深度与信息复用方式，在既有规模上继续扩能力。</p>
+<p>但每多一轮都要付 FLOPs 和推理时间。接下来的关键是<strong>按难度分配计算预算</strong>——让额外的计算落在真正需要它的地方，也就是自适应循环。同样一组参数，究竟还能通过更合理的计算方式释放多少潜力，这个问题今年还没有答案。</p>
+
+<h1 id="can-kao"><a href="#can-kao" class="headerlink" title="参考"></a>参考</h1>
+<p>原文：PaperWeekly《2026年LoopTransformer十大论文：大模型为何开始「循环」？》，经 MLNLP 社区转载。本文为其内容的整理与要点重排，数字与结论均引自原文及各论文摘要。</p>
+<p>[1] Universal Transformers, ICLR 2019, arXiv:1807.03819</p>
+<p>[2] Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach, NeurIPS 2025, arXiv:2502.05171</p>
+<p>[3] Scaling Latent Reasoning via Looped Language Models, 2025, arXiv:2510.25741</p>
+<p>[4] Reasoning with Latent Thoughts: On the Power of Looped Transformers, ICLR 2025, arXiv:2502.17416</p>
+<p>十篇论文地址已在各节标注，代码与项目主页见原文。</p>
+<div id="reword-out"><div id="reward-btn">打赏</div></div>
+{% endraw %}

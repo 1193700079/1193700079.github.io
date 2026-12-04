@@ -1,0 +1,86 @@
+---
+layout: "blog-post"
+post_id: "sensenova-loop-9b"
+title: "端侧 9B 的循环解法：SenseNova-Loop-9B 拆解与单卡实测"
+description: "端侧卡的是显存不是算力，Loop Transformer 用计算时间换参数空间。这篇拆 SenseNova-Loop-9B 的 3:1 混合注意力、双流 mHC 与固定 2 轮循环，再记录它在 24G 4090 上的 vLLM 部署、不同上下文长度的真实吞吐，以及临床报告抽取、OCR 图表、Three.js 建模四个场景的表现。"
+---
+{% raw %}
+<p><strong>端侧真正的瓶颈是显存容量，不是峰值算力。</strong>想在这块内存里塞下更大的模型，只有两条路：把权重压得更小，或者让同一份权重多算几遍。Loop Transformer 走的是后一条——它不增加参数，只增加隐藏状态上的迭代次数，用计算时间换参数空间。</p>
+<p>这篇是一次完整拆解加实测的记录：架构上它做了什么取舍，为什么停在第 2 轮循环，在单张 24G 4090 上跑起来是什么速度，以及 9B 这个尺寸到底能干什么活。</p>
+<span id="more"></span>
+
+<h1 id="wei-shen-me-duan-ce-yao-zou-xun-huan"><a href="#wei-shen-me-duan-ce-yao-zou-xun-huan" class="headerlink" title="为什么端侧要走循环"></a>为什么端侧要走循环</h1>
+<p>Loop Transformer 的机制很朴素：保持模型的权重规模不变，把中间的一组层共享出来，在内部反复执行几次。这样每个 token 实际经过的网络层数变多了，但需要存储的独立层权重没有增加。</p>
+<p>它和思维链其实是同一件事的两面，都是 test-time scaling：思维链在输出侧延长显式推理过程，循环在潜空间里对隐藏状态迭代。本质都是拿时间换智能。</p>
+<p>差别在于代价落在哪个环节。思维链增加的是<strong>输出 token 数</strong>，循环增加的是<strong>内部前向次数</strong>。前者撑爆 KV 缓存，后者只是慢一点。对显存敏感的端侧设备来说，这个交换是划算的。</p>
+
+<h1 id="jia-gou-san-ge-guan-jian-xuan-ze"><a href="#jia-gou-san-ge-guan-jian-xuan-ze" class="headerlink" title="架构：三个关键选择"></a>架构：三个关键选择</h1>
+<p>SenseNova-Loop-9B 是商汤的多模态循环模型：文本与图片输入、文本输出，上下文 512K（Preview 阶段按 256K 训练，正式版用 YaRN 扩到 512K）。它的三处设计值得单独看。</p>
+
+<h2 id="san-bi-yi-hun-he-zhu-yi-li">3:1 混合注意力</h2>
+<p>每 4 层为一组，其中 3 层用线性注意力、1 层用全注意力。长上下文场景下，全注意力层的 KV 缓存是主要显存开销，把大部分层换成线性注意力之后，缓存占用被压下来，同时保留少量全注意力层负责精确检索。</p>
+<p>这和当前长上下文模型的主流做法一致：不是所有层都需要"看全"，只需要少数几层真的记住全部位置。</p>
+
+<h2 id="shuang-liu-mhc">双流 mHC：让循环不发散</h2>
+<p>循环结构有个天然问题——同一组权重反复作用在同一个隐藏状态上，信号容易在迭代中放大或衰减。解决方式和 DeepSeek 的 mHC 同源：</p>
+<ul>
+<li>把传统单条残差通路扩展成<strong>多条信息流</strong>，让模型自己学习信息流之间怎么混合；</li>
+<li>用<strong>双随机矩阵</strong>约束混合矩阵，保证信号传播时总能量守恒，不放大也不塌缩；</li>
+<li>在流混合矩阵上做 <strong>20 次 Sinkhorn 迭代</strong>归一化，把矩阵强行约束在双随机矩阵流形上，解决数值爆炸；</li>
+<li>mHC 的路由参数保留 FP32 高精度，其余权重正常低精度。</li>
+</ul>
+<p>一句话概括：残差从"一条线"变成"一束线"，并且这束线之间的交叉方式被强行约束成不可放大的形式。这是循环模型能稳定训下去的前提，不是可选项。</p>
+
+<h2 id="wei-shen-me-ting-zai-liang-lun">为什么停在两轮</h2>
+<p>官方做过循环次数的消融：加到 4 轮，指标还能继续涨，但推理速度的代价已经吃掉收益。所以正式版定在 2 轮，Dynamic Loop（按难度决定循环几次）放在后续探索。</p>
+<p>这个取舍很说明问题——循环的收益是<strong>对数级</strong>的，第一轮加第二轮最值，第四轮之后基本是在拿延迟换小数点。</p>
+
+<h1 id="zai-24g-4090-shang-pao-qi-lai"><a href="#zai-24g-4090-shang-pao-qi-lai" class="headerlink" title="在 24G 4090 上跑起来"></a>在 24G 4090 上跑起来</h1>
+<p>用的是社区维护的 vLLM 插件，基于 vLLM PR #64832，额外接了图片输入和 MTP 推测解码。插件在 vLLM 启动时自动加载。</p>
+<figure class="highlight"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">curl -fL https://codeload.github.com/KaletoAI/vllm-sensenova-loop/tar.gz/&lt;commit&gt; -o /tmp/sensenova-plugin.tar.gz</span><br><span class="line">python -m pip install --no-deps --no-build-isolation /tmp/sensenova-plugin.tar.gz</span><br><span class="line"></span><br><span class="line">vllm serve /model --served-model-name sensenova-loop-9b-awq \</span><br><span class="line">  --dtype bfloat16 --max-model-len 131072 --max-num-seqs 1 \</span><br><span class="line">  --max-num-batched-tokens 2048 --gpu-memory-utilization 0.88 \</span><br><span class="line">  --reasoning-parser qwen3 \</span><br><span class="line">  --speculative-config '{"method":"mtp","num_speculative_tokens":3}'</span><br></pre></td></tr></table></figure>
+<p>几个参数值得注意：<code>--max-num-seqs 1</code> 说明这个部署只服务单请求，不追吞吐；<code>--max-num-batched-tokens 2048</code> 配合 24G 显存在长上下文时留出余量；MTP=3 用 3 个推测 token 换解码速度。</p>
+
+<h2 id="su-du-shi-ce">速度实测</h2>
+<p>开 MTP=3 之后，不同上下文长度下的正文生成速度和首 token 延迟：</p>
+<table>
+<thead><tr><th>输入长度</th><th>正文速度</th><th>首 token 延迟</th></tr></thead>
+<tbody>
+<tr><td>8K</td><td>94.24 tok/s</td><td>1.99 s</td></tr>
+<tr><td>64K</td><td>35.86 tok/s</td><td>19.27 s</td></tr>
+<tr><td>120K</td><td>21.24 tok/s</td><td>44.12 s</td></tr>
+</tbody>
+</table>
+<p>8K 输入时接近 100 tok/s，是可交互的速度；到 120K 掉到 21 tok/s，首 token 要等 44 秒。这个衰减曲线是 2 轮循环加长上下文的叠加结果——prefill 阶段要跑两遍循环，上下文越长，这个倍数代价越明显。</p>
+<p>所以端侧部署循环模型时，<strong>真正的成本不是循环次数，而是循环次数乘上 prefill 长度</strong>。短输入做交互、长输入做批处理，是两个完全不同的使用姿势。</p>
+
+<h1 id="si-ge-shi-ce-chang-jing"><a href="#si-ge-shi-ce-chang-jing" class="headerlink" title="四个实测场景"></a>四个实测场景</h1>
+<p>9B 这个尺寸能干什么，比跑分更值得看。四个场景按"能直接用"到"还不够用"排列。</p>
+
+<h2 id="chang-jing-yi-lin-chuang-bao-gao-chou-qu">场景一：临床报告结构化抽取（可用）</h2>
+<p>需求是从邮件收到的临床试验 SAE 报告里抽出结构化字段，填进既定 Excel：PV 接收日期、受试者编号、SAE 报告术语、严重性标准、研究者因果关系等。规则比较复杂，且数据敏感不能走外部 API——正好是需要本地模型的典型场景。</p>
+<p>结果：抽取内容准确，多个 SAE 报告术语按规定分行输出，没有混成一行。这是小模型最容易翻车的地方（格式约束下的多值字段），它守住了。</p>
+
+<h2 id="chang-jing-er-sheng-cheng-html-ye-mian">场景二：生成 HTML 动态页面（可用）</h2>
+<p>给一份已有数据，要它直接产出可给别人看的 HTML 页面。模型给出的成品页面风格、点击交互都齐全，不是半成品骨架。</p>
+<p>这类任务对 9B 来说偏"重"，能一次成型说明它的指令跟随和结构化输出能力在及格线以上。</p>
+
+<h2 id="chang-jing-san-shou-xie-tu-biao-ocr">场景三：手写图表 OCR（部分可用）</h2>
+<p>输入是一张手写的工具对比表，要求解析出内容。结果：左右两张表的行列关系基本读对，左侧大表的 11 个维度和行列关系全部识别正确，右侧小表里"工程执行衔接"一行对应的 3、2、5 也抽对了。</p>
+<p>但右下角那张<strong>没有框线</strong>的表漏了一格——Superpowers 的"设计→执行"。这暴露了纯视觉模型在无表格线时的对齐弱点：有框线时它能靠线定位，没框线就得靠语义推断列归属，这一步会丢。</p>
+
+<h2 id="chang-jing-si-three-js-san-wei-jian-mo">场景四：Three.js 三维建模（不够用）</h2>
+<p>提示词要求做一个雨夜日式便利店街角的微缩三维景观，可拖拽旋转缩放，包含招牌、玻璃橱窗、自动门、雨棚、地垫、自动贩卖机、自行车、雨伞架、垃圾桶、路灯、电线杆、路牌、护栏、停车位、排水沟、积水、斑马线、空调外机等二十多个元素。</p>
+<p>结果：主要元素都建了模，便利店橱窗货架、自动贩卖机、自行车、电线杆、斑马线都有对应代码，湿路面也做了倒影。但整体精细度不够——主建筑旁边的内容退化成彩色方块。</p>
+<p>9B 的结论也就清楚了：<strong>结构清晰、约束明确的任务能做，需要长程一致性的大量细节堆叠就会掉</strong>。</p>
+
+<h1 id="ta-li-bi-bei-hai-cha-shen-me"><a href="#ta-li-bi-bei-hai-cha-shen-me" class="headerlink" title="它离“必备”还差什么"></a>它离"必备"还差什么</h1>
+<p>循环路线大概率会成为端侧小模型绕不开的一条主流方向：显存受限时，它是唯一能在不缩参数的前提下提升有效深度的办法。但它不是免费的——延迟是实打实付出去的，模型变聪明了，同时也变慢了。</p>
+<p>所以真正的关键不是"要不要循环"，而是<strong>循环几次</strong>。固定的 2 轮意味着简单问题（"今天天气怎么样"）也要付两倍 prefill，而复杂任务（做一份深度调研）可能值得 4 轮。中间这段差值，就是 Adaptive Loop Count 的空间：模型自己判断意图复杂度，简单问题跑 1 轮快速响应，复杂问题在内部多迭代几遍。</p>
+<p>这和自适应思维链是同一套思路，只是把"想多久"从输出侧挪到了隐藏状态里。端侧算力有限，只有把计算精准花在刀刃上，循环架构的账才算得平。</p>
+
+<h1 id="can-kao"><a href="#can-kao" class="headerlink" title="参考"></a>参考</h1>
+<p>原文：刘聪NLP《LoopTransformer将是未来端侧小模型的必备？》，来源公众号「大模型智能」。本文为其内容的整理与延伸记录，模型数据与实测结果均引自原文。</p>
+<p>vLLM 插件：<a href="https://github.com/KaletoAI/vllm-sensenova-loop" rel="nofollow noopener" target="_blank">KaletoAI/vllm-sensenova-loop</a>（基于 vLLM PR #64832）</p>
+<p>模型架构相关的 mHC 与 Sinkhorn 约束，可对照 DeepSeek 的多流残差设计一起看。</p>
+<div id="reword-out"><div id="reward-btn">打赏</div></div>
+{% endraw %}

@@ -1,18 +1,157 @@
 {
   "posts": [
     {
+      "id": "sensenova-loop-9b",
+      "url": "/sensenova-loop-9b.html",
+      "title": "端侧 9B 的循环解法：SenseNova-Loop-9B 拆解与单卡实测",
+      "date": "2026-12-04T14:00:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "端侧卡的是显存不是算力，循环模型用计算时间换参数空间。拆 3:1 混合注意力与双流 mHC，记录 24G 4090 上的真实吞吐，以及四个实测场景的边界。",
+      "minutes": 9,
+      "toc": [
+        {
+          "id": "wei-shen-me-duan-ce-yao-zou-xun-huan",
+          "title": "为什么端侧要走循环",
+          "level": 1
+        },
+        {
+          "id": "jia-gou-san-ge-guan-jian-xuan-ze",
+          "title": "架构：三个关键选择",
+          "level": 1
+        },
+        {
+          "id": "zai-24g-4090-shang-pao-qi-lai",
+          "title": "在 24G 4090 上跑起来",
+          "level": 1
+        },
+        {
+          "id": "si-ge-shi-ce-chang-jing",
+          "title": "四个实测场景",
+          "level": 1
+        },
+        {
+          "id": "ta-li-bi-bei-hai-cha-shen-me",
+          "title": "它离“必备”还差什么",
+          "level": 1
+        },
+        {
+          "id": "can-kao",
+          "title": "参考",
+          "level": 1
+        }
+      ],
+      "body_sha256": "71175f96b915e002e52b8e37e4692f8afc82ca3fa70fa2e478fe1bddc293c260",
+      "category": "Loop Transformer",
+      "category_url": "/topics/loop-transformer/",
+      "tags": [
+        "loop-transformer",
+        "inference"
+      ],
+      "tag": "loop-transformer",
+      "tag_url": "/tags/loop-transformer/"
+    },
+    {
+      "id": "loop-transformer-papers-2026",
+      "url": "/loop-transformer-papers-2026.html",
+      "title": "2026 年 Loop Transformer 十篇论文：循环到底换来了什么",
+      "date": "2026-12-04T13:30:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "同一组层反复跑几轮会变聪明吗？按「值多少参数 / 怎么训得稳 / 怎么省算力 / 怎么落地 / 怎么榨干中间结果」五条线，把今年十篇关键论文的结论与数字整理成一张地图。",
+      "minutes": 17,
+      "toc": [
+        {
+          "id": "cong-dui-shen-du-dao-xun-huan-ji-suan",
+          "title": "从堆深度到循环计算",
+          "level": 1
+        },
+        {
+          "id": "yi-ci-xun-huan-zhi-duo-shao-can-shu",
+          "title": "一次循环值多少参数",
+          "level": 1
+        },
+        {
+          "id": "rang-duo-lun-die-dai-bu-fa-san",
+          "title": "让多轮迭代不发散",
+          "level": 1
+        },
+        {
+          "id": "xun-huan-gai-zen-me-zuo-cai-dui",
+          "title": "循环该怎么做才对",
+          "level": 1
+        },
+        {
+          "id": "tong-suan-li-yu-suan-xia-de-xun-huan-moe",
+          "title": "同算力预算下的循环 MoE",
+          "level": 1
+        },
+        {
+          "id": "xun-huan-wei-zhi-yu-bing-xing-tui-li",
+          "title": "循环位置与并行推理",
+          "level": 1
+        },
+        {
+          "id": "yi-tao-quan-zhong-duo-zhong-shen-du",
+          "title": "一套权重多种深度",
+          "level": 1
+        },
+        {
+          "id": "gei-yu-xun-lian-mo-xing-jia-xun-huan",
+          "title": "给预训练模型加循环",
+          "level": 1
+        },
+        {
+          "id": "kua-xun-huan-kv-ji-yi",
+          "title": "跨循环 KV 记忆",
+          "level": 1
+        },
+        {
+          "id": "yong-zao-qi-xun-huan-jie-guo-zeng-qiang-jie-ma",
+          "title": "用早期循环结果增强解码",
+          "level": 1
+        },
+        {
+          "id": "shen-ceng-biao-shi-fan-kui-dao-hou-xu-token",
+          "title": "深层表示反馈到后续 token",
+          "level": 1
+        },
+        {
+          "id": "shi-tiao-xian-suo-pin-qi-lai",
+          "title": "十条线索拼起来",
+          "level": 1
+        },
+        {
+          "id": "can-kao",
+          "title": "参考",
+          "level": 1
+        }
+      ],
+      "body_sha256": "5e173cf35e82176c4bbd3b62a8dc381997ee816ec110f7b15cdc41786d222f01",
+      "category": "Loop Transformer",
+      "category_url": "/topics/loop-transformer/",
+      "tags": [
+        "loop-transformer",
+        "training"
+      ],
+      "tag": "loop-transformer",
+      "tag_url": "/tags/loop-transformer/"
+    },
+    {
       "id": "loop-transformer",
       "url": "/loop-transformer.html",
       "title": "不堆深度：Loop Transformer 把一个 block 循环跑 N 次，还带状态记忆",
       "date": "2026-11-27T10:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "Loop Transformer",
+      "category_url": "/topics/loop-transformer/",
+      "tag": "loop-transformer",
+      "tag_url": "/tags/loop-transformer/",
       "tags": [
-        "llm"
+        "loop-transformer",
+        "architecture",
+        "attention"
       ],
       "summary": "标准 Transformer 的宽度靠堆深度，Loop Transformer 反过来：一个 block 反复执行 N 次，配合循环参数和记忆向量。这篇讲它怎么做、梯度怎么循环展开训练、和 RNN-Transformer 混合架构的关系，以及参数量与计算量的 trade-off。",
       "minutes": 6,
@@ -62,12 +201,13 @@
       "date": "2026-11-26T09:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "推理优化",
+      "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+      "tag": "inference",
+      "tag_url": "/tags/inference/",
       "tags": [
-        "llm"
+        "inference",
+        "quantization"
       ],
       "summary": "一张 16G 显存的卡怎么跑得动 80 多 GB 的千问？Strata 把 MoE 的路由专家常驻系统内存、显存只留缓存，cache miss 从内存流式读进显存再算。从它改良出的 Basalt 只动 CPU 调度层——更细的 row-range 任务切分、i-quant 走 AVX-VNNI、单文件 .basalt。社区实测 prefill 快 35–41%、decode 1.26–1.42 倍，「2 倍」只出现在带 AVX-VNNI 的桌面 CPU 上，真正的瓶颈在 CPU 侧串行专家点积和 PCIe，不在显卡算力。",
       "minutes": 8,
@@ -127,12 +267,14 @@
       "date": "2026-11-26T09:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "LLM 训练",
+      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+      "tag": "training",
+      "tag_url": "/tags/training/",
       "tags": [
-        "llm"
+        "training",
+        "rl",
+        "agent"
       ],
       "summary": "<p>FineEnvs 的长文 harness adapters at scale：把 RL 训练放进真实 Agent harness，基座冻结、LoRA 训出三个 harness 专家，rollout 由 harness 原样跑、proxy 录真实 token，不重写 agent loop。工具调用 −56~72%、token −53~70%，三个专家合成 super-adapter 后开 thinking 反而测出最强，全部评测轨迹公开在 HF Bucket。</p>",
       "minutes": 5,
@@ -182,12 +324,14 @@
       "date": "2026-11-23T14:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "LLM 训练",
+      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+      "tag": "training",
+      "tag_url": "/tags/training/",
       "tags": [
-        "llm"
+        "training",
+        "rl",
+        "multimodal"
       ],
       "summary": "DaisyRose-27B 是 RadixArk 的第一个开源模型：一个<strong>多模态推理模型</strong>，底座是 Qwen3.8-27B，但后训练<strong>只用了强化学习</strong>——没有监督微调（SFT）、没有从更大的模型蒸馏。约 1,200 个精挑的长程 agent 任务、会话最长 1M token、144 张 H200 训了 18 天，把 Terminal Bench 4.1 的 pass@1 从 5.6 拉到 12.0，图像理解、tokenizer、chat template 和 256K 上下文全部原样保留，是 Qwen3.8-27B 的<strong>即插即用替换</strong>。权重 Apache-2.0 开放，BF16 / FP8 / NVFP4 三种精度，社区量化生态也已经齐了。",
       "minutes": 5,
@@ -232,12 +376,13 @@
       "date": "2026-11-21T12:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "LLM 训练",
+      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+      "tag": "training",
+      "tag_url": "/tags/training/",
       "tags": [
-        "llm"
+        "training",
+        "efficiency"
       ],
       "summary": "<p>HRM-Text 是 Sapient Intelligence 在 2026 年 5 月开源的一个 <strong>1.15B 参数文本模型</strong>。它的定位不是\"又一个 7B 小模型\"，而是一个完整的预训练框架——口号是<strong>用大约 1000 美元从零预训练一个基础模型</strong>：训练数据只有 ~40B tokens（比对照的 4–36T tokens 少 1000 倍以上），L 尺寸（0.6B）在 8 张 H100 上跑 50 小时、约 800 美元。这篇把它的架构思路、基准成绩和仓库里的完整预训练流程讲清楚。</p>",
       "minutes": 5,
@@ -282,12 +427,13 @@
       "date": "2026-11-21T08:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "推理优化",
+      "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+      "tag": "inference",
+      "tag_url": "/tags/inference/",
       "tags": [
-        "llm"
+        "inference",
+        "long-context"
       ],
       "summary": "<p>这篇 NVIDIA 研究院的论文一句话：<strong>前沿模型做长程任务时，把上下文压到 16K–50K，任务准确率几乎不丢，生成成本能砍到 1/3 到 1/7。</strong>这篇精读把三个研究问题、三种上下文管理策略（全历史 / 压缩 / 单动作），和云 + 本地的成本曲线一次讲清。</p>",
       "minutes": 7,
@@ -352,12 +498,13 @@
       "date": "2026-11-20T18:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "LLM 训练",
+      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+      "tag": "training",
+      "tag_url": "/tags/training/",
       "tags": [
-        "llm"
+        "training",
+        "rl"
       ],
       "summary": "<p>大模型强化学习里，PPO 和 GRPO 都绕不开一个词：<strong>Rollout</strong>。它的本质就一句话——用当前策略模型对一批 prompt 做推理、把「模型说了什么」连同「每个 token 当时的概率」一起收集起来，形成训练要用的经验数据。它自己不动参数，只负责采数据。这篇把 Rollout 的四步流程、为什么生成时要顺手记 log-prob，以及为什么它是头号时间瓶颈一次讲透。</p>",
       "minutes": 6,
@@ -397,12 +544,13 @@
       "date": "2026-11-20T17:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "推理优化",
+      "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+      "tag": "inference",
+      "tag_url": "/tags/inference/",
       "tags": [
-        "llm"
+        "inference",
+        "attention"
       ],
       "summary": "大模型面试里 Attention 这块，翻来覆去就考两道题：<strong>训练阶段为什么用 Flash Attention</strong>，<strong>推理阶段 KV Cache 是怎么回事</strong>。一个解决训练慢、显存爆，一个解决推理重复计算。这篇把两题各自的原理一次讲透。",
       "minutes": 8,
@@ -452,12 +600,13 @@
       "date": "2026-11-20T16:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "LLM 训练",
+      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+      "tag": "training",
+      "tag_url": "/tags/training/",
       "tags": [
-        "llm"
+        "training",
+        "rl"
       ],
       "summary": "GRPO、RLOO、DAPO、GSPO 四个名字、四篇论文，都说自己在改 GRPO 的一点什么，读起来像四个算法。其实核心机制只有一条：给每个答案算一个「比基准好多少」的推力 A，再据此调概率。这篇从一道 8 个答案的数学题开始，一步步把 A 是什么、基准选谁、GRPO 与 RLOO 差的那一个常数、DAPO 和 GSPO 各修了什么讲清楚。文中所有数字都能用脚本自己跑出来。",
       "minutes": 5,
@@ -517,12 +666,13 @@
       "date": "2026-11-20T15:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "LLM 训练",
+      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+      "tag": "training",
+      "tag_url": "/tags/training/",
       "tags": [
-        "llm"
+        "training",
+        "optimizer"
       ],
       "summary": "Muon 是 2024 年末由 Katherine Lee 与 Tri Dao（KDL）提出的优化器，专为 LLM 的隐层（矩阵权重）设计。它的核心是「动量 + 正交化」：把动量梯度用 Newton-Schulz 迭代正交化成一个旋转矩阵，再走一个固定大小的步。在 LLM 训练上，Muon 用明显更少的 token 就能达到和 AdamW 相同的 loss，而且常常更快、更稳、对超参更不敏感。这篇博客讲透 Muon 的算法直觉，并和 AdamW 逐维度对比。",
       "minutes": 5,
@@ -587,12 +737,13 @@
       "date": "2026-11-19T12:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "架构与机制",
+      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+      "tag": "architecture",
+      "tag_url": "/tags/architecture/",
       "tags": [
-        "llm"
+        "architecture",
+        "attention"
       ],
       "summary": "GDN-2 把 delta rule 的四个门全做成 channel-wise，代价是两个 dense d×d 矩阵把 FFN 挤到 3d-256。Muir 用机制分析发现状态对写门的敏感度是对擦除门的 13 倍（SiLU+单位归一化把 key 能量集中到约 5% 通道），于是把擦除和衰减压到 rank 64、写入输出留 rank 128，再加一个匹配滤波读出门 γ。省下的 2d² 参数全投给 FFN（dffn 从 3d-256 拉到 4d-512），166M-1.34B 上验证 NLL 比 GDN-2 低 18-20 mnat，cooldown 后 1M token passkey recall 99.4%。",
       "minutes": 17,
@@ -657,12 +808,13 @@
       "date": "2026-11-19T11:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "多模态生成",
+      "category_url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
+      "tag": "multimodal",
+      "tag_url": "/tags/multimodal/",
       "tags": [
-        "llm"
+        "multimodal",
+        "diffusion"
       ],
       "summary": "inclusionAI 的 Duo v1 把「智能」从世界模型的输入侧挪到世界内部：一个全双工世界模型，一边持续感知音视频，一边实时回应。意图模块（Qwen3-VL + LoRA）每 17 帧 chunk 决定说还是等，把 hidden states 而不是文本传给因果音视频扩散实现模块。三阶段训练，核心是双 rollout 蒸馏到四步流式生成器。8 GPU 流式管线：统一 KV 管理、chunk 级重叠、设备感知并行。30 案例 × 6 标准 180 项检查过 168（93.3%），生成保真度最强，内容响应 73.3% 是下一版重点。",
       "minutes": 14,
@@ -817,12 +969,13 @@
       "date": "2026-11-17T13:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "架构与机制",
+      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+      "tag": "agent",
+      "tag_url": "/tags/agent/",
       "tags": [
-        "llm"
+        "agent",
+        "architecture"
       ],
       "summary": "如果 AI 能设计出一个比自己更聪明的 AI，下一代是不是又能设计出更强的下一代？递归自我改进（RSI）正把这条路径从概念推向工程。这篇梳理从哥德尔机、foundation model 自训练，到 harness 自进化的一整条谱系——并指出一个关键事实：许多 harness 进化的收益其实是过拟合和 test-time scaling。最后落在 Hinton、Bengio 的判断：软件驱动的智能爆炸在短期内是可能的，而行动的窗口可能正在关闭。",
       "minutes": 18,
@@ -932,12 +1085,13 @@
       "date": "2026-11-17T12:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "LLM 训练",
+      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+      "tag": "training",
+      "tag_url": "/tags/training/",
       "tags": [
-        "llm"
+        "training",
+        "alignment"
       ],
       "summary": "同一个模型，改里面几个数字，它就再也不会拒绝。越狱是骗模型、微调是胶模型、消融是直接对权重动手术。安全训练只是模型内部的一根线，找到剪断，一张 3090 一下午搞定。代价：真实性掉 1-6 分、数学掉 8 分，最后几个拒绝是断崖式代价。",
       "minutes": 13,
@@ -1047,12 +1201,13 @@
       "date": "2026-11-17T11:00:00.000Z",
       "summary": "Nace.AI 开源了四个决策模型：用户给定选项集，模型一次前向直接返回概率分布，不生成、不解码、不解析。最大型号 Max 基于 Qwen3.8-27B，去掉因果掩码换成双向注意力，配一个无偏置 255 维读出头，183ms 出答案，在 Decision Index 上刷新决策模型纪录。",
       "minutes": 16,
-      "category": "技术阅读",
-      "category_url": "/categories/技术阅读/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "架构与机制",
+      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+      "tag": "architecture",
+      "tag_url": "/tags/architecture/",
       "tags": [
-        "llm"
+        "architecture",
+        "loop-transformer"
       ],
       "body_sha256": "ba1628267da24f087ede67da0ceca95b961b521a83a700b044e9af3bc150becc",
       "year": "2026",
@@ -1137,12 +1292,13 @@
       "date": "2026-11-17T10:00:00.000Z",
       "summary": "基元律动联合无问芯穹与北大、上交、清华开源 InfraRSI：首个面向大模型分布式训练基础设施的递归自我改进 Agent。一条命令完成基线剖析、启动参数与源码补丁协同搜索、16 项正确性复验，H100/H200 四大负载上 1.83× 几何平均加速（最高 2.75×），MFU 从 17.4% 拉到 30.0%。",
       "minutes": 15,
-      "category": "技术阅读",
-      "category_url": "/categories/技术阅读/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "工程实践",
+      "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
+      "tag": "engineering",
+      "tag_url": "/tags/engineering/",
       "tags": [
-        "llm"
+        "engineering",
+        "training"
       ],
       "body_sha256": "c7c480b823d0907f6e31b21bbfec0f5a9879f96ef941e813a37acf9f927e0111",
       "year": "2026",
@@ -1212,12 +1368,13 @@
       "date": "2026-11-16T14:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "推理优化",
+      "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+      "tag": "inference",
+      "tag_url": "/tags/inference/",
       "tags": [
-        "llm"
+        "inference",
+        "efficiency"
       ],
       "summary": "本书依据「大模型加速优化技术全景图」逐主题展开。全景图把 LLM 的加速优化技术划成八大板块——训练加速、模型压缩、推理加速、架构优化、长上下文加速、系统与硬件、框架与工具、效果评估。本书就按这八个板块，把每一条技术从\"是什么、为什么、怎么做、有什么坑\"讲清楚。先建立全景认知，再逐个深入。",
       "minutes": 14,
@@ -1422,12 +1579,13 @@
       "date": "2026-11-16T13:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/技术阅读/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "工程实践",
+      "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
+      "tag": "engineering",
+      "tag_url": "/tags/engineering/",
       "tags": [
-        "llm"
+        "engineering",
+        "deployment"
       ],
       "summary": "nvidia-smi 显示 97% 利用率，功耗却只有 170W/600W。SGLang 长 context 单流 decode 的假满负载、被 /metrics 404 刷屏淹掉的真实 batch 行、TTFT/TPOT 观测口径、32 并发到底扛多少用户，以及 HiCache 单机版与跨机分布式四件套的差别。",
       "minutes": 12,
@@ -1482,12 +1640,13 @@
       "date": "2026-11-16T12:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/技术阅读/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "工程实践",
+      "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
+      "tag": "engineering",
+      "tag_url": "/tags/engineering/",
       "tags": [
-        "llm"
+        "engineering",
+        "inference"
       ],
       "summary": "TileLang 把 tile 提为一等公民：数据流显式写、调度交编译器。ICLR 2026 Oral，对照 DeepInfer 真实算子讲透。",
       "minutes": 22,
@@ -1642,12 +1801,14 @@
       "date": "2026-11-16T12:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/技术阅读/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "LLM 训练",
+      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+      "tag": "training",
+      "tag_url": "/tags/training/",
       "tags": [
-        "llm"
+        "training",
+        "rl",
+        "agent"
       ],
       "summary": "同一模型换 harness 比换模型掉分还狠。FineEnvs 用 capture proxy 把 Claude Code/Codex/OpenCode 变成黑盒 RL 环境，2xH100 上 GRPO 的完整配方与结果。",
       "minutes": 15,
@@ -1692,13 +1853,14 @@
       "date": "2026-11-16T11:30:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/技术阅读/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "多模态生成",
+      "category_url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
+      "tag": "multimodal",
+      "tag_url": "/tags/multimodal/",
       "tags": [
-        "llm",
-        "diffusion"
+        "multimodal",
+        "diffusion",
+        "inference"
       ],
       "summary": "基于 GGML 的 C/C++ 扩散模型推理框架，类比 llama.cpp：多模型、多后端、内存优化与二次开发方向。",
       "minutes": 25,
@@ -1783,12 +1945,14 @@
       "date": "2026-11-16T11:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/技术阅读/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "工程实践",
+      "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
+      "tag": "engineering",
+      "tag_url": "/tags/engineering/",
       "tags": [
-        "llm"
+        "engineering",
+        "deployment",
+        "inference"
       ],
       "summary": "阅读 MIG 硬件切卡与动态 TP 两条路线，解释为什么 RTX PRO 6000 这类工作站卡都不能运行时重组张量并行。",
       "minutes": 15,
@@ -1833,13 +1997,14 @@
       "date": "2026-11-16T10:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/技术阅读/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "多模态生成",
+      "category_url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
+      "tag": "multimodal",
+      "tag_url": "/tags/multimodal/",
       "tags": [
-        "llm",
-        "diffusion"
+        "multimodal",
+        "diffusion",
+        "rl"
       ],
       "summary": "梳理强化学习与扩散模型的结合：从语言、图像和视频，到机器人与科学建模。",
       "minutes": 5,
@@ -1899,12 +2064,14 @@
       "date": "2026-11-16T09:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/技术阅读/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "推理优化",
+      "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+      "tag": "quantization",
+      "tag_url": "/tags/quantization/",
       "tags": [
-        "llm"
+        "quantization",
+        "inference",
+        "attention"
       ],
       "summary": "阅读 LeapQuant 的递归态量化方法，梳理按窗口量化、补偿 Token 与残差平滑三项免训练技巧。",
       "minutes": 6,
@@ -1944,12 +2111,13 @@
       "date": "2026-11-16T08:00:00.000Z",
       "year": "2026",
       "month": "2026-11",
-      "category": "技术阅读",
-      "category_url": "/categories/技术阅读/",
-      "tag": "llm",
-      "tag_url": "/tags/llm/",
+      "category": "LLM 训练",
+      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+      "tag": "training",
+      "tag_url": "/tags/training/",
       "tags": [
-        "llm"
+        "training",
+        "efficiency"
       ],
       "summary": "围绕 Qwen 3.8 27B 的微调性能，整理算子分析、融合内核与一维打包批次的实践。",
       "minutes": 17,
@@ -1995,21 +2163,116 @@
   ],
   "categories": [
     {
-      "name": "技术阅读",
-      "url": "/categories/%E6%8A%80%E6%9C%AF%E9%98%85%E8%AF%BB/",
-      "count": 25
+      "name": "LLM 训练",
+      "url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+      "count": 9
+    },
+    {
+      "name": "推理优化",
+      "url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+      "count": 5
+    },
+    {
+      "name": "工程实践",
+      "url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
+      "count": 4
+    },
+    {
+      "name": "Loop Transformer",
+      "url": "/topics/loop-transformer/",
+      "count": 3
+    },
+    {
+      "name": "多模态生成",
+      "url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
+      "count": 3
+    },
+    {
+      "name": "架构与机制",
+      "url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+      "count": 3
     }
   ],
   "tags": [
     {
-      "name": "llm",
-      "url": "/tags/llm/",
-      "count": 25
+      "name": "training",
+      "url": "/tags/training/",
+      "count": 11
+    },
+    {
+      "name": "inference",
+      "url": "/tags/inference/",
+      "count": 9
+    },
+    {
+      "name": "rl",
+      "url": "/tags/rl/",
+      "count": 6
+    },
+    {
+      "name": "architecture",
+      "url": "/tags/architecture/",
+      "count": 4
+    },
+    {
+      "name": "attention",
+      "url": "/tags/attention/",
+      "count": 4
+    },
+    {
+      "name": "engineering",
+      "url": "/tags/engineering/",
+      "count": 4
+    },
+    {
+      "name": "loop-transformer",
+      "url": "/tags/loop-transformer/",
+      "count": 4
+    },
+    {
+      "name": "multimodal",
+      "url": "/tags/multimodal/",
+      "count": 4
+    },
+    {
+      "name": "agent",
+      "url": "/tags/agent/",
+      "count": 3
     },
     {
       "name": "diffusion",
       "url": "/tags/diffusion/",
+      "count": 3
+    },
+    {
+      "name": "efficiency",
+      "url": "/tags/efficiency/",
+      "count": 3
+    },
+    {
+      "name": "deployment",
+      "url": "/tags/deployment/",
       "count": 2
+    },
+    {
+      "name": "quantization",
+      "url": "/tags/quantization/",
+      "count": 2
+    },
+    {
+      "name": "alignment",
+      "url": "/tags/alignment/",
+      "count": 1
+    },
+    {
+      "name": "long-context",
+      "url": "/tags/long-context/",
+      "count": 1
+    },
+    {
+      "name": "optimizer",
+      "url": "/tags/optimizer/",
+      "count": 1
     }
   ]
 }

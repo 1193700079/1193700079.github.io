@@ -1,0 +1,28 @@
+<section class="series-panel" aria-labelledby="series-title">
+  <div class="series-head">
+    <p class="series-eyebrow">SERIES <span class="eyebrow-line"></span> 专栏</p>
+    <h2 id="series-title">循环，是这条路线最便宜的深度</h2>
+    <p class="series-lede">不增加参数，只让同一组层多算几遍。Loop Transformer 把「计算深度」从架构里拆出来，变成一项可以按需调拨的资源——这也是它同时出现在端侧小模型和 750B 旗舰模型里的原因。这个专栏收两类内容：架构与训练机制上的关键论文，以及真实部署跑出来的数字。</p>
+  </div>
+  <dl class="series-stats">
+    <div><dt>循环等效指数</dt><dd>φ = 0.46</dd><span>1 次循环折合不到 1 层参数的效用（Iso-Depth, NeurIPS 26）</span></div>
+    <div><dt>同损失省算力</dt><dd>6.8–18.0%</dd><span>等算力对齐后的循环 MoE 前沿（SMELT）</span></div>
+    <div><dt>解码侧省前向</dt><dd>22.5–48.2%</dd><span>循环次数减半仍不掉点（LoopCD）</span></div>
+  </dl>
+  <div class="series-index">
+    <h3>这条线上的十个节点</h3>
+    <ol class="series-list">
+      <li><span class="series-year">2018</span><span class="series-name">Universal Transformers</span><span class="series-note">把循环写进 Transformer 的起点</span></li>
+      <li><span class="series-year">2025</span><span class="series-name">Huginn / Ouro</span><span class="series-note">中间层循环与全网络循环两条分支成形</span></li>
+      <li><span class="series-year">2026</span><span class="series-name">Iso-Depth Scaling Laws</span><span class="series-note">第一次量化「一次循环值多少参数」</span></li>
+      <li><span class="series-year">2026</span><span class="series-name">Parcae</span><span class="series-note">用谱范数约束把多轮迭代按住</span></li>
+      <li><span class="series-year">2026</span><span class="series-name">Looped Models Done Right</span><span class="series-note">只循环中间层 + 每轮重注输入</span></li>
+      <li><span class="series-year">2026</span><span class="series-name">SMELT</span><span class="series-note">把算力预算对齐后再比一次</span></li>
+      <li><span class="series-year">2026</span><span class="series-name">Dory1.0-4B</span><span class="series-note">一套权重，弹性深度</span></li>
+      <li><span class="series-year">2026</span><span class="series-name">LoopRes</span><span class="series-note">已训好的模型也能改造成循环</span></li>
+      <li><span class="series-year">2026</span><span class="series-name">Mixture-of-Loops</span><span class="series-note">把 KV 当跨循环记忆</span></li>
+      <li><span class="series-year">2026</span><span class="series-name">LoopCD / Recirculation</span><span class="series-note">中间结果与深层表示的再利用</span></li>
+    </ol>
+  </div>
+  <p class="series-foot">阅读顺序建议：先看《十篇论文》建立地图，再按兴趣进单点。想动手的从《SenseNova-Loop-9B 实测》开始，那篇有完整的部署命令和吞吐数字。</p>
+</section>

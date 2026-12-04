@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="MIG 与动态 TP：GPU 切卡与张量并行弹性化的两条路">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1018"/><stop offset="0.52" stop-color="#121722"/><stop offset="1" stop-color="#0b0e15"/>
+    </linearGradient>
+    <linearGradient id="prism" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stop-color="#0d9488" stop-opacity="0.16"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="0.7" stop-color="#34d399" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.78" cy="0.28" r="0.62">
+      <stop offset="0" stop-color="#0d9488" stop-opacity="0.42"/><stop offset="1" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.16" cy="0.92" r="0.55">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.34"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  <path d="M-40 470 L1240 130" stroke="url(#prism)" stroke-width="96" stroke-linecap="butt" opacity="0.75"/>
+  <path d="M-40 470 L1240 130" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
+  <g><g transform="translate(17,21) rotate(-5 855 320) translate(855 320) scale(1.06) translate(-855 -320)"><circle cx="687.0" cy="215.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="729.0" cy="215.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="766.0" y="210.0" width="10" height="10" rx="3" fill="#0d9488" opacity="0.85"/>
+<circle cx="813.0" cy="215.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="855.0" cy="215.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="897.0" cy="215.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="934.0" y="210.0" width="10" height="10" rx="3" fill="#0d9488" opacity="0.85"/>
+<circle cx="981.0" cy="215.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="1023.0" cy="215.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="682.0" y="252.0" width="10" height="10" rx="3" fill="#34d399" opacity="0.85"/>
+<circle cx="729.0" cy="257.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="771.0" cy="257.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="813.0" cy="257.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="850.0" y="252.0" width="10" height="10" rx="3" fill="#34d399" opacity="0.85"/>
+<circle cx="897.0" cy="257.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="939.0" cy="257.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="981.0" cy="257.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="1018.0" y="252.0" width="10" height="10" rx="3" fill="#34d399" opacity="0.85"/>
+<circle cx="687.0" cy="299.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="729.0" cy="299.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="766.0" y="294.0" width="10" height="10" rx="3" fill="#0d9488" opacity="0.85"/>
+<circle cx="813.0" cy="299.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="855.0" cy="299.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="897.0" cy="299.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="934.0" y="294.0" width="10" height="10" rx="3" fill="#0d9488" opacity="0.85"/>
+<circle cx="981.0" cy="299.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="1023.0" cy="299.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="687.0" cy="341.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="724.0" y="336.0" width="10" height="10" rx="3" fill="#0d9488" opacity="0.85"/>
+<circle cx="771.0" cy="341.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="813.0" cy="341.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="850.0" y="336.0" width="10" height="10" rx="3" fill="#34d399" opacity="0.85"/>
+<circle cx="897.0" cy="341.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="939.0" cy="341.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="981.0" cy="341.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="1018.0" y="336.0" width="10" height="10" rx="3" fill="#34d399" opacity="0.85"/>
+<circle cx="687.0" cy="383.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="729.0" cy="383.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="771.0" cy="383.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="808.0" y="378.0" width="10" height="10" rx="3" fill="#34d399" opacity="0.85"/>
+<circle cx="855.0" cy="383.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="897.0" cy="383.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="934.0" y="378.0" width="10" height="10" rx="3" fill="#0d9488" opacity="0.85"/>
+<circle cx="981.0" cy="383.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="1023.0" cy="383.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="687.0" cy="425.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="724.0" y="420.0" width="10" height="10" rx="3" fill="#0d9488" opacity="0.85"/>
+<circle cx="771.0" cy="425.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="813.0" cy="425.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="855.0" cy="425.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="892.0" y="420.0" width="10" height="10" rx="3" fill="#0d9488" opacity="0.85"/>
+<circle cx="939.0" cy="425.0" r="2" fill="#0d9488" opacity="0.28"/>
+<circle cx="981.0" cy="425.0" r="2" fill="#0d9488" opacity="0.28"/>
+<rect x="1018.0" y="420.0" width="10" height="10" rx="3" fill="#34d399" opacity="0.85"/></g></g>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#ffffff">
+    <text x="64" y="76" font-size="15" letter-spacing="3.4" fill-opacity="0.72">ENGINEERING</text>
+    <line x1="64" y1="96" x2="196" y2="96" stroke="#0d9488" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="64" y="596" font-size="13" letter-spacing="2.6" fill-opacity="0.38">NOTES &amp; PRACTICE</text>
+    <text x="64" y="626" font-size="13" letter-spacing="2.6" fill-opacity="0.38">FIG. 04</text>
+  </g>
+</svg>

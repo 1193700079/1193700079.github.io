@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Reinforcement Learning-driven Diffusion Models：语言、视觉与更远的边界">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1018"/><stop offset="0.52" stop-color="#121722"/><stop offset="1" stop-color="#0b0e15"/>
+    </linearGradient>
+    <linearGradient id="prism" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stop-color="#db2777" stop-opacity="0.16"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="0.7" stop-color="#8b5cf6" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.78" cy="0.28" r="0.62">
+      <stop offset="0" stop-color="#db2777" stop-opacity="0.42"/><stop offset="1" stop-color="#db2777" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.16" cy="0.92" r="0.55">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.34"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#db2777"/><stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  <path d="M-40 470 L1240 130" stroke="url(#prism)" stroke-width="96" stroke-linecap="butt" opacity="0.75"/>
+  <path d="M-40 470 L1240 130" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
+  <g><g transform="translate(-26,5) rotate(-1 855 320) translate(855 320) scale(0.93) translate(-855 -320)"><circle cx="785" cy="320" r="150" fill="#db2777" opacity="0.26"/>
+<circle cx="925" cy="320" r="150" fill="#8b5cf6" opacity="0.26"/>
+<circle cx="785" cy="320" r="150" fill="none" stroke="#db2777" stroke-width="1.2" opacity="0.55"/>
+<circle cx="925" cy="320" r="150" fill="none" stroke="#8b5cf6" stroke-width="1.2" opacity="0.55"/>
+<clipPath id="mclip10430569"><circle cx="925" cy="320" r="150"/></clipPath>
+<g clip-path="url(#mclip10430569)"><circle cx="785" cy="320" r="150" fill="#8b5cf6" opacity="0.18"/></g></g></g>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#ffffff">
+    <text x="64" y="76" font-size="15" letter-spacing="3.4" fill-opacity="0.72">MULTIMODAL</text>
+    <line x1="64" y1="96" x2="196" y2="96" stroke="#db2777" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="64" y="596" font-size="13" letter-spacing="2.6" fill-opacity="0.38">NOTES &amp; PRACTICE</text>
+    <text x="64" y="626" font-size="13" letter-spacing="2.6" fill-opacity="0.38">FIG. 03</text>
+  </g>
+</svg>

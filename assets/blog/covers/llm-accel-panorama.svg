@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="大模型加速优化：从一张全景图到一套方法论">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1018"/><stop offset="0.52" stop-color="#121722"/><stop offset="1" stop-color="#0b0e15"/>
+    </linearGradient>
+    <linearGradient id="prism" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stop-color="#0ea5b7" stop-opacity="0.16"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="0.7" stop-color="#3b82f6" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.78" cy="0.28" r="0.62">
+      <stop offset="0" stop-color="#0ea5b7" stop-opacity="0.42"/><stop offset="1" stop-color="#0ea5b7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.16" cy="0.92" r="0.55">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.34"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0ea5b7"/><stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  <path d="M-40 470 L1240 130" stroke="url(#prism)" stroke-width="96" stroke-linecap="butt" opacity="0.75"/>
+  <path d="M-40 470 L1240 130" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
+  <g><g transform="translate(14,-11) rotate(-4 855 320) translate(855 320) scale(1.04) translate(-855 -320)"><rect x="694.0" y="262" width="34" height="168" rx="6" fill="#0ea5b7" opacity="0.28"/>
+<rect x="742.0" y="292" width="34" height="138" rx="6" fill="#3b82f6" opacity="0.37"/>
+<rect x="790.0" y="318" width="34" height="112" rx="6" fill="#0ea5b7" opacity="0.46"/>
+<rect x="838.0" y="338" width="34" height="92" rx="6" fill="#3b82f6" opacity="0.55"/>
+<rect x="886.0" y="356" width="34" height="74" rx="6" fill="#0ea5b7" opacity="0.64"/>
+<rect x="934.0" y="372" width="34" height="58" rx="6" fill="#3b82f6" opacity="0.73"/>
+<rect x="982.0" y="386" width="34" height="44" rx="6" fill="#0ea5b7" opacity="0.82"/>
+<polyline points="711.0,246 759.0,276 807.0,302 855.0,322 903.0,340 951.0,356 999.0,370" fill="none" stroke="#3b82f6" stroke-width="1.6" opacity="0.75" stroke-linejoin="round"/></g></g>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#ffffff">
+    <text x="64" y="76" font-size="15" letter-spacing="3.4" fill-opacity="0.72">INFERENCE</text>
+    <line x1="64" y1="96" x2="196" y2="96" stroke="#0ea5b7" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="64" y="596" font-size="13" letter-spacing="2.6" fill-opacity="0.38">NOTES &amp; PRACTICE</text>
+    <text x="64" y="626" font-size="13" letter-spacing="2.6" fill-opacity="0.38">FIG. 09</text>
+  </g>
+</svg>

@@ -1,5 +1,6 @@
 {% assign tag_words = post.tags | join: ' ' %}
 <article class="post-row" data-post data-category="{{ post.category | escape }}" data-search="{{ post.title | append: ' ' | append: post.summary | append: ' ' | append: tag_words | append: ' ' | append: post.category | downcase | escape }}">
+  {% if post.cover %}<a class="post-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.cover | relative_url }}" alt="" width="1200" height="675" loading="lazy" decoding="async"></a>{% endif %}
   <div class="post-meta"><time datetime="{{ post.date }}">{{ post.date | date: '%Y.%m.%d' }}</time><span class="meta-dot" aria-hidden="true">·</span><a href="{{ post.category_url | relative_url }}">{{ post.category | escape }}</a><span class="reading-time">{{ post.minutes }} 分钟阅读</span></div>
   <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}<span class="post-arrow" aria-hidden="true">↗</span></a></h2>
   <p class="post-summary">{{ post.summary | escape }}</p>

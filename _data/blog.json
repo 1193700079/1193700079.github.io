@@ -41,7 +41,7 @@
           "level": 1
         }
       ],
-      "body_sha256": "71175f96b915e002e52b8e37e4692f8afc82ca3fa70fa2e478fe1bddc293c260",
+      "body_sha256": "65da73d8da4ee15b692b8e401472efcaf6426503a1bffc095552b8951bf833b4",
       "category": "Loop Transformer",
       "category_url": "/topics/loop-transformer/",
       "tags": [
@@ -49,7 +49,8 @@
         "inference"
       ],
       "tag": "loop-transformer",
-      "tag_url": "/tags/loop-transformer/"
+      "tag_url": "/tags/loop-transformer/",
+      "cover": "/assets/blog/covers/sensenova-loop-9b.svg"
     },
     {
       "id": "loop-transformer-papers-2026",
@@ -127,7 +128,7 @@
           "level": 1
         }
       ],
-      "body_sha256": "5e173cf35e82176c4bbd3b62a8dc381997ee816ec110f7b15cdc41786d222f01",
+      "body_sha256": "1ca67d2b6548a73bb2f0f1dc651e339681f11ba8127548b5183c6a52fb004ce4",
       "category": "Loop Transformer",
       "category_url": "/topics/loop-transformer/",
       "tags": [
@@ -135,7 +136,8 @@
         "training"
       ],
       "tag": "loop-transformer",
-      "tag_url": "/tags/loop-transformer/"
+      "tag_url": "/tags/loop-transformer/",
+      "cover": "/assets/blog/covers/loop-transformer-papers-2026.svg"
     },
     {
       "id": "loop-transformer",
@@ -192,7 +194,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "4251319231e97ea40fb8e28fbdce3a8499d50decd86d28c9754dde88d8571342"
+      "body_sha256": "4251319231e97ea40fb8e28fbdce3a8499d50decd86d28c9754dde88d8571342",
+      "cover": "/assets/blog/covers/loop-transformer.svg"
     },
     {
       "id": "basalt-strata",
@@ -258,7 +261,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "42b1f2d6f02fe68b1eeb6f1ab7067fb6a48d25a2c82b5613020ba0827d06f9e9"
+      "body_sha256": "42b1f2d6f02fe68b1eeb6f1ab7067fb6a48d25a2c82b5613020ba0827d06f9e9",
+      "cover": "/assets/blog/covers/basalt-strata.svg"
     },
     {
       "id": "harness-adapters-at-scale",
@@ -315,7 +319,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "482e8333814db8c58f175a9820d96aad6a159832d714e17bdd302117ecc30c21"
+      "body_sha256": "482e8333814db8c58f175a9820d96aad6a159832d714e17bdd302117ecc30c21",
+      "cover": "/assets/blog/covers/harness-adapters-at-scale.svg"
     },
     {
       "id": "daisyrose-27b",
@@ -367,7 +372,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "c7f1f3b199d8c31b0f0e8e927159f9a2d33f346ee8236118d3e4300c9db55e37"
+      "body_sha256": "c7f1f3b199d8c31b0f0e8e927159f9a2d33f346ee8236118d3e4300c9db55e37",
+      "cover": "/assets/blog/covers/daisyrose-27b.svg"
     },
     {
       "id": "hrm-text",
@@ -418,7 +424,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "8242ccccec7dce7b309d17df5f750e678dd3de72b6641a90b7c6725169bc11a3"
+      "body_sha256": "8242ccccec7dce7b309d17df5f750e678dd3de72b6641a90b7c6725169bc11a3",
+      "cover": "/assets/blog/covers/hrm-text.svg"
     },
     {
       "id": "no-long-context-needed",
@@ -489,7 +496,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "fe8cce0f91a65ff9afb25ff911d68d13dd4dc94b69e06247508e4ee00a443887"
+      "body_sha256": "fe8cce0f91a65ff9afb25ff911d68d13dd4dc94b69e06247508e4ee00a443887",
+      "cover": "/assets/blog/covers/no-long-context-needed.svg"
     },
     {
       "id": "rollout-rl",
@@ -535,7 +543,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "c35420ea944122c43cf13cdfb75c1a0b91984adb7bd0da849c3c79f71bbe8dd3"
+      "body_sha256": "c35420ea944122c43cf13cdfb75c1a0b91984adb7bd0da849c3c79f71bbe8dd3",
+      "cover": "/assets/blog/covers/rollout-rl.svg"
     },
     {
       "id": "attention-flash-kvcache",
@@ -591,7 +600,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "7750efc023dfdaea117f9a8f3e14a2ec7f73dfa602a3e7685e3122a1638fbe24"
+      "body_sha256": "7750efc023dfdaea117f9a8f3e14a2ec7f73dfa602a3e7685e3122a1638fbe24",
+      "cover": "/assets/blog/covers/attention-flash-kvcache.svg"
     },
     {
       "id": "grpo-family",
@@ -657,7 +667,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "933d1382dc8c03843ba3779f8274770306b84d5290df9b198b79d1be954025c7"
+      "body_sha256": "933d1382dc8c03843ba3779f8274770306b84d5290df9b198b79d1be954025c7",
+      "cover": "/assets/blog/covers/grpo-family.svg"
     },
     {
       "id": "muon-optimizer",
@@ -728,7 +739,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "8855feb423ec370a9b8ad5b6cc0e62da052f2f63cc8e12fdbf385cacf5f56ce0"
+      "body_sha256": "8855feb423ec370a9b8ad5b6cc0e62da052f2f63cc8e12fdbf385cacf5f56ce0",
+      "cover": "/assets/blog/covers/muon-optimizer.svg"
     },
     {
       "id": "muir-linear-attention",
@@ -799,7 +811,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "5ca6b699c4ebe72b9ea11a3ed869cfeee75b642db1f679ac99285a899c87e300"
+      "body_sha256": "5ca6b699c4ebe72b9ea11a3ed869cfeee75b642db1f679ac99285a899c87e300",
+      "cover": "/assets/blog/covers/muir-linear-attention.svg"
     },
     {
       "id": "duo-rwm",
@@ -960,7 +973,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "88e3f5348f441a8bf763cedceb131360dafa914dc665c181aad8b1e4762b61fb"
+      "body_sha256": "88e3f5348f441a8bf763cedceb131360dafa914dc665c181aad8b1e4762b61fb",
+      "cover": "/assets/blog/covers/duo-rwm.svg"
     },
     {
       "id": "rsi-self-evolution",
@@ -1076,7 +1090,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "5fc9366dbb52bef18fef718c46a823568532a22cba0de88bf85bcf12d50de913"
+      "body_sha256": "5fc9366dbb52bef18fef718c46a823568532a22cba0de88bf85bcf12d50de913",
+      "cover": "/assets/blog/covers/rsi-self-evolution.svg"
     },
     {
       "id": "obliteration-ai",
@@ -1192,7 +1207,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "1cd3799c146775945c4eee8d2e899bbda15c747cab7aaa5fefcfb6e0d28c5420"
+      "body_sha256": "1cd3799c146775945c4eee8d2e899bbda15c747cab7aaa5fefcfb6e0d28c5420",
+      "cover": "/assets/blog/covers/obliteration-ai.svg"
     },
     {
       "id": "drex-decision-models",
@@ -1283,7 +1299,8 @@
           "title": "参考链接",
           "level": 1
         }
-      ]
+      ],
+      "cover": "/assets/blog/covers/drex-decision-models.svg"
     },
     {
       "id": "infrarsi",
@@ -1359,7 +1376,8 @@
           "title": "参考链接",
           "level": 1
         }
-      ]
+      ],
+      "cover": "/assets/blog/covers/infrarsi.svg"
     },
     {
       "id": "llm-accel-panorama",
@@ -1570,7 +1588,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "34c6b31715d187508198073fe9d7d0554ccb8546bec89095821ea8d73f7ab7c7"
+      "body_sha256": "34c6b31715d187508198073fe9d7d0554ccb8546bec89095821ea8d73f7ab7c7",
+      "cover": "/assets/blog/covers/llm-accel-panorama.svg"
     },
     {
       "id": "sglang-pro6000-load-test",
@@ -1631,7 +1650,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "e45ddc5896215e2db800caf5777dfb2bc7ba0c4507bf97e3427a6b29ed8726a1"
+      "body_sha256": "e45ddc5896215e2db800caf5777dfb2bc7ba0c4507bf97e3427a6b29ed8726a1",
+      "cover": "/assets/blog/covers/sglang-pro6000-load-test.svg"
     },
     {
       "id": "tilelang",
@@ -1792,7 +1812,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "8588d57552082635d1a9cb96847d4d094145de5b85526b94f503c6f4f3b0c113"
+      "body_sha256": "8588d57552082635d1a9cb96847d4d094145de5b85526b94f503c6f4f3b0c113",
+      "cover": "/assets/blog/covers/tilelang.svg"
     },
     {
       "id": "multi-harness-rl",
@@ -1844,7 +1865,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "f10dfe505dcef39fb30e5635997371008a54a770d36dc45a9153670e128e862a"
+      "body_sha256": "f10dfe505dcef39fb30e5635997371008a54a770d36dc45a9153670e128e862a",
+      "cover": "/assets/blog/covers/multi-harness-rl.svg"
     },
     {
       "id": "stable-diffusion-cpp",
@@ -1936,7 +1958,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "d3898fb8281ef29f6d878e0bf6163f4d73129afa9ad2596d2208972dcb9ade28"
+      "body_sha256": "d3898fb8281ef29f6d878e0bf6163f4d73129afa9ad2596d2208972dcb9ade28",
+      "cover": "/assets/blog/covers/stable-diffusion-cpp.svg"
     },
     {
       "id": "mig-dynamic-tp",
@@ -1988,7 +2011,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "9a5ac914ed048691d040710eed4bb9f363ac008664cfe65e1906b3f7384ed540"
+      "body_sha256": "9a5ac914ed048691d040710eed4bb9f363ac008664cfe65e1906b3f7384ed540",
+      "cover": "/assets/blog/covers/mig-dynamic-tp.svg"
     },
     {
       "id": "rl-diffusion-survey",
@@ -2055,7 +2079,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "98fd64a69611161461ad56aca71408ed73346d611a17549a5be5ee6bbaa1fa28"
+      "body_sha256": "98fd64a69611161461ad56aca71408ed73346d611a17549a5be5ee6bbaa1fa28",
+      "cover": "/assets/blog/covers/rl-diffusion-survey.svg"
     },
     {
       "id": "leapquant",
@@ -2102,7 +2127,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "34c0fce0ccff6a14d98f1ab8fc89aa5faabe2f12cb24e55946f3714a9e1f054d"
+      "body_sha256": "34c0fce0ccff6a14d98f1ab8fc89aa5faabe2f12cb24e55946f3714a9e1f054d",
+      "cover": "/assets/blog/covers/leapquant.svg"
     },
     {
       "id": "qwen-sft-6x",
@@ -2158,7 +2184,8 @@
           "level": 1
         }
       ],
-      "body_sha256": "891a3a39a439704a5c1b04611e27f880883c2659f4c9cefe285fa9ba93b97fbb"
+      "body_sha256": "891a3a39a439704a5c1b04611e27f880883c2659f4c9cefe285fa9ba93b97fbb",
+      "cover": "/assets/blog/covers/qwen-sft-6x.svg"
     }
   ],
   "categories": [

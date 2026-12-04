@@ -8,6 +8,7 @@ layout: blog
   <h1>{{ post.title | escape }}</h1>
   <div class="article-meta"><span>杨瑞卿 <span class="meta-dot">/</span> Cypher</span><time datetime="{{ post.date }}">{{ post.date | date: '%Y 年 %m 月 %d 日' }}</time><span>{{ post.minutes }} 分钟阅读</span></div>
 </header>
+{% if post.cover %}<figure class="article-cover"><img src="{{ post.cover | relative_url }}" alt="{{ post.title | escape }} 的主题图" width="1200" height="675" fetchpriority="high" decoding="async"></figure>{% endif %}
 <div class="reading-grid">
   <article class="article-main" aria-label="文章正文">
     <div class="article-entry" id="article-content"><!-- article-body:start -->{{ content }}<!-- article-body:end --></div>

@@ -10,6 +10,10 @@ description: "同一组层反复跑几轮，模型会变聪明吗？2026 年智�
 <p>下面按五条线索整理成十篇。每篇只留结论、机制和关键数字。</p>
 <span id="more"></span>
 
+<figure class="article-figure">
+  <img src="/assets/blog/figures/loop-timeline.svg" alt="2018 到 2026 循环模型十个节点的时间线" width="1200" height="660" loading="lazy" decoding="async">
+  <figcaption>图 C · 十个节点的时间线：2018 年的起点、2025 年的两条分支，以及 2026 年集中出现的八篇——问题已经从「能不能循环」变成「循环几次、怎么算得过账」。</figcaption>
+</figure>
 <h1 id="cong-dui-shen-du-dao-xun-huan-ji-suan"><a href="#cong-dui-shen-du-dao-xun-huan-ji-suan" class="headerlink" title="从堆深度到循环计算"></a>从堆深度到循环计算</h1>
 <p>传统 Transformer 靠堆层增加深度，每加一层就多一组注意力和前馈参数，规模和显存跟着线性涨。循环模型允许同一组层重复执行：假设总共 8 层，其中 4 层重复执行 3 次，每个 token 实际经历的层计算次数从 8 次变成 16 次，而需要存储的参数量不变。</p>
 <p>额外的计算发生在隐藏状态里，不需要像延长思维链那样生成更多推理 token。这条思路可以追到 2018 年的 Universal Transformers；2025 年 Huginn 在 3.5B 参数上反复执行中间层，Ouro 用 7.7 万亿 token 训了 1.4B 和 2.6B 版本，证明小参数也能换来强推理。</p>

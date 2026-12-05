@@ -2312,7 +2312,7 @@
     {
       "name": "multimodal",
       "url": "/tags/multimodal/",
-      "count": 4
+      "count": 5
     },
     {
       "name": "agent",
@@ -2322,7 +2322,7 @@
     {
       "name": "diffusion",
       "url": "/tags/diffusion/",
-      "count": 3
+      "count": 4
     },
     {
       "name": "efficiency",
@@ -2332,7 +2332,7 @@
     {
       "name": "deployment",
       "url": "/tags/deployment/",
-      "count": 2
+      "count": 3
     },
     {
       "name": "quantization",

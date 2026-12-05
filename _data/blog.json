@@ -7,41 +7,106 @@
       "date": "2026-12-05T20:00:00.000Z",
       "year": "2026",
       "month": "2026-12",
-      "summary": "把「生成一段视频」和「实时、可交互地生成」分开。围绕 Wan-Streamer 与 Vidu S3 两条代表性系统，梳理去重后 158 篇文献成五条创新主线，并落到一台 8× RTX PRO 6000 工作站的实时部署选型。",
-      "minutes": 12,
+      "summary": "全文综述。把「生成一段视频」和「实时、可交互地生成」分开。围绕 Wan-Streamer 与 Vidu S3 两条代表性系统，梳理去重后 158 篇文献成五条创新主线，并落到一台 8× RTX PRO 6000 工作站的实时部署选型。含 6 张自制技术图与 157 条去重参考文献。",
+      "minutes": 35,
       "toc": [
         {
-          "id": "liang-ge-mao-dian",
-          "title": "两个锚点系统",
+          "id": "sec-1",
+          "title": "引言",
           "level": 1
         },
         {
-          "id": "wu-tiao-zhu-xian",
-          "title": "五条创新主线",
+          "id": "sec-2",
+          "title": "基准：Wan-Streamer 与 Vidu S3 的建模与服务栈",
           "level": 1
         },
         {
-          "id": "wo-zi-ji-de-pan-duan",
-          "title": "我自己的几个判断",
+          "id": "sec-3",
+          "title": "Wan-Streamer：单一 Transformer 的全双工音视频建模",
+          "level": 2
+        },
+        {
+          "id": "sec-4",
+          "title": "Wan-Streamer v0.2/v0.3：分辨率升级与\"世界 + 事件流\"",
+          "level": 2
+        },
+        {
+          "id": "sec-5",
+          "title": "Vidu S3：消费级 GPU 上的 MoE 流式生成族",
+          "level": 2
+        },
+        {
+          "id": "sec-6",
+          "title": "双锚点对照：本文的第一个判断",
+          "level": 2
+        },
+        {
+          "id": "sec-7",
+          "title": "主线一：流式／自回归视频生成",
           "level": 1
         },
         {
-          "id": "bu-shu-xuan-xing",
-          "title": "8 卡工作站的部署选型",
+          "id": "sec-8",
+          "title": "主线二：实时推理加速",
           "level": 1
         },
         {
-          "id": "kai-fang-wen-ti",
+          "id": "sec-9",
+          "title": "主线三：可交互世界模型／可玩世界",
+          "level": 1
+        },
+        {
+          "id": "sec-10",
+          "title": "主线四：实时数字人／说话头／全双工交互",
+          "level": 1
+        },
+        {
+          "id": "sec-11",
+          "title": "主线五：实时流式视频编辑",
+          "level": 1
+        },
+        {
+          "id": "sec-12",
+          "title": "8× RTX PRO 6000 单机实时部署分析",
+          "level": 1
+        },
+        {
+          "id": "sec-13",
+          "title": "实时预算",
+          "level": 2
+        },
+        {
+          "id": "sec-14",
+          "title": "三条路线",
+          "level": 2
+        },
+        {
+          "id": "sec-15",
+          "title": "工程风险清单（必须实测）",
+          "level": 2
+        },
+        {
+          "id": "sec-16",
+          "title": "可叠加的加速配方",
+          "level": 2
+        },
+        {
+          "id": "sec-17",
           "title": "开放问题",
           "level": 1
         },
         {
-          "id": "can-kao-yu-xia-zai",
-          "title": "参考与下载",
+          "id": "sec-18",
+          "title": "结论",
+          "level": 1
+        },
+        {
+          "id": "can-kao-wen-xian",
+          "title": "参考文献",
           "level": 1
         }
       ],
-      "body_sha256": "cd449d568eea62926180898232bb523d115662270e81bbb928e9d86bbcb9976d",
+      "body_sha256": "41e2e07ae5624248b7d7507b86a3f69245feaafc5e11c341d4f1e19a89885d83",
       "category": "多模态生成",
       "category_url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
       "tags": [

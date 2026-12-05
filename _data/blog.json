@@ -1,6 +1,59 @@
 {
   "posts": [
     {
+      "id": "realtime-streaming-survey",
+      "url": "/realtime-streaming-survey.html",
+      "title": "实时流式音视频生成：以 Wan-Streamer 与 Vidu S3 为双锚点的 158 篇综述",
+      "date": "2026-12-05T20:00:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "把「生成一段视频」和「实时、可交互地生成」分开。围绕 Wan-Streamer 与 Vidu S3 两条代表性系统，梳理去重后 158 篇文献成五条创新主线，并落到一台 8× RTX PRO 6000 工作站的实时部署选型。",
+      "minutes": 12,
+      "toc": [
+        {
+          "id": "liang-ge-mao-dian",
+          "title": "两个锚点系统",
+          "level": 1
+        },
+        {
+          "id": "wu-tiao-zhu-xian",
+          "title": "五条创新主线",
+          "level": 1
+        },
+        {
+          "id": "wo-zi-ji-de-pan-duan",
+          "title": "我自己的几个判断",
+          "level": 1
+        },
+        {
+          "id": "bu-shu-xuan-xing",
+          "title": "8 卡工作站的部署选型",
+          "level": 1
+        },
+        {
+          "id": "kai-fang-wen-ti",
+          "title": "开放问题",
+          "level": 1
+        },
+        {
+          "id": "can-kao-yu-xia-zai",
+          "title": "参考与下载",
+          "level": 1
+        }
+      ],
+      "body_sha256": "cd449d568eea62926180898232bb523d115662270e81bbb928e9d86bbcb9976d",
+      "category": "多模态生成",
+      "category_url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
+      "tags": [
+        "multimodal",
+        "diffusion",
+        "deployment"
+      ],
+      "tag": "multimodal",
+      "tag_url": "/tags/multimodal/",
+      "cover": "/assets/blog/covers/realtime-streaming-survey.svg"
+    },
+    {
       "id": "sensenova-loop-9b",
       "url": "/sensenova-loop-9b.html",
       "title": "端侧 9B 的循环解法：SenseNova-Loop-9B 拆解与单卡实测",
@@ -2212,7 +2265,7 @@
     {
       "name": "多模态生成",
       "url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
-      "count": 3
+      "count": 4
     },
     {
       "name": "架构与机制",

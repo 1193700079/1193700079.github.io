@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="实时流式音视频生成综述：Wan-Streamer 与 Vidu S3 双锚点">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1220"/><stop offset="0.55" stop-color="#101a2e"/><stop offset="1" stop-color="#0a0f1a"/>
+    </linearGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g opacity="0.12" stroke="#5b7bb0" stroke-width="1">
+    <path d="M0 90 H1200 M0 180 H1200 M0 270 H1200 M0 360 H1200 M0 450 H1200 M0 540 H1200"/>
+    <path d="M120 0 V675 M240 0 V675 M360 0 V675 M480 0 V675 M600 0 V675 M720 0 V675 M840 0 V675 M960 0 V675 M1080 0 V675"/>
+  </g>
+  <g font-family="'PingFang SC','Helvetica Neue',Arial,sans-serif">
+    <text x="80" y="120" fill="#7dd3fc" font-size="26" letter-spacing="6">TECHNICAL SURVEY · 158 PAPERS</text>
+    <text x="80" y="200" fill="#f1f5f9" font-size="60" font-weight="700">实时流式音视频生成</text>
+    <text x="80" y="262" fill="#94a3b8" font-size="30">Wan-Streamer × Vidu S3 双锚点综述</text>
+    <g transform="translate(80,330)">
+      <rect width="470" height="230" rx="18" fill="url(#g1)" opacity="0.16"/>
+      <rect width="470" height="230" rx="18" fill="none" stroke="url(#g1)" stroke-width="2"/>
+      <text x="30" y="60" fill="#e0e7ff" font-size="34" font-weight="700">Wan-Streamer</text>
+      <text x="30" y="104" fill="#a5b4fc" font-size="22">阿里 Wan · 端到端单一 Transformer</text>
+      <text x="30" y="150" fill="#c7d2fe" font-size="20">thinker–performer · Ulysses 上下文并行</text>
+      <text x="30" y="196" fill="#93c5fd" font-size="20">模型侧 ≈200ms · 640×368@25FPS</text>
+    </g>
+    <g transform="translate(650,330)">
+      <rect width="470" height="230" rx="18" fill="url(#g2)" opacity="0.14"/>
+      <rect width="470" height="230" rx="18" fill="none" stroke="url(#g2)" stroke-width="2"/>
+      <text x="30" y="60" fill="#d1fae5" font-size="34" font-weight="700">Vidu S3</text>
+      <text x="30" y="104" fill="#a7f3d0" font-size="22">清华 / 生数 · 统一 MoE DiT 骨干</text>
+      <text x="30" y="150" fill="#99f6e4" font-size="20">张量并行 + token 分片 + W4A8</text>
+      <text x="30" y="196" fill="#6ee7b7" font-size="20">消费级 GPU 实时 1080p · VR</text>
+    </g>
+    <text x="80" y="620" fill="#64748b" font-size="22">流式自回归 · 推理加速 · 世界模型 · 数字人 · 实时编辑 ｜ 8× RTX PRO 6000 部署选型</text>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+---
+layout: "blog-post"
+post_id: "realtime-streaming-survey"
+title: "实时流式音视频生成：以 Wan-Streamer 与 Vidu S3 为双锚点的 158 篇综述"
+description: "把「生成一段视频」和「实时、可交互地生成一段视频」分开。围绕阿里 Wan-Streamer 与清华/生数 Vidu S3 两条代表性系统，梳理去重后 158 篇文献，归纳成五条创新主线，并落到一台 8× RTX PRO 6000 工作站的实时部署选型。"
+---
+{% raw %}
+<p>把一段视频「生成出来」与把它「实时地、可交互地生成出来」是两件根本不同的事。前者允许离线跑数百步、对整段视频做双向注意力、交付前反复重采样；后者被一个硬性墙钟预算卡死——用户每输入一个 160ms 的流单元（25fps 下约 4 帧），系统就必须在下一个 160ms 到来前产出对应的音视频响应。这篇笔记是我把最近读的两条代表性系统——阿里 Wan 团队的 Wan-Streamer 与清华/生数科技的 Vidu S3——连同它们周围的 <strong>158 篇</strong>公开文献整理成的一篇综述，并附一份可下载的 PDF 全文。</p>
+<p><strong>PDF 全文（37 页，含 6 张自制技术图）：</strong><a href="/assets/papers/realtime-streaming-survey.pdf">下载 survey.pdf</a>。下面把全文压缩成几条主线与几个我自己的判断，方便快速读。</p>
+<span id="more"></span>
+
+<h1 id="liang-ge-mao-dian"><a href="#liang-ge-mao-dian" class="headerlink" title="两个锚点系统"></a>两个锚点系统</h1>
+<p>Wan-Streamer 走端到端单一模型路线：把感知、推理、生成、轮次管理、跨模态同步全部内化进一个 Transformer，用 block-causal attention 协调增量流式计算，模型侧延迟约 200ms、含网络约 550ms。它的服务侧拆成 thinker–performer 流水线——thinker 单卡负责感知/状态更新/KV 构建，performer 多卡用 Ulysses 上下文并行跑昂贵的隐变量去噪。</p>
+<p>Vidu S3 走消费级 GPU + MoE 骨干路线：一个统一的大型 mixture-of-experts DiT，驱动 S3-Avatar（角色交互）、S3-Editing（实时视频编辑）、S3-Game（代码驱动游戏）三个流式生成器，在消费级 GPU 上实时输出 1080p 并支持 VR 左右眼。它的推理配方对无 NVLink 的工作站尤其有参考价值：逐层混合注意力（Sage/Sparge/SLA 按层敏感度挑选）+ MoE 线性层 W4A8 + 张量并行 token 分片 + grouped GEMM + CUDA Graph。</p>
+<img src="/assets/blog/realtime-streaming-survey/fig_anchors.png" alt="两个锚点系统的建模与服务栈对照" width="1200" loading="lazy">
+<p>把两者并排放，会得到本文反复使用的一个判断：<strong>「能否实时」主要不是显存问题，而是墙钟与跨卡通信问题</strong>。8×96GB=768GB 显存对这类多模态 DiT/MoE DiT 都是富余配置，真正的约束是 160ms 的墙钟预算，以及无 NVLink 拓扑下的通信模式。</p>
+
+<h1 id="wu-tiao-zhu-xian"><a href="#wu-tiao-zhu-xian" class="headerlink" title="五条创新主线"></a>五条创新主线</h1>
+<p>去重后的 158 篇文献被归纳成五条相互交织的主线：</p>
+<ul>
+<li><strong>流式／自回归建模</strong>：把双向扩散改写为逐块因果流式生成，用 self-forcing 一类训练范式弥合曝光偏差。</li>
+<li><strong>实时推理加速</strong>：少步蒸馏、KV cache 复用、投机解码、稀疏与线性注意力、量化与 MoE，以及把去噪与解码拆成可重叠的流水线。</li>
+<li><strong>可交互世界模型</strong>：把视频生成器变成接受动作/相机/语音控制的「神经游戏引擎」，解决长时程记忆与空间一致性。</li>
+<li><strong>实时数字人与全双工交互</strong>：说话头、音视频联合生成、意图感知与多模态任务委派。</li>
+<li><strong>实时流式视频编辑</strong>：对输入视频流做低延迟、时序一致的主体替换、风格迁移与新视角合成。</li>
+</ul>
+<img src="/assets/blog/realtime-streaming-survey/fig_pipeline.png" alt="流式化的三道关卡与代表配方" width="1200" loading="lazy">
+<p>这张图把主线一压成一句话：<strong>流式生成 = 因果化 + 少步化 + 长程记忆，三者必须同时成立</strong>。只因果化不少步会超时，只少步不自展开会漂移，只流式不记忆会「忘了自己是谁」。</p>
+
+<h1 id="wo-zi-ji-de-pan-duan"><a href="#wo-zi-ji-de-pan-duan" class="headerlink" title="我自己的几个判断"></a>我自己的几个判断</h1>
+<p>综述的价值不在罗列，而在提炼出的规律与批判。几条我比较看重的：</p>
+<p><strong>(1) self-forcing 的「自展开」与少步蒸馏的「少步」存在目标冲突。</strong>自展开要求模型在自己的多步历史上训练纠偏，少步蒸馏又把多步压成一步/少步；二者叠加时（rolling distillation、Vidu S3 的 Self-Replay Forcing）其实是在用「少步 + 短窗口可微重放」近似「多步自展开」的纠偏效果。这个近似的误差界目前没有任何工作给出——是一个可以直接做的理论缺口。</p>
+<p><strong>(2) 世界模型到底是模拟器，还是替模拟器渲染？</strong>端到端世界模型让网络同时负责状态、规则与渲染，状态不可读、规则不可证；而 Vidu S3-Game、BoxWorld、PlayRender 这条「引擎管状态、网络管渲染」路线，把持久性与规则一致性交给可执行引擎，<strong>免费解决了</strong>让无数工作头疼的长程一致性。对选型很有分量：若目标是可玩的持久世界，后者更省、更可控。</p>
+<p><strong>(3) 加速手段应按「质量风险」排序。</strong>训练免费的（UnStep 不蒸馏、DSA 动态步、X-Cache 跨块缓存、MonarchRT 高效注意力）不改变生成分布，应先叠满；少步蒸馏、W4A8/INT4 量化、稀疏/线性注意力都引入不可逆质量损失，留作第二梯队。而文献的通病是只报单个手段的加速比、不报叠加后的质量损失。</p>
+<p><strong>(4) 数字人领域方法学趋同、评测最弱。</strong>大量「新」数字人工作都是「少步 + 滑窗 + self-forcing」在说话头上的实例化，真正差异在滑窗未来帧长度、身份保持手段、是否支持无限长。而「交互是否自然」「意图是否被理解」几乎没有可信的自动度量，各家主观评分不可比——建立面向交互意图的统一基准是这条线最稀缺的贡献点。</p>
+
+<h1 id="bu-shu-xuan-xing"><a href="#bu-shu-xuan-xing" class="headerlink" title="8 卡工作站的部署选型"></a>8 卡工作站的部署选型</h1>
+<p>落到一台具体的 8× RTX PRO 6000 工作站（Blackwell sm120a，单卡 96GB，PCIe 互联、无 NVLink），有三条清晰的路线：</p>
+<ul>
+<li><strong>路线 A：1+7 Ulysses</strong>——1 卡 thinker + 7 卡上下文并行 performer，复刻 Wan-Streamer v0.2，单路冲最高规格。</li>
+<li><strong>路线 B：4+4 双路</strong>——两路独立会话，吞吐翻倍，但组间 PCIe 带宽竞争需隔离。</li>
+<li><strong>路线 C：TP=8（Vidu S3 式）</strong>——8 卡张量并行 + W4A8，复刻 Vidu S3，单路 1080p MoE。</li>
+</ul>
+<img src="/assets/blog/realtime-streaming-survey/fig_parallel.png" alt="Ulysses 与张量并行的通信模式对照" width="1200" loading="lazy">
+<p>关键在通信模式：Ulysses（路线 A/B）是「单次大量、低频」的长 latent all-to-all；张量并行（路线 C）是「单次小量、高频」的 all-reduce。<strong>在无 NVLink 的 PCIe 拓扑上，路线 C 对 160ms 预算最友好</strong>——但三者都缺乏公开的工作站实测数据，这正是最值得优先攻克的工程点。</p>
+<img src="/assets/blog/realtime-streaming-survey/fig_routes.png" alt="8× RTX PRO 6000 的三条部署路线与风险" width="1200" loading="lazy">
+
+<h1 id="kai-fang-wen-ti"><a href="#kai-fang-wen-ti" class="headerlink" title="开放问题"></a>开放问题</h1>
+<p>综合 158 篇工作，以下问题目前没有被任何单篇完全解决：</p>
+<ul>
+<li><strong>延迟账本的完整性</strong>：Wan-Streamer 是唯一覆盖全回路并报告完整端到端延迟的系统，大量「实时世界模型」只报吞吐，难以横向比较。</li>
+<li><strong>记忆检索的墙钟开销从未计入实时预算</strong>：记忆机制解决了长程一致性，但检索本身要花时间，没人把这部分写进 160ms 的分配里。</li>
+<li><strong>无 NVLink 工作站的实时边界</strong>：几乎所有 serving 工作都在数据中心卡或单卡上做，8 卡工作站的跨卡通信实测数据是空白。</li>
+<li><strong>交互意图缺乏统一评测</strong>：唇同步有 Sync-C，但「交互自然度」「意图理解」无公认自动度量。</li>
+<li><strong>质量—延迟—显存三元权衡</strong>：少步蒸馏、稀疏/线性注意力、量化与 MoE 各自推进，但三者同时压到 160ms 预算下的联合最优点尚未被系统刻画。</li>
+</ul>
+
+<h1 id="can-kao-yu-xia-zai"><a href="#can-kao-yu-xia-zai" class="headerlink" title="参考与下载"></a>参考与下载</h1>
+<p>两个锚点的原始论文：</p>
+<ul>
+<li>Wan-Streamer：arXiv 2606.25041（v0.1）、2607.04443（v0.2）、2607.15038（v0.3，Video = World + Event Stream）。</li>
+<li>Vidu S3：arXiv 2612.05429，S3-Avatar / S3-Editing / S3-Game，消费级 GPU 实时 1080p + VR。</li>
+</ul>
+<p>完整综述（含 158 篇去重文献的分类、双锚点七维对照表、三路线部署对照表、各主线的洞察与批判）：<a href="/assets/papers/realtime-streaming-survey.pdf">下载 PDF 全文</a>。</p>
+{% endraw %}

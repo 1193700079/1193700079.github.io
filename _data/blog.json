@@ -1,6 +1,137 @@
 {
   "posts": [
     {
+      "id": "looped-qwen4-loopcd",
+      "url": "/looped-qwen4-loopcd.html",
+      "title": "不改一个底座参数，22.8MB 接线盒把循环 Qwen4 的编程分推到 66.7%——以及 4305 次受控重测后的反转",
+      "date": "2026-12-07T17:30:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "Tilta 把 Qwen4-35B-A3B 的中间 16 层包进 T=3 循环，40 层底座零改动，只加一个跨轮工作区入口和四个交叉轮混合器。v1.0 表格 LiveCodeBench 48.3% 跳到 66.7%，但 12 月 7 日 4,305 次受控重测把 +18.3pp 拆成单种子方差：通用精度追平而非超越满预算 xhigh，真正站住的是对低投入底座的 +2.75pp 优势和思考 token 的因果压缩。LoopCD 再免费砍 14.5% token。",
+      "minutes": 14,
+      "toc": [
+        {
+          "id": "wei-shen-me-zui-zhong-dian-qing",
+          "title": "为什么这个案例最重要",
+          "level": 1
+        },
+        {
+          "id": "xian-jin-he-de-jiegou",
+          "title": "接线盒的结构",
+          "level": 1
+        },
+        {
+          "id": "ban-ben-biao-ge",
+          "title": "v1.0 表格：+18.3pp 的编程跃升",
+          "level": 1
+        },
+        {
+          "id": "loopcd-de-mian-fei-jie-ma",
+          "title": "LoopCD：解码侧的免费增益",
+          "level": 1
+        },
+        {
+          "id": "shi-er-yue-qi-de-fan-zhuan",
+          "title": "12 月 7 日的反转：+18.3pp 是单种子方差",
+          "level": 1
+        },
+        {
+          "id": "si-ge-mo-ting-jia-shi",
+          "title": "四个模型家族的横向印证",
+          "level": 1
+        },
+        {
+          "id": "zhun-bei-quan-shu",
+          "title": "与 SenseNova-Loop-9B 的对照",
+          "level": 1
+        },
+        {
+          "id": "can-kao",
+          "title": "参考",
+          "level": 1
+        }
+      ],
+      "body_sha256": "40c1eb3f7b65336fc52c6e51ac335b43bb15d61631a2a3ec3b6b3a74b72a95c8",
+      "category": "Loop Transformer",
+      "category_url": "/topics/loop-transformer/",
+      "tags": [
+        "loop-transformer",
+        "inference"
+      ],
+      "tag": "loop-transformer",
+      "tag_url": "/tags/loop-transformer/",
+      "cover": "/assets/blog/covers/looped-qwen4-loopcd.svg"
+    },
+    {
+      "id": "loopdrive-selective-looping",
+      "url": "/loopdrive-selective-looping.html",
+      "title": "别再一律循环了：LoopDrive 让三个模块各循环各的，21M 参数 91.5% 还小了 48%",
+      "description": "同一个 block 循环 N 次，N 取几、哪些层值得循环，一直拍脑袋。LoopDrive 把决定写成结构：编码器循环 1 次、解码器循环 4 次、检测器循环 4 次。两阶段蒸馏从 41M 基线直接蒸到 91.5，COCO 上 21M 参数比 41M 还准、GFLOPs 省 28%、显存省 22%、还快 4.5%。消融证明统一循环根本不行，循环次数超过 4 次开始掉分，20 次拟合曲线 R² 只有 0.27。",
+      "date": "2026-12-07T17:00:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "同一个 block 循环 N 次，N 取几、哪些层值得循环，一直拍脑袋。LoopDrive 把决定写成结构：编码器循环 1 次、解码器循环 4 次、检测器循环 4 次。两阶段蒸馏从 41M 基线直接蒸到 91.5，COCO 上 21M 参数比 41M 还准、GFLOPs 省 28%、显存省 22%、还快 4.5%。消融证明统一循环根本不行，循环次数超过 4 次开始掉分，20 次拟合曲线 R² 只有 0.27。",
+      "minutes": 16,
+      "toc": [
+        {
+          "id": "xun-huan-yao-an-mo-kuai-xuan",
+          "title": "循环，要按模块来选",
+          "level": 1
+        },
+        {
+          "id": "san-ge-mo-kuai-san-ge-jia-she",
+          "title": "三个模块，三个假设",
+          "level": 1
+        },
+        {
+          "id": "jue-ding-xie-gou-zuo",
+          "title": "决定写进结构",
+          "level": 1
+        },
+        {
+          "id": "liang-jie-duan-ku-dui-jiao",
+          "title": "两阶段蒸馏是关键",
+          "level": 1
+        },
+        {
+          "id": "xun-huan-ji-ci-shi-he",
+          "title": "循环几次合适",
+          "level": 1
+        },
+        {
+          "id": "san-ge-bi-zhun-de-qing-dan",
+          "title": "三个基准的成绩单",
+          "level": 1
+        },
+        {
+          "id": "xiao-le-duo-shao-chi-le-duo-shao",
+          "title": "小了 48%，只快 4.5%",
+          "level": 1
+        },
+        {
+          "id": "xuan-ze-xing-xun-huan-shuo-ming-le-shen-me",
+          "title": "选择性循环说明了什么",
+          "level": 1
+        },
+        {
+          "id": "can-kao",
+          "title": "参考",
+          "level": 1
+        }
+      ],
+      "body_sha256": "faa65e1909c0cc8e836a53f7ab64f275fb2d370a540bad9ccf58d946a302f3ee",
+      "category": "Loop Transformer",
+      "category_url": "/topics/loop-transformer/",
+      "tags": [
+        "loop-transformer",
+        "training",
+        "efficiency"
+      ],
+      "tag": "loop-transformer",
+      "tag_url": "/tags/loop-transformer/",
+      "cover": "/assets/blog/covers/loopdrive-selective-looping.svg"
+    },
+    {
       "id": "ai-network-attacks-30",
       "url": "/ai-network-attacks-30.html",
       "title": "AI 时代的 30 种网络攻击：从提示注入到物理欺骗，一张按层切分的攻击地图",
@@ -2525,37 +2656,37 @@
   "categories": [
     {
       "name": "LLM 训练",
-      "url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+      "url": "/categories/LLM%20训练/",
       "count": 9
-    },
-    {
-      "name": "推理优化",
-      "url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
-      "count": 5
-    },
-    {
-      "name": "工程实践",
-      "url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
-      "count": 4
     },
     {
       "name": "Loop Transformer",
       "url": "/topics/loop-transformer/",
-      "count": 3
+      "count": 5
+    },
+    {
+      "name": "推理优化",
+      "url": "/categories/推理优化/",
+      "count": 5
     },
     {
       "name": "多模态生成",
-      "url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
+      "url": "/categories/多模态生成/",
+      "count": 4
+    },
+    {
+      "name": "工程实践",
+      "url": "/categories/工程实践/",
       "count": 4
     },
     {
       "name": "架构与机制",
-      "url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+      "url": "/categories/架构与机制/",
       "count": 3
     },
     {
       "name": "AI 安全",
-      "url": "/categories/AI%20%E5%AE%89%E5%85%A8/",
+      "url": "/categories/AI%20安全/",
       "count": 1
     }
   ],
@@ -2563,17 +2694,27 @@
     {
       "name": "training",
       "url": "/tags/training/",
-      "count": 11
+      "count": 12
     },
     {
       "name": "inference",
       "url": "/tags/inference/",
-      "count": 9
+      "count": 10
+    },
+    {
+      "name": "loop-transformer",
+      "url": "/tags/loop-transformer/",
+      "count": 6
     },
     {
       "name": "rl",
       "url": "/tags/rl/",
       "count": 6
+    },
+    {
+      "name": "multimodal",
+      "url": "/tags/multimodal/",
+      "count": 5
     },
     {
       "name": "architecture",
@@ -2586,26 +2727,6 @@
       "count": 4
     },
     {
-      "name": "engineering",
-      "url": "/tags/engineering/",
-      "count": 4
-    },
-    {
-      "name": "loop-transformer",
-      "url": "/tags/loop-transformer/",
-      "count": 4
-    },
-    {
-      "name": "multimodal",
-      "url": "/tags/multimodal/",
-      "count": 5
-    },
-    {
-      "name": "agent",
-      "url": "/tags/agent/",
-      "count": 3
-    },
-    {
       "name": "diffusion",
       "url": "/tags/diffusion/",
       "count": 4
@@ -2613,6 +2734,16 @@
     {
       "name": "efficiency",
       "url": "/tags/efficiency/",
+      "count": 4
+    },
+    {
+      "name": "engineering",
+      "url": "/tags/engineering/",
+      "count": 4
+    },
+    {
+      "name": "agent",
+      "url": "/tags/agent/",
       "count": 3
     },
     {

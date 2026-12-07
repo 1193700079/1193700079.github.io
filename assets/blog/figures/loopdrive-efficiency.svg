@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="参数量、计算量、显存、延迟四项对比">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101521"/><stop offset="1" stop-color="#0b0f18"/>
+    </linearGradient>
+    <radialGradient id="fglow" cx="0.1" cy="0.9" r="0.7">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.12"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="fgrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="520" fill="url(#fbg)"/>
+  <rect width="1200" height="520" fill="url(#fgrid)"/>
+  <rect width="1200" height="520" fill="url(#fglow)"/>
+  <text x="46" y="52" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" letter-spacing="2.6" fill="#ffffff" fill-opacity="0.5">FIG. D</text>
+  <text x="46" y="78" font-family="'PingFang SC','Helvetica Neue',ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#ffffff" fill-opacity="0.86">参数减半，延迟只降 4.5%：循环省的是存储与显存，计算仍逐次执行</text>
+
+  <!-- 四组条形：DrivoR 白 / LoopDrive 青 -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+    <!-- 参数量 41 vs 21 -->
+    <text x="60" y="140" font-size="13" fill="#ffffff" fill-opacity="0.72">参数量 (M)</text>
+    <rect x="200" y="124" width="480" height="20" rx="5" fill="#ffffff" fill-opacity="0.14"/><text x="688" y="139" font-size="13.5" fill="#ffffff" fill-opacity="0.85">41</text>
+    <rect x="200" y="150" width="245" height="20" rx="5" fill="#2dd4bf" fill-opacity="0.45"/><text x="453" y="165" font-size="13.5" fill="#2dd4bf">21</text>
+
+    <!-- 计算量 350 vs 292 -->
+    <text x="60" y="218" font-size="13" fill="#ffffff" fill-opacity="0.72">单样本计算 (GFLOPs)</text>
+    <rect x="200" y="202" width="480" height="20" rx="5" fill="#ffffff" fill-opacity="0.14"/><text x="688" y="217" font-size="13.5" fill="#ffffff" fill-opacity="0.85">350</text>
+    <rect x="200" y="228" width="401" height="20" rx="5" fill="#2dd4bf" fill-opacity="0.45"/><text x="609" y="243" font-size="13.5" fill="#2dd4bf">292</text>
+
+    <!-- 峰值显存 480 vs 403 MiB -->
+    <text x="60" y="296" font-size="13" fill="#ffffff" fill-opacity="0.72">峰值显存 (MiB)</text>
+    <rect x="200" y="280" width="480" height="20" rx="5" fill="#ffffff" fill-opacity="0.14"/><text x="688" y="295" font-size="13.5" fill="#ffffff" fill-opacity="0.85">480</text>
+    <rect x="200" y="306" width="403" height="20" rx="5" fill="#2dd4bf" fill-opacity="0.45"/><text x="611" y="321" font-size="13.5" fill="#2dd4bf">403</text>
+
+    <!-- 延迟 117.8 vs 112.5 ms -->
+    <text x="60" y="374" font-size="13" fill="#ffffff" fill-opacity="0.72">推理延迟 (ms)</text>
+    <rect x="200" y="358" width="480" height="20" rx="5" fill="#ffffff" fill-opacity="0.14"/><text x="688" y="373" font-size="13.5" fill="#ffffff" fill-opacity="0.85">117.8</text>
+    <rect x="200" y="384" width="459" height="20" rx="5" fill="#fbbf24" fill-opacity="0.4"/><text x="667" y="399" font-size="13.5" fill="#fbbf24">112.5</text>
+  </g>
+
+  <!-- 右侧变化幅度 -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+    <rect x="760" y="120" width="380" height="300" rx="16" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="786" y="156" font-size="12" letter-spacing="1.6" fill="#ffffff" fill-opacity="0.45">变化幅度</text>
+    <text x="786" y="194" font-size="13.5" fill="#ffffff" fill-opacity="0.6">参数量</text><text x="1114" y="194" text-anchor="end" font-size="15" fill="#2dd4bf">−48%</text>
+    <text x="786" y="230" font-size="13.5" fill="#ffffff" fill-opacity="0.6">计算量</text><text x="1114" y="230" text-anchor="end" font-size="15" fill="#2dd4bf">−16.5%</text>
+    <text x="786" y="266" font-size="13.5" fill="#ffffff" fill-opacity="0.6">峰值显存</text><text x="1114" y="266" text-anchor="end" font-size="15" fill="#2dd4bf">−16%</text>
+    <text x="786" y="302" font-size="13.5" fill="#ffffff" fill-opacity="0.6">推理延迟</text><text x="1114" y="302" text-anchor="end" font-size="15" fill="#fbbf24">−4.5%</text>
+    <line x1="786" y1="330" x2="1114" y2="330" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="786" y="358" font-size="12" fill="#ffffff" fill-opacity="0.5">单 PPU · FP32 · batch 1</text>
+    <text x="786" y="384" font-size="12" fill="#ffffff" fill-opacity="0.5">PDMS 93.8 / 93.7（持平）</text>
+  </g>
+  <text x="60" y="500" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" letter-spacing="1.2" fill="#ffffff" fill-opacity="0.34">数据：LoopDrive 论文表 4 · 延迟降幅远小于参数降幅，循环是空间换存储，不是空间换时间</text>
+</svg>

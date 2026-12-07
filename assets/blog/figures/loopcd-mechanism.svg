@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace">
+  <defs>
+    <pattern id="g3" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#16222e" stroke-width="1"/></pattern>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="1200" height="500" fill="#0b1218"/>
+  <rect width="1200" height="500" fill="url(#g3)"/>
+  <text x="600" y="44" text-anchor="middle" fill="#e6edf3" font-size="22" font-weight="700">LoopCD-Hidden · 沿修正方向再走半步</text>
+  <text x="600" y="68" text-anchor="middle" fill="#7d8ca0" font-size="12">同一前向轨迹内完成对比解码 · 几乎零额外 FLOPs · 不跑 coda · 不过两次 LM 头</text>
+
+  <!-- pass chain -->
+  <rect x="90" y="120" width="180" height="70" fill="#0f1720" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="180" y="148" text-anchor="middle" fill="#cbd5e1" font-size="14" font-weight="700">pass 1</text>
+  <text x="180" y="172" text-anchor="middle" fill="#7d8ca0" font-size="11">h₁ · 低算力弱预测</text>
+  <path d="M270 155 H 340" stroke="#475569" stroke-width="2" marker-end="url(#arr3)"/>
+  <text x="305" y="142" text-anchor="middle" fill="#7d8ca0" font-size="11">…×</text>
+  <rect x="340" y="120" width="180" height="70" fill="#0f1720" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="430" y="148" text-anchor="middle" fill="#cbd5e1" font-size="14" font-weight="700">pass 2</text>
+  <text x="430" y="172" text-anchor="middle" fill="#7d8ca0" font-size="11">h₂</text>
+  <path d="M520 155 H 590" stroke="#475569" stroke-width="2" marker-end="url(#arr3)"/>
+  <text x="555" y="142" text-anchor="middle" fill="#7d8ca0" font-size="11">…×</text>
+  <rect x="590" y="120" width="180" height="70" fill="#0f1720" stroke="#22d3ee" stroke-width="2" rx="8"/>
+  <text x="680" y="148" text-anchor="middle" fill="#22d3ee" font-size="14" font-weight="700">pass R（末轮）</text>
+  <text x="680" y="172" text-anchor="middle" fill="#7dd3fc" font-size="11">h_R · 高算力强预测</text>
+
+  <!-- direction -->
+  <path d="M770 155 C 860 155, 860 155, 940 155" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#arr3)"/>
+  <text x="855" y="138" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="700">d = h_R − h₁</text>
+
+  <!-- extrapolation -->
+  <rect x="940" y="120" width="200" height="70" fill="#170f26" stroke="#a78bfa" stroke-width="2" rx="8"/>
+  <text x="1040" y="148" text-anchor="middle" fill="#c4b5fd" font-size="13" font-weight="700">h′ = h_R + ω·d</text>
+  <text x="1040" y="172" text-anchor="middle" fill="#9fb3c8" font-size="11">ω = 0.15 · 外推半步</text>
+
+  <!-- shared head -->
+  <path d="M1040 190 V 240" stroke="#34d399" stroke-width="2.5" marker-end="url(#arr3)"/>
+  <rect x="940" y="240" width="200" height="56" fill="#0f1720" stroke="#10b981" stroke-width="1.5" rx="8"/>
+  <text x="1040" y="264" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">统一输出头</text>
+  <text x="1040" y="284" text-anchor="middle" fill="#7d8ca0" font-size="10">一次 logit · 不是两次</text>
+
+  <!-- bottom-left: what it flips -->
+  <rect x="70" y="230" width="560" height="210" fill="#0f1720" stroke="#33465c" stroke-width="1.5" rx="8"/>
+  <text x="350" y="258" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="700">它只动「犹豫题」</text>
+  <text x="90" y="290" fill="#9fb3c8" font-size="11">前两名 logit 差距 &lt; 0.12 的 token 才可能翻转</text>
+  <text x="90" y="314" fill="#9fb3c8" font-size="11">整体 5.8%–14.9% 的答案被重排，其余逐位不变</text>
+  <text x="90" y="338" fill="#9fb3c8" font-size="11">已答对的题：前两名早已分离，引导无隙可乘</text>
+  <line x1="90" y1="356" x2="610" y2="356" stroke="#1e2c3a" stroke-width="1"/>
+  <text x="90" y="384" fill="#34d399" font-size="12" font-weight="700">净收益 +2.1–3.5pp（四家族一致）</text>
+  <text x="90" y="408" fill="#7dd3fc" font-size="12" font-weight="700">Token 砍 14.5%（LCB v6）· 13.9%（AIME 25）</text>
+  <text x="90" y="432" fill="#a78bfa" font-size="12" font-weight="700">Agentic 状态规划 98.75% → 100%（收尾题被救回）</text>
+
+  <!-- bottom-right: why free -->
+  <rect x="650" y="230" width="480" height="210" fill="#0f1720" stroke="#33465c" stroke-width="1.5" rx="8"/>
+  <text x="890" y="258" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="700">为什么是「免费」的</text>
+  <text x="670" y="290" fill="#9fb3c8" font-size="11">弱预测不用另跑一个小模型 ——</text>
+  <text x="670" y="314" fill="#9fb3c8" font-size="11">早循环的隐藏状态本身就是低算力版本</text>
+  <text x="670" y="338" fill="#9fb3c8" font-size="11">两者来自同一条轨迹，天然对齐</text>
+  <line x1="670" y1="356" x2="1110" y2="356" stroke="#1e2c3a" stroke-width="1"/>
+  <text x="670" y="384" fill="#9fb3c8" font-size="11">对比：标准对比解码要挂一个弱模型前向，</text>
+  <text x="670" y="408" fill="#9fb3c8" font-size="11">FLOPs 直接翻倍；LoopCD-Hidden 只加一次</text>
+  <text x="670" y="432" fill="#34d399" font-size="12" font-weight="700">减法 + 缩放 —— 相对前向几乎为零</text>
+
+  <text x="600" y="478" text-anchor="middle" fill="#7d8ca0" font-size="11">LoopCD 的定位：推理期预算旋钮，不是精度上限突破 —— 把「多跑几轮」兑换成「同样质量少跑几轮」</text>
+</svg>

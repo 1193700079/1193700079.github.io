@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="PDMS 随编码器与解码器循环次数的变化">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101521"/><stop offset="1" stop-color="#0b0f18"/>
+    </linearGradient>
+    <radialGradient id="fglow" cx="0.82" cy="0.12" r="0.7">
+      <stop offset="0" stop-color="#06b6d4" stop-opacity="0.16"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="fgrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="560" fill="url(#fbg)"/>
+  <rect width="1200" height="560" fill="url(#fgrid)"/>
+  <rect width="1200" height="560" fill="url(#fglow)"/>
+  <text x="46" y="52" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" letter-spacing="2.6" fill="#ffffff" fill-opacity="0.5">FIG. C</text>
+  <text x="46" y="78" font-family="'PingFang SC','Helvetica Neue',ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#ffffff" fill-opacity="0.86">欠循环 · 最优平台 · 过循环：编码器与解码器是同一张曲线</text>
+
+  <!-- 编码器曲线区 (x 60..700, y 120..300) 值域 90.5..92 -->
+  <g>
+    <text x="60" y="128" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#ffffff" fill-opacity="0.5">编码器 · PDMS (navval)</text>
+    <line x1="90" y1="270" x2="690" y2="270" stroke="#ffffff" stroke-opacity="0.1"/>
+    <line x1="90" y1="235" x2="690" y2="235" stroke="#ffffff" stroke-opacity="0.07"/>
+    <line x1="90" y1="200" x2="690" y2="200" stroke="#ffffff" stroke-opacity="0.07"/>
+    <line x1="90" y1="165" x2="690" y2="165" stroke="#ffffff" stroke-opacity="0.07"/>
+    <text x="82" y="274" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff" fill-opacity="0.4">90.5</text>
+    <text x="82" y="239" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff" fill-opacity="0.4">91.0</text>
+    <text x="82" y="204" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff" fill-opacity="0.4">91.5</text>
+    <text x="82" y="169" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff" fill-opacity="0.4">92.0</text>
+    <!-- 训练覆盖区 8-15 (x: 8→134, 15→404) -->
+    <rect x="134" y="150" width="270" height="135" fill="#06b6d4" fill-opacity="0.05"/>
+    <text x="269" y="284" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#06b6d4" fill-opacity="0.6">训练时覆盖 8–15 次</text>
+    <!-- 曲线: 5→90.7(109,259) 8→91.1(134,241) 10→91.5(184,223) 12→91.5(234,223) 14→91.4(284,227) 20→91.0(409,245) -->
+    <polyline points="109,259 134,241 184,223 234,223 284,227 409,245" fill="none" stroke="#06b6d4" stroke-width="2.4" stroke-linejoin="round"/>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff">
+      <circle cx="109" cy="259" r="4" fill="#101521" stroke="#06b6d4" stroke-width="2"/><text x="109" y="247" text-anchor="middle" fill-opacity="0.55">90.7</text>
+      <circle cx="184" cy="223" r="5.5" fill="#fbbf24"/><text x="184" y="207" text-anchor="middle" fill="#fbbf24">91.5 · 默认</text>
+      <circle cx="234" cy="223" r="4" fill="#101521" stroke="#06b6d4" stroke-width="2"/><text x="234" y="245" text-anchor="middle" fill-opacity="0.55">91.5</text>
+      <circle cx="409" cy="245" r="4" fill="#101521" stroke="#fb7185" stroke-width="2"/><text x="409" y="263" text-anchor="middle" fill="#fb7185" fill-opacity="0.85">20 次 · 特征图模糊</text>
+      <text x="109" y="296" text-anchor="middle" fill-opacity="0.4">5</text><text x="134" y="296" text-anchor="middle" fill-opacity="0.4">8</text><text x="184" y="296" text-anchor="middle" fill-opacity="0.4">10</text><text x="234" y="296" text-anchor="middle" fill-opacity="0.4">12</text><text x="409" y="296" text-anchor="middle" fill-opacity="0.4">20</text>
+    </g>
+  </g>
+
+  <!-- 解码器曲线区 (y 350..510) 值域 74..92 -->
+  <g>
+    <text x="60" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#ffffff" fill-opacity="0.5">解码器 · 测试场景得分（第一行）</text>
+    <line x1="90" y1="490" x2="690" y2="490" stroke="#ffffff" stroke-opacity="0.1"/>
+    <line x1="90" y1="445" x2="690" y2="445" stroke="#ffffff" stroke-opacity="0.07"/>
+    <line x1="90" y1="400" x2="690" y2="400" stroke="#ffffff" stroke-opacity="0.07"/>
+    <line x1="90" y1="355" x2="690" y2="355" stroke="#ffffff" stroke-opacity="0.07"/>
+    <text x="82" y="494" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff" fill-opacity="0.4">74</text>
+    <text x="82" y="449" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff" fill-opacity="0.4">82</text>
+    <text x="82" y="404" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff" fill-opacity="0.4">90</text>
+    <rect x="134" y="340" width="310" height="165" fill="#7c3aed" fill-opacity="0.05"/>
+    <text x="289" y="520" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#7c3aed" fill-opacity="0.7">训练时覆盖 2–8 次（偏向大值）</text>
+    <!-- 值: 1→74.9(109,488) 2→~83(134,444) 4→~89(184,408) 6→~91(234,394) 8→91.3(284,392) 10→90.3(359,401) 14→89.4(474,408) -->
+    <polyline points="109,488 134,444 184,408 234,394 284,392 359,401 474,408" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linejoin="round"/>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff">
+      <circle cx="109" cy="488" r="4" fill="#101521" stroke="#a78bfa" stroke-width="2"/><text x="109" y="506" text-anchor="middle" fill-opacity="0.55">1 次 · 74.9</text>
+      <circle cx="284" cy="392" r="5.5" fill="#fbbf24"/><text x="284" y="376" text-anchor="middle" fill="#fbbf24">8 次 · 91.3 默认</text>
+      <circle cx="359" cy="401" r="4" fill="#101521" stroke="#fb7185" stroke-width="2"/><text x="359" y="421" text-anchor="middle" fill="#fb7185" fill-opacity="0.85">10 次 · 90.3</text>
+      <circle cx="474" cy="408" r="4" fill="#101521" stroke="#fb7185" stroke-width="2"/><text x="474" y="428" text-anchor="middle" fill="#fb7185" fill-opacity="0.85">14 次 · 89.4</text>
+      <text x="134" y="520" text-anchor="middle" fill-opacity="0.4">2</text><text x="184" y="520" text-anchor="middle" fill-opacity="0.4">4</text><text x="234" y="520" text-anchor="middle" fill-opacity="0.4">6</text>
+    </g>
+  </g>
+
+  <!-- 右侧解读 -->
+  <g>
+    <rect x="760" y="150" width="380" height="352" rx="16" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="786" y="188" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" letter-spacing="1.6" fill="#ffffff" fill-opacity="0.45">同一个规律，三种状态</text>
+    <text x="786" y="226" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="13.5" fill="#fb7185">欠循环 · 细化不足</text>
+    <text x="786" y="248" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="12.5" fill="#ffffff" fill-opacity="0.55">编码器特征图一片均匀色；解码器轨迹偏离人类驾驶</text>
+    <text x="786" y="286" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="13.5" fill="#2dd4bf">最优平台 · 10 次 / 8 次</text>
+    <text x="786" y="308" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="12.5" fill="#ffffff" fill-opacity="0.55">再循环 2 次不加 PDMS，却要多付 57.5 GFLOPs，所以停手</text>
+    <text x="786" y="346" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="13.5" fill="#fbbf24">过循环 · 语义层面的磨平</text>
+    <text x="786" y="368" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="12.5" fill="#ffffff" fill-opacity="0.55">20 次时与 DINOv2 一致性 R² 掉到 0.27，解码器 14 次开始回落</text>
+    <line x1="786" y1="396" x2="1114" y2="396" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="786" y="424" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="12.5" fill="#ffffff" fill-opacity="0.55">过循环 ≠ 数值发散：没有多轮自迭代的信号放大，</text>
+    <text x="786" y="446" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="12.5" fill="#ffffff" fill-opacity="0.55">是共享权重把已收敛的表示反复作用，区分度被磨掉。</text>
+    <text x="786" y="480" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#2dd4bf">R²（8–15 次）: 0.62 – 0.81</text>
+  </g>
+  <text x="46" y="544" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" letter-spacing="1.2" fill="#ffffff" fill-opacity="0.34">数据：LoopDrive 论文图 3 与表 5(c) · 红点为默认设置，色带为训练时随机抽取的覆盖范围</text>
+</svg>

@@ -10,7 +10,7 @@
     <div><dt>解码侧省前向</dt><dd>22.5–48.2%</dd><span>循环次数减半仍不掉点（LoopCD）</span></div>
   </dl>
   <div class="series-index">
-    <h3>这条线上的十个节点</h3>
+    <h3>这条线上的十二个节点</h3>
     <ol class="series-list">
       <li><span class="series-year">2018</span><span class="series-name">Universal Transformers</span><span class="series-note">把循环写进 Transformer 的起点</span></li>
       <li><span class="series-year">2025</span><span class="series-name">Huginn / Ouro</span><span class="series-note">中间层循环与全网络循环两条分支成形</span></li>
@@ -20,9 +20,11 @@
       <li><span class="series-year">2026</span><span class="series-name">SMELT</span><span class="series-note">把算力预算对齐后再比一次</span></li>
       <li><span class="series-year">2026</span><span class="series-name">Dory1.0-4B</span><span class="series-note">一套权重，弹性深度</span></li>
       <li><span class="series-year">2026</span><span class="series-name">LoopRes</span><span class="series-note">已训好的模型也能改造成循环</span></li>
+      <li><span class="series-year">2026</span><span class="series-name">Looped-Qwen4-35B-A3B</span><span class="series-note">22.8MB 接线盒把循环接进生产中的 MoE（LoopRes 的落地版）</span></li>
       <li><span class="series-year">2026</span><span class="series-name">Mixture-of-Loops</span><span class="series-note">把 KV 当跨循环记忆</span></li>
       <li><span class="series-year">2026</span><span class="series-name">LoopCD / Recirculation</span><span class="series-note">中间结果与深层表示的再利用</span></li>
+      <li><span class="series-year">2026</span><span class="series-name">LoopDrive</span><span class="series-note">编码器 1 次、解码器 4 次、检测器 4 次——循环要按模块选</span></li>
     </ol>
   </div>
-  <p class="series-foot">阅读顺序建议：先看《十篇论文》建立地图，再按兴趣进单点。想动手的从《SenseNova-Loop-9B 实测》开始，那篇有完整的部署命令和吞吐数字。</p>
+  <p class="series-foot">阅读顺序建议：先看《十篇论文》建立地图，再按兴趣进单点。想动手的从《SenseNova-Loop-9B 实测》开始，那篇有完整的部署命令和吞吐数字；想看改造已训模型最便宜路径的，读《22.8MB 接线盒》；想看循环次数该不该统一拍的，读《LoopDrive》。</p>
 </section>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace">
+  <defs>
+    <pattern id="cg" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#141f2b" stroke-width="1"/></pattern>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <marker id="carr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="url(#ring)"/></marker>
+  </defs>
+  <rect width="1200" height="630" fill="#0b1218"/>
+  <rect width="1200" height="630" fill="url(#cg)"/>
+  <text x="70" y="92" fill="#7d8ca0" font-size="13" letter-spacing="4">FIG.29 · 22.8MB JACKBOX · LOOPED-QWEN4 + LOOPCD</text>
+  <text x="70" y="150" fill="#e6edf3" font-size="34" font-weight="700">不改一个底座参数</text>
+  <text x="70" y="196" fill="#22d3ee" font-size="34" font-weight="700">把循环接进生产中的 Qwen4-35B-A3B</text>
+  <text x="70" y="232" fill="#7d8ca0" font-size="13">40 层冻结 · L12–L27 包进 T=3 循环 · 1 个工作区入口 + 4 个跨轮混合器 · 零 LoRA</text>
+
+  <!-- layer strip with loop -->
+  <g>
+    <rect x="70" y="280" width="1060" height="64" fill="#101a23" stroke="#33465c" stroke-width="1.5" rx="6"/>
+    <g fill="#475569">
+      <rect x="86" y="296" width="60" height="32" rx="3"/><rect x="156" y="296" width="60" height="32" rx="3"/><rect x="226" y="296" width="60" height="32" rx="3"/><rect x="296" y="296" width="60" height="32" rx="3"/>
+      <rect x="884" y="296" width="60" height="32" rx="3"/><rect x="954" y="296" width="60" height="32" rx="3"/><rect x="1024" y="296" width="60" height="32" rx="3"/>
+    </g>
+    <g fill="url(#ring)">
+      <rect x="366" y="296" width="50" height="32" rx="3"/><rect x="426" y="296" width="50" height="32" rx="3"/><rect x="486" y="296" width="50" height="32" rx="3"/><rect x="546" y="296" width="50" height="32" rx="3"/><rect x="606" y="296" width="50" height="32" rx="3"/><rect x="666" y="296" width="50" height="32" rx="3"/><rect x="726" y="296" width="50" height="32" rx="3"/><rect x="786" y="296" width="50" height="32" rx="3"/>
+    </g>
+    <text x="131" y="318" text-anchor="middle" fill="#cbd5e1" font-size="12">L1–11</text>
+    <text x="590" y="318" text-anchor="middle" fill="#0b1218" font-size="13" font-weight="700">L12–L27 循环核</text>
+    <text x="1016" y="318" text-anchor="middle" fill="#cbd5e1" font-size="12">L28–40</text>
+    <path d="M796 288 C 900 200, 480 200, 372 288" fill="none" stroke="url(#ring)" stroke-width="3" marker-end="url(#carr)"/>
+    <text x="630" y="222" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">T=3 · HCWorkspaceEntry 闭合 · 4× CrossPassMixer</text>
+  </g>
+
+  <!-- stat chips -->
+  <g>
+    <rect x="70" y="380" width="240" height="76" fill="#0f1720" stroke="#22d3ee" stroke-width="1.5" rx="8"/>
+    <text x="190" y="408" text-anchor="middle" fill="#22d3ee" font-size="18" font-weight="700">22.8MB · 0.03%</text>
+    <text x="190" y="434" text-anchor="middle" fill="#7d8ca0" font-size="10">接线盒 · 零 LoRA</text>
+    <rect x="330" y="380" width="240" height="76" fill="#0f1720" stroke="#10b981" stroke-width="1.5" rx="8"/>
+    <text x="450" y="408" text-anchor="middle" fill="#34d399" font-size="18" font-weight="700">LCB v6 +18.3pp</text>
+    <text x="450" y="434" text-anchor="middle" fill="#7d8ca0" font-size="10">v1.0 口径 · AIME 24 → 93.3%</text>
+    <rect x="590" y="380" width="240" height="76" fill="#0f1720" stroke="#f59e0b" stroke-width="1.5" rx="8"/>
+    <text x="710" y="408" text-anchor="middle" fill="#fbbf24" font-size="18" font-weight="700">4,305 rollouts 重测</text>
+    <text x="710" y="434" text-anchor="middle" fill="#7d8ca0" font-size="10">追平满预算 · 赢低投入 +2.75pp</text>
+    <rect x="850" y="380" width="280" height="76" fill="#0f1720" stroke="#a78bfa" stroke-width="1.5" rx="8"/>
+    <text x="990" y="408" text-anchor="middle" fill="#c4b5fd" font-size="18" font-weight="700">LoopCD · token −14.5%</text>
+    <text x="990" y="434" text-anchor="middle" fill="#7d8ca0" font-size="10">ω=0.15 · Agentic → 100%</text>
+  </g>
+
+  <text x="70" y="512" fill="#7d8ca0" font-size="11">2026-12-07 · Looped-Qwen4-35B-A3B (Tilta) + LoopCD (Apple, arXiv:2610.02185)</text>
+  <text x="70" y="570" fill="#3b4c5f" font-size="11">循环改造已训大模型最便宜的路径：不重训底座，只接一个 MB 级桥接件。</text>
+  <text x="70" y="592" fill="#3b4c5f" font-size="11">而 12 月 7 日的反转教会我们：收益真实，但不是无条件。</text>
+</svg>

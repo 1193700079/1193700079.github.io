@@ -1,0 +1,112 @@
+---
+layout: "blog-post"
+post_id: "looped-qwen4-loopcd"
+title: "不改一个底座参数，22.8MB 接线盒把循环 Qwen4 的编程分推到 66.7%——以及 4305 次受控重测后的反转"
+description: "Tilta 把 Qwen4-35B-A3B 的中间 16 层包进 T=3 循环，底座 40 层一个权重不动，只加 1 个跨轮工作区入口和 4 个交叉轮混合器。LiveCodeBench v6 从 48.3% 到 66.7%，AIME 2024 从 86.7% 到 93.3%。但 12 月 7 日的 4305 次受控重测把 +18.3pp 的单种子神话拆了——通用精度其实追平而非超越。这篇拆接线盒结构、零 LoRA 的机制、LoopCD 的免费解码增益，以及那篇反转报告。"
+---
+{% raw %}
+<p><strong>循环 Transformer 最干净的一次落地证明，来自一个 22.8MB 的适配器。</strong>Tilta Tech 把 Qwen4-35B-A3B 的中间 16 层（L12–L27）包进 T=3 的循环，底座 40 层一个权重都没动，只加了 1 个跨轮工作区入口（HCWorkspaceEntry，L27→L12）和 4 个交叉轮混合器（HCCrossPassMixers，放在 L15/19/23/27）。初始 v1.0 表格显示 LiveCodeBench v6 从 48.3% 跳到 66.7%，AIME 2024 从 86.7% 到 93.3%，681 道题 7 胜 1 平 0 回退。</p>
+<p>但真正有意思的不是这组数字，而是 Tilta 自己在 12 月 7 日发出的更新：独立复现者发现 +18.3pp 的 LiveCodeBench 跃升主要来自单种子方差和 28,672-token 上限截断，4,305 次受控 rollout 重测之后，通用精度其实是<strong>追平而非超越</strong>满预算 xhigh 原生模型。这篇把接线盒结构、零 LoRA 机制、LoopCD 的免费解码增益，连同那篇反转报告一起拆开。</p>
+<span id="more"></span>
+
+<h1 id="wei-shen-me-zui-zhong-dian-qing"><a href="#wei-shen-me-zui-zhong-dian-qing" class="headerlink" title="为什么这个案例最重要"></a>为什么这个案例最重要</h1>
+<p>Looped Transformer 之前最接近产品化的证据是字节的 Ouro 系列：1.4B 和 2.6B 模型在预训练阶段引入循环，对标 12B 的普通模型。但 Ouro 是<strong>从头训</strong>的——循环从第一层梯度就存在，没法回答「已训好的大模型能不能被改造」。Huginn、Parcae、Looped-Qwen3 这些后续工作把循环当成推理期的深度扩展，但也都是新结构。</p>
+<p>Tilta 的 Looped-Qwen4-35B-A3B 回答的是一个更实际的问题：<strong>一个已经在生产中跑的 35B MoE，能不能在零重训练底座的前提下，被「接线」出循环能力？</strong>答案是能，而且代价低到可以用 MB 计量。这直接改变了 Loop Transformer 的落地门槛——之前要重新预训练，现在只需要训一个桥接适配器。</p>
+<p>底座是 Qwen4-35B-A3B：35B 总参数、3B 激活参数的 MoE，40 层，叠加 4 路 HyperConnection 残差高速路和一个 10.2B 的 3-gram PLE 表（放在第 2 层）。Tilta 把 L12 到 L27 共 16 层包进 Open-Channel 循环，首尾的其余层只走一次。T=3 意味着这 16 层会被执行 3 遍，总有效深度从 40 层扩展到 56 层，但存储参数只多了那个 22.8MB 的接线盒。</p>
+
+<h1 id="xian-jin-he-de-jiegou"><a href="#xian-jin-he-de-jiegou" class="headerlink" title="接线盒的结构"></a>接线盒的结构</h1>
+<p>整个适配器只有 5 个桥接件，全部位于冻结层<strong>之间</strong>，不碰任何原始权重：</p>
+<ul>
+<li><strong>1 个 HCWorkspaceEntry</strong>（L27 → L12）：跨轮交接。T 轮循环时，最后一轮 L27 的输出通过这个入口「回注」到 L12 的输入端，让下一轮能读到上一轮的隐藏状态。这是循环得以闭合的关键。</li>
+<li><strong>4 个 HCCrossPassMixers</strong>（放在 L15 / L19 / L23 / L27）：每一轮循环中，这些混合器在固定的边界层把「当前轮」和「上一轮」的隐藏状态做 RMS 匹配的交叉融合。它们不学习新的表示，只学习怎么把上一轮的成果「接」进当前轮。</li>
+</ul>
+<p>参数总量 22.8MB（约 11.4M BF16 参数），只占 35B 的 0.03%。更关键的是：<strong>训练出的最优检查点（ckpt_best，Step 40）来自 Open-Channel Phase A，此时所有 LoRA 都冻结（lora_b == 0.0），没有一权重在 LoRA 里。</strong>优化器只能通过让信息在循环轮次之间实际路由来降低损失。d=1 对照实验证实了这一点：把循环关掉（T=1），模型比特级等同原始 Qwen4-35B-A3B（BFCL 工具调用 108/120 完全一致，681 题微平均 561/681 完全一致）。打开循环（T=3），整个 +18.3pp LiveCodeBench 和 +5.7pp 宏平均都是循环本身贡献的，不是 LoRA 的功劳。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/qwen4-jackbox.svg" alt="Looped-Qwen4 的接线盒结构：5 个桥接件与冻结的 40 层底座" width="1200" height="580" loading="lazy" decoding="async">
+  <figcaption>图 A · 22.8MB 的接线盒：1 个 HCWorkspaceEntry 闭合循环，4 个 HCCrossPassMixers 在 L15/19/23/27 做跨轮融合。底座 40 层全部冻结，零 LoRA 权重参与。</figcaption>
+</figure>
+<p>这个结构之所以重要，是因为它把循环改造的成本从「重训练整个模型」降到了「训一个几百 MB 都不到的桥接件」。之前 LoopRes 证明已训模型也能改造成循环，但用的是全量 LoRA 微调；Tilta 的做法更激进——连 LoRA 都不要，只让轮次之间的信息流通起来就够。</p>
+
+<h1 id="ban-ben-biao-ge">v1.0 表格：+18.3pp 的编程跃升</h1>
+<p>初始评测（vLLM 0.19.1rc1，FP8 推理，对称 stop-only 评分）在 8 个套件、681 道题上对比 Stock T=1 和 Looped T=3：</p>
+<table>
+<thead><tr><th>基准 (n)</th><th>Stock T=1</th><th>Looped T=3</th><th>T=3 + LoopCD</th><th>Δ (T=3 − T=1)</th></tr></thead>
+<tbody>
+<tr><td>LiveCodeBench v6 (60)</td><td>48.33%</td><td><strong>66.67%</strong></td><td>65.00%</td><td>+18.33pp (+14/−3)</td></tr>
+<tr><td>LCB Hard 33 (33)</td><td>18.18%</td><td>30.30%</td><td>33.33%</td><td>+12.12pp</td></tr>
+<tr><td>AIME 2024 (30)</td><td>86.67%</td><td><strong>93.33%</strong></td><td>90.00%</td><td>+6.67pp (+2/−0)</td></tr>
+<tr><td>AIME 2025 (30)</td><td>86.67%</td><td>90.00%</td><td>90.00%</td><td>+3.33pp，token −13.9%</td></tr>
+<tr><td>BFCL 工具调用 (120)</td><td>90.00%</td><td>93.33%</td><td>92.50%</td><td>+3.33pp</td></tr>
+<tr><td>Agentic 状态规划 (80)</td><td>97.50%</td><td>98.75%</td><td>100.00%</td><td>+1.25pp</td></tr>
+<tr><td>HumanEval+ Direct (164)</td><td>77.44%</td><td>78.05%</td><td>78.05%</td><td>+0.61pp</td></tr>
+<tr><td>HumanEvalFix Think (164)</td><td>98.17%</td><td>98.17%</td><td>98.17%</td><td>0.00pp</td></tr>
+<tr><td><strong>8 套件宏平均</strong></td><td>75.37%</td><td><strong>81.08%</strong></td><td>80.88%</td><td>+5.71pp</td></tr>
+<tr><td><strong>微平均 (681 题)</strong></td><td>561/681</td><td><strong>585/681</strong></td><td>584/681</td><td>7 胜 1 平 0 回退，净 +24</td></tr>
+</tbody>
+</table>
+<p>最猛的是 LiveCodeBench v6 的 +18.3pp 和 LCB Hard 33 的 +12.1pp，两者都是竞争编程。数学推理（AIME 2024 +6.7pp）和工具调用（BFCL +3.3pp）也稳赢。HumanEvalFix 这种已经 98% 的基准纹丝不动——没有回退。这个「只赢不输」的模式和 LoopCD 论文的结论一致：循环和引导都在模型最犹豫的地方出手，不在已经答对的题上折腾。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/qwen4-scorecard.svg" alt="v1.0 8 套件成绩卡：Stock vs Looped T=3 vs T=3+LoopCD" width="1200" height="520" loading="lazy" decoding="async">
+  <figcaption>图 B · v1.0 的 681 题成绩卡：编程和数学是循环的主战场，HumanEvalFix 已经饱和不受影响。LoopCD-Hidden 在 T=3 下把 LiveCodeBench v6 的 token 数再砍 14.5%。</figcaption>
+</figure>
+
+<h1 id="loopcd-de-mian-fei-jie-ma">LoopCD：解码侧的免费增益</h1>
+<p>Tilta 的 T=3 + LoopCD 列（ω=0.15，参考轮为 first）用的是 Apple 10 月发布的 LoopCD-Hidden 方案：把最后一轮隐藏状态 h_R 相对首轮 h_1 的变化方向外推半步，h′ = h_R + ω(h_R − h_1)，再统一过输出头。<strong>几乎零额外 FLOPs</strong>——只是隐藏向量的减法和缩放，不用多跑一次 coda 和 LM 头。</p>
+<p>在 Tilta 的评测里，LoopCD-Hidden 的作用不是涨分（宏平均从 81.08% 微降到 80.88%），而是<strong>省钱</strong>：LiveCodeBench v6 的 token 数从 T=3 的基准再砍 14.5%，AIME 2025 砍 13.9%，Agentic 状态规划从 98.75% 推到 100%。这和 LoopCD 论文的核心结论一致——引导的价值在于把「多跑几轮」兑换成「同样质量少跑几轮」，是推理期的预算旋钮，不是精度上限的突破。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/loopcd-mechanism.svg" alt="LoopCD-Hidden 的机制：沿修正方向外推半步" width="1200" height="500" loading="lazy" decoding="async">
+  <figcaption>图 C · LoopCD-Hidden：把首轮状态 h_1 当参照，沿 h_R − h_1 的方向再走 ω 步。ω=0.15 时，只翻转前两名差距很小的犹豫题，整体 5.8%–14.9% 的答案被重排，换来 2.1–3.5pp 的净收益。</figcaption>
+</figure>
+<p>这篇 blog 里 LoopCD 的用法和 Apple 论文里的 Ouro/Huginn/Parcae 四家族实验是同一个机制：对比解码不需要额外的小模型，弱预测已经藏在同一次前向轨迹里（早循环是低算力的弱预测，末循环是高算力的强预测，两者完全对齐）。Tilta 把它直接用在 Looped-Qwen4 上，是 LoopCD 从「论文方法」到「生产模型」的一次落地验证。</p>
+
+<h1 id="shi-er-yue-qi-de-fan-zhuan">12 月 7 日的反转：+18.3pp 是单种子方差</h1>
+<p>这是整篇最重要的部分。12 月 7 日，Tilta 发了一条更新，标题就是「4,305-Rollout Controlled v2.2 Reanalysis」。起因是三位独立研究者（@bojieli、@chenjiel、@LiRunGuo）的复现：@chenjiel 在 454 题 LiveCodeBench 上跑出了 71.67% vs 70.87% 的结果，没有 v1.0 表格里 +18.3pp 的跃升。</p>
+<p>Tilta 的结论：<strong>v1.0 的单种子 +18.3pp LiveCodeBench v6（n=60）主要来自单样本方差和未强制的 28,672-token 上限截断。</strong>他们没有辩解，直接重做了整个评测——4,305 次受控 rollout（5 个臂 × 8 个套件，28,672 预算强制 + 4,096 答案保留，avg@3），并重训了一个纯零 LoRA 的 v2.2 桥接件（lora_rank=0，12.8M 参数，把 Qwen4 的循环门打开 13 倍宽到 24.69%，held-out NLL 降 5.49%，T=1 漂移为 0.000000）。</p>
+<p>重测之后的结论是诚实的：</p>
+<ul>
+<li><strong>通用精度 vs 满预算 xhigh 原生模型：统计追平，不是超越。</strong>宏平均 82.57% vs 81.98%（+0.59pp，p=0.795）；LiveCodeBench v6 66.67% vs 65.00%（p=0.71）。教师强制的循环 SFT 没有抬高 Qwen4 的通用精度上限。</li>
+<li><strong>vs 低投入原生模型：显著赢。</strong>82.57% vs 79.82%（+2.75pp，p=0.0088）。循环在底座没被充分调优时价值最大。</li>
+<li><strong>vs T=2：显著赢。</strong>82.57% vs 81.03%（p=0.0334），LiveCodeBench v6 +10pp（p=0.0154）。多跑一轮的循环确实有用。</li>
+<li><strong>思考 token 压缩是真实且因果的。</strong>Agentic 状态规划上 −48.9% 平均 / −58.0% 中位数（p=0.0011），HumanEvalFix 上 −45.8%（p=0.00018），端到端墙钟时间快约 9%，KV 缓存减半。但开放数学和竞赛编程上 token 数基本不变，墙钟反而慢 1.79 倍。</li>
+</ul>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/qwen4-v22-reversal.svg" alt="v1.0 到 v2.2 的反转：+18.3pp 的单种子神话 vs 4305 次受控重测" width="1200" height="560" loading="lazy" decoding="async">
+  <figcaption>图 D · 反转：v1.0 的 +18.3pp 被 4,305 次受控 rollout 重测拆掉——通用精度追平而非超越满预算 xhigh，真正站住的是对低投入模型的 +2.75pp 优势和思考 token 的因果压缩。</figcaption>
+</figure>
+<p>这个反转对 Loop Transformer 整个社区的价值，可能比原始 +18.3pp 的数字更大。它说明：<strong>循环改造已训大模型的收益是真实的，但不是无条件的。</strong>当底座本身已经被充分调优（满预算 xhigh）时，循环只能追平，不能突破上限。循环的真正红利在于「在底座还没被榨干时，用极小的适配器把推理深度拉上去」——这正是低投入原生模型上 +2.75pp 显著优势的来源。</p>
+
+<h1 id="si-ge-mo-ting-jia-shi">四个模型家族的横向印证</h1>
+<p>Tilta 没有只循环 Qwen4。他们把同一套 Open-Channel 接线盒改造推广到了四个不同的模型家族，覆盖 27B 稠密到 552B 前沿 MoE，全部零底座权重增量：</p>
+<table>
+<thead><tr><th>模型家族</th><th>架构</th><th>循环核心</th><th>LiveCodeBench v6</th><th>数学/难题切片</th></tr></thead>
+<tbody>
+<tr><td>Qwen3.8-27B</td><td>稠密 27B (64 层)</td><td>L24–39</td><td>60.0% → 80.0% (+20.0pp)</td><td>AIME 2025: 70.0% → 90.0%</td></tr>
+<tr><td><strong>Qwen4-35B-A3B</strong></td><td>混合 MoE 35B-A3B (40 层)</td><td><strong>L12–27，0 LoRA</strong></td><td><strong>48.3% → 66.7% (+18.3pp)</strong></td><td><strong>AIME 2024: 86.7% → 93.3%</strong></td></tr>
+<tr><td>Qwen3.8-Flash-Next</td><td>混合 MoE 180B-A6B (48 层)</td><td>L16–31</td><td>57.5% → 80.0% (+22.5pp)</td><td>AIME 2025: 63.3% → 86.7%</td></tr>
+<tr><td>DeepSeek-V4.1-Flash</td><td>前沿 MoE 552B (40 层)</td><td>L24–35</td><td>75.8% → 84.8% (+9.1pp)</td><td>13 最难题: 61.5% → 84.6% (+23.1pp)</td></tr>
+</tbody>
+</table>
+<p>每一行都是「同一个模型 vs 自己未改造的 Stock T=1 基线」，评测上限各不相同（28k / 24k / 32k），不能跨行比绝对值，但<strong>每一行内部都是 +9 到 +23pp 的正向循环收益</strong>。稠密、混合 MoE、前沿 MoE，有没有 LoRA，27B 到 552B——循环改造在四个完全不同的架构上全部生效，这是比任何单点数字都强的泛化证据。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/qwen4-four-families.svg" alt="四个模型家族的循环改造横向对比" width="1200" height="480" loading="lazy" decoding="async">
+  <figcaption>图 E · 四个模型家族、20 倍参数跨度、零底座增量，全部 +9 到 +23pp 的竞争编程收益。循环改造不挑架构。</figcaption>
+</figure>
+
+<h1 id="zhun-bei-quan-shu">与 SenseNova-Loop-9B 的对照</h1>
+<p>这篇 blog 的姊妹篇《端侧 9B 的循环解法》讲的是 SenseNova-Loop-9B：从头训练的 9B 循环模型，3:1 混合注意力 + 双流 mHC 防发散，固定 2 轮循环，部署在 24G 4090 上。两者在循环路线上形成了一个有意思的对照组：</p>
+<ul>
+<li><strong>起点不同</strong>：SenseNova 从头训，循环从第一层梯度就存在；Tilta 改已训好的 35B，用 22.8MB 接线盒把循环「接」上去。</li>
+<li><strong>防发散机制不同</strong>：SenseNova 用双流 mHC（双随机矩阵 + Sinkhorn 迭代）约束信号传播；Tilta 用 4 路 HyperConnection + RMS 匹配的跨轮混合，靠结构约束而非谱范数。</li>
+<li><strong>循环次数不同</strong>：SenseNova 固定 2 轮（推理时不可调）；Tilta T=3 且推理时可在训练覆盖范围内任意选。</li>
+<li><strong>参数代价不同</strong>：SenseNova 的循环不增加参数；Tilta 的接线盒增加 22.8MB（0.03%）。</li>
+</ul>
+<p>两条路线最终指向同一个结论：<strong>循环是已训模型最便宜的深度扩展手段。</strong>从头训的模型（SenseNova、Ouro）把循环写进架构；已训的模型（Tilta、LoopRes）用极小的适配器把循环「接」上去。后者的改造成本已经低到可以用 MB 计量，这才是 Loop Transformer 真正能落地的路径。</p>
+
+<h1 id="can-kao"><a href="#can-kao" class="headerlink" title="参考"></a>参考</h1>
+<p>Tilta Tech 博客：Jason Titus《Qwen 4 Is Looped! (Updated Dec 7 with 4,305-Rollout Controlled v2.2 Reanalysis)》，<a href="https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth" rel="nofollow noopener" target="_blank">blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth</a></p>
+<p>HuggingFace 权重（MIT）：<a href="https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B" rel="nofollow noopener" target="_blank">sliderforthewin/Looped-Qwen4-35B-A3B</a></p>
+<p>GitHub（训练器、vLLM 插件、成绩卡）：<a href="https://github.com/jasontitus/loopedqwen" rel="nofollow noopener" target="_blank">jasontitus/loopedqwen</a></p>
+<p>Apple LoopCD 论文：《Decoding Looped Transformers Better for (Almost) Free》，<a href="https://arxiv.org/abs/2610.02185" rel="nofollow noopener" target="_blank">arXiv:2610.02185v1</a></p>
+<p>本文依据 PaperAgent 公众号对 Looped-Qwen4 + LoopCD 的解读整理扩写，数字以 Tilta 博客和 Apple 论文原文为准。</p>
+<div id="reword-out"><div id="reward-btn">打赏</div></div>
+{% endraw %}

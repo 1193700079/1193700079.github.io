@@ -1,0 +1,94 @@
+---
+layout: "blog-post"
+post_id: "loopdrive-selective-looping"
+title: "选择性循环：LoopDrive 把端到端驾驶从 41M 压到 21M，评分器是唯一不行的模块"
+description: "感知和轨迹生成可以循环，评分器不行。LoopDrive 把 DINOv2 编码器中间三块按 1/2/4/2/1 循环、解码器单块跑 8 遍，参数砍掉 48%，NAVSIM-v1 的 PDMS 反而比 DrivoR 高 0.1。这篇拆它按模块假设-检验的做法、两阶段蒸馏怎么从 87.5 救回 91.5，以及循环次数为什么停在 10。"
+---
+{% raw %}
+<p><strong>同一个块反复执行，在语言模型上是省参数的架构，在端到端驾驶上是模块间的分工问题。</strong>哪些模块可以循环、哪些不行，LoopDrive 给出了一份按假设-检验写出来的答案：感知编码器和轨迹解码器可以，评分器不行——把它也循环，得分反而掉。</p>
+<p>这篇拆清华大学 AIR、千里科技、港理工等机构的 LoopDrive（arXiv 2612.06316）：它怎么把 41M 参数的驾驶模型压到 21M，为什么预训练编码器不能直接抽层改循环，以及循环次数在哪个区间最划算。代码即将开源，项目页已放出三个基准的完整对比。</p>
+<span id="more"></span>
+
+<h1 id="xun-huan-yao-an-mo-kuai-xuan"><a href="#xun-huan-yao-an-mo-kuai-xuan" class="headerlink" title="循环，要按模块来选"></a>循环，要按模块来选</h1>
+<p>循环 Transformer 的进展已经不在架构圈子里打转了：11 月 20 日 Thinking Machines Lab 的 Inkling 2 Mini 把 24 层分成 4 个块、中间两块各跑 3 遍；三天后智谱的 GLM-5.4 自称首个 Loop Transformer 旗舰，做法是把 GLM-5 基座的 28 层循环两遍。字节的 Ouro 在预训练阶段就引入循环，1.4B 和 2.6B 对标 12B 的普通模型。语言之外，Déjà View 用一个共享块循环做 3D 重建（117M，约为 VGGT 的 9%，精度反超 1B 版），LoopCoder-v2 两次循环把 SWE-bench Verified 从 43.0 抬到 64.4。</p>
+<p>但端到端驾驶这条线上，还没有人系统研究过循环。目前的驾驶模型普遍是三段式：感知编码器理解环境、轨迹解码器生成一批候选轨迹、评分器挑出要执行的那条。三段全是 Transformer 堆出来的，那么问题就很直接：<strong>这三段里，哪些适合让同一组块反复执行？循环之后模型能不能变小，同时开得一样好？</strong></p>
+<p>LoopDrive 的测试台是 CVPR 2026 的 DrivoR：41M 参数，四路相机进 12 层 DINOv2 ViT-S 编码器，每路相机 16 个可学习寄存器 token 汇总成 64 个场景 token；轨迹解码器 4 层，从 64 个轨迹查询加自车状态生成 64 条未来 4 秒候选轨迹；评分器 4 层，对每条轨迹打碰撞、可行驶区域、行驶方向、碰撞时间、行驶进度等分项分，加权选最高。三段每一层的参数都各不相同。</p>
+
+<h1 id="san-ge-mo-kuai-san-ge-jia-she"><a href="#san-ge-mo-kuai-san-ge-jia-she" class="headerlink" title="三个模块，三个假设"></a>三个模块，三个假设</h1>
+<p>团队对每个模块先写一个「可以循环」的假设，再用 NAVSIM 验证集（navval）上的消融检验，各组训练设置相同：</p>
+<table>
+<thead><tr><th>配置</th><th>参数量</th><th>PDMS (navval)</th></tr></thead>
+<tbody>
+<tr><td>只循环轨迹解码器</td><td>33M</td><td>91.0</td></tr>
+<tr><td>只循环感知编码器</td><td>29M</td><td>91.0</td></tr>
+<tr><td>编码器 + 解码器（LoopDrive）</td><td>21M</td><td>91.5</td></tr>
+<tr><td>三个模块全循环</td><td>18M</td><td>90.9</td></tr>
+</tbody>
+</table>
+<p>编码器的直觉是：图像 token 一层层加工成场景表示，本质是在逐步细化特征图，同一组块反复执行正好对路。解码器的直觉是：传统规划器对着同一个场景反复修正轨迹，解码器每一层做的也是一轮修正——候选轨迹间自注意力、读场景 token、更新——一个块循环执行就能完成这些修正。两个假设都通过了检验：在只循环解码器的版本上再循环编码器，33M 降到 21M，91.0 升到 91.5。</p>
+<p>评分器的假设没通过。团队原本也认为评分是分轮进行的：候选轨迹往哪开，决定哪些车辆和道路要素与它有关，这些要素又决定各项分数。但在 LoopDrive 上再循环评分器，21M 降到 18M，PDMS 从 91.5 掉到 90.9。为了排除候选轨迹的影响，让两种评分器给同一批轨迹打分：训练场景上两者基本相同（94.9 vs 94.8），没见过的验证场景上循环评分器更低（90.8 vs 91.5），差距来自碰撞、可行驶区域这些安全项。循环评分器能拟合训练数据，但泛化更差。</p>
+<p>原因不在训练技巧，在计算性质：<strong>评分要在 64 条非常相近的轨迹之间分辨细微差别，还要同时做几种不同的安全判断。</strong>4 个独立的块可以分工，1 个共享块要独自承担所有判断。感知和轨迹生成做的是「迭代细化」，评分做的是「并行分工」——前者适合循环，后者适合独立。论文把这叫选择性循环（selective looping）。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/loopdrive-modules.svg" alt="三个模块的循环假设与消融结果" width="1200" height="620" loading="lazy" decoding="async">
+  <figcaption>图 A · 同一个 DrivoR 骨架上的四组消融：感知与解码循环都成立（21M / 91.5），评分器循环后泛化变差（18M / 90.9）。</figcaption>
+</figure>
+
+<h1 id="jue-ding-xie-gou-zuo"><a href="#jue-ding-xie-gou-zuo" class="headerlink" title="决定写进结构"></a>决定写进结构</h1>
+<p>编码器把 12 层换成 5 个循环块：第 1 块和第 5 块各执行一次，分别对应原 ViT 的第 1 层和第 12 层；中间三块对应第 2–4、5–8、9–11 层，各执行 2、4、2 次，合计 10 次。四路相机的寄存器 token 经线性投影得到 64 个场景 token。解码器 4 层换成 1 个块，执行 8 次，每次交叉注意力读场景 token，只有最后一次的输出被解码成 64 条候选轨迹。评分器保留 4 个独立的块，与 DrivoR 相同。</p>
+<p>同一个块执行多次，每次的任务并不完全一样，块怎么知道自己在第几步？LoopDrive 把整个循环看成 0 到 1 的区间，第 k 步对应其中一小段，一个小网络根据这一段的位置输出几组逐通道的缩放系数，分别乘在注意力、MLP 和整个块的输出上。小网络的最后一层初始化为 0，所以训练开始时每一步的计算和原始块完全相同——这个设计叫区间条件（interval conditioning）。消融很清楚：去掉它，PDMS 从 91.5 掉到 90.3；改用固定循环次数训练，掉到 91.0。</p>
+<p>训练时每次迭代重新抽取循环次数：编码器中间三块在 2–4、2–5、2–4 之间均匀抽，合计 8 到 15 次；解码器在 2 到 8 之间抽、偏向大值。推理时循环次数可以在训练覆盖范围内任意选，默认编码器 10、解码器 8。这是后面「按场景决定循环几次」留的口子。</p>
+
+<h1 id="liang-jie-duan-ku-dui-jiao"><a href="#liang-jie-duan-ku-dui-jiao" class="headerlink" title="两阶段蒸馏是关键"></a>两阶段蒸馏是关键</h1>
+<p>DrivoR 的编码器来自预训练的 DINOv2，不是从头训的。要循环它，就得把 12 层预训练权重变成 5 个可反复执行的块。最直接的做法是从 DINOv2 里取 5 层当循环块，再用 LoRA 在驾驶数据上微调——验证集 PDMS 只有 87.5。<strong>只把预训练层重复执行、再加 LoRA，不足以让 5 个块接替原来 12 层的工作。</strong></p>
+<p>LoopDrive 改成两阶段。第一阶段蒸馏：以 DINOv2 为教师，只用 ImageNet 图像训练 5 个循环块复现教师各层的特征，每个块先单独学它对应的那几层，再连起来联合训练。蒸馏后的编码器 ImageNet 分类 77.1%（教师 79.7%），ADE20k 分割 39.7 mIoU（教师 43.1）。第二阶段驾驶训练：冻结蒸馏出的编码器权重只训 LoRA，轨迹解码器和评分器从头训。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/loopdrive-distill.svg" alt="把预训练编码器改成循环编码器的四种路径与 PDMS" width="1200" height="520" loading="lazy" decoding="async">
+  <figcaption>图 B · 87.5 到 91.5 之间差的就是第一阶段蒸馏。第二阶段里完全冻结编码器（86.3）和全量微调（89.5）都不如 LoRA（91.5）——线性探针显示全量微调会破坏蒸馏出的特征，完全冻结则让场景 token 无法适应驾驶。</figcaption>
+</figure>
+<p>两阶段训练后 PDMS 从 87.5 回到 91.5。这和 Iso-Depth、SMELT 那条线上反复出现的结论一致：循环改造的难点不在结构，在怎么把已有的表示能力原样搬进循环骨架。搬不进去，省下来的参数就是纯亏。</p>
+
+<h1 id="xun-huan-ji-ci-shi-he"><a href="#xun-huan-ji-ci-shi-he" class="headerlink" title="循环几次合适"></a>循环几次合适</h1>
+<p>循环次数推理时可以直接改，不用重训。编码器和解码器对次数的反应是同一个规律：<strong>太少，细化不足；合适，特征和轨迹都最好；太多，过度细化。</strong></p>
+<p>编码器每块只执行一次（共 5 次）时，特征图几乎是一片均匀的颜色；解码器只循环 1 次，选出的轨迹明显偏离人类驾驶，第一行测试场景只得 74.9。次数落在训练覆盖的 8 到 15 之间，特征图基本稳定，与 DINOv2 的一致性（R²）在 0.62 到 0.81；PDMS 在 8 次时 91.1，10 次时 91.5，12 次时仍 91.5——不再提高，而每多执行 2 次要加 57.5 GFLOPs，所以默认停在 10。再往上，20 次时特征图变模糊，第一行场景的 R² 掉到 0.27。解码器侧：8 次时轨迹贴近人类驾驶（91.3），10 次和 14 次反而降到 90.3 和 89.4。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/loopdrive-loop-count.svg" alt="PDMS 随编码器与解码器循环次数的变化" width="1200" height="560" loading="lazy" decoding="async">
+  <figcaption>图 C · 两个模块同一条曲线：欠循环、最优平台、过循环。编码器的最优区在 10–12 次，解码器 8 次之后就开始过细化。</figcaption>
+</figure>
+<p>「过循环」这个词值得停一下。它不是数值不稳定——多轮迭代的发散问题 Parcae 用谱范数约束、SenseNova 用双流 mHC 解决，LoopDrive 没碰这些，因为它循环的是空间上的特征细化，不是同一条状态链的自迭代。过细化是<strong>语义层面</strong>的：同一组权重反复作用于已经收敛的表示，把有用的区分度磨平。这解释了为什么固定 2 轮、4 轮、8 轮的「全局循环次数」从来不是正确答案，正确的答案分布在每个模块内部，而且彼此不同。</p>
+
+<h1 id="san-ge-bi-zhun-de-qing-dan"><a href="#san-ge-bi-zhun-de-qing-dan" class="headerlink" title="三个基准的成绩单"></a>三个基准的成绩单</h1>
+<p>NAVSIM-v1：trainval 训练，PDMS 93.8，DrivoR 93.7；参数量 345M 的 DriveSuprim 93.5、311M 的 Drive-JEPA 93.7。在 PDMS 超过 90 的方法里，21M 的 LoopDrive 参数最少。</p>
+<p>NAVSIM-v2 的 navhard-two-stage 更苛刻：第二阶段把自车放到偏离原轨迹的位置，用高斯泼溅重新渲染画面，专门测训练分布之外。不用额外数据时 LoopDrive 的 EPDMS 48.6 是这一档里最高（DrivoR 48.3）；加 6.5 万条 SimScale 数据，52.8 vs 52.3；加 13.4 万条，54.0 vs 54.6，唯一落后的一次。</p>
+<p>HUGSIM 闭环：用 KITTI-360、nuScenes、PandaSet、Waymo 的真实场景重建三维环境，模型自己开车，下一帧由模拟器按车辆位置渲染。NAVSIM-v1 训练的模型零微调放进 345 个场景，LoopDrive 平均路线完成率 51.3%（DrivoR 49.8%），平均 HD-Score 37.3（DrivoR 35.7）。两个公开示例：前方红车减速，DrivoR 追尾、完成率 35.6%，LoopDrive 减速保持车距跑完全程；路边停着深色轿车，DrivoR 发生接触、30.7%，LoopDrive 留出空间跑完全程。</p>
+<p>三个基准合起来，选择性循环的完整证据链是：<strong>开环不掉分（v1）、分布外不掉分（v2 最高档）、闭环还有正收益（HUGSIM）。</strong>参数少一半的模型没有把驾驶能力省掉，省掉的是冗余。</p>
+
+<h1 id="xiao-le-duo-shao-chi-le-duo-shao"><a href="#xiao-le-duo-shao-chi-le-duo-shao" class="headerlink" title="小了 48%，只快 4.5%"></a>小了 48%，只快 4.5%</h1>
+<table>
+<thead><tr><th>指标</th><th>DrivoR</th><th>LoopDrive</th><th>变化</th></tr></thead>
+<tbody>
+<tr><td>参数量</td><td>41M</td><td>21M</td><td>−48%</td></tr>
+<tr><td>单样本计算量</td><td>350 GFLOPs</td><td>292 GFLOPs</td><td>−16.5%</td></tr>
+<tr><td>峰值显存</td><td>480 MiB</td><td>403 MiB</td><td>−16%</td></tr>
+<tr><td>单次推理延迟（单 PPU, FP32, bs1）</td><td>117.8 ms</td><td>112.5 ms</td><td>−4.5%</td></tr>
+</tbody>
+</table>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/loopdrive-efficiency.svg" alt="参数量、计算量、显存、延迟四项对比" width="1200" height="520" loading="lazy" decoding="async">
+  <figcaption>图 D · 参数减半，延迟只降 4.5%——循环省的是存储和显存，计算仍要逐次执行。</figcaption>
+</figure>
+<p>这张表是整个「循环换参数」叙事里最容易被藏起来的一行：延迟降幅（4.5%）远小于参数降幅（48%）。循环减少的是参数量，计算仍要逐次执行。对云端批量评测无所谓，对车端实时决策，<strong>省下来的 77 MiB 显存比 5 ms 延迟值钱</strong>——它决定了同一块硬件上能不能多挂一个感知模型，而延迟只能靠砍循环次数或等硬件升级。这是驾驶场景和端侧文本场景对循环诉求的差别：SenseNova-Loop-9B 的循环是在显存墙前换计算时间，LoopDrive 的循环是在算力墙前换存储空间。</p>
+
+<h1 id="xuan-ze-xing-xun-huan-shuo-ming-le-shen-me"><a href="#xuan-ze-xing-xun-huan-shuo-ming-le-shen-me" class="headerlink" title="选择性循环说明了什么"></a>选择性循环说明了什么</h1>
+<p>LoopDrive 把「循环」从架构声明降级成模块级决策。语言模型那边，循环的是整条解码链，省的是参数、付的是延迟；驾驶模型这边，循环可以只发生在感知和规划，评分器这种需要分工的模块保持独立。判断标准不是「这个模块是不是 Transformer」，而是<strong>它的内部计算是迭代细化还是并行分工</strong>——细化类适合共享权重反复执行，分工类适合独立参数各司其职。</p>
+<p>团队下一步有两个方向。一是把选择性循环用到 World-Action-Model 等其他驾驶架构上。二是固定深度模型做不到的事：同一个 LoopDrive 可以按不同次数循环，简单场景少循环、复杂场景多循环，类似快思考和慢思考。这和 SenseNova 官方放在后续探索的 Dynamic Loop 是同一个问题，只是 LoopDrive 在驾驶数据上先走了一步——它的循环次数本来就是训练时随机抽、推理时自由选的。</p>
+<p>对做驾驶模型的人，这篇的价值不在 21M 这个数字，而在消融的写法：先对每个模块写假设，再用同一套训练设置逐一检验，最后把被否决的假设（循环评分器）和它的失败证据（90.9、90.8 vs 91.5）原样留在论文里。选择性循环，选的是证据。</p>
+
+<h1 id="can-kao"><a href="#can-kao" class="headerlink" title="参考"></a>参考</h1>
+<p>论文：Haodi Weng, Bohan Li, Tong Zhao 等（清华大学 AIR、千里科技、港理工、上海交大等）《LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers》，<a href="https://arxiv.org/abs/2612.06316" rel="nofollow noopener" target="_blank">arXiv:2612.06316</a></p>
+<p>项目页：<a href="https://victorvv-1024.github.io/LoopDrive/" rel="nofollow noopener" target="_blank">victorvv-1024.github.io/LoopDrive</a>，代码仓库 <a href="https://github.com/AFARI-Research/LoopDrive" rel="nofollow noopener" target="_blank">AFARI-Research/LoopDrive</a>（即将开源）</p>
+<p>本文依据「物理AI之心」公众号对 LoopDrive 的解读整理扩写，所有数字以原论文为准。</p>
+<div id="reword-out"><div id="reward-btn">打赏</div></div>
+{% endraw %}

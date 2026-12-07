@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="把预训练编码器改成循环编码器的四种路径与 PDMS">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101521"/><stop offset="1" stop-color="#0b0f18"/>
+    </linearGradient>
+    <radialGradient id="fglow" cx="0.12" cy="0.1" r="0.7">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.16"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="fgrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="520" fill="url(#fbg)"/>
+  <rect width="1200" height="520" fill="url(#fgrid)"/>
+  <rect width="1200" height="520" fill="url(#fglow)"/>
+  <text x="46" y="52" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" letter-spacing="2.6" fill="#ffffff" fill-opacity="0.5">FIG. B</text>
+  <text x="46" y="78" font-family="'PingFang SC','Helvetica Neue',ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#ffffff" fill-opacity="0.86">DINOv2 的 12 层怎么变成 5 个循环块：直接抽层不够，先蒸馏再 LoRA 才行</text>
+
+  <!-- 左侧：起点 DINOv2 -->
+  <g>
+    <rect x="60" y="150" width="150" height="200" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.2"/>
+    <text x="135" y="184" text-anchor="middle" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="14.5" fill="#ffffff" fill-opacity="0.88">DINOv2 ViT-S</text>
+    <text x="135" y="208" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#ffffff" fill-opacity="0.5">预训练 · 12 层</text>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#ffffff" fill-opacity="0.55">
+      <rect x="80" y="226" width="110" height="12" rx="3" fill="#ffffff" fill-opacity="0.1"/>
+      <rect x="80" y="244" width="110" height="12" rx="3" fill="#ffffff" fill-opacity="0.1"/>
+      <rect x="80" y="262" width="110" height="12" rx="3" fill="#ffffff" fill-opacity="0.1"/>
+      <rect x="80" y="280" width="110" height="12" rx="3" fill="#ffffff" fill-opacity="0.1"/>
+      <rect x="80" y="298" width="110" height="12" rx="3" fill="#ffffff" fill-opacity="0.1"/>
+      <rect x="80" y="316" width="110" height="12" rx="3" fill="#ffffff" fill-opacity="0.1"/>
+    </g>
+  </g>
+
+  <!-- 中间：5 个循环块 -->
+  <g>
+    <rect x="300" y="150" width="150" height="200" rx="14" fill="#7c3aed" fill-opacity="0.07" stroke="#7c3aed" stroke-opacity="0.55"/>
+    <text x="375" y="184" text-anchor="middle" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="14.5" fill="#ffffff" fill-opacity="0.88">5 个循环块</text>
+    <text x="375" y="208" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#ffffff" fill-opacity="0.5">对应层 1 | 2-4 | 5-8 | 9-11 | 12</text>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#ffffff">
+      <rect x="320" y="230" width="110" height="20" rx="4" fill="#ffffff" fill-opacity="0.12"/><text x="375" y="244" text-anchor="middle" fill-opacity="0.7">×1</text>
+      <rect x="320" y="258" width="110" height="20" rx="4" fill="#7c3aed" fill-opacity="0.3"/><text x="375" y="272" text-anchor="middle" fill-opacity="0.9">×2</text>
+      <rect x="320" y="286" width="110" height="20" rx="4" fill="#7c3aed" fill-opacity="0.4"/><text x="375" y="300" text-anchor="middle" fill-opacity="0.95">×4</text>
+      <rect x="320" y="314" width="110" height="20" rx="4" fill="#7c3aed" fill-opacity="0.3"/><text x="375" y="328" text-anchor="middle" fill-opacity="0.9">×2</text>
+      <rect x="320" y="342" width="110" height="20" rx="4" fill="#ffffff" fill-opacity="0.12"/><text x="375" y="356" text-anchor="middle" fill-opacity="0.7">×1</text>
+    </g>
+  </g>
+
+  <!-- 右侧：驾驶 LoRA -->
+  <g>
+    <rect x="540" y="150" width="150" height="200" rx="14" fill="#06b6d4" fill-opacity="0.07" stroke="#06b6d4" stroke-opacity="0.55"/>
+    <text x="615" y="184" text-anchor="middle" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="14.5" fill="#ffffff" fill-opacity="0.88">驾驶 LoRA</text>
+    <text x="615" y="208" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#ffffff" fill-opacity="0.5">第二阶段</text>
+    <text x="615" y="244" text-anchor="middle" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="12.5" fill="#ffffff" fill-opacity="0.6">编码器冻结，只训 LoRA</text>
+    <text x="615" y="268" text-anchor="middle" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="12.5" fill="#ffffff" fill-opacity="0.6">解码器 / 评分器从头训</text>
+  </g>
+
+  <!-- 箭头 -->
+  <g stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.6" fill="none">
+    <path d="M210 250 H300"/><path d="M450 250 H540"/>
+  </g>
+
+  <!-- 四条路径 -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+    <text x="60" y="410" font-size="12" letter-spacing="1.8" fill="#ffffff" fill-opacity="0.45">把 12 层搬进循环的四种做法（navval PDMS）</text>
+    <rect x="60" y="424" width="230" height="34" rx="8" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="74" y="446" font-size="12.5" fill="#ffffff" fill-opacity="0.72">直接抽 5 层 + LoRA 微调</text>
+    <rect x="296" y="432" width="120" height="18" rx="5" fill="#fb7185" fill-opacity="0.3"/>
+    <text x="424" y="446" font-size="13" fill="#fb7185">87.5</text>
+
+    <rect x="60" y="468" width="230" height="34" rx="8" fill="#2dd4bf" fill-opacity="0.07" stroke="#2dd4bf" stroke-opacity="0.5"/>
+    <text x="74" y="490" font-size="12.5" fill="#ffffff" fill-opacity="0.92">先蒸馏 ImageNet 特征，再 LoRA</text>
+    <rect x="296" y="476" width="150" height="18" rx="5" fill="#2dd4bf" fill-opacity="0.4"/>
+    <text x="454" y="490" font-size="13" fill="#2dd4bf">91.5</text>
+    <line x1="60" y1="452" x2="290" y2="468" stroke="#ffffff" stroke-opacity="0.18"/>
+  </g>
+
+  <!-- 右侧：第二阶段细节 -->
+  <g>
+    <rect x="740" y="150" width="380" height="352" rx="16" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="766" y="188" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" letter-spacing="1.6" fill="#ffffff" fill-opacity="0.45">蒸馏质量（教师 DINOv2 为基准）</text>
+    <text x="766" y="226" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#ffffff" fill-opacity="0.7">ImageNet 分类</text>
+    <rect x="920" y="212" width="140" height="16" rx="4" fill="#ffffff" fill-opacity="0.12"/><text x="1068" y="225" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" fill="#ffffff" fill-opacity="0.85">77.1%</text>
+    <text x="920" y="244" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#ffffff" fill-opacity="0.4">教师 79.7%</text>
+    <text x="766" y="278" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#ffffff" fill-opacity="0.7">ADE20k 分割 mIoU</text>
+    <rect x="920" y="264" width="120" height="16" rx="4" fill="#ffffff" fill-opacity="0.12"/><text x="1048" y="277" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" fill="#ffffff" fill-opacity="0.85">39.7</text>
+    <text x="920" y="296" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#ffffff" fill-opacity="0.4">教师 43.1</text>
+    <line x1="766" y1="316" x2="1094" y2="316" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="766" y="346" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" letter-spacing="1.6" fill="#ffffff" fill-opacity="0.45">第二阶段 · 编码器怎么用</text>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5">
+      <text x="766" y="376" fill="#ffffff" fill-opacity="0.6">完全冻结</text><text x="1094" y="376" text-anchor="end" fill="#ffffff" fill-opacity="0.85">86.3</text>
+      <text x="766" y="404" fill="#ffffff" fill-opacity="0.6">全量微调</text><text x="1094" y="404" text-anchor="end" fill="#ffffff" fill-opacity="0.85">89.5</text>
+      <text x="766" y="432" fill="#2dd4bf">LoRA</text><text x="1094" y="432" text-anchor="end" fill="#2dd4bf">91.5</text>
+    </g>
+    <text x="766" y="470" font-family="'PingFang SC',ui-sans-serif,system-ui,sans-serif" font-size="12.5" fill="#ffffff" fill-opacity="0.5">全量微调破坏蒸馏特征，完全冻结无法适应驾驶，LoRA 居中。</text>
+  </g>
+  <text x="60" y="506" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" letter-spacing="1.2" fill="#ffffff" fill-opacity="0.34">数据：LoopDrive 论文表 5(b) · 循环改造的难点不在结构，在把已有表示能力原样搬进循环骨架</text>
+</svg>

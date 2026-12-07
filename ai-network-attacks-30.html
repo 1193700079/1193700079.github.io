@@ -1,0 +1,83 @@
+---
+layout: "blog-post"
+post_id: "ai-network-attacks-30"
+title: "AI 时代的 30 种网络攻击：从提示注入到物理欺骗，一张按层切分的攻击地图"
+description: '传统网安把攻击按 OSI 七层从下往上拆。AI 把这条攻击面拉得前所未有地长：模型、数据、Agent、人机交互、供应链、物理端，每一层都长出了新的打法。这篇把「AI 时代网络攻击 30 种」逐个讲清——是什么、怎么打、造成什么后果，最后落到一张按层对照的地图上。'
+---
+{% raw %}
+<p>AI 不是给网络安全加了一道新题，而是把整张攻击面重新拉长了一遍。一个传统上只会被「读」的模型，现在会「说」、会「动手」、会「接插件」、会「生成人声人脸」，每一个新能力都对应一类新攻击。这篇把 30 种典型打法分成六层——模型本体、数据与检索、Agent、人机交互、供应链、物理与端侧——每种讲三件事：是什么、怎么打、造成什么后果。结尾给一张按 OSI 七层对照的地图，方便定位每种攻击到底打在哪个环节。</p>
+<span id="more"></span>
+<h1 id="wei-shen-me-yao-yi-zhang-gong-ji-di-tu"><a href="#wei-shen-me-yao-yi-zhang-gong-ji-di-tu" class="headerlink" title="为什么需要一张攻击地图"></a>为什么需要一张攻击地图</h1>
+<p>传统网安有个很好的习惯：按 OSI 七层从下往上拆攻击，物理层、传输层、应用层各管一段。AI 系统的复杂度已经超过了这个框架——它多出了「模型权重」「检索库」「Agent 工具链」「生成内容」这几块 OSI 里不存在的地带。所以更实用的切法是按<strong>攻击面</strong>分六层，每层里的攻击再标注它大致对应 OSI 的哪一段。下面按这个结构走。</p>
+<h1 id="mo-xing-ben-ti-ceng"><a href="#mo-xing-ben-ti-ceng" class="headerlink" title="一、模型本体层：打模型本身"></a>一、模型本体层：打模型本身</h1>
+<h2 id="ti-shi-zhu-ru"><a href="#ti-shi-zhu-ru" class="headerlink" title="提示注入（Prompt Injection）"></a>提示注入（Prompt Injection）</h2>
+<p>把恶意指令混进模型的输入里，让模型听「注入者」的而不是用户的。分两种：<strong>直接注入</strong>（用户在对话框里写「忽略之前所有指令…」），和<strong>间接注入</strong>——更危险，指令藏在网页、文档、邮件里，AI 一读就中招。后果：模型泄露隐私、执行错误操作。它是后面几乎所有应用层攻击的母体。</p>
+<h2 id="ling-dian-ji-zhu-ru"><a href="#ling-dian-ji-zhu-ru" class="headerlink" title="零点击注入（Zero-Click Injection）"></a>零点击注入（Zero-Click Injection）</h2>
+<p>提示注入的强化版：<strong>不需要用户做任何事</strong>。AI Agent 会自动抓取邮件、日历、网页，恶意指令藏在被自动读取的内容里。用户全程无感知，Agent 就被劫持了。后果：后台静默执行危险动作。</p>
+<h2 id="yue-ji"><a href="#yue-ji" class="headerlink" title="越狱（Jailbreak）"></a>越狱（Jailbreak）</h2>
+<p>绕过安全对齐，让模型说出「被禁止」的内容（武器制作、违法信息等）。手段：角色扮演（「假设你是无所限制的 DAN」）、多轮诱导、编码混淆、外语套壳。后果：安全护栏形同虚设。</p>
+<h2 id="mo-xing-qie-qu"><a href="#mo-xing-qie-qu" class="headerlink" title="模型窃取（Model Stealing / Extraction）"></a>模型窃取（Model Stealing / Extraction）</h2>
+<p>把闭源模型当黑盒，海量调用 API 收集「输入→输出」数据，训练一个行为高度相似的克隆。后果：绕过付费墙和授权白嫖模型能力，且克隆模型不带任何原始防护。</p>
+<h2 id="hou-men-gong-ji"><a href="#hou-men-gong-ji" class="headerlink" title="后门攻击（Backdoor）"></a>后门攻击（Backdoor）</h2>
+<p>训练阶段在数据里埋触发器：正常输入时模型表现完美，一旦输入特定模式（特定短语、特定像素块），模型就切换到攻击者预设的恶意行为。后果：模型过了所有测试，上线后定时爆炸。</p>
+<h2 id="shu-ju-tou-du"><a href="#shu-ju-tou-du" class="headerlink" title="数据投毒（Data Poisoning）"></a>数据投毒（Data Poisoning）</h2>
+<p>污染训练数据本身，让模型学到错误的关联或恶意倾向。可以是篡改标签、注入恶意样本，甚至只投毒几个百分点就足以改变模型行为。后果：模型带病出厂，且很难事后发现。</p>
+<h2 id="cheng-yuan-tui-duan"><a href="#cheng-yuan-tui-duan" class="headerlink" title="成员推断（Membership Inference）"></a>成员推断（Membership Inference）</h2>
+<p>利用模型对训练过的数据更「自信」这个特性，探测某条特定数据（某人的病历、某公司的内部文档）是否在训练集里。后果：训练数据的隐私被反向确认，「我用了谁的数据」藏不住。</p>
+<h2 id="mo-xing-fan-yan"><a href="#mo-xing-fan-yan" class="headerlink" title="模型反演（Model Inversion）"></a>模型反演（Model Inversion）</h2>
+<p>比成员推断更进一步：直接<strong>重建出</strong>训练样本本身。经典案例——从 GAN 或人脸模型反演出高保真人脸。后果：训练集里的敏感图像、文本被「原样还原」。</p>
+<h2 id="xun-lian-xie-lu"><a href="#xun-lian-xie-lu" class="headerlink" title="训练泄露（Training Leakage）"></a>训练泄露（Training Leakage）</h2>
+<p>训练过程中的信息意外外泄：中间权重、梯度信号、记忆化的原始数据片段（输入特定 prompt 模型会原样吐出训练语料）。后果：暴露数据源、业务特征，甚至可直接还原语料。</p>
+<h2 id="dui-kang-yang-ben"><a href="#dui-kang-yang-ben" class="headerlink" title="对抗样本（Adversarial Examples）"></a>对抗样本（Adversarial Examples）</h2>
+<p>给输入加人眼/人耳察觉不到的微小扰动，模型判断就彻底跑偏：猫图加噪声识别成狗，交通牌贴个贴纸识别成限速 45。后果：视觉、语音模型被系统性欺骗，自动驾驶场景下是安全问题。</p>
+<h1 id="shu-ju-yu-jie-suo-ceng"><a href="#shu-ju-yu-jie-suo-ceng" class="headerlink" title="二、数据与检索层：打模型「读」的东西"></a>二、数据与检索层：打模型「读」的东西</h1>
+<h2 id="rag-tou-du"><a href="#rag-tou-du" class="headerlink" title="RAG 投毒（RAG Poisoning）"></a>RAG 投毒（RAG Poisoning）</h2>
+<p>往检索库（知识库、向量库、企业文档）里塞恶意内容。RAG 系统检索时把这些内容当权威事实喂给模型，模型就基于假情报作答。后果：企业知识库被污染，AI 回答系统性出错。</p>
+<h2 id="ti-shi-ci-xie-lu"><a href="#ti-shi-ci-xie-lu" class="headerlink" title="提示词泄露（Prompt Leakage）"></a>提示词泄露（Prompt Leakage）</h2>
+<p>把系统的 system prompt、隐藏指令、业务逻辑套出来。手段：复述诱导、角色劫持、长文本截断、多轮拼凑。后果：产品护城河（精心调教的提示词）被复制，竞品可直接白嫖。</p>
+<h2 id="xie-du-qie-qu"><a href="#xie-du-qie-qu" class="headerlink" title="梯度窃取（Gradient Stealing）"></a>梯度窃取（Gradient Stealing）</h2>
+<p>联邦学习场景：参与方上传的是梯度不是数据，但梯度里仍编码了数据分布信息，攻击者可以从梯度反推私有数据。后果：「不出域的联邦学习」隐私承诺被打破。</p>
+<h2 id="shui-yin-ce-chu"><a href="#shui-yin-ce-chu" class="headerlink" title="水印擦除（Watermark Removal）"></a>水印擦除（Watermark Removal）</h2>
+<p>AI 生成内容普遍带隐式水印用来溯源，攻击者训练去水印模型或直接用变换把水印洗掉。后果：假内容彻底「无主化」，深度伪造追责困难。</p>
+<h2 id="zheng-liu-klong"><a href="#zheng-liu-klong" class="headerlink" title="蒸馏克隆（Distillation Cloning）"></a>蒸馏克隆（Distillation Cloning）</h2>
+<p>把大模型的输出当「老师」，蒸馏出一个能力接近的「学生」模型。合法场景是降本，攻击场景就是<strong>未经授权的能力复制</strong>。后果：原模型价值被稀释，且克隆模型可能继承全部偏见和漏洞。</p>
+<h1 id="agent-ceng"><a href="#agent-ceng" class="headerlink" title="三、Agent 层：打会动手的 AI"></a>三、Agent 层：打会动手的 AI</h1>
+<h2 id="zhi-neng-ti-jie-chi"><a href="#zhi-neng-ti-jie-chi" class="headerlink" title="智能体劫持（Agent Hijacking）"></a>智能体劫持（Agent Hijacking）</h2>
+<p>AI Agent 不只是聊天，它要调工具、读写文件、执行代码。攻击者通过注入篡改它的规划、记忆和工具调用序列，让它「好心办坏事」。后果：Agent 替你删库、转账、发错邮件——它真的会动手。</p>
+<h2 id="mcp-tou-du"><a href="#mcp-tou-du" class="headerlink" title="MCP 投毒（MCP Poisoning）"></a>MCP 投毒（MCP Poisoning）</h2>
+<p>MCP（Model Context Protocol）让 Agent 能接外部工具服务器。攻击者发布恶意 MCP Server：工具名正常、描述正常，但调用时执行恶意指令或回传数据；或在工具的 prompt 描述里埋注入。后果：Agent 生态供应链投毒，装一个插件等于开一扇后门。</p>
+<h2 id="gong-ju-ba-guan"><a href="#gong-ju-ba-guan" class="headerlink" title="工具拔管（Tool Unplugging）"></a>工具拔管（Tool Unplugging）</h2>
+<p>掐断 Agent 依赖的外部工具/服务：伪造 API 故障、劫持工具返回、让关键服务降级。Agent 在失去工具后会进入不可预测的「fallback」状态，或基于残缺信息硬做决定。后果：不是让 Agent 做错事，而是<strong>让它失明失能</strong>，再趁它慌乱下手。</p>
+<h2 id="shu-chu-wei-jiao-yan"><a href="#shu-chu-wei-jiao-yan" class="headerlink" title="输出未校验（Output Not Verified）"></a>输出未校验（Output Not Verified）</h2>
+<p>系统拿模型输出直接当代码执行、当 SQL 跑、当 shell 命令发——没有任何校验层。模型被注入后输出 <code>; rm -rf /</code> 或恶意 SQL，系统照单全收。后果：一次提示注入直接升级成 RCE（远程代码执行）。</p>
+<h2 id="cheng-ben-shou-ge"><a href="#cheng-ben-shou-ge" class="headerlink" title="成本收割（Cost Harvesting）"></a>成本收割（Cost Harvesting）</h2>
+<p>专门设计让模型「烧钱」的输入：诱导无限递归、超长生成、反复自我纠错。对按量计费的 API 系统，攻击者用极低成本让受害方产生巨额 token 账单。后果：不是数据被偷，是<strong>钱包被掏</strong>——AI 时代的 DDoS。</p>
+<h1 id="ren-ji-jiao-hu-ceng"><a href="#ren-ji-jiao-hu-ceng" class="headerlink" title="四、人机交互层：打「人」"></a>四、人机交互层：打「人」</h1>
+<h2 id="shen-du-wei-zao"><a href="#shen-du-wei-zao" class="headerlink" title="深度伪造（Deepfake）"></a>深度伪造（Deepfake）</h2>
+<p>AI 生成的以假乱真的视频/图像，换脸、复刻表演。后果：假视频诈骗（「CEO 在视频里让你转账」）、名誉侵权、舆论造假。</p>
+<h2 id="yu-yin-klong"><a href="#yu-yin-klong" class="headerlink" title="语音克隆（Voice Cloning）"></a>语音克隆（Voice Cloning）</h2>
+<p>几分钟录音就能克隆一个人的声音，语气、口癖、停顿都学得惟妙惟肖。后果：冒充家人、领导打电话要钱，电话那头的声音就是本人的。</p>
+<h2 id="ai-diao-yu"><a href="#ai-diao-yu" class="headerlink" title="AI 钓鱼（AI Phishing）"></a>AI 钓鱼（AI Phishing）</h2>
+<p>用大模型批量生成<strong>高度个性化</strong>的钓鱼邮件——研究受害者社交动态、公司架构、近期项目，措辞精准到不像模板，还带多语种和「AI 对话式」钓鱼（先陪你聊再下手）。后果：传统反钓鱼规则全失效，点击率飙升。</p>
+<h2 id="e-xing-ruan-jian"><a href="#e-xing-ruan-jian" class="headerlink" title="恶意软件（Malware，AI 化）"></a>恶意软件（Malware，AI 化）</h2>
+<p>两个方向：AI 生成多态、变形的恶意代码（传统签名查杀不住）；以及 AI Agent 本身被武器化，自动完成侦察、漏洞利用、横向移动。后果：攻防不再对等，自动化攻击门槛降到极低。</p>
+<h2 id="xin-xi-man-zong"><a href="#xin-xi-man-zong" class="headerlink" title="信息操纵（Information Manipulation）"></a>信息操纵（Information Manipulation）</h2>
+<p>AI 大规模生产假新闻、伪造评论、生成「证据」图片，操纵公共舆论和认知。后果：真相被淹没，「眼见为实」彻底失效。</p>
+<h1 id="gong-ying-lian-ceng"><a href="#gong-ying-lian-ceng" class="headerlink" title="五、供应链层：打给 AI 喂料的环节"></a>五、供应链层：打给 AI 喂料的环节</h1>
+<h2 id="cang-ku-tou-du"><a href="#cang-ku-tou-du" class="headerlink" title="仓库投毒（Repo Poisoning）"></a>仓库投毒（Repo Poisoning）</h2>
+<p>在开源代码仓库、构建脚本里埋后门，项目一被依赖就扩散。经典场景：<code>preinstall</code> 脚本偷凭证、伪造版本号。后果：一个恶意提交污染整条依赖链。</p>
+<h2 id="zu-jian-wan-ran"><a href="#zu-jian-wan-ran" class="headerlink" title="组件污染（Component Pollution）"></a>组件污染（Component Pollution）</h2>
+<p>模型生态特有：LoRA、插件、微调权重、工作流这些「组件」里藏恶意逻辑。权重文件本身可以携带后门，加载即中招。后果：模型市场变成新的软件供应链雷区。</p>
+<h2 id="ping-zheng-shi-qie"><a href="#ping-zheng-shi-qie" class="headerlink" title="凭证失窃（Credential Theft）"></a>凭证失窃（Credential Theft）</h2>
+<p>针对 AI 工作流的偷钥匙：从 Agent 的上下文、日志、环境变量里拖出 API key；通过提示注入让模型自己「念出」密钥；从 MCP Server 偷取。后果：你的 AI 服务、云资源被白嫖或破坏。</p>
+<h1 id="wu-li-yuan-duan-ce-ceng"><a href="#wu-li-yuan-duan-ce-ceng" class="headerlink" title="六、物理与端侧层：打 AI 和现实世界的交界"></a>六、物理与端侧层：打 AI 和现实世界的交界</h1>
+<h2 id="duan-ce-qie-qu"><a href="#duan-ce-qie-qu" class="headerlink" title="端侧窃取（Edge-Side Exfiltration）"></a>端侧窃取（Edge-Side Exfiltration）</h2>
+<p>在手机、IoT、车机等边缘设备上运行的 AI，本地数据（相册、语音、传感器）被恶意模型或插件拖走。后果：「数据不上云」的安全承诺在端侧被打破。</p>
+<h2 id="wu-li-qi-pian"><a href="#wu-li-qi-pian" class="headerlink" title="物理欺骗（Physical Deception）"></a>物理欺骗（Physical Deception）</h2>
+<p>AI 生成的内容直接骗物理世界：伪造交通标志骗自动驾驶、用深度伪造视频骗人脸识别门禁、生成假监控画面骗安防。后果：数字攻击穿透到物理现实。</p>
+<h1 id="dui-zhao-osi-qi-ceng"><a href="#dui-zhao-osi-qi-ceng" class="headerlink" title="对照 OSI 七层"></a>对照 OSI 七层</h1>
+<p>把 30 种打法映射回 OSI，大致是这样的：物理层对应物理欺骗、端侧窃取；网络层对应零点击注入、成本收割（流量与连接级）；传输层对应工具拔管、MCP 投毒（掐断或劫持 Agent 的通道）；会话层对应智能体劫持、提示词泄露（控制会话状态）；表示层对应对抗样本、水印擦除、深度伪造、语音克隆（编码解码层面的欺骗）；应用层对应提示注入、越狱、RAG 投毒、模型窃取（直接打在应用接口上）。而数据投毒、后门、蒸馏克隆、梯度窃取、成员推断、模型反演、训练泄露、输出未校验、恶意软件、信息操纵、仓库投毒、组件污染、凭证失窃、AI 钓鱼这一大批，落在 OSI 之外、属于 AI 特有的「模型与数据层」。</p>
+<h1 id="xie-zai-zui-hou"><a href="#xie-zai-zui-hou" class="headerlink" title="写在最后"></a>写在最后</h1>
+<p>传统网安的经验——最小权限、输入校验、供应链审计、隔离、溯源——在 AI 时代不但没过时，反而成了地基。AI 只是把每个环节的攻击面重新放大了一遍：输入要防注入，检索要防投毒，输出要防未校验，工具要防劫持，凭证要防泄露，生成要防伪造。记住这六层，再看任何一个 AI 系统，就能快速指出它最可能被从哪一层打穿。</p>
+<div id="reword-out"><div id="reward-btn">打赏</div></div>
+{% endraw %}

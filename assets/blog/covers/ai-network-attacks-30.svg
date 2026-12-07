@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="AI 时代的 30 种网络攻击：从提示注入到物理欺骗，一张按层切分的攻击地图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1018"/><stop offset="0.52" stop-color="#121722"/><stop offset="1" stop-color="#0b0e15"/>
+    </linearGradient>
+    <linearGradient id="prism" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stop-color="#f43f5e" stop-opacity="0.16"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="0.7" stop-color="#f59e0b" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.78" cy="0.28" r="0.62">
+      <stop offset="0" stop-color="#f43f5e" stop-opacity="0.38"/><stop offset="1" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.16" cy="0.92" r="0.55">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.30"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f43f5e"/><stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  <path d="M-40 470 L1240 130" stroke="url(#prism)" stroke-width="96" stroke-linecap="butt" opacity="0.75"/>
+  <path d="M-40 470 L1240 130" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
+  <!-- shield pierced by the attack beam -->
+  <g>
+    <path d="M820 180 L952 230 V338 C952 430 896 480 820 510 C744 480 688 430 688 338 V230 Z"
+          fill="none" stroke="url(#stroke)" stroke-width="2.4" opacity="0.9"/>
+    <path d="M820 180 L952 230 V338 C952 430 896 480 820 510 C744 480 688 430 688 338 V230 Z"
+          fill="#f43f5e" fill-opacity="0.05"/>
+    <!-- crack where the beam strikes -->
+    <path d="M700 420 L770 360 L740 340 L812 268" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+    <!-- glitch ticks on the shield -->
+    <rect x="862" y="288" width="60" height="10" rx="5" fill="#f43f5e" opacity="0.55"/>
+    <rect x="878" y="314" width="44" height="10" rx="5" fill="#f59e0b" opacity="0.40"/>
+    <rect x="852" y="340" width="72" height="10" rx="5" fill="#f43f5e" opacity="0.55"/>
+  </g>
+  <!-- small hex nodes: the MCP / agent / supply-chain perimeter -->
+  <g fill="none" stroke-width="1.4">
+    <path d="M560 150 l18 10 v20 l-18 10 -18 -10 v-20 Z" stroke="#f43f5e" stroke-opacity="0.5"/>
+    <path d="M640 500 l18 10 v20 l-18 10 -18 -10 v-20 Z" stroke="#f59e0b" stroke-opacity="0.45"/>
+    <path d="M470 420 l18 10 v20 l-18 10 -18 -10 v-20 Z" stroke="#f43f5e" stroke-opacity="0.4"/>
+    <line x1="578" y1="160" x2="688" y2="240" stroke="#ffffff" stroke-opacity="0.12"/>
+    <line x1="552" y1="430" x2="688" y2="470" stroke="#ffffff" stroke-opacity="0.12"/>
+  </g>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#ffffff">
+    <text x="64" y="76" font-size="15" letter-spacing="3.4" fill-opacity="0.72">AI SECURITY</text>
+    <line x1="64" y1="96" x2="186" y2="96" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="64" y="596" font-size="13" letter-spacing="2.6" fill-opacity="0.38">NOTES &amp; PRACTICE</text>
+    <text x="64" y="626" font-size="13" letter-spacing="2.6" fill-opacity="0.38">FIG. 29</text>
+  </g>
+</svg>

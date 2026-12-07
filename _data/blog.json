@@ -1,6 +1,222 @@
 {
   "posts": [
     {
+      "id": "ai-network-attacks-30",
+      "url": "/ai-network-attacks-30.html",
+      "title": "AI 时代的 30 种网络攻击：从提示注入到物理欺骗，一张按层切分的攻击地图",
+      "date": "2026-12-07T16:30:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "传统网安按 OSI 七层拆攻击，AI 把这条攻击面重新拉长了——模型、数据、Agent、人机交互、供应链、物理端，每一层都长出新的打法。这篇把 30 种典型攻击逐个讲清：提示注入、越狱、RAG 投毒、智能体劫持、MCP 投毒、深度伪造、语音克隆、成本收割……每种说清是什么、怎么打、造成什么后果，最后落到一张按层对照的地图上。",
+      "minutes": 8,
+      "toc": [
+        {
+          "id": "wei-shen-me-yao-yi-zhang-gong-ji-di-tu",
+          "title": "为什么需要一张攻击地图",
+          "level": 1
+        },
+        {
+          "id": "mo-xing-ben-ti-ceng",
+          "title": "一、模型本体层：打模型本身",
+          "level": 1
+        },
+        {
+          "id": "ti-shi-zhu-ru",
+          "title": "提示注入（Prompt Injection）",
+          "level": 2
+        },
+        {
+          "id": "ling-dian-ji-zhu-ru",
+          "title": "零点击注入（Zero-Click Injection）",
+          "level": 2
+        },
+        {
+          "id": "yue-ji",
+          "title": "越狱（Jailbreak）",
+          "level": 2
+        },
+        {
+          "id": "mo-xing-qie-qu",
+          "title": "模型窃取（Model Stealing / Extraction）",
+          "level": 2
+        },
+        {
+          "id": "hou-men-gong-ji",
+          "title": "后门攻击（Backdoor）",
+          "level": 2
+        },
+        {
+          "id": "shu-ju-tou-du",
+          "title": "数据投毒（Data Poisoning）",
+          "level": 2
+        },
+        {
+          "id": "cheng-yuan-tui-duan",
+          "title": "成员推断（Membership Inference）",
+          "level": 2
+        },
+        {
+          "id": "mo-xing-fan-yan",
+          "title": "模型反演（Model Inversion）",
+          "level": 2
+        },
+        {
+          "id": "xun-lian-xie-lu",
+          "title": "训练泄露（Training Leakage）",
+          "level": 2
+        },
+        {
+          "id": "dui-kang-yang-ben",
+          "title": "对抗样本（Adversarial Examples）",
+          "level": 2
+        },
+        {
+          "id": "shu-ju-yu-jie-suo-ceng",
+          "title": "二、数据与检索层：打模型「读」的东西",
+          "level": 1
+        },
+        {
+          "id": "rag-tou-du",
+          "title": "RAG 投毒（RAG Poisoning）",
+          "level": 2
+        },
+        {
+          "id": "ti-shi-ci-xie-lu",
+          "title": "提示词泄露（Prompt Leakage）",
+          "level": 2
+        },
+        {
+          "id": "xie-du-qie-qu",
+          "title": "梯度窃取（Gradient Stealing）",
+          "level": 2
+        },
+        {
+          "id": "shui-yin-ce-chu",
+          "title": "水印擦除（Watermark Removal）",
+          "level": 2
+        },
+        {
+          "id": "zheng-liu-klong",
+          "title": "蒸馏克隆（Distillation Cloning）",
+          "level": 2
+        },
+        {
+          "id": "agent-ceng",
+          "title": "三、Agent 层：打会动手的 AI",
+          "level": 1
+        },
+        {
+          "id": "zhi-neng-ti-jie-chi",
+          "title": "智能体劫持（Agent Hijacking）",
+          "level": 2
+        },
+        {
+          "id": "mcp-tou-du",
+          "title": "MCP 投毒（MCP Poisoning）",
+          "level": 2
+        },
+        {
+          "id": "gong-ju-ba-guan",
+          "title": "工具拔管（Tool Unplugging）",
+          "level": 2
+        },
+        {
+          "id": "shu-chu-wei-jiao-yan",
+          "title": "输出未校验（Output Not Verified）",
+          "level": 2
+        },
+        {
+          "id": "cheng-ben-shou-ge",
+          "title": "成本收割（Cost Harvesting）",
+          "level": 2
+        },
+        {
+          "id": "ren-ji-jiao-hu-ceng",
+          "title": "四、人机交互层：打「人」",
+          "level": 1
+        },
+        {
+          "id": "shen-du-wei-zao",
+          "title": "深度伪造（Deepfake）",
+          "level": 2
+        },
+        {
+          "id": "yu-yin-klong",
+          "title": "语音克隆（Voice Cloning）",
+          "level": 2
+        },
+        {
+          "id": "ai-diao-yu",
+          "title": "AI 钓鱼（AI Phishing）",
+          "level": 2
+        },
+        {
+          "id": "e-xing-ruan-jian",
+          "title": "恶意软件（Malware，AI 化）",
+          "level": 2
+        },
+        {
+          "id": "xin-xi-man-zong",
+          "title": "信息操纵（Information Manipulation）",
+          "level": 2
+        },
+        {
+          "id": "gong-ying-lian-ceng",
+          "title": "五、供应链层：打给 AI 喂料的环节",
+          "level": 1
+        },
+        {
+          "id": "cang-ku-tou-du",
+          "title": "仓库投毒（Repo Poisoning）",
+          "level": 2
+        },
+        {
+          "id": "zu-jian-wan-ran",
+          "title": "组件污染（Component Pollution）",
+          "level": 2
+        },
+        {
+          "id": "ping-zheng-shi-qie",
+          "title": "凭证失窃（Credential Theft）",
+          "level": 2
+        },
+        {
+          "id": "wu-li-yuan-duan-ce-ceng",
+          "title": "六、物理与端侧层：打 AI 和现实世界的交界",
+          "level": 1
+        },
+        {
+          "id": "duan-ce-qie-qu",
+          "title": "端侧窃取（Edge-Side Exfiltration）",
+          "level": 2
+        },
+        {
+          "id": "wu-li-qi-pian",
+          "title": "物理欺骗（Physical Deception）",
+          "level": 2
+        },
+        {
+          "id": "dui-zhao-osi-qi-ceng",
+          "title": "对照 OSI 七层",
+          "level": 1
+        },
+        {
+          "id": "xie-zai-zui-hou",
+          "title": "写在最后",
+          "level": 1
+        }
+      ],
+      "body_sha256": "5da1cec9430a028e97def61430031e5b34aa56a8e58a6b6f2a9932c48d2b9de8",
+      "category": "AI 安全",
+      "category_url": "/categories/AI%20%E5%AE%89%E5%85%A8/",
+      "tags": [
+        "security"
+      ],
+      "tag": "security",
+      "tag_url": "/tags/security/",
+      "cover": "/assets/blog/covers/ai-network-attacks-30.svg"
+    },
+    {
       "id": "realtime-streaming-survey",
       "url": "/realtime-streaming-survey.html",
       "title": "实时流式音视频生成：以 Wan-Streamer 与 Vidu S3 为双锚点的 158 篇综述",
@@ -2336,6 +2552,11 @@
       "name": "架构与机制",
       "url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
       "count": 3
+    },
+    {
+      "name": "AI 安全",
+      "url": "/categories/AI%20%E5%AE%89%E5%85%A8/",
+      "count": 1
     }
   ],
   "tags": [
@@ -2417,6 +2638,11 @@
     {
       "name": "optimizer",
       "url": "/tags/optimizer/",
+      "count": 1
+    },
+    {
+      "name": "security",
+      "url": "/tags/security/",
       "count": 1
     }
   ]

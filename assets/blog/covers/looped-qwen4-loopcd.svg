@@ -6,7 +6,7 @@
   </defs>
   <rect width="1200" height="630" fill="#0b1218"/>
   <rect width="1200" height="630" fill="url(#cg)"/>
-  <text x="70" y="92" fill="#7d8ca0" font-size="13" letter-spacing="4">FIG.29 · 22.8MB JACKBOX · LOOPED-QWEN4 + LOOPCD</text>
+  <text x="70" y="92" fill="#7d8ca0" font-size="13" letter-spacing="4">FIG. 30 · 22.8MB JACKBOX · LOOPED-QWEN4 + LOOPCD</text>
   <text x="70" y="150" fill="#e6edf3" font-size="34" font-weight="700">不改一个底座参数</text>
   <text x="70" y="196" fill="#22d3ee" font-size="34" font-weight="700">把循环接进生产中的 Qwen4-35B-A3B</text>
   <text x="70" y="232" fill="#7d8ca0" font-size="13">40 层冻结 · L12–L27 包进 T=3 循环 · 1 个工作区入口 + 4 个跨轮混合器 · 零 LoRA</text>

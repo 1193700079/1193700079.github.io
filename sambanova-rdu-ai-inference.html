@@ -1,0 +1,98 @@
+---
+layout: "blog-post"
+post_id: "sambanova-rdu-ai-inference"
+title: "下一代 AI 推理架构：为什么未来的 AI 芯片不再只拼算力？"
+description: '讨论 AI 性能时，人们通常想到 GPU、算力、参数规模与 FLOPS。但一个容易被忽略的问题是：大模型生成 Token 时，真正的瓶颈可能不是计算能力，而是内存带宽。本文搬运自公众号「艾算立方AIX³」，拆解 SambaNova 的 RDU 可重构数据流架构——为什么 Decode 阶段在等数据，Agent 为什么把这一点放大成系统瓶颈，以及 RDU 如何把计算流水线搬到片上 SRAM、让首 Token 延迟最高提升 4 倍。四张手绘配图一并保留。'
+---
+{% raw %}
+<p>当我们讨论 AI 性能时，通常会想到 GPU、算力、参数规模以及 FLOPS。但一个容易被忽略的问题是：大模型生成 Token，真正的瓶颈可能不是计算能力，而是<strong>内存带宽</strong>。随着 AI Agent 开始执行代码、调用工具、分析数据和完成复杂任务，模型推理效率正在成为整个 AI 系统的关键瓶颈。</p>
+<span id="more"></span>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/sambanova-memory-bound.jpg" alt="Decode waits on memory, not compute——手绘示意图" width="1080" height="602" loading="lazy" decoding="async">
+  <figcaption>图 A · 三个面板讲清内存带宽瓶颈：每生成一个 token 都要完整读一遍权重与 KV；低 batch 下每个字节只配很少的计算，算子干等数据；于是再大的芯片也帮不上，决定节奏的是内存管道，不是芯片面积。（源自原文配图）</figcaption>
+</figure>
+
+<p>SambaNova 提出了一种不同的解决思路：通过<strong>可重构数据流架构</strong>（Reconfigurable Dataflow Architecture），减少数据在计算单元和内存之间的来回传输，让 AI 推理更接近一条连续运行的流水线。</p>
+
+<h1 id="wei-shen-me-zui-jin-de-shu-lan">一、为什么 AI 推理越来越受内存带宽限制？</h1>
+<p>先理解一个基本概念：LLM 的推理通常分为两个阶段。<strong>Prefill（预填充）</strong>：处理用户输入的 Prompt，计算输入序列的表示，并建立 KV Cache。<strong>Decode（解码）</strong>：根据已有上下文，逐个生成新的 Token。两者的计算特点并不相同。</p>
+<p>Prefill 阶段可以并行处理大量输入 Token，计算密集度较高，GPU 算力能够发挥较大作用。而 Decode 阶段通常每次只生成一个或少量 Token。为了生成下一个 Token，系统需要读取模型权重以及相关 KV Cache，并完成对应计算。这意味着：即使 GPU 拥有非常强大的计算能力，如果数据无法足够快地从内存传输到计算单元，计算单元仍然可能处于等待状态。这就是所谓的 <strong>Memory Bandwidth Bottleneck（内存带宽瓶颈）</strong>。</p>
+<p>简单理解：<strong>GPU 不一定算得慢，而可能是在等数据。</strong></p>
+
+<h1 id="wei-shen-me-agent-yu-tou-ke-dao">二、为什么这个问题对 AI Agent 尤其重要？</h1>
+<p>对于普通聊天机器人来说，推理速度主要影响用户等待答案的时间。但 AI Agent 不一样。一个 Agent 可能需要经历：理解用户需求、分析任务并制定计划、调用工具或执行代码、获取执行结果、根据结果继续推理、重复上述过程直到完成任务。<strong>每一步都可能触发多轮模型推理。</strong></p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/sambanova-agent-loop.jpg" alt="An agent waits for tokens at every step——Agent 循环时序示意图" width="1080" height="602" loading="lazy" decoding="async">
+  <figcaption>图 B · Agent 的每一步都在等 token：生成 → 工具调用 → 拿到结果 → 再生成。图中标注「Illustrative timing, not a benchmark」——是示意时序，不是实测。token 生成越快，整条 Agent 循环省下的时间越多。（源自原文配图）</figcaption>
+</figure>
+
+<p>根据 SWE-bench Pro 和 Terminal-Bench 测试分析显示：在相关 Agent 运行过程中，<strong>模型推理占据了总运行时间的 71%～98%</strong>。这意味着，即使工具调用、任务规划和代码执行都已经优化，如果模型每次生成 Token 仍然很慢，整个 Agent 的执行效率依然会受到严重影响。</p>
+<p>尤其是在长时间、多轮次的 Agent 工作流中，Decode 阶段的延迟会不断累积。因此，下一代 AI 基础设施需要解决的不只是算力问题，更是<strong>如何提高每一秒内存带宽的有效利用率</strong>。</p>
+
+<h1 id="mbu-yi-ge-shu-zi">三、一个关键指标：MBU</h1>
+<p>理论内存带宽并不等于实际推理带宽。例如，一块 HBM 内存标称带宽可能非常高，但在真实推理过程中，模型权重和 KV Cache 的读取并不能始终充分利用全部带宽。</p>
+<p>SambaNova 使用了一个指标：<strong>MBU（Model Bandwidth Utilization，模型带宽利用率）</strong>。它衡量模型推理过程中，实际用于读取模型权重和 KV Cache 的内存带宽占理论峰值带宽的比例。可以简单理解为：</p>
+<ul>
+  <li>理论带宽：硬件最多能够传输多少数据。</li>
+  <li>实际带宽：模型真正利用了多少数据传输能力。</li>
+  <li>MBU 越高：同样的内存系统能够支持更高的有效 Decode 吞吐量。</li>
+</ul>
+<p>所以，提升 AI 推理性能，不一定要单纯增加 GPU 数量，也可以通过优化数据流动方式，提高现有内存带宽的利用效率。</p>
+
+<h1 id="zhuan-tong-gpu-de-dan-xian">四、传统 GPU 架构的问题：数据需要不断搬运</h1>
+<p>GPU 在执行 Transformer 推理时，通常需要经过多个计算 Kernel。例如：RMSNorm（归一化计算）、Attention（注意力计算）、Projection（线性投影）、FFN（前馈神经网络）。这些操作分别执行，<strong>中间计算结果可能需要先写入显存，再由下一个 Kernel 读取</strong>。这种方式会产生额外的数据搬运和 Kernel 调度开销。</p>
+<p>当然，GPU 并不是没有解决方案。目前已经有很多成熟的优化技术：Kernel Fusion（融合多个计算操作，减少中间数据读写）、FlashAttention（优化注意力计算过程中的内存访问）、CUDA Graphs（降低重复 Kernel 调度的开销）。这些技术显著提升了 GPU 推理效率。</p>
+<p>但在传统执行模式下，模型仍然需要经过完整的 Decode 计算链路，数据在不同计算阶段之间的移动仍然是需要优化的重要问题。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/sambanova-token-slow.jpg" alt="Why decoding a token can be slow——单 token 解码慢因三面板" width="1080" height="602" loading="lazy" decoding="async">
+  <figcaption>图 C · 单 token 解码为什么会慢：每个 token 都要把整个模型重新读一遍；batch size 1 时每个字节只配很少的计算；Kernel A 写完中间结果到显存，Kernel B 再读出来——中间数据在内存里来回跑。结论：搬数据的时间可以比算数据本身还长。（源自原文配图）</figcaption>
+</figure>
+
+<h1 id="sambanova-rdu">五、SambaNova 的解决方案：RDU 可重构数据流架构</h1>
+<p>SambaNova 提出了 <strong>RDU（Reconfigurable Dataflow Unit）</strong>，即可重构数据流处理单元。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/sambanova-rdu-pipeline.jpg" alt="SambaNova RDU: a streaming pipeline——RDU 流式管线示意图" width="1080" height="602" loading="lazy" decoding="async">
+  <figcaption>图 D · RDU 是一条流式管线：RMSNorm → Attention → Projection → FFN 四个计算区直接连在片上 SRAM 上，激活数据走片上不走显存，计算和取数重叠；HBM 与 DDR 只放权重和 KV，按需流进芯片。中间激活留在片上，各阶段之间流式交接。（源自原文配图）</figcaption>
+</figure>
+
+<p>它与传统 GPU 的核心区别，在于<strong>计算组织方式</strong>。传统 GPU 更偏向于通过大量通用计算核心执行不同的计算任务。而 RDU 则尝试将模型计算过程映射到芯片上的不同区域，形成一条连续的数据流处理流水线。其核心设计包括三个方面：</p>
+<ol>
+  <li><strong>将 Transformer 运算映射到芯片不同区域。</strong>RMSNorm、Attention、Projection、FFN 等操作分别映射到芯片上的不同计算区域，并按照模型执行顺序连接起来。这样可以减少不同计算阶段之间的调度和数据搬运开销。</li>
+  <li><strong>使用片上 SRAM 传递中间数据。</strong>不同计算阶段之间的激活数据（Activations），通过片上 SRAM 直接传递。整个计算链条可以作为一个融合执行的整体运行，而不是频繁地在显存和计算单元之间来回传输中间结果。</li>
+  <li><strong>提前准备下一阶段的数据。</strong>当一个计算阶段正在执行时，系统可以同时为下一个阶段准备所需数据。通过计算和数据读取的重叠执行，提高整个流水线的利用率。</li>
+</ol>
+<p>与此同时，模型权重和 KV Cache 仍然保存在不同内存层级中，例如 HBM 和 DDR，并根据访问频率进行合理放置。简单来说：<strong>GPU 的优化重点之一是让计算单元更高效地处理数据，而 RDU 则尝试从底层重新组织数据流，让计算和数据传输更加紧密地协同工作。</strong></p>
+
+<h1 id="shou-token-late-ttft">六、性能表现：首 Token 延迟最高提升 4 倍</h1>
+<p>在 MiniMax M2.7 模型的演示中，SambaNova 展示了相较 GPU <strong>最高 4 倍的首 Token 延迟（TTFT）提升</strong>。</p>
+<p>TTFT（Time To First Token）指的是：从用户发出请求，到模型生成第一个 Token 所经历的时间。它直接影响用户感知到的响应速度。对于 AI Agent 来说，TTFT 尤其重要。例如，用户让 Agent 分析一个代码仓库：Agent 首先需要理解任务、然后生成分析计划、接着调用代码搜索工具、根据结果继续推理。<strong>如果每轮推理都能更快返回第一个 Token，整个交互流程就可能更加流畅。</strong></p>
+<p>原文还展示了在 GLM 5.3 上进行的 Coding Agent 对比测试，试图说明不同推理架构对实际 Agent 任务执行效率的影响。</p>
+<p>需要注意，最高 4 倍属于厂商展示的特定测试结果，<strong>不代表所有模型、所有输入长度和所有并发场景都能获得相同提升</strong>。TTFT 也不等于完整生成速度或整体任务完成时间。</p>
+
+<h1 id="zhuan-xia-yi-dai-jing-zheng">七、下一代 AI 推理架构，究竟在竞争什么？</h1>
+<p>从 GPU 到 RDU，AI 芯片的竞争正在从单纯追求计算能力，逐渐扩展到整个数据传输和计算协同体系。未来 AI 推理架构需要重点解决几个问题：</p>
+<ul>
+  <li><strong>更高的内存带宽利用率：</strong>减少计算单元等待数据的时间。</li>
+  <li><strong>更低的数据搬运开销：</strong>尽量减少中间结果在不同内存层级之间的传输。</li>
+  <li><strong>更高效的计算流水线：</strong>让不同计算阶段能够并行协作。</li>
+  <li><strong>更好的长上下文处理能力：</strong>降低 KV Cache 增长带来的内存压力。</li>
+  <li><strong>更低的 Token 生成延迟：</strong>提升实时 AI 应用和 Agent 的响应速度。</li>
+</ul>
+
+<h1 id="zong-jie">八、总结</h1>
+<p>过去几年，AI 芯片竞争的核心是算力。但随着大模型规模不断扩大，推理阶段的内存访问、数据搬运和计算调度，正在成为越来越重要的性能瓶颈。SambaNova 的 RDU 架构提供了另一种思路：不只是增加计算单元，而是重新设计计算与数据之间的协作方式。</p>
+<p>未来 AI 芯片的竞争，不仅是看谁的算力更强，还要看<strong>谁能让数据更快地流动，让每一份算力都得到充分利用</strong>。对于 AI Agent 而言，这可能意味着更快的响应、更低的推理延迟，以及更高效的复杂任务执行能力。</p>
+
+<h1 id="can-kao">参考</h1>
+<p>原文：艾算立方AIX³《下一代 AI 推理架构：为什么未来的 AI 芯片不再只拼算力？》，微信公众号 mp.weixin.qq.com/s/8U6_Ywsv5BMV9Li4m2LSFg。本文为其内容的逐字搬运与配图保留，观点与数据均引自原文。</p>
+<ul>
+  <li>SambaNova 官方网站：<a href="https://sambanova.ai/" rel="nofollow noopener" target="_blank">sambanova.ai</a></li>
+  <li>SambaNova 数据流架构：<a href="https://fandf.co/4B4GbNE" rel="nofollow noopener" target="_blank">fandf.co/4B4GbNE</a></li>
+  <li>Hot Chips 2026 技术分享：<a href="https://fandf.co/4iXhonU" rel="nofollow noopener" target="_blank">fandf.co/4iXhonU</a></li>
+</ul>
+<div id="reword-out"><div id="reward-btn">打赏</div></div>
+{% endraw %}

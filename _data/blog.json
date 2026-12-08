@@ -1,6 +1,74 @@
 {
   "posts": [
     {
+      "id": "sambanova-rdu-ai-inference",
+      "url": "/sambanova-rdu-ai-inference.html",
+      "title": "下一代 AI 推理架构：为什么未来的 AI 芯片不再只拼算力？",
+      "date": "2026-12-08T01:12:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "讨论 AI 性能时，人们总想到 GPU、算力、参数与 FLOPS。但大模型生成 Token 时，真正的瓶颈往往不是计算，而是内存带宽——Agent 工作流里模型推理占 71%～98% 的时间，Decode 的等待被无限放大。这篇逐字搬运「艾算立方AIX³」对 SambaNova RDU 可重构数据流架构的拆解：为什么 GPU 在等数据、MBU 这个指标怎么算、传统架构的数据搬运代价，以及 RDU 把计算流水线搬上片上 SRAM 后首 Token 延迟最高 4 倍提升的来历。四张手绘配图一并保留。",
+      "minutes": 9,
+      "toc": [
+        {
+          "id": "wei-shen-me-zui-jin-de-shu-lan",
+          "title": "一、为什么 AI 推理越来越受内存带宽限制？",
+          "level": 1
+        },
+        {
+          "id": "wei-shen-me-agent-yu-tou-ke-dao",
+          "title": "二、为什么这个问题对 AI Agent 尤其重要？",
+          "level": 1
+        },
+        {
+          "id": "mbu-yi-ge-shu-zi",
+          "title": "三、一个关键指标：MBU",
+          "level": 1
+        },
+        {
+          "id": "zhuan-tong-gpu-de-dan-xian",
+          "title": "四、传统 GPU 架构的问题：数据需要不断搬运",
+          "level": 1
+        },
+        {
+          "id": "sambanova-rdu",
+          "title": "五、SambaNova 的解决方案：RDU 可重构数据流架构",
+          "level": 1
+        },
+        {
+          "id": "shou-token-late-ttft",
+          "title": "六、性能表现：首 Token 延迟最高提升 4 倍",
+          "level": 1
+        },
+        {
+          "id": "zhuan-xia-yi-dai-jing-zheng",
+          "title": "七、下一代 AI 推理架构，究竟在竞争什么？",
+          "level": 1
+        },
+        {
+          "id": "zong-jie",
+          "title": "八、总结",
+          "level": 1
+        },
+        {
+          "id": "can-kao",
+          "title": "参考",
+          "level": 1
+        }
+      ],
+      "body_sha256": "73387283cf6473f862c57f3a77ce6338180e6c4b13551d7295a223cd688bf3e3",
+      "category": "推理优化",
+      "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+      "tags": [
+        "inference",
+        "architecture",
+        "agent"
+      ],
+      "tag": "inference",
+      "tag_url": "/tags/inference/",
+      "cover": "/assets/blog/covers/sambanova-rdu.svg"
+    },
+    {
       "id": "looped-qwen4-loopcd",
       "url": "/looped-qwen4-loopcd.html",
       "title": "不改一个底座参数，22.8MB 接线盒把循环 Qwen4 的编程分推到 66.7%——以及 4305 次受控重测后的反转",
@@ -2660,13 +2728,13 @@
       "count": 9
     },
     {
-      "name": "Loop Transformer",
-      "url": "/topics/loop-transformer/",
-      "count": 5
-    },
-    {
       "name": "推理优化",
       "url": "/categories/推理优化/",
+      "count": 6
+    },
+    {
+      "name": "Loop Transformer",
+      "url": "/topics/loop-transformer/",
       "count": 5
     },
     {
@@ -2699,7 +2767,7 @@
     {
       "name": "inference",
       "url": "/tags/inference/",
-      "count": 10
+      "count": 11
     },
     {
       "name": "loop-transformer",
@@ -2712,13 +2780,18 @@
       "count": 6
     },
     {
+      "name": "architecture",
+      "url": "/tags/architecture/",
+      "count": 5
+    },
+    {
       "name": "multimodal",
       "url": "/tags/multimodal/",
       "count": 5
     },
     {
-      "name": "architecture",
-      "url": "/tags/architecture/",
+      "name": "agent",
+      "url": "/tags/agent/",
       "count": 4
     },
     {
@@ -2740,11 +2813,6 @@
       "name": "engineering",
       "url": "/tags/engineering/",
       "count": 4
-    },
-    {
-      "name": "agent",
-      "url": "/tags/agent/",
-      "count": 3
     },
     {
       "name": "deployment",

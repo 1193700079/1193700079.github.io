@@ -1,0 +1,97 @@
+---
+layout: "blog-post"
+post_id: "looped-qwen4-jason-titus"
+title: "Qwen4 也能循环了：22.8MB 零 LoRA 适配器，LiveCodeBench +18.3pp"
+description: 'Jason Titus 把循环深度做到第四个模型 Qwen4-35B-A3B：外挂适配器只有 22.8MB，训练全程没有一个 LoRA 权重被启用，最好的检查点恰好落在「LoRA 全冻结」阶段。LiveCodeBench v6 从 48.3% 到 66.7%，8 项评测零回退。本文逐字搬运公众号「大模型前线观察」的解读，保留四张数据图，并新增一节把这次的外挂 LoRA 方案与我之前写的 Apple LoopCD 对比解码放在一起做性能对照。'
+---
+{% raw %}
+<p>Qwen4 也能循环了。Jason Titus 把循环深度这套做法，从 Qwen3.8、Qwen3.8-Flash-Next 一直做到了 DeepSeek-V4.1-Flash，这次轮到了 Qwen4-35B-A3B。做法始终没变：不动基础权重，只让中间一部分层多跑几轮。这次外挂的适配器只有 <strong>22.8MB</strong>，<strong>一个 LoRA 权重都没启用</strong>。效果最直接的一项是 LiveCodeBench v6，从 48.3% 涨到 66.7%，多了 18 个多百分点。8 项评测放在一起，没有一项回退。</p>
+<span id="more"></span>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/jason-titus-8suites.png" alt="8 套件柱状对比：原版基线 vs 循环 T=3 零 LoRA" width="1080" height="646" loading="lazy" decoding="async">
+  <figcaption>图 A · Looped-Qwen4-35B-A3B v1.0（T=3，Core L12..27）对比原版基线（T=1）：8 项评测 681 道题，7 胜 1 平 0 回退。LiveCodeBench v6 从 48.3% 到 66.7%（+18.3pp），AIME 2024 从 86.7% 到 93.3%（+6.7pp），宏平均从 75.4% 到 81.1%（+5.7pp）。（源自原文配图）</figcaption>
+</figure>
+
+<h1 id="dao-di-zhang-le-duo-shao"><a href="#dao-di-zhang-le-duo-shao" class="headerlink" title="一、到底涨了多少"></a>一、到底涨了多少</h1>
+<p>涨得最狠的是竞赛编程。LiveCodeBench v6 从 48.3% 到 66.7%，33 道高难子集也翻了近一倍。数学两项，AIME 2024 多做对 2 题，AIME 2025 的分数上去了，用掉的 token 反而少了将近 14%。</p>
+<p>8 项评测的宏平均从 75% 提到 81%，净增 24 道正确题。想让循环快一点可以只跑 2 轮，成绩略低。再叠一层 LoopCD——拿最后一遍的预测减去第一遍，顺着这个方向把结果再推一步，几乎零开销——2 轮也能把 Agent 规划顶到满分。</p>
+
+<h1 id="22-8mb-zhong-daod-zhuang-le-shen-me"><a href="#22-8mb-zhong-daod-zhuang-le-shen-me" class="headerlink" title="二、这 22.8MB 里到底装了什么"></a>二、这 22.8MB 里到底装了什么</h1>
+<p>最容易被质疑的一点是：循环的收益会不会其实来自单轮 LoRA，只是换了个说法。为了堵这个口子，训练时专门设了一个 <strong>LoRA 全部冻结的阶段</strong>。这时优化器想降低损失，只能学会在不同轮次之间传递信息。结果最好的检查点正好落在这个阶段里，全程一个 LoRA 都没启用。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/jason-titus-nolora.png" alt="零 LoRA 验证：深度缩放柱状图与 held-out 验证 NLL 曲线" width="1080" height="470" loading="lazy" decoding="async">
+  <figcaption>图 B · 零 LoRA 验证两连图：左，深度缩放（T=1 基线 → T=2 → T=3）在 LiveCodeBench v6、LCB Hard 33、AIME 2024、BFCL、8 套件宏平均上的表现；右，held-out 验证 NLL 曲线——ckpt_best（Step 40）落在「LoRA 冻结」阶段，均值 LoRA 秩为 0，即没有启用任何 LoRA 权重，底座 40 层完全没被碰过。（源自原文配图）</figcaption>
+</figure>
+
+<p>还有个更干脆的对照：把检查点里的循环关掉，它和原版模型算出来一模一样，连工具调用的输出都逐位一致。所以收益确实全部来自多跑那几遍。至于那 22.8MB，模型的 40 层一层都没改。全部参数只用在冻结层之外的 <strong>5 个小型跨轮连接</strong>上，作用是让原有各层读取并改进上一轮的隐藏状态。移除掉严格为零的占位参数后，运行时连一次 LoRA 矩阵乘法都不用做。</p>
+
+<h1 id="si-ge-xing-ge-jia-zu-du-chi-zhe-yi-tao"><a href="#si-ge-xing-ge-jia-zu-du-chi-zhe-yi-tao" class="headerlink" title="三、四个模型家族都吃这一套"></a>三、四个模型家族都吃这一套</h1>
+<p>这已经是第四个被加上循环深度的开放权重模型，从 27B 稠密到 552B 前沿 MoE，差了约 20 倍，基础权重都不用动。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/jason-titus-fourfamilies.png" alt="四个模型家族的循环深度 scaling：27B 稠密到 552B 前沿 MoE" width="1080" height="496" loading="lazy" decoding="async">
+  <figcaption>图 C · 四个家族：左，竞赛编程 LiveCodeBench v6——Qwen3.8-27B（稠密 27B）60.0%→80.0%（T=3+CD）、Qwen4-35B-A3B（MoE 35B-A3B）48.3%→66.7%（T=3 零 LoRA）、Qwen3.8-Flash-Next（MoE 180B-A6B）57.5%→80.0%（合并 T=2）、DeepSeek-V4.1-Flash（MoE 552B 前沿）75.8%→84.8%（T=2 FP）；右，奥赛数学——Qwen3.8-27B AIME 2025 70.0%→90.0%（+20.0pp）、Qwen4-35B AIME 2024 86.7%→93.3%（+6.7pp）、Flash-Next AIME 2025 63.3%→86.7%（+23.3pp）、V4.1 最难 13 题 61.5%→84.6%（+23.1pp）。（源自原文配图）</figcaption>
+</figure>
+
+<p>稠密的 Qwen3.8-27B，LiveCodeBench 从 60% 涨到 80%。180B 的 Qwen3.8-Flash-Next，从 57.5% 涨到 80%。552B 的 DeepSeek-V4.1-Flash，从 75.8% 涨到 84.8%，最难的 13 道题从六成出头涨到八成五。不管稠密还是稀疏、27B 还是 552B，让中间层多跑 2～3 轮，高难度竞赛编程的成绩都涨了 9 到 23 个百分点。</p>
+
+<h1 id="zen-me-zai-windows-shang-pao-qi-lai"><a href="#zen-me-zai-windows-shang-pao-qi-lai" class="headerlink" title="四、怎么在 Windows 上跑起来"></a>四、怎么在 Windows 上跑起来</h1>
+<p><strong>先装好环境</strong></p>
+<pre class="highlight"><code>pip install "huggingface_hub&gt;=0.30"
+pip install "git+https://github.com/jasontitus/loopedqwen.git#subdirectory=vllm_looped_qwen38"</code></pre>
+<p><strong>下载 22.8MB 循环附加包</strong></p>
+<pre class="highlight"><code>hf download sliderforthewin/Looped-Qwen4-35B-A3B `
+  --include "sushi/default_t3/*" `
+  --local-dir .\qwen4-35b-loop</code></pre>
+<p><strong>用 vLLM 跑 3 轮循环</strong></p>
+<pre class="highlight"><code>$env:VLLM_LOOPED_CKPT="sliderforthewin/Looped-Qwen4-35B-A3B:ckpt_best_alesha_v3.safetensors"
+$env:VLLM_LOOPED_NUM_PASSES=3
+$env:VLLM_LOOPED_CD_OMEGA=0.0
+$env:VLLM_LOOPED_CD_REF="first"
+vllm serve Qwen/Qwen4-35B-A3B-FP8 `
+  --trust-remote-code `
+  --dtype bfloat16 `
+  --kv-cache-dtype fp8 `
+  --indexer-kv-dtype fp8 `
+  --engram-config '{"cpu_offload": true}' `
+  --compilation-config '{"cudagraph_mode": "FULL_DECODE_ONLY"}' `
+  --hf-overrides '{"architectures":["LoopedQwen4MoeForCausalLM"]}'</code></pre>
+<p>想加 LoopCD，把 <code>VLLM_LOOPED_CD_OMEGA</code> 从 0.0 改成 0.15 即可。把大嵌入表挪到锁页内存能腾出约 20GB 显存，一张 80GB 卡跑 3 轮循环吞吐约 1,100 token/s。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/jason-titus-tokens.png" alt="token 削减表：循环 T=2 与 T=3 相对原版 T=1 的 token 消耗" width="1080" height="580" loading="lazy" decoding="async">
+  <figcaption>图 D · 循环深度还省 token：同样的题，T=2 比 T=1 平均省约 40% token，T=3 省更多——Agent 规划 2,569→1,159（-55%）、LiveCodeBench v6 2,495→1,121（-55%）、LCB Hard 33 2,351→1,071（-54%）、BFCL 工具调用 2,265→992（-56%）。（源自原文配图）</figcaption>
+</figure>
+
+<p>苹果芯片走 sushi 引擎，一条命令挂上附加包就能跑：<code>sushi serve --model &lt;Cooler 包路径&gt; --loop ./qwen4-35b-loop/sushi/default_t3 --loop-depth 3</code>。注意只有 Cooler 模型包能跑循环，旧的 EXL3 和 MXFP4 包会被拒绝。</p>
+
+<h1 id="waigua-lora-dui-bi-apple-loopcd"><a href="#waigua-lora-dui-bi-apple-loopcd" class="headerlink" title="五、对比：这次的外挂 LoRA，和我之前写的 Apple LoopCD"></a>五、对比：这次的外挂 LoRA，和我之前写的 Apple LoopCD</h1>
+<p>我 12 月 7 日写过一篇 <a href="/looped-qwen4-loopcd.html">《不改一个底座参数，22.8MB 接线盒把循环 Qwen4 的编程分推到 66.7%》</a>，里面讲了 Apple 那篇 LoopCD 对比解码（arXiv:2610.02185，Huginn/Parcae/Ouro 四家族实验）和 Tilta 博客上 Looped-Qwen4 的两份成绩单。这篇 Jason Titus 的解读和它们其实是<strong>同一套东西的两个视角</strong>：Titus 把循环深度做到了第四个模型，而 Apple 的 LoopCD 是「循环之后在解码侧再挤一滴」的配套技术。把两边的数字摆到一起：</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/jason-titus-compare.svg" alt="外挂 LoRA 循环深度 vs Apple LoopCD 对比解码的性能对照图" width="1080" height="560" loading="lazy" decoding="async">
+  <figcaption>图 E · 两路增益对照（我基于原文数据绘制，非原文配图）：上路，Titus 的外挂适配器在 Qwen4-35B-A3B 上的纯循环深度增益（零 LoRA 权重）；下路，Apple LoopCD 的对比解码增益（h' = h<sub>R</sub> + ω(h<sub>R</sub> − h<sub>1</sub>)，额外 FLOPs ≈ 0）。</figcaption>
+</figure>
+
+<p><strong>第一路：Titus 的外挂适配器，纯循环深度。</strong>把循环关掉后逐位等于原版基线，证明这 18.3pp 不是单轮 LoRA 换说法——最好的检查点落在「LoRA 全冻结」阶段，40 层底座一个参数没改，22.8MB 全花在 5 个跨轮连接上。LiveCodeBench v6 从 48.3% 到 66.7%，AIME 2024 多做对 2 题，token 还省了 55%。这是<strong>训练侧</strong>的改动：给循环深度「接线」，让多轮之间能传递信息。</p>
+
+<p><strong>第二路：Apple LoopCD，纯解码。</strong>不动任何一个权重，只在解码时把最后一轮隐藏状态相对首轮的变化方向外推半步——<code>h' = h_R + ω(h_R − h_1)</code>，再统一过输出头。ω=0.15、参考轮 first，额外计算就是向量减法和缩放，FLOPs 几乎为零。在我之前那篇的四家族表里，它是「几乎免费」的一滴增益：Ouro AIME 2024 61.9%→73.3%（+11.4pp）、Huginn HumanEval 22.6%→31.7%（+9.1pp）、半深度省前向 22.5%–48.2%。</p>
+
+<p><strong>两条路叠在一起。</strong>Titus 这 22.8MB 适配器训练时就支持 LoopCD：把 <code>VLLM_LOOPED_CD_OMEGA</code> 从 0.0 改成 0.15，就是 Apple 那套解码。换句话说，循环深度解决「多跑几轮能学到什么」，LoopCD 解决「跑完这几轮之后怎么把答案再往前推一步」——前者是训练侧的跨轮信息传递，后者是推理侧的对比解码外推。我 12-07 那篇里 LoopCD 的四家族实验（Ouro/Huginn/Parcae）是「论文方法」视角，Titus 这篇把它直接挂到 Looped-Qwen4 的生产包上，是「落地验证」视角——同一套机制，从论文走到了 <code>hf download</code> 一行命令。两条路各自的增益不冲突：训练侧循环深度给 18.3pp，解码侧 LoopCD 几乎零开销再叠一层，合起来就是「多跑几轮 + 解码外推」的全套循环深度栈。</p>
+
+<p>具体数字对照（Qwen4-35B-A3B 上）：Titus 的纯循环深度（T=3，零 LoRA）把 LiveCodeBench v6 从 48.3% 拉到 66.7%，AIME 2024 从 86.7% 到 93.3%；我 12-07 那篇里 Tilta 的 T=3+LoopCD（ω=0.15，参考轮 first）在同一模型上，LiveCodeBench v6 的 token 数再砍 14.5%，Agent 规划顶到满分。两条路在 Qwen3.8-27B 上的增益也一致：Titus 的 T=3+CD 把 AIME 2025 从 70.0% 拉到 90.0%（+20pp），Flash-Next 的 AIME 2025 从 63.3% 到 86.7%（+23.3pp）——和我之前四家族表里 Flash-Next 的 +23.3pp 完全对得上。</p>
+
+<h1 id="can-kao"><a href="#can-kao" class="headerlink" title="参考"></a>参考</h1>
+<p>原文：大模型前线观察《Qwen4 也能循环了：零 LoRA，LiveCodeBench 涨 18.3 个百分点》，微信公众号 <a href="https://mp.weixin.qq.com/s/7SD4SkaZ6yh6hiK2ib5IvA" rel="nofollow noopener" target="_blank">mp.weixin.qq.com/s/7SD4SkaZ6yh6hiK2ib5IvA</a>。本文为其内容的逐字搬运与配图保留，观点与数据均引自原文。</p>
+<ul>
+  <li>Tilta 博客原文：<a href="https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/" rel="nofollow noopener" target="_blank">tiltastech.com/projects/looped-qwen4-35b-recurrent-depth</a></li>
+  <li>适配器权重及 sushi / Hibana 附加包（MIT）：<a href="https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B" rel="nofollow noopener" target="_blank">huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B</a></li>
+  <li>训练代码及 vLLM 插件：<a href="https://github.com/jasontitus/loopedqwen" rel="nofollow noopener" target="_blank">github.com/jasontitus/loopedqwen</a></li>
+  <li>6 种配置的完整评测成绩：<a href="https://github.com/jasontitus/loopedqwen/blob/main/docs/SCORECARD_QWEN4_35B.md" rel="nofollow noopener" target="_blank">SCORECARD_QWEN4_35B.md</a></li>
+  <li>sushi 推理引擎：<a href="https://github.com/beamivalice/sushi" rel="nofollow noopener" target="_blank">github.com/beamivalice/sushi</a></li>
+  <li>Apple LoopCD 论文：<a href="https://arxiv.org/abs/2610.02185" rel="nofollow noopener" target="_blank">arXiv:2610.02185</a>（我 12-07 那篇的对比基准）</li>
+</ul>
+<div id="reword-out"><div id="reward-btn">打赏</div></div>
+{% endraw %}

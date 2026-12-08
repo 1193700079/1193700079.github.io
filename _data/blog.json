@@ -468,6 +468,58 @@
       "cover": "/assets/blog/covers/ai-network-attacks-30.svg"
     },
     {
+      "id": "looped-qwen4-jason-titus",
+      "url": "/looped-qwen4-jason-titus.html",
+      "title": "Qwen4 也能循环了：22.8MB 零 LoRA 适配器，LiveCodeBench +18.3pp",
+      "date": "2026-12-06T03:03:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "Jason Titus 把循环深度做到第四个模型 Qwen4-35B-A3B：外挂适配器只有 22.8MB，训练全程没有一个 LoRA 权重被启用，最好的检查点恰好落在「LoRA 全冻结」阶段。LiveCodeBench v6 从 48.3% 到 66.7%，8 项评测零回退，token 还省了 55%。逐字搬运公众号「大模型前线观察」的解读，保留四张数据图，并新增一节把这次的外挂 LoRA 方案与之前写的 Apple LoopCD 对比解码放在一起做性能对照。",
+      "minutes": 7,
+      "toc": [
+        {
+          "id": "dao-di-zhang-le-duo-shao",
+          "title": "一、到底涨了多少",
+          "level": 1
+        },
+        {
+          "id": "22-8mb-zhong-daod-zhuang-le-shen-me",
+          "title": "二、这 22.8MB 里到底装了什么",
+          "level": 1
+        },
+        {
+          "id": "si-ge-xing-ge-jia-zu-du-chi-zhe-yi-tao",
+          "title": "三、四个模型家族都吃这一套",
+          "level": 1
+        },
+        {
+          "id": "zen-me-zai-windows-shang-pao-qi-lai",
+          "title": "四、怎么在 Windows 上跑起来",
+          "level": 1
+        },
+        {
+          "id": "waigua-lora-dui-bi-apple-loopcd",
+          "title": "五、对比：这次的外挂 LoRA，和我之前写的 Apple LoopCD",
+          "level": 1
+        },
+        {
+          "id": "can-kao",
+          "title": "参考",
+          "level": 1
+        }
+      ],
+      "body_sha256": "5018fe67bb4088d192e5cace4c49ee1da94c3be54d3477cda5aa9130abb8942f",
+      "category": "Loop Transformer",
+      "category_url": "/topics/loop-transformer/",
+      "tags": [
+        "loop-transformer",
+        "inference"
+      ],
+      "tag": "loop-transformer",
+      "tag_url": "/tags/loop-transformer/",
+      "cover": "/assets/blog/covers/looped-qwen4-jason-titus.svg"
+    },
+    {
       "id": "realtime-streaming-survey",
       "url": "/realtime-streaming-survey.html",
       "title": "实时流式音视频生成：以 Wan-Streamer 与 Vidu S3 为双锚点的 158 篇综述",
@@ -3016,14 +3068,14 @@
       "count": 7
     },
     {
-      "name": "推理优化",
-      "url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+      "name": "Loop Transformer",
+      "url": "/topics/loop-transformer/",
       "count": 6
     },
     {
-      "name": "Loop Transformer",
-      "url": "/topics/loop-transformer/",
-      "count": 5
+      "name": "推理优化",
+      "url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+      "count": 6
     },
     {
       "name": "多模态生成",
@@ -3043,14 +3095,14 @@
   ],
   "tags": [
     {
-      "name": "training",
-      "url": "/tags/training/",
+      "name": "inference",
+      "url": "/tags/inference/",
       "count": 12
     },
     {
-      "name": "inference",
-      "url": "/tags/inference/",
-      "count": 11
+      "name": "training",
+      "url": "/tags/training/",
+      "count": 12
     },
     {
       "name": "agent",
@@ -3063,13 +3115,13 @@
       "count": 7
     },
     {
-      "name": "engineering",
-      "url": "/tags/engineering/",
-      "count": 6
-    },
-    {
       "name": "loop-transformer",
       "url": "/tags/loop-transformer/",
+      "count": 7
+    },
+    {
+      "name": "engineering",
+      "url": "/tags/engineering/",
       "count": 6
     },
     {

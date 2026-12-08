@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="构建成本与查询成本对比">
+  <defs>
+    <linearGradient id="bgC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="barBuild" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="barQuery" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="560" fill="url(#bgC)"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+    <!-- build cost breakdown -->
+    <text x="540" y="48" font-size="16" letter-spacing="1" fill="#93c5fd" text-anchor="middle">构建 wiki 一次 · list $16.03（core 档 · 23 分钟）</text>
+    <!-- phase cost bars (log-ish scale: max analyzer 11.50) -->
+    <g font-size="12.5">
+      <text x="80" y="92" fill="#ffffff" fill-opacity="0.7">extractor × 25</text>
+      <rect x="240" y="78" width="730" height="20" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+      <rect x="240" y="78" width="221" height="20" rx="4" fill="url(#barBuild)"/>
+      <text x="465" y="93" fill="#ffffff">list $3.50</text>
+      <text x="80" y="124" fill="#ffffff" fill-opacity="0.7">resolver × 1</text>
+      <rect x="240" y="110" width="730" height="20" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+      <rect x="240" y="110" width="17" height="20" rx="3" fill="url(#barBuild)"/>
+      <text x="262" y="125" fill="#ffffff">list $0.28</text>
+      <text x="80" y="156" fill="#ffffff" fill-opacity="0.7">analyzer × 25（最贵）</text>
+      <rect x="240" y="142" width="730" height="20" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+      <rect x="240" y="142" width="730" height="20" rx="4" fill="url(#barBuild)"/>
+      <text x="964" y="157" fill="#ffffff" text-anchor="end">list $11.50</text>
+      <text x="80" y="188" fill="#ffffff" fill-opacity="0.7">organizer × 1</text>
+      <rect x="240" y="174" width="730" height="20" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+      <rect x="240" y="174" width="34" height="20" rx="3" fill="url(#barBuild)"/>
+      <text x="280" y="189" fill="#ffffff">list $0.54</text>
+      <text x="80" y="220" fill="#ffffff" fill-opacity="0.7">lead agent</text>
+      <rect x="240" y="206" width="730" height="20" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+      <rect x="240" y="206" width="13" height="20" rx="3" fill="url(#barBuild)"/>
+      <text x="258" y="221" fill="#ffffff">list $0.21</text>
+    </g>
+    <text x="540" y="252" font-size="12.5" fill="#ffffff" fill-opacity="0.55" text-anchor="middle">总计 list $16.03 · priced $4.39（tokens only）· budget $60</text>
+    <line x1="48" y1="276" x2="1032" y2="276" stroke="#1e3a8a" stroke-opacity="0.5" stroke-width="1"/>
+    <!-- query cost comparison -->
+    <text x="540" y="312" font-size="16" letter-spacing="1" fill="#34d399" text-anchor="middle">单次回答成本 · 查询 wiki vs 查询原始文档（baseline）</text>
+    <g font-size="13">
+      <text x="80" y="352" fill="#ffffff" fill-opacity="0.7">查询 knowledge wiki</text>
+      <rect x="300" y="338" width="680" height="22" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+      <rect x="300" y="338" width="32" height="22" rx="4" fill="url(#barQuery)"/>
+      <text x="340" y="354" fill="#34d399" font-weight="bold">$0.003–0.006</text>
+      <text x="80" y="386" fill="#ffffff" fill-opacity="0.7">查询原始文档（baseline）</text>
+      <rect x="300" y="372" width="680" height="22" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+      <rect x="300" y="372" width="680" height="22" rx="4" fill="#f59e0b" fill-opacity="0.75"/>
+      <text x="974" y="388" fill="#ffffff" font-weight="bold" text-anchor="end">$0.086</text>
+    </g>
+    <text x="540" y="420" font-size="13" fill="#34d399" text-anchor="middle">约 1/15 价差（README 基准：Haiku 5.5 on wiki 91.9 ± 0.7 vs Sonnet 5.5 raw 92.8 ± 0.5）</text>
+    <!-- breakeven -->
+    <rect x="108" y="444" width="864" height="88" rx="12" fill="#1e3a8a" fill-opacity="0.4" stroke="#60a5fa" stroke-opacity="0.6" stroke-width="1.4"/>
+    <text x="540" y="478" font-size="14" letter-spacing="1" fill="#93c5fd" text-anchor="middle">回本点约 240 次查询</text>
+    <text x="540" y="504" font-size="12.5" fill="#ffffff" fill-opacity="0.65" text-anchor="middle">$16.03 构建成本 ÷ $0.068 单次节省（$0.086 raw − $0.018 wiki）≈ 235 次</text>
+    <text x="540" y="522" font-size="12" fill="#ffffff" fill-opacity="0.5" text-anchor="middle">README 基准：构建平均 $19，240 问回本；超过 240 次查询后每次省约 $0.08</text>
+  </g>
+</svg>

@@ -1,6 +1,73 @@
 {
   "posts": [
     {
+      "id": "knowledge-wiki-vs-rag",
+      "url": "/knowledge-wiki-vs-rag.html",
+      "title": "对着源码读 Anthropic 的 Knowledge Wiki：为什么它比 RAG 便宜 15 倍、答得更稳",
+      "date": "2026-12-08T09:51:29.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "Anthropic 在 claude-quickstarts 里放了一个 managed-agents/knowledge-wiki 教程：把一份慢变语料一次性蒸馏成 markdown 知识库，之后只读查询。这篇对着源码把五类 agent、动态 workflow、provenance 标记、冲突保留和成本账全部拆开，最后专门回答两个问题：它比传统 RAG 好在哪、什么时候该用它而不是 RAG。",
+      "minutes": 12,
+      "toc": [
+        {
+          "id": "shen-me-shi-knowledge-wiki",
+          "title": "一、Knowledge Wiki 是什么",
+          "level": 1
+        },
+        {
+          "id": "san-jie-yi-dong-wei-yi-ge-session",
+          "title": "二、三级代理，一次会话",
+          "level": 1
+        },
+        {
+          "id": "yitiao-xinxi-dong-cheng-lei-whole-workflow",
+          "title": "三、一条消息驱动整个动态 workflow",
+          "level": 1
+        },
+        {
+          "id": "wiki-li-daog-di-cun-le-shen-me",
+          "title": "四、Wiki 里到底存了什么",
+          "level": 1
+        },
+        {
+          "id": "chen-xun-agent-zen-yang-du",
+          "title": "五、查询 agent 怎么读",
+          "level": 1
+        },
+        {
+          "id": "cheng-ben-zhang",
+          "title": "六、成本账",
+          "level": 1
+        },
+        {
+          "id": "ta-dui-bi-cha-tong-rag-hao-zai-na",
+          "title": "七、它对比传统 RAG 好在哪",
+          "level": 1
+        },
+        {
+          "id": "shi-shen-me-shi-hou-gai-yong-ta",
+          "title": "八、什么时候该用它，什么时候该用 RAG",
+          "level": 1
+        },
+        {
+          "id": "can-kao",
+          "title": "参考",
+          "level": 1
+        }
+      ],
+      "body_sha256": "728cdbd598a92ca1f8ca13a45e7735db2c602627d17dd6f4dd4c42348ba1d6ff",
+      "category": "架构与机制",
+      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+      "tags": [
+        "agent",
+        "architecture"
+      ],
+      "tag": "agent",
+      "tag_url": "/tags/agent/",
+      "cover": "/assets/blog/covers/knowledge-wiki-vs-rag.svg"
+    },
+    {
       "id": "sambanova-rdu-ai-inference",
       "url": "/sambanova-rdu-ai-inference.html",
       "title": "下一代 AI 推理架构：为什么未来的 AI 芯片不再只拼算力？",
@@ -3065,7 +3132,7 @@
     {
       "name": "架构与机制",
       "url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
-      "count": 7
+      "count": 8
     },
     {
       "name": "Loop Transformer",
@@ -3107,12 +3174,12 @@
     {
       "name": "agent",
       "url": "/tags/agent/",
-      "count": 8
+      "count": 9
     },
     {
       "name": "architecture",
       "url": "/tags/architecture/",
-      "count": 7
+      "count": 8
     },
     {
       "name": "loop-transformer",

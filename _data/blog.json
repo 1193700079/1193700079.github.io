@@ -69,6 +69,58 @@
       "cover": "/assets/blog/covers/sambanova-rdu.svg"
     },
     {
+      "id": "skills-over-mcp",
+      "url": "/skills-over-mcp.html",
+      "title": "深度拆解 Skills over MCP：如何让远程工具也能自带“说明书”",
+      "date": "2026-12-08T01:00:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "MCP 工具在云端，教 Agent 怎么用工具的 Skill 却只能放本地，维护与更新很麻烦。Skills over MCP 让云端 Skill 像说明书一样下发：本文拆解其协议机制、用官方 TS SDK 实战，并覆盖升级的四种场景。",
+      "minutes": 10,
+      "toc": [
+        {
+          "id": "wei-shen-me-xu-yao-skm",
+          "title": "为什么需要 Skills over MCP",
+          "level": 1
+        },
+        {
+          "id": "yuan-li-ji-zhi",
+          "title": "原理机制：远程 Skill 如何工作",
+          "level": 1
+        },
+        {
+          "id": "jiao-ni-shi-zhan",
+          "title": "教你实战 Skills over MCP",
+          "level": 1
+        },
+        {
+          "id": "sheng-ji-geng-xin",
+          "title": "升级：远程 Skill 如何更新",
+          "level": 1
+        },
+        {
+          "id": "zong-jie",
+          "title": "总结",
+          "level": 1
+        },
+        {
+          "id": "can-kao",
+          "title": "参考",
+          "level": 1
+        }
+      ],
+      "body_sha256": "8ba9f7d9f1c2f9368793ad3b3ceea3b7a955c6de2bab5da16f92fa7a01538d14",
+      "category": "架构与机制",
+      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+      "tags": [
+        "agent",
+        "architecture"
+      ],
+      "tag": "agent",
+      "tag_url": "/tags/agent/",
+      "cover": "/assets/blog/covers/skills-over-mcp.svg"
+    },
+    {
       "id": "looped-qwen4-loopcd",
       "url": "/looped-qwen4-loopcd.html",
       "title": "不改一个底座参数，22.8MB 接线盒把循环 Qwen4 的编程分推到 66.7%——以及 4305 次受控重测后的反转",
@@ -2719,17 +2771,253 @@
       ],
       "body_sha256": "891a3a39a439704a5c1b04611e27f880883c2659f4c9cefe285fa9ba93b97fbb",
       "cover": "/assets/blog/covers/qwen-sft-6x.svg"
+    },
+    {
+      "id": "agent-ui-a2ui-mcp-apps-part2",
+      "url": "/agent-ui-a2ui-mcp-apps-part2.html",
+      "title": "Agent 时代，前端怎么变？AG-UI、A2UI 与 MCP Apps 的协同模式（下）",
+      "date": "2026-10-12T00:30:00.000Z",
+      "year": "2026",
+      "month": "2026-10",
+      "summary": "拆解 AG-UI、A2UI 与 MCP Apps 三个 Agent 时代 UI 标准的四种协同场景：UI 描述放进事件流、MCP 传递 A2UI、A2UI 嵌入 MCP Apps、渲染器装进 App，按需组合或全量出现，以退款工作台 Demo 贯穿。演示代码见文末。",
+      "minutes": 8,
+      "toc": [
+        {
+          "id": "ag-ui-x-a2ui",
+          "title": "AG-UI x A2UI：把 UI 描述放进事件里",
+          "level": 1
+        },
+        {
+          "id": "a2ui-x-mcp",
+          "title": "A2UI x MCP：三种组合方式",
+          "level": 1
+        },
+        {
+          "id": "san-zhong-xie-yi",
+          "title": "三种协议：按需选择，也可以一起出现",
+          "level": 1
+        },
+        {
+          "id": "can-kao",
+          "title": "参考",
+          "level": 1
+        }
+      ],
+      "body_sha256": "2b0fd5fcc8d26460b5389f107a3a77c8a9cb6a75df976918f6d4a9b9bee86a60",
+      "category": "架构与机制",
+      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+      "tags": [
+        "agent",
+        "engineering"
+      ],
+      "tag": "agent",
+      "tag_url": "/tags/agent/",
+      "cover": "/assets/blog/covers/agent-ui-a2ui-mcp-apps-part2.svg"
+    },
+    {
+      "id": "mcp-evolution-three-changes",
+      "url": "/mcp-evolution-three-changes.html",
+      "title": "MCP 已死？不，它正在进化：三个关键变化",
+      "date": "2026-09-14T00:30:00.000Z",
+      "year": "2026",
+      "month": "2026-09",
+      "summary": "MCP 曾被人惊呼“已死”，事实证明它仍是 Agent 连接外部世界最通用的方式。解读新版 MCP 规范最重要的三个变化：会话的协议级无状态化、MRTR 多轮补充输入、Tasks 长时后端任务，并对比 MCP 与 A2A 的区别。十一张流程示意图一并保留。",
+      "minutes": 9,
+      "toc": [
+        {
+          "id": "hui-hua-xie-yi-ji-de-wu-zhuang-tai-hua",
+          "title": "会话：协议级的无状态化",
+          "level": 1
+        },
+        {
+          "id": "mrtr-duo-lun-jiao-hu-yi-ci-qing-qiu",
+          "title": "MRTR：多轮交互，一次请求",
+          "level": 1
+        },
+        {
+          "id": "tasks-chi-xu-de-hou-duan-gong-zuo-ren-wu",
+          "title": "Tasks：持续的后端工作任务",
+          "level": 1
+        },
+        {
+          "id": "mcp-yu-a2a-du-you-task-qu-bie-zai-na-li",
+          "title": "MCP 与 A2A：都有 Task，区别在哪里？",
+          "level": 1
+        },
+        {
+          "id": "can-kao",
+          "title": "参考",
+          "level": 1
+        }
+      ],
+      "body_sha256": "4b4f166b7c750096a3b1d272d4680749a918ad4b12f3d2ed27e9103aaf2d6bb4",
+      "category": "架构与机制",
+      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+      "tags": [
+        "agent",
+        "architecture"
+      ],
+      "tag": "agent",
+      "tag_url": "/tags/agent/",
+      "cover": "/assets/blog/covers/mcp-evolution-three-changes.svg"
+    },
+    {
+      "id": "mcp-apps-deep-dive",
+      "url": "/mcp-apps-deep-dive.html",
+      "title": "万字深度解读 MCP Apps：重构 Web 应用，开启 AI 助手的“小程序”时代",
+      "date": "2026-02-24T00:30:00.000Z",
+      "year": "2026",
+      "month": "2026-02",
+      "summary": "MCP Apps 是 MCP 的官方扩展标准：工具不再只返回文本，而是直接在对话里渲染可交互的 HTML 界面——相当于 AI 助手里的“小程序”。本文从价值、概念讲到 Server/Host/View 协同机制，并动手做一个天气 MCP App，最后对比谷歌的 A2UI。",
+      "minutes": 16,
+      "toc": [
+        {
+          "id": "ren-shi-mcp-apps",
+          "title": "认识 MCP Apps：价值、概念、场景、与Web Apps的区别",
+          "level": 1
+        },
+        {
+          "id": "wei-shen-xu-yao-mcp-apps",
+          "title": "为什么需要 MCP Apps",
+          "level": 1
+        },
+        {
+          "id": "shen-me-shi-mcp-apps",
+          "title": "什么是 MCP Apps",
+          "level": 1
+        },
+        {
+          "id": "he-xin-ying-yong-chang-jing",
+          "title": "MCP Apps 的核心应用场景",
+          "level": 1
+        },
+        {
+          "id": "yu-putong-web-ying-yong-de-ben-zhi-qu-bie",
+          "title": "MCP Apps 与普通 Web 应用的本质区别",
+          "level": 1
+        },
+        {
+          "id": "shen-ru-mcp-apps",
+          "title": "深入 MCP Apps：Server + Host + View 的协同运作机制",
+          "level": 1
+        },
+        {
+          "id": "di-yi-mu-fa-xian",
+          "title": "第一幕：发现——这个工具长什么样？",
+          "level": 1
+        },
+        {
+          "id": "di-er-mu-shi-chu-hua",
+          "title": "第二幕：初始化——iframe 中的握手",
+          "level": 1
+        },
+        {
+          "id": "di-si-mu-shu-ju-zhu-ru",
+          "title": "第三幕：数据注入——工具结果送达",
+          "level": 1
+        },
+        {
+          "id": "di-si-mu-hu-dong",
+          "title": "第四幕：互动——View 不只是能看",
+          "level": 1
+        },
+        {
+          "id": "di-wu-mu-xie-mu",
+          "title": "第五幕：谢幕——优雅退出",
+          "level": 1
+        },
+        {
+          "id": "he-xin-tong-xin-ji-zhi",
+          "title": "核心通信机制：postMessage + JSON-RPC",
+          "level": 1
+        },
+        {
+          "id": "ti-yan-mcp-apps",
+          "title": "体验 MCP Apps：从零构建你的第一个 MCP App",
+          "level": 1
+        },
+        {
+          "id": "kua-i-de-fang-shi-ai-lai-xie",
+          "title": "最快的方式：让 AI 来写",
+          "level": 1
+        },
+        {
+          "id": "shou-dong-kai-fa-quan-guo-cheng",
+          "title": "手动开发全过程",
+          "level": 1
+        },
+        {
+          "id": "di-yi-bu-kai-fa-zhun-bei",
+          "title": "第一步：开发准备",
+          "level": 1
+        },
+        {
+          "id": "di-er-bu-shi-chu-hua-mcp-server-xiang-mu",
+          "title": "第二步：初始化 MCP Server 项目",
+          "level": 1
+        },
+        {
+          "id": "di-san-bu-kai-fa-mcp-server",
+          "title": "第三步：开发 MCP Server",
+          "level": 1
+        },
+        {
+          "id": "di-si-bu-kai-fa-qian-duan-view-ui",
+          "title": "第四步：开发前端 View（UI）",
+          "level": 1
+        },
+        {
+          "id": "di-wu-bu-gou-jian-yu-yun-xing",
+          "title": "第五步：构建与运行",
+          "level": 1
+        },
+        {
+          "id": "di-liu-bu-ce-shi-xiao-guo",
+          "title": "第六步：测试效果",
+          "level": 1
+        },
+        {
+          "id": "xiao-jie",
+          "title": "小结",
+          "level": 1
+        },
+        {
+          "id": "mcp-apps-yu-a2ui",
+          "title": "MCP Apps 与 A2UI：设计思路、能力边界与适用选择",
+          "level": 1
+        },
+        {
+          "id": "can-kao",
+          "title": "参考",
+          "level": 1
+        }
+      ],
+      "body_sha256": "df1ad895b40e8d88697706cbe8c6a4ee08e934cff2e33fe84844cb4967561163",
+      "category": "架构与机制",
+      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+      "tags": [
+        "agent",
+        "engineering"
+      ],
+      "tag": "agent",
+      "tag_url": "/tags/agent/",
+      "cover": "/assets/blog/covers/mcp-apps-deep-dive.svg"
     }
   ],
   "categories": [
     {
       "name": "LLM 训练",
-      "url": "/categories/LLM%20训练/",
+      "url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
       "count": 9
     },
     {
+      "name": "架构与机制",
+      "url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+      "count": 7
+    },
+    {
       "name": "推理优化",
-      "url": "/categories/推理优化/",
+      "url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
       "count": 6
     },
     {
@@ -2739,22 +3027,17 @@
     },
     {
       "name": "多模态生成",
-      "url": "/categories/多模态生成/",
+      "url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
       "count": 4
     },
     {
       "name": "工程实践",
-      "url": "/categories/工程实践/",
+      "url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
       "count": 4
     },
     {
-      "name": "架构与机制",
-      "url": "/categories/架构与机制/",
-      "count": 3
-    },
-    {
       "name": "AI 安全",
-      "url": "/categories/AI%20安全/",
+      "url": "/categories/AI%20%E5%AE%89%E5%85%A8/",
       "count": 1
     }
   ],
@@ -2770,6 +3053,21 @@
       "count": 11
     },
     {
+      "name": "agent",
+      "url": "/tags/agent/",
+      "count": 8
+    },
+    {
+      "name": "architecture",
+      "url": "/tags/architecture/",
+      "count": 7
+    },
+    {
+      "name": "engineering",
+      "url": "/tags/engineering/",
+      "count": 6
+    },
+    {
       "name": "loop-transformer",
       "url": "/tags/loop-transformer/",
       "count": 6
@@ -2780,19 +3078,9 @@
       "count": 6
     },
     {
-      "name": "architecture",
-      "url": "/tags/architecture/",
-      "count": 5
-    },
-    {
       "name": "multimodal",
       "url": "/tags/multimodal/",
       "count": 5
-    },
-    {
-      "name": "agent",
-      "url": "/tags/agent/",
-      "count": 4
     },
     {
       "name": "attention",
@@ -2807,11 +3095,6 @@
     {
       "name": "efficiency",
       "url": "/tags/efficiency/",
-      "count": 4
-    },
-    {
-      "name": "engineering",
-      "url": "/tags/engineering/",
       "count": 4
     },
     {

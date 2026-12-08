@@ -1,0 +1,298 @@
+---
+layout: "blog-post"
+post_id: "mcp-apps-deep-dive"
+title: "万字深度解读 MCP Apps：重构 Web 应用，开启 AI 助手的“小程序”时代"
+description: 'MCP Apps 是 MCP 的官方扩展标准，让工具不再只返回文本，而是直接在对话里渲染可交互的 HTML 界面——相当于 AI 助手里的“小程序”。本文从价值、概念讲到 Server/Host/View 协同机制，并动手做一个天气 MCP App，最后对比谷歌的 A2UI。'
+---
+{% raw %}
+<p>还记得前段时间引起“SaaS末日”惊呼的 Claude Cowork 专家插件（Plugins）系统吗？其背后的逻辑是 — 当 AI 助手可以通过插件接入各类企业应用，自动执行复杂任务，并在聊天框中生成交互式界面时，传统 SaaS 厚重的界面形态便显得可有可无。而其中支撑“在对话框中运行交互式 UI 应用”的关键技术，已于上个月正式纳入 MCP 扩展规范，即 MCP Apps。这一由 OpenAI 与 Anthropic 等推动的开放标准，让传统对话式 AI 助手从“命令行”迈向“图形界面”时代。本文将带您一起来全面认识 MCP Apps：</p>
+<span id="more"></span>
+<p>- 认识 MCP Apps：价值、概念、场景、与 Web Apps 的区别
+- 深入 MCP Apps：Server + Host + View 的协同运作机制
+- 体验 MCP Apps：从零构建你的第一个 MCP App
+- MCP Apps 与 A2UI：设计思路、能力边界与适用选择</p>
+<h1 id="ren-shi-mcp-apps"><a href="#ren-shi-mcp-apps" class="headerlink" title="认识 MCP Apps：价值、概念、场景、与Web Apps的区别"></a>认识 MCP Apps：价值、概念、场景、与Web Apps的区别</h1>
+<p>MCP 是为 LLM 对接外部数据和工具而设计的开放协议。MCP 扩展（Extensions）是在核心协议基础上增加的扩展功能规范，MCP Apps 就是 MCP 的官方扩展标准之一。</p>
+<h1 id="wei-shen-xu-yao-mcp-apps"><a href="#wei-shen-xu-yao-mcp-apps" class="headerlink" title="为什么需要 MCP Apps"></a>为什么需要 MCP Apps</h1>
+<p>如果用一句话总结，那就是：尽管基础的 MCP 协议打通了外部的“数据管道”，但在很多场景下，它还需要更友好、灵活的呈现与交互方式。看一个具体的例子：假设在你的 AI 助手客户端中新增一个功能：能够连接企业的 CRM 系统，统计上个季度的销售与订单数据。以前的方式是：开发一些 MCP Tool，调用 CRM API 查询数据，并将工具注册给 AI 助手。于是，LLM 可以借助这些工具获得数据，并按要求以合适的方式展示结果；用户通过反复的多轮对话来获得信息。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-2.jpg" alt="AI 助手聊天框内：用户多轮对话查询销售订单，返回 Markdown 表格与长文本，排序筛选需反复追问" width="1080" height="1196" loading="lazy" decoding="async">
+  <figcaption>图 A · 纯文本对话查询销售订单：表格表现力有限、反复多轮交互。（源自原文配图）</figcaption>
+</figure>
+<p>但这里可能存在的问题是：
+- 单纯的 Markdown 表格或冗长文本，表现力十分有限
+- 展示实时变化的“监控面板”或非文本媒体数据较为麻烦
+- 探索性交互（如排序、点击查看详情）需要来回反复对话
+- 多轮对话会造成上下文膨胀、污染与 token 消耗
+这个问题就像：我们给电脑插上了连接外部资源的”管道“（通过 MCP 这个 USB口），但却缺乏一个”可互动的高清显示器“来展示数据。</p>
+<h1 id="shen-me-shi-mcp-apps"><a href="#shen-me-shi-mcp-apps" class="headerlink" title="什么是 MCP Apps"></a>什么是 MCP Apps</h1>
+<p>MCP Apps 正是用 UI 交互来弥合这道鸿沟：MCP Apps 允许 MCP Server 不再仅仅返回文本、代码或结构化数据，而是直接返回交互式的 HTML 前端界面。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-3.jpg" alt="MCP HOST APPLICATION 窗口内嵌入交互式销售仪表盘（筛选器、折线图、钻取按钮），MCP SERVER 从 CRM API / SALES DB / FILE SYSTEM 取数并回传 INTERACTIVE HTML RESPONSE" width="1080" height="540" loading="lazy" decoding="async">
+  <figcaption>图 B · MCP Apps 核心机制：在宿主应用中直接返回交互式 HTML 界面，打通 CRM 等数据源。（源自原文配图）</figcaption>
+</figure>
+<p>比如：当用户要求“分析本季度销售数据”时，AI 不再回复一堆数字，而是在对话框中直接渲染出一个带有筛选器、折线图和钻取功能的交互式仪表盘（嵌入在iframe 中）。用户可以直接浏览、操作、点击；数据也可以根据需要动态更新；甚至可以直接查看PDF等非文本内容。这种自然顺畅的体验，使 AI 真正具备了替代传统 UI 软件的潜力。具体而言，MCP Apps 定义了一套标准：
+- MCP Server 中的工具可以声明关联的交互式 UI 资源
+- 返回的交互式 UI 可内嵌渲染在客户端应用（如AI 对话）中
+- 支持嵌入 UI 与客户端应用之间的双向通信
+或者说，用户仿佛在聊天里直接收到了一个可以操作的“小程序”。</p>
+<h1 id="he-xin-ying-yong-chang-jing"><a href="#he-xin-ying-yong-chang-jing" class="headerlink" title="MCP Apps 的核心应用场景"></a>MCP Apps 的核心应用场景</h1>
+<p>哪些场景适合用 MCP Apps 来增强 AI 助手的体验呢？
+- 数据探索与可视化：如上文所述 — 销售分析工具返回一个交互式大屏。用户可以直接在 AI 生成的界面中按地区过滤、向下钻取客户详情，并导出报告，全程无需离开对话窗口。
+- 配置向导与多步表单：很多业务场景需要分步骤填写信息，比如创建项目、发起审批等。在纯文本对话中，用户往往需要反复交互；而 MCP Apps 可以呈现具备交互逻辑的表单，简化流程。
+- 富文本/文档的审查：例如 AI 合同分析工具可以在聊天框内直接展示高亮争议条款的 PDF 原文件。你可以点击界面上的“批准”或“标记”按钮，AI 模型会实时感知这些操作。
+- 实时状态监控：在需要持续关注变化的场景中（如任务进度、数据变化、流程状态等），MCP Apps 可以让界面在后台持续更新数据，实时刷新，而无需用户频繁对话刷新。
+可以预见，未来会有越来越多的新型“MCP 应用”出现，让 AI 对话框逐渐演变为承载各种功能的小型操作系统。</p>
+<h1 id="yu-putong-web-ying-yong-de-ben-zhi-qu-bie"><a href="#yu-putong-web-ying-yong-de-ben-zhi-qu-bie" class="headerlink" title="MCP Apps 与 普通 Web 应用 的本质区别"></a>MCP Apps 与 普通 Web 应用 的本质区别</h1>
+<p>既然都是基于 HTML / JS / CSS 的 UI 应用，那么 MCP Apps 与传统 Web 应用到底有什么不同？是什么逻辑让传统 SaaS 界面显得“不再重要”？区别不在于实现技术，而是从“应用优先“到”任务优先“的模式变革。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-4.jpg" alt="左右对比：Application-First Mode 下用户在 ERP/MES/OA 等割裂窗口间切换；Task-First Mode (AI + MCP Apps) 下对话界面统一呈现订单详情、库存看板等 UI" width="1080" height="598" loading="lazy" decoding="async">
+  <figcaption>图 C · “应用优先” vs “任务优先”（AI + MCP Apps）的模式变革对比。（源自原文配图）</figcaption>
+</figure>
+<p>传统企业信息系统（CRM / MES / WMS / SRM 等）遵循典型的 “应用优先” 模式。业务人员可能需要在多个系统来回切换以完成一件事：
+- 在 ERP 里查订单和客户信息
+- 切到 MES 看生产进度和排产情况
+- 再打开 WMS 确认库存与出库状态
+- 回到 OA 发起审批或催办流程
+系统割裂了流程，上下文也被拆散在各个界面里。即使在这些传统应用中引入 AI，AI 也只是被调用者，不掌握完整的任务上下文。而 AI + MCP Apps 则更接近一种 “任务优先”的工作模式。这种模式下，对话界面成为统一的工作入口，用户不再需要记住“这件事该去哪个系统处理”，而是直接围绕任务与 AI 对话：“这个订单能不能提前交付？”“这批物料的库存和在途情况如何？”“这个异常需要走哪些审批？”AI 会根据任务需要，自动规划工作步骤，调用工具，进而唤起 MCP Apps 的 UI 组件：订单详情、生产进度看板、库存明细等。此时用户看到的是围绕任务的一组 UI，而不是彼此割裂的多个系统入口。因此，从传统多个 Web Apps 到嵌入 AI 的 MCP Apps，是一种从“人找系统 / UI”到“系统围绕任务主动呈现合适 UI”的转变。此外，严格的沙盒隔离（iframe）、明确的生命周期管理等机制，也是 MCP Apps 区别于传统 Web 应用的重要特征。</p>
+<h1 id="shen-ru-mcp-apps"><a href="#shen-ru-mcp-apps" class="headerlink" title="深入 MCP Apps：Server + Host + View 的协同运作机制"></a>深入 MCP Apps：Server + Host + View 的协同运作机制</h1>
+<p>现在我们去繁从简，尽量简洁的说明 MCP Apps 的运作原理。MCP Apps 的世界里有三个核心角色：
+- Server也就是MCP Server，除了注册工具，现在还需要注册 UI 资源。这些 UI 资源就是打包好的 HTML 页面，描述了工具的“UI”。
+- Host也就是 AI 客户端应用。它负责连接 MCP Server、发现工具、在 iframe 中渲染 UI，并充当 UI View 和 Server 之间的"中间人"。
+- View运行在 Host 的 iframe 沙箱中的可交互 UI “小应用”。它接收工具数据，展示界面，响应用户操作。它们之间的关系如图：</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-5.jpg" alt="三泳道架构图：View（带UI的小应用，运行在iframe中）经 postMessage 到 Host（AppBridge 通信代理 + MCP Client），再经 MCP 协议到 MCP Server（工具 Tools + UI 资源 HTML 页面）" width="1080" height="552" loading="lazy" decoding="async">
+  <figcaption>图 D · Server、Host、View 三者的关系与通信路径。（源自原文配图）</figcaption>
+</figure>
+<p>下面我们分步了解详细的工作过程：</p>
+<h1 id="di-yi-mu-fa-xian"><a href="#di-yi-mu-fa-xian" class="headerlink" title="第一幕：发现 — &quot;这个工具长什么样？&quot;"></a>第一幕：发现 — "这个工具长什么样？"</h1>
+<p>当 Host 连上一个 MCP Server 时，它会问："你有哪些工具？" Server 回复工具列表，但此时有的工具身上多了一个 ui:// 开头的资源地址的标签。这个标签就是元数据中的 _meta.ui.resourceUri，它告诉 Host："我不仅返回数据，还有一套专属 UI，可以去这个地址拿 HTML。"</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-6.jpg" alt="时序图：Host 发 tools/list 问有什么工具，Server 回复 get-weather 工具附带 _meta.ui.resourceUri = &quot;ui://weather/app.html&quot;，Host 发 resources/read，Server 回完整的单文件 HTML（含 JS、CSS），Host 缓存起来等用户调用时直接渲染" width="1080" height="793" loading="lazy" decoding="async">
+  <figcaption>图 E · 发现流程：tools/list 与 _meta.ui.resourceUri，Host 提前缓存 HTML。（源自原文配图）</figcaption>
+</figure>
+<p>由于 UI 模板是在工具注册时就声明好的，Host 甚至可以提前缓存 — 还没调用工具，HTML 就已经准备好了。</p>
+<h1 id="di-er-mu-shi-chu-hua"><a href="#di-er-mu-shi-chu-hua" class="headerlink" title="第二幕：初始化 — iframe 中的握手（初始化）"></a>第二幕：初始化 — iframe 中的握手（初始化）</h1>
+<p>当 Host 调用了一个带 UI 的 MCP 工具，会做三件事：
+- 把拿到的 HTML 渲染注入一个 iframe，这就是View
+- 创建一个 AppBridge 对象 — View 和 Server 之间的通信桥梁
+- 等待 View 来完成“握手”动作（ui初始化）</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-7.jpg" alt="时序图：Host 创建 iframe 并注入 HTML，View 发 ui/initialize 握手，Host 回复当前是深色主题、容器最大高度 600px 等 capabilities，View 回 ui/notifications/initialized，握手完成建立通信通道" width="1080" height="917" loading="lazy" decoding="async">
+  <figcaption>图 F · iframe 内 View 与 Host（AppBridge）的握手时序。（源自原文配图）</figcaption>
+</figure>
+<p>iframe 是一个安全隔离的沙箱环境，所以 View 不能随意访问 Host 页面的 DOM，也不能直接发起 Server 请求。所有通信必须通过 Host 进行。为什么 View 和 Host 需要“握手”？通过握手，View 可以获得 Host 的主题色、容器尺寸、支持哪些能力等。这样 View 就能适配不同的 Host  环境 — 比如一个天气 UI，在浅色主题和深色主题的不同的 Host 应用里，都能完美显示。</p>
+<h1 id="di-si-mu-shu-ju-zhu-ru"><a href="#di-si-mu-shu-ju-zhu-ru" class="headerlink" title="第三幕：数据注入 — 工具结果送达"></a>第三幕：数据注入 — 工具结果送达</h1>
+<p>握手完成后，Host 就可以向 View “投喂” 数据 — 通常是工具的返回数据，View 在收到数据后，就可以“填充”到界面上。这里有一个细节：工具结果可以包含两层数据。
+- content会进入 AI 模型上下文的精简内容，比如"北京，25°C，晴"。
+- structuredContent用来给 UI 用的富数据，比如用来提供查询切换的城市列表等。
+这是因为 AI 的上下文窗口是宝贵的。没必要把所有的 View 需要的数据都塞进上下文，但 UI 又确实需要这些数据来渲染，做更细节的展示或互动。</p>
+<h1 id="di-si-mu-hu-dong"><a href="#di-si-mu-hu-dong" class="headerlink" title="第四幕：互动 — View 不只是能“看”"></a>第四幕：互动 — View 不只是能“看”</h1>
+<p>到这里，用户已经看到了一个嵌入在 iframe 内的 UI 界面。但 MCP Apps 的真正魅力在于：View 不是静态的，它可以反过来和 Server对话。比如，用户点击 UI 上的一个“刷新”按钮，会发生什么？</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-8.jpg" alt="五泳道时序图：用户点击刷新按钮，View 发 tools/call 经 postMessage 跨 iframe 到 AppBridge，转发请求到 Host，Host 经 HTTP/SSE 调 MCP Server，新数据返回后 View 更新 UI，整个过程用户无感知" width="1080" height="876" loading="lazy" decoding="async">
+  <figcaption>图 G · 点击“刷新”后 View 经 AppBridge 代理调用工具的完整链路。（源自原文配图）</figcaption>
+</figure>
+<p>这个过程中 AppBridge 扮演的角色至关重要（所以这里与 Host 分离展示）。它就像一个安全中转站：View 想调用工具与读取数据必须经过我。为什么不让 View 直接和 Server 通信？由于 iframe 里运行的是 MCP Server 的第三方代码。如果让它随意访问网络，安全隐患极大，而通过 AppBridge 代理可以控制 View 的“活动范围”。当然，除了调用工具，View 还可以做更多事。比如：
+- 向对话发送消息 — 比如用户在 UI 上做了个选择，View 可以把用户的选择发回聊天界面，AI 就知道了用户的意图。
+- 更新模型上下文 — View 可以告诉 AI 当前 UI 的状态，比如"用户正在查看上海天气"，AI 在后续回答中就可以参考这个上下文。
+所以，这不是单向的"数据展示"，而是 UI 和 AI 的双向对话。</p>
+<h1 id="di-wu-mu-xie-mu"><a href="#di-wu-mu-xie-mu" class="headerlink" title="第五幕：谢幕 — 优雅退出"></a>第五幕：谢幕 — 优雅退出</h1>
+<p>当用户关闭 UI 或者切换其他工具时，Host 会先发一个"退场通知"：</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-9.jpg" alt="时序图：Host 发 ui/resource-teardown 退场通知，View 保存用户数据、释放资源后确认，Host 销毁 iframe" width="1030" height="812" loading="lazy" decoding="async">
+  <figcaption>图 H · 优雅退出：ui/resource-teardown 通知后保存数据并销毁 iframe。（源自原文配图）</figcaption>
+</figure>
+<h1 id="he-xin-tong-xin-ji-zhi"><a href="#he-xin-tong-xin-ji-zhi" class="headerlink" title="核心通信机制：postMessage + JSON-RPC"></a>核心通信机制：postMessage + JSON-RPC</h1>
+<p>最后来说说贯穿始终的跨 iframe 的通信机制，即 AppBridge 的底层原理 — 它依赖于浏览器提供的一个原生 API — postMessage。它的核心特点是：
+- 绝对安全隔离：浏览器提供的跨 iframe 通信标准，iframe 里的代码只能通过 postMessage 对外传话。
+- 基于事件监听：一方通过 window.postMessage() 喊话，另一方通过监听 message 事件来收听。
+MCP Apps 在此之上做了一个有趣的设计：消息格式直接采用 JSON-RPC 2.0，也就是 MCP 基础协议本身的消息格式。这种方式下，View 本质上就类似一个 MCP 客户端，只不过它不通过 HTTP，而是通过 postMessage。即 AppBridge 在中间做了一次“协议转换” — 从 postMessage 翻译成 HTTP，再发给真正的 MCP Server:</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-10.jpg" alt="左右对比：普通 MCP 调用（MCP Client 经 JSON-RPC over HTTP 到 MCP Server）与 MCP Apps 调用（View/App 经 JSON-RPC over postMessage 到 Host AppBridge，再经 JSON-RPC over HTTP 到 MCP Server）" width="974" height="804" loading="lazy" decoding="async">
+  <figcaption>图 I · AppBridge 做协议转换：postMessage → JSON-RPC over HTTP。（源自原文配图）</figcaption>
+</figure>
+<p>这个设计的好处在于：在 MCP App 中调用 MCP 工具的方式几乎与一个命令行的 MCP 客户端完全一致 — 无额外的学习成本。小结可以看到，MCP Apps 并不只是简单的“在聊天里嵌一个 HTML 页面”。它是一套完整的运行时框架 — 定义了发现、初始化、数据传递、双向交互、安全隔离、优雅退出的全生命周期。让 MCP 工具从“返回单调的文本”进化为按需“呈现一个可交互的应用”，并同时保持了 MCP 协议的开放和标准化。</p>
+<h1 id="ti-yan-mcp-apps"><a href="#ti-yan-mcp-apps" class="headerlink" title="体验 MCP Apps：从零构建你的第一个 MCP App"></a>体验 MCP Apps：从零构建你的第一个 MCP App</h1>
+<p>拆解了 MCP Apps 的原理后，让我们来动手做一个 MCP App，切身体验下它的强大之处 — 一个可以查询天气，并可以切换城市的天气预报MCP App。</p>
+<h1 id="kua-i-de-fang-shi-ai-lai-xie"><a href="#kua-i-de-fang-shi-ai-lai-xie" class="headerlink" title="最快的方式：让 AI 来写"></a>最快的方式：让 AI 来写</h1>
+<p>官方为主流 AI 编程 Agent 准备了几个技能（Skill）：
+- create-mcp-app从零脚手架一个完整的 MCP App 项目。
+- migrate-oai-app将已有的 OpenAI Apps SDK 项目迁移到 MCP Apps SDK。
+- add-app-to-server用来给已有的 MCP Server 增加交互式的 UI。
+- convert-web-app将普通 Web  App 转化成 MCP App，让其可以在 MCP Host 应用中呈现。
+你可以用 skills 工具来快速安装这些技能：
+- </p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre>1</pre></td><td class="code"><pre><span class="line">npx skills add modelcontextprotocol/ext-apps<br/></span></pre></td></tr></table></figure>
+<p>跟随出现的引导界面，选择技能、Code Agent等，即可完成安装：</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-11.jpg" alt="CLI 终端界面：Found 4 skills，列出 add-app-to-server、convert-web-app、create-mcp-app、migrate-oai-app 供选择安装" width="1080" height="215" loading="lazy" decoding="async">
+  <figcaption>图 J · skills 安装器列出的 4 个官方技能。（源自原文配图）</figcaption>
+</figure>
+<p>现在，你只需要用自然语言描述你想要创建的 MCP App。比如："创建一个MCP App，用来展示模拟的天气预报，并支持城市切换”AI 会自动识别 create-mcp-app 技能，加载其中的架构指导和最佳实践，然后帮你生成完整的初始项目。接下来我们把 AI 帮你做的事情，一步步拆开来看详细步骤。</p>
+<h1 id="shou-dong-kai-fa-quan-guo-cheng"><a href="#shou-dong-kai-fa-quan-guo-cheng" class="headerlink" title="手动开发全过程"></a>手动开发全过程</h1>
+<h1 id="di-yi-bu-kai-fa-zhun-bei"><a href="#di-yi-bu-kai-fa-zhun-bei" class="headerlink" title="【第一步：开发准备】"></a>【第一步：开发准备】</h1>
+<p>在开始之前，确认你具备以下环境与条件
+- Node.js 20+
+- TypeScript 5+（MCP Apps SDK 全程 TypeScript）
+- 对 MCP 协议与开发有基本了解（可翻阅我们的文章）
+官方在@modelcontextprotocol/ext-apps提供了一组分工明确的 SDK，不同子模块分别对应 View、Host 和 Server 不同角色的开发：
+- @modelcontextprotocol/ext-apps基础 SDK，供 View 端开发使用（运行在 iframe 内）。
+- @modelcontextprotocol/ext-apps/app-bridgeMCP Host 端 SDK，用于开发 Host  应用与 View 通信。
+- @modelcontextprotocol/ext-apps/serverMCP  Server 端 SDK，用于注册带 UI 的工具。
+- @modelcontextprotocol/ext-apps/react（可选）基础 SDK 的 React Hooks 封装；如果选择React 开发 view，可以用它。
+对于MCP  Server 开发来说，重点关注 View 端与 Server 端。</p>
+<h1 id="di-er-bu-shi-chu-hua-mcp-server-xiang-mu"><a href="#di-er-bu-shi-chu-hua-mcp-server-xiang-mu" class="headerlink" title="【第二步：初始化 MCP Server 项目】"></a>【第二步：初始化 MCP Server 项目】</h1>
+<p>参考官方 basic-server-vanillajs（或 react/vue/svelte 等变体）脚手架，初始化项目。核心结构如下：</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-12.jpg" alt="项目结构框图：server.ts — MCP Server 逻辑、weather-app.html — UI 模板、main.ts — 启动入口（HTTP / stdio）、src/weather-app.ts — 前端交互逻辑、vite.config.ts — 打包配置（单文件 HTML）" width="1080" height="444" loading="lazy" decoding="async">
+  <figcaption>图 K · MCP Server 脚手架项目的核心文件结构。（源自原文配图）</figcaption>
+</figure>
+<p>关键依赖包括：@modelcontextprotocol/ext-apps、@modelcontextprotocol/sdk、vite + vite-plugin-singlefile（用来把UI 部分打包成一个自包含的 HTML 文件）。</p>
+<h1 id="di-san-bu-kai-fa-mcp-server"><a href="#di-san-bu-kai-fa-mcp-server" class="headerlink" title="【第三步：开发 MCP Server】"></a>【第三步：开发 MCP Server】</h1>
+<p>后端的核心工作是两件事：注册一个工具 + 注册一个对应的 UI 资源。SDK 提供了 registerAppTool 和 registerAppResource 两个辅助函数，用来注册 MCP 工具与 UI 资源，工具通过_meta.ui.resourceUri来声明“这是一个带有 UI 的工具”：</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-13.jpg" alt="数据流框图：registerAppTool（get-weather，输入 { city? }）经 _meta.ui.resourceUri 指向 registerAppResource（ui://get-weather/weather-app.html），返回打包后的 HTML 文件" width="1080" height="459" loading="lazy" decoding="async">
+  <figcaption>图 L · registerAppTool 与 registerAppResource：工具声明 UI 资源。（源自原文配图）</figcaption>
+</figure>
+<p>这里工具的实现就是标准的 MCP 工具逻辑 — 接收 city 参数，返回模拟天气数据（JSON 字符串）与可切换城市列表：</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre>1
+2
+3
+4
+5
+6
+7
+8
+9</pre></td><td class="code"><pre><span class="line">registerAppTool(<br/></span>
+<span class="line">       server,<br/></span>
+<span class="line">  "get-weather",<br/></span>
+<span class="line">   {<br/></span>
+<span class="line">     title: ...<br/></span>
+<span class="line">     description: ...<br/></span>
+<span class="line">     inputSchema: ...<br/></span>
+<span class="line">    _meta: { ui: { resourceUri: weatherResourceUri } },<br/></span>
+<span class="line">   },<br/></span>
+<span class="line">   async ({ city }) =&gt; {.........模拟返回天气数据.......<br/></span>
+<span class="line">    },<br/></span>
+<span class="line"> );<br/></span></pre></td></tr></table></figure>
+<p>这里的weatherResourceUri为自己定义的 UI 资源（html）。比如：const weatherResourceUri = "ui://get-weather/weather-app.html"然后注册这个 UI 资源即可：</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre>1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11</pre></td><td class="code"><pre><span class="line">registerAppResource(<br/></span>
+<span class="line">    server,<br/></span>
+<span class="line">    ...<br/></span>
+<span class="line">    async () =&gt; {<br/></span>
+<span class="line">      const html = await fs.readFile(path.join(DIST_DIR, "weather-app.html"), "utf-8");<br/></span>
+<span class="line">      return {<br/></span>
+<span class="line">        contents: [<br/></span>
+<span class="line">          { uri: weatherResourceUri, mimeType: RESOURCE_MIME_TYPE, text: html },<br/></span>
+<span class="line">        ],<br/></span>
+<span class="line">      };<br/></span>
+<span class="line">    },<br/></span>
+<span class="line">  );<br/></span></pre></td></tr></table></figure>
+<p>MCP Server部分的开发就这么多，只是在原来MCP Tool开发的基础上，多声明与实现一个 UI 资源（html），并链接到 Tool 上。</p>
+<h1 id="di-si-bu-kai-fa-qian-duan-view-ui"><a href="#di-si-bu-kai-fa-qian-duan-view-ui" class="headerlink" title="【第四步：开发前端 View（UI）】"></a>【第四步：开发前端 View（UI）】</h1>
+<p>现在需要完成上一步中注册的 weather-app.html + weather-app.ts，这部分最终会运行在 Host 应用的 iframe 内，也就是 View 的部分。其中HTML负责“外观”，TS 负责“逻辑” 。整个 View 的生命周期：</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-14.jpg" alt="三泳道时序图：页面加载注册 ontoolresult 回调，Host 调用 get-weather 并发现 UI 资源获取打包 HTML，app.connect() 握手后下发 host capabilities，推送初始天气数据（北京），渲染天气卡片与城市选择器，用户点击上海后 app.callServerTool 更新数据，背景渐变切换" width="1080" height="978" loading="lazy" decoding="async">
+  <figcaption>图 M · View 生命周期：加载、握手、渲染与城市切换的完整时序。（源自原文配图）</figcaption>
+</figure>
+<p>核心的实现逻辑（weather-app.ts）包括：</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre>1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19</pre></td><td class="code"><pre><span class="line">import { App } from"@modelcontextprotocol/ext-apps";<br/></span>
+<span class="line">...<br/></span>
+<span class="line">const app = new App({ name: "Weather App", version: "1.0.0" });<br/></span>
+<span class="line"> <br/></span>
+<span class="line">// 注册工具结果达到：重新渲染 UI<br/></span>
+<span class="line">app.ontoolresult = (result) =&gt; {<br/></span>
+<span class="line">const data = parseResult(result);<br/></span>
+<span class="line">if (data) {<br/></span>
+<span class="line">    currentCity = data.city;<br/></span>
+<span class="line">    renderWeather(data);<br/></span>
+<span class="line">  }<br/></span>
+<span class="line">};<br/></span>
+<span class="line"> <br/></span>
+<span class="line">// 点击UI上的刷新按钮，更新天气数据<br/></span>
+<span class="line">refreshBtn.addEventListener("click", () =&gt; {<br/></span>
+<span class="line">  fetchWeather(currentCity);<br/></span>
+<span class="line">});<br/></span>
+<span class="line"> <br/></span>
+<span class="line">// 与Host连接、初始化、握手等<br/></span>
+<span class="line">app.connect();<br/></span></pre></td></tr></table></figure>
+<p>说明两个要点：
+- 先注册，后连接
+app.ontoolresult 回调必须在 app.connect() 之前设置，否则 Host 推送的初始工具结果会在你注册监听器之前到达，导致首屏数据丢失。2. 调用工具的方式代码中fetchWeather函数中会调用 app.callServerTool({ name: "get-weather", arguments: { city } }) — 这个请求会经由 AppBridge 代理，透传给后端 MCP Server（回顾上一节的 iframe 通信原理）。</p>
+<h1 id="di-wu-bu-gou-jian-yu-yun-xing"><a href="#di-wu-bu-gou-jian-yu-yun-xing" class="headerlink" title="【第五步：构建与运行】"></a>【第五步：构建与运行】</h1>
+<p>现在可以启动 MCP 服务端：
+- </p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre>1</pre></td><td class="code"><pre><span class="line">npm run start<br/></span></pre></td></tr></table></figure>
+<p>注意 weather-app.html 与 weather-app.ts 会打包成自包含的html文件，这就是通过 MCP 工具调用时返回给 Host 的 resource 内容。如果一切正常，服务端会默认监听 localhost:3001/mcp。</p>
+<h1 id="di-liu-bu-ce-shi-xiao-guo"><a href="#di-liu-bu-ce-shi-xiao-guo" class="headerlink" title="【第六步：测试效果】"></a>【第六步：测试效果】</h1>
+<p>AI 客户端使用官方提供的一个现成 Host 程序 — basic-host 来测试：
+- 
+- </p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre>1</pre></td><td class="code"><pre><span class="line"># 在 ext-apps/examples/basic-host 目录下SERVERS=&#39;["http://localhost:3001/mcp"]&#39; npm run dev<br/></span></pre></td></tr></table></figure>
+<p>成功后打开 http://localhost:8080，就可以看到这个界面：</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-15.jpg" alt="basic-host 控制台界面：Server 下拉选择 Quickstart MCP App Server，Tool 输入 get-weather，Input 为 {}，Call Tool 按钮" width="928" height="696" loading="lazy" decoding="async">
+  <figcaption>图 N · basic-host 测试控制台：选择 Server 与 Tool。（源自原文配图）</figcaption>
+</figure>
+<p>选择调用get-weather这个工具，将会在页面上方出现一个iframe区域：</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-16.jpg" alt="iframe 内渲染的天气 UI：Beijing/Foggy 32°，含湿度 60%、风速 41、能见度 10 卡片与三日预报，顶部城市切换按钮行" width="1080" height="632" loading="lazy" decoding="async">
+  <figcaption>图 O · get-weather 工具在 iframe 中渲染出的天气预报 UI。（源自原文配图）</figcaption>
+</figure>
+<p>这就是MCP Apps的呈现效果！我们不仅通过 get-weather 这个 tool 获得了数据，还同时获得了一个可以呈现与互动的UI界面。点击上方的城市切换到“Shanghai”，来测试互动效果：</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-17.jpg" alt="天气 UI 已切换到 Shanghai/Rainy 15°，城市按钮 Shanghai 高亮选中" width="934" height="556" loading="lazy" decoding="async">
+  <figcaption>图 P · 切换到 Shanghai：View 经 Host 代理再次调用工具更新数据。（源自原文配图）</figcaption>
+</figure>
+<p>可以看到，这个 View 成功再次调用了 MCP 工具更新了数据（再次强调，是通过 Host 来代理调用）。当然，在实际开发中，你可能需要开发自己的 Host 应用（AI 对话客户端），标准做法有两种：
+- 一种是使用上面提到的 SDK中的 AppBridge 模块，用来在沙盒iframe渲染UI、消息传递、工具调用等。具体参考官方的例子 basic-host。
+- 另一种是使用官方独立的 mcp-ui React组件库，具体参考：<a href="https://github.com/MCP-UI-Org/mcp-ui" rel="nofollow noopener" target="_blank">https://github.com/MCP-UI-Org/mcp-ui</a>。</p>
+<h1 id="xiao-jie"><a href="#xiao-jie" class="headerlink" title="【小结】"></a>【小结】</h1>
+<p>以上我们演示了一个完整的 MCP App 的开发过程与细节。借助于 SDK，很多细节都被屏蔽在幕后（比如 iframe 生命周期、postMessage 通信、View 的握手等），这可以让开发者更加专注于业务本身。在官方的SDK中，有很多现成的examples完整代码，可以参考学习。</p>
+<h1 id="mcp-apps-yu-a2ui"><a href="#mcp-apps-yu-a2ui" class="headerlink" title="MCP Apps 与 A2UI：设计思路、能力边界与适用选择"></a>MCP Apps 与 A2UI：设计思路、能力边界与适用选择</h1>
+<p>最后，来看一个有趣的问题。谷歌不久前也发布了一个类似的标准 — A2UI（Agent-to-User Interface）。它的目标是让 AI Agent 可以直接生成可跨端渲染的结构化用户界面。简单来说，A2UI 让 AI 用 JSON 这种声明式格式来“描述”UI 的结构，由客户端根据这份描述去绘制界面。例如，AI 输出一段 JSON 表示“创建一个柱状图组件，数据如下……”，客户端便使用原生 UI 框架（Flutter、React 等）将图表渲染出来（前提是具备相应的渲染器）。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/mcp-apps-18.jpg" alt="机器人在 JSON 气泡 { type: bar_chart, data: [10,20,30,25] }，箭头指向手机与笔记本上渲染出的柱状图，底部 Flutter / React 原生框架" width="1080" height="536" loading="lazy" decoding="async">
+  <figcaption>图 Q · A2UI 的工作原理：AI 输出 JSON 描述，客户端原生框架渲染。（源自原文配图）</figcaption>
+</figure>
+<p>那么，相比 A2UI，MCP Apps 有哪些不同？可以从几个角度来看：
+- UI生成方式A2UI 的 UI 由 AI 动态生成 JSON 来描述，属于“即时构建 UI”；而 MCP Apps 的 UI 则由开发者预先实现为完整网页。换句话说，在 A2UI 中，AI 更像“设计师”，实时构建界面；而在 MCP Apps 中，开发者提供现成组件，AI 按需调用。
+- 组件灵活性MCP Apps 通过 iframe 几乎可以嵌入任意复杂的前端应用，支持高度自由的交互与渲染；A2UI 生成的 UI 则通常受限于预定义的白名单组件。不过，正因为组件受限，A2UI 的安全边界相对更清晰；而 MCP Apps 虽然有沙盒 iframe 机制，但仍需对第三方前端代码进行一定程度的信任。
+- 跨平台体验A2UI 的最终渲染由各端原生框架完成；MCP Apps 则更偏向在浏览器环境中工作，通过 iframe 在 Web 界面中渲染。如果你的 AI 应用需要运行在多种终端类型上，并希望 UI 风格与系统原生体验保持一致，A2UI 可能更合适。MCP Apps 目前主要应用于 Web 场景，未来也可能扩展到更多终端。
+- 生态支持MCP Apps 得到 Anthropic 与 OpenAI 的支持，并已在 Claude、ChatGPT 等主流 AI 客户端中落地。开发者社区也贡献了大量 SDK 与示例，整体门槛相对较低。A2UI 当前主要应用于 Google 自身产品及部分开源项目中，后续生态扩展情况仍有待观察。
+- 使用场景侧重MCP Apps 更适合在对话式 Agent 应用中嵌入垂直应用开发者提供的交互能力，例如 SaaS 产品推出 MCP Apps 插件版。而 A2UI 更像是在培养 AI 自身的前端生成能力：用户只需用自然语言描述需求，AI 即可动态生成一个可用的界面。
+当然，两者并非水火不容。未来的 AI 助手可能既能调用预制的 MCP Apps 组件，也能在缺少特定应用时通过 A2UI 动态生成界面。总体而言，它们的共同目标都是让 AI 交互突破纯文本的限制，在安全可控的前提下引入图形界面能力。</p>
+<p>总的来说，业内对给“Agent 装上 GUI”的前景普遍看好。随着 OpenAI 与 Anthropic 的推动，这类交互标准有望逐步成为行业共识。可以预见，在不远的将来，“会发小程序”的 AI 将越来越常见，人机协作也会更加直观高效。而对开发者而言，一方面可以考虑将自家产品能力通过 MCP Apps 向 AI 开放；另一方面，也可以基于 MCP Apps 构建新的 AI 驱动应用，打造更自然的交互体验。</p>
+<h1 id="can-kao"><a href="#can-kao" class="headerlink" title="参考"></a>参考</h1>
+<p>原文：秋山墨客《万字深度解读 MCP Apps：重构 Web 应用，开启 AI 助手的“小程序”时代》，微信公众号 <a href="https://mp.weixin.qq.com/s/Xp-gsnUh5pcLC7jDZCGgOA" rel="nofollow noopener" target="_blank">mp.weixin.qq.com/s/Xp-gsnUh5pcLC7jDZCGgOA</a>。本文为其内容的逐字搬运与配图保留，观点与数据均引自原文。</p>
+<div id="reword-out"><div id="reward-btn">打赏</div></div>
+{% endraw %}

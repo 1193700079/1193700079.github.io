@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="MCP 已死？不，它正在进化：三个关键变化 —— 无状态会话 / MRTR 多轮补充输入 / Tasks 长时任务">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1018"/><stop offset="0.52" stop-color="#101826"/><stop offset="1" stop-color="#0a0e15"/>
+    </linearGradient>
+    <linearGradient id="pipe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#34d399"/><stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.28" cy="0.30" r="0.60">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.30"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.85" cy="0.72" r="0.55">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.26"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  <text x="600" y="120" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="18" letter-spacing="3.2" fill="#ffffff" fill-opacity="0.9" text-anchor="middle">MCP PROTOCOL · THREE EVOLUTIONS</text>
+  <line x1="380" y1="142" x2="820" y2="142" stroke="url(#pipe)" stroke-opacity="0.6" stroke-width="1.6"/>
+  <!-- three change cards, left to right -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#ffffff">
+    <!-- card 1 stateless -->
+    <rect x="120" y="185" width="300" height="300" rx="18" fill="#22d3ee" fill-opacity="0.10" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="1.6"/>
+    <text x="270" y="232" font-size="16" letter-spacing="2.4" fill="#67e8f9" text-anchor="middle">CHANGE 01</text>
+    <text x="270" y="282" font-size="30" fill-opacity="0.95" text-anchor="middle">无状态会话</text>
+    <text x="270" y="316" font-size="14" fill-opacity="0.6" text-anchor="middle">Stateless sessions</text>
+    <text x="270" y="372" font-size="15" fill-opacity="0.85" text-anchor="middle">Mcp-Session-Id → _meta</text>
+    <text x="270" y="402" font-size="15" fill-opacity="0.85" text-anchor="middle">去掉 initialize 握手</text>
+    <rect x="170" y="428" width="200" height="32" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.2"/>
+    <text x="270" y="449" font-size="13" letter-spacing="2" fill="#67e8f9" fill-opacity="0.85" text-anchor="middle">每个请求独立</text>
+    <!-- card 2 MRTR -->
+    <rect x="450" y="185" width="300" height="300" rx="18" fill="#34d399" fill-opacity="0.10" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.6"/>
+    <text x="600" y="232" font-size="16" letter-spacing="2.4" fill="#6ee7b7" text-anchor="middle">CHANGE 02</text>
+    <text x="600" y="282" font-size="30" fill-opacity="0.95" text-anchor="middle">MRTR</text>
+    <text x="600" y="316" font-size="14" fill-opacity="0.6" text-anchor="middle">多轮交互，一次请求</text>
+    <text x="600" y="372" font-size="15" fill-opacity="0.85" text-anchor="middle">先返回 input_required</text>
+    <text x="600" y="402" font-size="15" fill-opacity="0.85" text-anchor="middle">再重试原调用 #102</text>
+    <rect x="500" y="428" width="200" height="32" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#34d399" stroke-opacity="0.5" stroke-width="1.2"/>
+    <text x="600" y="449" font-size="13" letter-spacing="2" fill="#6ee7b7" fill-opacity="0.85" text-anchor="middle">requestState 续传</text>
+    <!-- card 3 Tasks -->
+    <rect x="780" y="185" width="300" height="300" rx="18" fill="#a78bfa" fill-opacity="0.10" stroke="#a78bfa" stroke-opacity="0.7" stroke-width="1.6"/>
+    <text x="930" y="232" font-size="16" letter-spacing="2.4" fill="#c4b5fd" text-anchor="middle">CHANGE 03</text>
+    <text x="930" y="282" font-size="30" fill-opacity="0.95" text-anchor="middle">Tasks</text>
+    <text x="930" y="316" font-size="14" fill-opacity="0.6" text-anchor="middle">持续的后端工作任务</text>
+    <text x="930" y="372" font-size="15" fill-opacity="0.85" text-anchor="middle">resultType=task</text>
+    <text x="930" y="402" font-size="15" fill-opacity="0.85" text-anchor="middle">tasks/get · update · cancel</text>
+    <rect x="830" y="428" width="200" height="32" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#a78bfa" stroke-opacity="0.5" stroke-width="1.2"/>
+    <text x="930" y="449" font-size="13" letter-spacing="2" fill="#c4b5fd" fill-opacity="0.85" text-anchor="middle">协议无状态·任务有状态</text>
+  </g>
+  <!-- evolution arrows connecting the three changes -->
+  <g stroke="url(#pipe)" stroke-width="3.4" fill="none" stroke-linecap="round">
+    <path d="M420 335 H450"/><path d="M750 335 H780"/>
+  </g>
+  <g fill="#34d399">
+    <path d="M438 327 l16 8 -16 8 Z"/><path d="M768 327 l16 8 -16 8 Z"/>
+  </g>
+  <!-- MCP + A2A footer note -->
+  <rect x="120" y="520" width="960" height="64" rx="14" fill="#f59e0b" fill-opacity="0.06" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="1.4"/>
+  <text x="600" y="558" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" letter-spacing="2.6" fill="#fcd34d" fill-opacity="0.9" text-anchor="middle">MCP TASKS vs A2A · 都有 Task，区别在哪里？</text>
+  <!-- eyebrow + footer -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#ffffff">
+    <text x="64" y="76" font-size="15" letter-spacing="3.4" fill-opacity="0.72">PROTOCOL / AGENT</text>
+    <line x1="64" y1="96" x2="228" y2="96" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="64" y="626" font-size="13" letter-spacing="2.6" fill-opacity="0.38">NOTES &amp; PRACTICE</text>
+    <text x="64" y="652" font-size="13" letter-spacing="2.6" fill-opacity="0.38">FIG. 34</text>
+  </g>
+</svg>

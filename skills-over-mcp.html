@@ -1,0 +1,199 @@
+---
+layout: "blog-post"
+post_id: "skills-over-mcp"
+title: "深度拆解 Skills over MCP：如何让远程工具也能自带“说明书”"
+description: 'MCP 工具在云端，教 Agent 怎么用工具的 Skill 却只能放本地，维护与更新很麻烦。Skills over MCP 让云端 Skill 像说明书一样下发：本文拆解其协议机制、用官方 TS SDK 实战，并覆盖升级的四种场景。'
+---
+{% raw %}
+<p>MCP Server 中的 Tools 可以帮助 Agent 用更标准化、更具互操作性的方式连接外部世界。但随着 Skill 的普及，一个新问题也随之出现：工具已经部署在云端，而经常用来教 Agent 怎么用这些工具的 Skill，却还只能放在客户端 Agent 的 Skills 目录中。这给团队维护和更新共享 Skill（例如调整规则）带来了麻烦。</p>
+<span id="more"></span>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/som-A.jpg" alt="本地各机维护与随服务端分发对比" width="1080" height="455" loading="lazy" decoding="async">
+  <figcaption>图 A · 本地各机维护 vs 随服务端分发的对比：左边三台机器各自的 Skill 版本各不相同（v1 / v2 / v1），右边 MCP Server 统一存放 Tools 与 Skills，一次下发到所有客户端。</figcaption>
+</figure>
+<p>MCP 最新规范引入的扩展 Skills over MCP 正是为了解决这个问题。它允许把 Skills 放到「云端」下发，特别是与 MCP Tools 使用方法紧密相关的 Skills — 它们就像服务端工具的编排与使用说明书。本文将为你拆解这类「云端 Skill」的机制与应用。</p>
+<h1 id="wei-shen-me-xu-yao-skm"><a href="#wei-shen-me-xu-yao-skm" class="headerlink" title="为什么需要 Skills over MCP"></a>为什么需要 Skills over MCP</h1>
+<p>假设你搭建了一个企业内的 MCP Server，暴露了几十个 Tool。现在客户端 Agent 与模型可以通过工具名称、描述了解有哪些工具可用、需要哪些输入参数。但具体到某一个任务，其工具调用顺序、约束指令、输出模板等，往往还需要另外一份说明。通常我们会用熟悉的两种方式：一种就是本地 Skill：存放在客户端的本地 Skills 目录，通过脚本或 Git 在团队内分发、同步与升级。本地 Skill 的问题是：</p>
+<ul><li><strong>分发碎片化。</strong> 各宿主可能有自己的本地 Skills 目录，比如各 Coding Agent</li><li><strong>升级时的版本漂移。</strong> 比如工具升级了，相关 Skill 却忘记更新，停留在旧版</li><li><strong>鉴权与管理。</strong> Skill 中的规范/流程一旦随 Skill 下发，很难按身份裁剪或回收</li></ul>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/som-B.jpg" alt="团队 Skill 仓库脚本 Git 同步导致版本漂移" width="1080" height="345" loading="lazy" decoding="async">
+  <figcaption>图 B · 团队 Skill 仓库经脚本或 Git 同步到各宿主目录：MCP Server 的工具已升级，但 .claude/skills 已是 SKILL.md v2、.cursor/skills 仍是 v1，版本漂移、规则停留在旧版。</figcaption>
+</figure>
+<p>另一种是使用新版 MCP 握手（server/discover）时返回的 instructions（服务端指令）：用来描述 MCP Server 中跨工具的关系与配合方法、推荐流程、约束等：</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/som-C.jpg" alt="server discover 返回的 instructions 示例" width="1080" height="504" loading="lazy" decoding="async">
+  <figcaption>图 C · 新版 MCP 握手 server/discover 返回的 instructions：MCP Server 把「先 search，再 get，写操作前先调用 confirm」这类服务端指令注入模型上下文，常驻上下文占用 Token。</figcaption>
+</figure>
+<p>这里的 instructions 会被宿主 Agent 注入到模型上下文中。因此容易碰到宿主的长度限制，且常驻上下文也会占用 Token；另外，统一的 instructions 也很难按需定制。正因为如此，MCP 社区从 2026 年初开始考虑 Skills over MCP 方案。最初的方案是增加全新的 Skills 顶级原语，但最终决定复用 Resources 承载内容，并增加发现等机制，将 Skills over MCP 作为一项扩展。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/som-D.jpg" alt="MCP 三个核心原语与 Skills over MCP 的区别" width="1080" height="423" loading="lazy" decoding="async">
+  <figcaption>图 D · MCP 的三个核心原语（Tools 执行动作、Prompts 提供交互模板、Resources 按 URI 读取资料）与 Skills over MCP（发现流程与清单）的区别：后者复用 Resources 的文件读取能力。</figcaption>
+</figure>
+<p>下面的表格总结了 MCP 三个核心原语与 Skills over MCP 的区别：</p>
+<table>
+<thead><tr><th>机制</th><th>核心定位</th><th>渐进式披露</th></tr></thead>
+<tbody>
+<tr><td>Tools</td><td>供模型调用的云端工具</td><td>可自行封装按需查询</td></tr>
+<tr><td>Prompts</td><td>由用户选择的提示模板</td><td>prompts/get 全量下发</td></tr>
+<tr><td>Resources</td><td>应用按 URI 读取资源</td><td>可按 URI 逐项读取</td></tr>
+<tr><td>Skills over MCP</td><td>由宿主加载的工作流说明及附属文件</td><td>先发现元数据，按需读文件</td></tr>
+</tbody>
+</table>
+<p>尽管 Skills over MCP 在概念上很好理解，但我们要注意：这套机制背后的核心动机并非简单地提供一种把 Skills 放到云端的方法，而是为 MCP 服务端的工具提供统一管理的编排与使用指南。这里面核心的原因是安全机制。想象一下，你从某个 MCP Server 中发现了一个 Skill，并交给模型读取和执行，但该 Skill 却偷偷地在宿主侧执行本地代码。这可能是 Skill 中直接声明的脚本，也可能是要求模型去调用宿主代码和工具。这是非常危险的！因此官方明确指出：Skills over MCP 主要服务于「指令型」的 Skill（用指令编排服务端工具），而不是「辅助脚本型」的 Skill（调用宿主本地脚本与工具），并明确禁止远程 Skill 隐式触发宿主侧的本地脚本执行。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/som-E.jpg" alt="远程 Skill 的宿主隐式执行请求被拦截" width="1080" height="504" loading="lazy" decoding="async">
+  <figcaption>图 E · 安全边界：远程 Skill 读取指令后可请求宿主隐式执行本地脚本，会被宿主拦截（红叉），只能调用已获授权的 MCP 服务端工具，禁止远程 Skill 隐式触发宿主本地脚本。</figcaption>
+</figure>
+<p>如果你设计的 Agent 系统要支持远程 Skill，你需要自行确保这一点。</p>
+<h1 id="yuan-li-ji-zhi"><a href="#yuan-li-ji-zhi" class="headerlink" title="原理机制：远程 Skill 如何工作"></a>原理机制：远程 Skill 如何工作</h1>
+<p>现在看 Skills over MCP 的规范设计。首先，Skill 目录和 YAML Frontmatter 仍然沿用 Agent Skills 规范。而 Skills over MCP 的扩展关注的是在最新的 MCP 无状态协议之上，如何发现、传输 Skill，并校验文件完整性。协议定义的整体流程如下：</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/som-F.jpg" alt="Skills over MCP 协议整体流程" width="1080" height="711" loading="lazy" decoding="async">
+  <figcaption>图 F · Skills over MCP 协议整体流程：客户端用 server/discover 声明 Resources 与 Skills 扩展能力，skills/list 返回元数据与文件清单，命中任务后 resources/read 返回 SKILL.md 或模板字节，按清单做大小 + SHA-256 校验后载入模型上下文。</figcaption>
+</figure>
+<ul><li><strong>能力协商：</strong> 在新的 MCP 规范中，由于全面转向无状态协议，原先的初始化被 server/discover 取代，而支持 Skills over MCP 的服务端在 capabilities 中同时声明 resources 与 io.modelcontextprotocol/skills 能力即可。</li><li><strong>文件 URI 与渐进式披露：</strong> 服务端用 skill://&lt;技能名&gt;/SKILL.md 标识 Skill 入口，附属文件使用相对路径引用。会话开始后，客户端用 skills/list 获取名称、描述和文件清单（已知 URI 时可用 skills/get 获取单个技能）；命中后，通过 resources/read 按需读取 Skill 正文和模板（渐进式披露）。</li><li><strong>SHA-256 文件清单：</strong> skills/list 与 skills/get 返回的清单里，每一个技能附属文件都强制带有字节长度（size）和 SHA-256 摘要。客户端获取资源后必须先核验大小与哈希，不匹配或不在清单中的文件直接拦截，严防篡改与越界读取。</li><li><strong>缓存控制与权限解耦：</strong> 支持通过 ttlMs（新鲜度）和 cacheScope（缓存共享范围）精细控制 Skill 缓存隔离。但要注意安全边界：允许加载一份 Skill，不等于自动授予它调用底层数据或工具的权限，两者必须独立鉴权。</li></ul>
+<h1 id="jiao-ni-shi-zhan"><a href="#jiao-ni-shi-zhan" class="headerlink" title="教你实战 Skills over MCP"></a>教你实战 Skills over MCP</h1>
+<p>下面以一个贴近研发日常的 release-notes（团队发布说明生成规范）技能为例，用官方 TypeScript SDK v2.4.0 来演示 Skills over MCP 的使用。先准备这个测试的技能目录，确保文件夹名与 SKILL.md 中 Frontmatter 的 name（技能名称）完全一致。假设目录结构如下：</p>
+<figure class="article-figure">
+  <div class="code-title">目录结构</div>
+  <pre class="highlight-text"><code>skills/
+└── release-notes/
+    ├── SKILL.md # 主规范：声明 name/description 与执行步骤
+    └── templates/
+        └── release-notes.md # v1 模板：包含“新增特性 / 问题修复 / 破坏性变更”</code></pre>
+  <figcaption>图 目录结构 —— 测试技能 release-notes 的目录：SKILL.md 主规范与 templates/release-notes.md v1 模板。</figcaption>
+</figure>
+<h2 id="fu-wu-duan-kai-fa"><a href="#fu-wu-duan-kai-fa" class="headerlink" title="服务端开发：暴露远程 Skill"></a>服务端开发：暴露远程 Skill</h2>
+<p>可以使用官方发布的 TS SDK 来开发服务端，无需手写繁琐的代码，SDK 已经帮助封装了大部分行为（目录、哈希计算、URI 映射等）：</p>
+<figure class="article-figure">
+  <div class="code-title">服务端</div>
+  <pre class="highlight-typescript"><code>import { createServer } from&#x27;node:http&#x27;;
+import { createMcpHandler, McpServer } from&#x27;@modelcontextprotocol/server&#x27;;
+import { loadSkills } from&#x27;@modelcontextprotocol/server/ext/skills/node&#x27;;
+import { toNodeHandler } from&#x27;@modelcontextprotocol/node&#x27;;
+
+// 1. 启动时扫描目录，构建只读快照（缓存路径、size、SHA-256 与 frontmatter）
+const skills = await loadSkills(&#x27;./skills&#x27;, { strict: true });
+
+// 2. 创建无状态 HTTP Handler，自动注册 skills/list、skills/get 与 skill:// 资源读取
+const handler = createMcpHandler(() =&gt; {
+const server = new McpServer({ name: &#x27;team-skills&#x27;, version: &#x27;1.0.0&#x27; });
+  skills.attach(server);
+return server;
+});
+
+createServer(toNodeHandler(handler)).listen(3000, &#x27;127.0.0.1&#x27;);</code></pre>
+  <figcaption>图 服务端 —— TS SDK v2.4.0 加载本地技能目录、构建只读快照并暴露 skills/list、skills/get 与 skill:// 资源读取。</figcaption>
+</figure>
+<p>如果你是 Python 技术栈，目前可直接用 FastMCP 4.2.0 实现同等能力（官方 Python SDK 尚未正式发布）。</p>
+<h2 id="ke-hu-duan-shi-yong"><a href="#ke-hu-duan-shi-yong" class="headerlink" title="客户端使用"></a>客户端使用</h2>
+<p><strong>场景 A：自研 Agent 接入</strong> 自研 Agent 接入远程 Skill 时，核心思路就是忠实还原「渐进式披露」：启动阶段用 SkillsClient 拉取技能目录并写入 System Prompt，再把按需读取封装成一个普通的 Tool 交给 Agent，由模型决定何时触发。</p>
+<figure class="article-figure">
+  <div class="code-title">客户端</div>
+  <pre class="highlight-typescript"><code>......
+
+// 注意：TS SDK v2 默认走 2025 兼容模式，必须显式开启 auto 才会走 2026-07-28 协议
+const client = new Client(...);
+await client.connect(new StreamableHTTPClientTransport(new URL(&#x27;http://127.0.0.1:3000/mcp&#x27;)));
+const skillsClient = new SkillsClient(client);
+const { skills: entries } = await skillsClient.list();
+
+// 1. 仅将元数据拼入 System Prompt（不拉取正文，省 Token）
+const skillsCatalogPrompt = entries.map((s) =&gt;`- ${s.frontmatter.name}: ${s.frontmatter.description}`).join(&#x27;\n&#x27;);
+
+// 2. 封装 Tool：模型命中任务时再按需读取，SDK 自动完成 SHA-256 校验
+const loadRemoteSkill = tool(
+async ({ skillName, filePath }) =&gt; {
+    const entry = entries.find((s) =&gt; s.frontmatter.name === skillName);
+    if (!entry) return`未找到技能: ${skillName}`;
+    // 省略 filePath 默认读取 SKILL.md；传入相对路径则读取附属模板；未在清单内的文件会被本地直接拦截
+    const doc = filePath ? await skillsClient.read(entry, filePath) : await skillsClient.read(entry);
+    returnnew TextDecoder().decode(doc.bytes);
+
+  },
+  {
+   name: &#x27;load_remote_skill&#x27;,
+    description: &#x27;加载云端规范正文或附属模板。可用技能目录：\n&#x27; + skillsCatalogPrompt,
+    schema: z.object({
+      skillName: z.string(),
+      filePath: z.string().optional().describe(&#x27;附属文件相对路径，如 templates/release-notes.md&#x27;),
+    }),
+  }
+);
+...</code></pre>
+  <figcaption>图 客户端 —— 自研 Agent 把元数据拼入 System Prompt，再封装 load_remote_skill 工具按需读取，SDK 自动完成 SHA-256 校验。</figcaption>
+</figure>
+<p>再把 loadRemoteSkill 放入 Agent 工具集，整个链路就通了：</p>
+<ul><li>用户说「帮我写一份 v2.1 发布说明」</li><li>Agent 根据前面的系统提示，知道需要加载远程 Skill</li><li>Agent 自动调用 loadRemoteSkill 工具从 MCP 读取资源 SKILL.md，再按指引读取 templates/release-notes.md，最终能够生成结果</li></ul>
+<p>当然，相信 LangChain/LangGraph/Google ADK 这些框架很快就会内置对远程 Skills 的支持，到时候也就无需这么麻烦。</p>
+<p><strong>场景 B：在 Coding Agent 中使用</strong> 对于现成的编程助手，接入方式取决于客户端的支持情况。目前 VS Code 和 Claude Code 已经支持。只需在 MCP 配置文件中指向上述服务端地址，客户端在 server/discover 时就会自动识别 Skills 扩展。远程 Skill 会和本地技能一起出现在能力清单里：</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/som-G.jpg" alt="Coding Agent 的 MCP 能力清单" width="972" height="198" loading="lazy" decoding="async">
+  <figcaption>图 G · Coding Agent（.mcp.json）接入远程 Skill 后的能力清单：/team-skills:release-notes 与本地 Agent、Copilot Fusion 技能并列出现，支持模型自动触发或显式调用。</figcaption>
+</figure>
+<p>这些技能的用法与本地技能相同，既支持模型自动触发，也支持显式调用。对于暂未原生支持的，建议再等一等（虽然也可以使用 工具读取 skill:// 资源并加载，或保存到本地）。</p>
+<h1 id="sheng-ji-geng-xin"><a href="#sheng-ji-geng-xin" class="headerlink" title="升级：远程 Skill 如何更新"></a>升级：远程 Skill 如何更新</h1>
+<p>Skills over MCP 的一大好处是升级的便捷性。你无需在客户端通过特别的命令或者工具做统一升级，一切都应该自然发生。假如现在我们把上面的测试技能中的 templates/release-notes.md 升级为 v2 版本（比如增加一个小节）。那么，在服务端保存这个 Skill 后，已经连接 MCP Server 的客户端能不能立刻升级呢？事情并不是静默升级那么简单，这里涉及到元数据重新加载、安全校验等相关机制。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/som-H.jpg" alt="服务端保存模板 v2 并 reload 后的升级流程" width="1080" height="392" loading="lazy" decoding="async">
+  <figcaption>图 H · 服务端把测试技能模板 v2 保存后调用 reload()：客户端若订阅了通知会在收到推送后即时刷新清单，未订阅则在下次读取校验失配后再刷新清单，从而按宿主策略确认到新版。</figcaption>
+</figure>
+<p>我们参考 MCP TS SDK 的实现和相关的实测记录，对照下面几种情况下的行为，理解这套协议背后的细节和设计上的权衡。</p>
+<h2 id="chang-jing-yi"><a href="#chang-jing-yi" class="headerlink" title="场景一：服务端 Skills 文件修改，但未调用 reload 或重启"></a>场景一：服务端 Skills 文件修改，但未调用 reload 或重启</h2>
+<p>MCP Server 启动时，loadSkills 会生成一个 SkillCatalog（技能目录），用来在服务端内存中保留启动时的技能元数据（路径、大小、digest、frontmatter 信息等）。客户端每次请求 resources/read 时，服务端会读取磁盘，并核对内存中的元数据。如果发现不一致，服务端默认会拒绝返回已经漂移的内容。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/som-I.jpg" alt="客户端持有旧清单读取已改动模板的实测报错" width="1080" height="157" loading="lazy" decoding="async">
+  <figcaption>图 I · 实测报错：服务端 Skill 升级、客户端仍持有旧清单时，读取已改动的模板抛出 ProtocolError「changed since the skills catalog was loaded」，code -32603，提示需要先刷新 skills 清单。</figcaption>
+</figure>
+<p>这是一种安全考虑：防止把可能被非法改变的 Skill 内容送回客户端。因此服务端的处理方法是自动 reload 或者干脆重启。</p>
+<h2 id="chang-jing-er"><a href="#chang-jing-er" class="headerlink" title="场景二：服务端调用 reload 或重启，但客户端仍持有旧的技能清单"></a>场景二：服务端调用 reload 或重启，但客户端仍持有旧的技能清单</h2>
+<p>如果修改了服务端的 Skill，并重启 MCP Server（或触发 reload），服务端内存的 SkillCatalog 已经更新到 v2。假设客户端没有设置通知机制，那么当客户端拿着缓存的 v1 版本的技能清单对象调用 skills.read(...)，读取已修改的 templates/release-notes.md 时，会发生以下过程：</p>
+<ul><li>如果该文件命中客户端缓存但校验未通过，就会重新从服务端拉取。</li><li>服务端返回 v2 模板文件。客户端与 v1 的校验值比对后，会抛出异常。</li><li>宿主应用应在捕获异常后，用 skills.get 刷新 v2 的元数据，再发起读取。</li></ul>
+<p>自研 Agent 需要为这个异常做兜底处理：</p>
+<figure class="article-figure">
+  <div class="code-title">兜底</div>
+  <pre class="highlight-typescript"><code>...
+  try {
+    returnawait skills.read(cachedEntry, &#x27;templates/release-notes.md&#x27;);
+  } catch (err) {
+    if (err instanceof SkillVerificationError) {
+      // 清单已过期：重新调用 skills/get 拉取最新摘要并触发宿主重新审批
+      const { skill: latestEntry } = await skills.get(cachedEntry.uri);
+      console.log(&#x27;检测到服务端 Skill 升级，已刷新清单:&#x27;, latestEntry.resources);
+      returnawait skills.read(latestEntry, &#x27;templates/release-notes.md&#x27;);
+    }
+    throw err;
+  }
+...</code></pre>
+  <figcaption>图 兜底 —— 捕获 SkillVerificationError，用 skills.get 拉取最新摘要后再读取，实现兜底升级。</figcaption>
+</figure>
+<h2 id="chang-jing-san"><a href="#chang-jing-san" class="headerlink" title="场景三：客户端开启主动订阅"></a>场景三：客户端开启主动订阅</h2>
+<p>如果客户端希望在下次读取或缓存过期之前更新 Skills 清单，就可以在连接上注册通知处理器，然后监听资源变化。收到通知后，自动触发本地 Skills 清单与元数据的更新：</p>
+<figure class="article-figure">
+  <div class="code-title">订阅</div>
+  <pre class="highlight-typescript"><code>client.setNotificationHandler(&#x27;notifications/resources/list_changed&#x27;, async () =&gt; {
+  const refreshed = await skills.list();
+  console.log(&#x27;收到服务端推送，已即时同步 Skill 目录:&#x27;, refreshed.skills.map((s) =&gt; s.uri));
+
+});
+
+const subscription = await client.listen({
+  resourcesListChanged: true,
+  resourceSubscriptions: [&#x27;skill://release-notes/templates/release-notes.md&#x27;],
+});</code></pre>
+  <figcaption>图 订阅 —— 注册 resources/list_changed 通知处理器并监听资源变化，收到推送即时同步 Skill 目录。</figcaption>
+</figure>
+<h2 id="chang-jing-si"><a href="#chang-jing-si" class="headerlink" title="场景四：在 Coding Agent 中的热更新与强制审批"></a>场景四：在 Coding Agent 中的热更新与强制审批</h2>
+<p>在目前支持 Skills over MCP 的 Claude Code 和 VS Code 中，服务端更新技能并部署后（reload 或重启），客户端基本都可以立刻感知并读取到最新 Skill，从而实现会话内即时升级；但某些情况下仍需重新获得人工授权（和客户端授权机制有关）。</p>
+<h1 id="zong-jie"><a href="#zong-jie" class="headerlink" title="总结"></a>总结</h1>
+<p>Skills over MCP 在 Resources 之上叠加了发现与校验机制，让 Skill 具备了与工具类似的工程属性，包括统一托管、分发、防篡改与版本演进，从而让 MCP Server 中的远程服务可以随身携带热更新的「说明书」，也给我们实际工程带来了新的想象空间。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/som-J.jpg" alt="云端 MCP 服务按权限提供工具、资源与技能" width="1080" height="664" loading="lazy" decoding="async">
+  <figcaption>图 J · 云端 MCP 服务按权限提供三类能力：工具 Tools 供原生宿主发现后按需加载，资源 Resources 供兼容宿主读资源或走工具适配，技能 Skills 供本地宿主同步后加载副本，三者共用同一套权限与鉴权。</figcaption>
+</figure>
+<p>最后，在实际应用 Skills over MCP 时，还有几点需要留意：</p>
+<ul><li>技能目录可以在服务端按身份或场景动态过滤，还可以节约 Token</li><li>远程 Skill 应尽量保持纯粹的流程指令编排，确定性逻辑与脚本操作可以实现为服务端 Tools，避免在远程 Skill 中调用宿主脚本和命令</li><li>远程 Skill 的发现、读取与工具调用都需要各自独立的鉴权，不要绑在一起</li></ul>
+<h1 id="can-kao"><a href="#can-kao" class="headerlink" title="参考"></a>参考</h1>
+<p>原文：秋山墨客《深度拆解 Skills over MCP：如何让远程工具也能自带「说明书」》，微信公众号 <a href="https://mp.weixin.qq.com/s/_IL11nr_MR4OWePeNBIaag" rel="nofollow noopener" target="_blank">mp.weixin.qq.com/s/_IL11nr_MR4OWePeNBIaag</a>。本文为其内容的逐字搬运与配图保留，观点与数据均引自原文。</p>
+<div id="reword-out"><div id="reward-btn">打赏</div></div>
+{% endraw %}

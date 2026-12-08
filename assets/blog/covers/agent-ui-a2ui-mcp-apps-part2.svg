@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="AG-UI、A2UI 与 MCP Apps 三个协议的四种协同模式：事件流封装描述、MCP 传递 A2UI、A2UI 内嵌 App 容器、渲染器装进 MCP App">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1018"/><stop offset="0.52" stop-color="#101826"/><stop offset="1" stop-color="#0a0e15"/>
+    </linearGradient>
+    <linearGradient id="pipe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#34d399"/><stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.22" cy="0.30" r="0.55">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.28"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.80" cy="0.62" r="0.55">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.26"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <marker id="ar-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#22d3ee"/>
+    </marker>
+    <marker id="ar-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#a78bfa"/>
+    </marker>
+    <marker id="ar-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#34d399"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  <!-- eyebrow -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#ffffff">
+    <text x="64" y="76" font-size="15" letter-spacing="3.4" fill-opacity="0.72">PROTOCOLS / UI</text>
+    <line x1="64" y1="96" x2="252" y2="96" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.4"/>
+  </g>
+  <!-- AG-UI component box -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+    <rect x="100" y="150" width="260" height="120" rx="16" fill="#22d3ee" fill-opacity="0.09" stroke="#22d3ee" stroke-opacity="0.75" stroke-width="1.8"/>
+    <text x="230" y="196" font-size="24" letter-spacing="2" fill="#67e8f9" text-anchor="middle">AG-UI</text>
+    <text x="230" y="226" font-size="15" letter-spacing="1" fill="#ffffff" fill-opacity="0.75" text-anchor="middle">事件流 · 运行时交互</text>
+    <!-- A2UI component box -->
+    <rect x="470" y="150" width="260" height="120" rx="16" fill="#34d399" fill-opacity="0.09" stroke="#34d399" stroke-opacity="0.75" stroke-width="1.8"/>
+    <text x="600" y="196" font-size="24" letter-spacing="2" fill="#6ee7b7" text-anchor="middle">A2UI</text>
+    <text x="600" y="226" font-size="15" letter-spacing="1" fill="#ffffff" fill-opacity="0.75" text-anchor="middle">UI 描述 · 组件与数据</text>
+    <!-- MCP Apps component box -->
+    <rect x="840" y="150" width="260" height="120" rx="16" fill="#a78bfa" fill-opacity="0.09" stroke="#a78bfa" stroke-opacity="0.75" stroke-width="1.8"/>
+    <text x="970" y="196" font-size="24" letter-spacing="2" fill="#c4b5fd" text-anchor="middle">MCP APPS</text>
+    <text x="970" y="226" font-size="15" letter-spacing="1" fill="#ffffff" fill-opacity="0.75" text-anchor="middle">iframe 容器 · 工具带 UI</text>
+    <!-- top-level combination arrows -->
+    <g stroke="url(#pipe)" stroke-width="3.2" fill="none">
+      <path d="M360 200 H470" marker-end="url(#ar-green)"/>
+      <path d="M730 200 H840" marker-end="url(#ar-violet)"/>
+      <path d="M360 238 H470" marker-end="url(#ar-green)" stroke-dasharray="8 7" stroke-opacity="0.7"/>
+    </g>
+    <text x="415" y="188" font-size="13" letter-spacing="1" fill="#a5f3fc" text-anchor="middle">MODE 1</text>
+    <text x="785" y="188" font-size="13" letter-spacing="1" fill="#ddd6fe" text-anchor="middle">MODE 4</text>
+    <!-- four collaboration modes -->
+    <g font-size="15" fill="#ffffff" text-anchor="middle">
+      <rect x="100" y="360" width="260" height="110" rx="14" fill="#22d3ee" fill-opacity="0.05" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.3"/>
+      <text x="230" y="402" fill="#67e8f9">MODE 1 · AG-UI × A2UI</text>
+      <text x="230" y="430" fill-opacity="0.72">描述装进事件流</text>
+      <text x="230" y="452" fill-opacity="0.5">A2UIMiddleware 包装</text>
+      <rect x="470" y="360" width="260" height="110" rx="14" fill="#34d399" fill-opacity="0.05" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.3"/>
+      <text x="600" y="402" fill="#6ee7b7">MODE 2 · A2UI over MCP</text>
+      <text x="600" y="430" fill-opacity="0.72">MCP 返回 UI 描述</text>
+      <text x="600" y="452" fill-opacity="0.5">宿主渲染器绘制</text>
+      <rect x="840" y="360" width="260" height="110" rx="14" fill="#a78bfa" fill-opacity="0.05" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.3"/>
+      <text x="970" y="402" fill="#c4b5fd">MODE 3 · APPS in A2UI</text>
+      <text x="970" y="430" fill-opacity="0.72">A2UI 内嵌 App 容器</text>
+      <text x="970" y="452" fill-opacity="0.5">代理 iframe 加载</text>
+      <rect x="585" y="500" width="440" height="96" rx="14" fill="url(#pipe)" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.3"/>
+      <text x="805" y="540" fill-opacity="0.9">ALL THREE · 售后工作台</text>
+      <text x="805" y="566" fill-opacity="0.5">进度 / 卡片 / 取件面板 各归其位</text>
+    </g>
+    <!-- connecting lines from protocol boxes to modes -->
+    <g stroke="#22d3ee" stroke-width="2" stroke-opacity="0.4" fill="none" stroke-dasharray="6 6">
+      <path d="M230 270 V360"/>
+    </g>
+    <g stroke="#34d399" stroke-width="2" stroke-opacity="0.4" fill="none" stroke-dasharray="6 6">
+      <path d="M600 270 V360"/>
+    </g>
+    <g stroke="#a78bfa" stroke-width="2" stroke-opacity="0.4" fill="none" stroke-dasharray="6 6">
+      <path d="M970 270 V360"/>
+    </g>
+    <!-- footer -->
+    <text x="64" y="626" font-size="13" letter-spacing="2.6" fill-opacity="0.38">NOTES &amp; PRACTICE</text>
+    <text x="64" y="652" font-size="13" letter-spacing="2.6" fill-opacity="0.38">FIG. 33</text>
+  </g>
+</svg>

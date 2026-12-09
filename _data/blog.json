@@ -3179,6 +3179,64 @@
    "tag": "multimodal",
    "tag_url": "/tags/multimodal/",
    "cover": "/assets/blog/covers/vidu-s3-realtime-system.svg"
+  },
+  {
+   "id": "vidu-s3-realtime-for-people",
+   "url": "/vidu-s3-realtime-for-people.html",
+   "title": "把视频生成变成「直播」：新开源的 Vidu S3，是第一个能陪你边看边改的视频模型",
+   "date": "2026-12-09T13:50:00.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "生数科技开源了 Vidu S3：给一张照片加一段说话音频，它变成一个能听指令、换道具、改场景的视频角色；对着任意视频流，它实时换背景加特效；它甚至能自己写游戏代码，然后把游戏渲染成能玩的世界。12 月 7 日全部免费开放。这篇用大白话介绍这个模型——能干什么、为什么值得看、怎么在线体验。",
+   "minutes": 8,
+   "toc": [
+    {
+     "id": "xian-kua-qu-wan-kan",
+     "title": "先去看一眼：三个任务，三种「陪你」",
+     "level": 1
+    },
+    {
+     "id": "avatar-ni-shuo-ta-dong",
+     "title": "Avatar：你说什么，它就动什么",
+     "level": 1
+    },
+    {
+     "id": "editing-bian-bo-bian-gai",
+     "title": "Editing：对着正在播的视频，实时下指令",
+     "level": 1
+    },
+    {
+     "id": "game-ta-xie-code-ta-hua",
+     "title": "Game：它写游戏，也画游戏",
+     "level": 1
+    },
+    {
+     "id": "wei-shen-me-zhe-ge-da",
+     "title": "为什么这件事这么大",
+     "level": 1
+    },
+    {
+     "id": "zen-me-shi-yong",
+     "title": "怎么用：三条路",
+     "level": 1
+    },
+    {
+     "id": "can-kao",
+     "title": "参考",
+     "level": 1
+    }
+   ],
+   "body_sha256": "0ec1563d842cccd3e3416f7c86a18a00f17ce3743c55938b2d52906c10fa15e1",
+   "category": "实时生成",
+   "category_url": "/topics/realtime-generation/",
+   "tags": [
+    "multimodal",
+    "diffusion",
+    "deployment"
+   ],
+   "tag": "multimodal",
+   "tag_url": "/tags/multimodal/",
+   "cover": "/assets/blog/covers/vidu-s3-realtime-for-people.svg"
   }
  ],
  "categories": [
@@ -3213,14 +3271,14 @@
    "count": 3
   },
   {
+   "name": "实时生成",
+   "url": "/topics/realtime-generation/",
+   "count": 3
+  },
+  {
    "name": "AI 安全",
    "url": "/categories/AI%20%E5%AE%89%E5%85%A8/",
    "count": 1
-  },
-  {
-   "name": "实时生成",
-   "url": "/topics/realtime-generation/",
-   "count": 2
   }
  ],
  "tags": [
@@ -3250,6 +3308,16 @@
    "count": 7
   },
   {
+   "name": "multimodal",
+   "url": "/tags/multimodal/",
+   "count": 7
+  },
+  {
+   "name": "diffusion",
+   "url": "/tags/diffusion/",
+   "count": 6
+  },
+  {
    "name": "engineering",
    "url": "/tags/engineering/",
    "count": 6
@@ -3260,9 +3328,9 @@
    "count": 6
   },
   {
-   "name": "multimodal",
-   "url": "/tags/multimodal/",
-   "count": 6
+   "name": "deployment",
+   "url": "/tags/deployment/",
+   "count": 5
   },
   {
    "name": "attention",
@@ -3270,18 +3338,8 @@
    "count": 4
   },
   {
-   "name": "diffusion",
-   "url": "/tags/diffusion/",
-   "count": 5
-  },
-  {
    "name": "efficiency",
    "url": "/tags/efficiency/",
-   "count": 4
-  },
-  {
-   "name": "deployment",
-   "url": "/tags/deployment/",
    "count": 4
   },
   {

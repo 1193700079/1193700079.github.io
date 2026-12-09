@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-label="Vidu S3 三个任务">
+  <defs>
+    <linearGradient id="bgT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0b1120"/></linearGradient>
+  </defs>
+  <rect width="1080" height="520" fill="url(#bgT)"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+    <text x="48" y="48" font-size="16" letter-spacing="1" fill="#93c5fd">一个模型，三种「陪你」的方式（官方三入口）</text>
+    <!-- Avatar card -->
+    <rect x="48" y="78" width="320" height="300" rx="16" fill="#0f172a" fill-opacity="0.6" stroke="#818cf8" stroke-opacity="0.7" stroke-width="1.6"/>
+    <circle cx="208" cy="135" r="26" fill="#4c1d95" fill-opacity="0.5" stroke="#818cf8" stroke-width="1.4"/>
+    <text x="208" y="142" font-size="15" fill="#c4b5fd" text-anchor="middle">A</text>
+    <text x="208" y="190" font-size="15" fill="#a5b4fc" text-anchor="middle" letter-spacing="2">AVATAR</text>
+    <text x="208" y="212" font-size="12" fill="#cbd5e1" text-anchor="middle">你说什么，它就动什么</text>
+    <rect x="72" y="232" width="272" height="30" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+    <text x="208" y="252" font-size="11" fill="#94a3b8" text-anchor="middle">📷 照片 + 🎤 你的实时语音</text>
+    <path d="M208 262 v12" stroke="#818cf8" stroke-width="2" fill="none"/><path d="M208 274 l-5 -6 h10 Z" fill="#818cf8"/>
+    <rect x="72" y="280" width="272" height="30" rx="7" fill="#064e3b" fill-opacity="0.4" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.1"/>
+    <text x="208" y="300" font-size="11" fill="#6ee7b7" text-anchor="middle">→ 会听会说的视频角色（实时）</text>
+    <text x="208" y="335" font-size="11" fill="#94a3b8" text-anchor="middle">中途换指令 · 递参考图改画面</text>
+    <text x="208" y="355" font-size="11" fill="#64748b" text-anchor="middle">下一个半秒就接上</text>
+    <text x="208" y="375" font-size="11" fill="#64748b" text-anchor="middle">VLM 当导演 · 状态机管切换</text>
+    <!-- Editing card -->
+    <rect x="380" y="78" width="320" height="300" rx="16" fill="#0f172a" fill-opacity="0.6" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.6"/>
+    <circle cx="540" cy="135" r="26" fill="#064e3b" fill-opacity="0.5" stroke="#34d399" stroke-width="1.4"/>
+    <text x="540" y="142" font-size="15" fill="#6ee7b7" text-anchor="middle">E</text>
+    <text x="540" y="190" font-size="15" fill="#34d399" text-anchor="middle" letter-spacing="2">EDITING</text>
+    <text x="540" y="212" font-size="12" fill="#cbd5e1" text-anchor="middle">对着正在播的视频，实时下指令</text>
+    <rect x="404" y="232" width="272" height="30" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+    <text x="540" y="252" font-size="11" fill="#94a3b8" text-anchor="middle">▶ 正在播的视频流</text>
+    <path d="M540 262 v12" stroke="#34d399" stroke-width="2" fill="none"/><path d="M540 274 l-5 -6 h10 Z" fill="#34d399"/>
+    <rect x="404" y="280" width="272" height="30" rx="7" fill="#064e3b" fill-opacity="0.4" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.1"/>
+    <text x="540" y="300" font-size="11" fill="#6ee7b7" text-anchor="middle">→ 边播边改 · 原声音节奏不动</text>
+    <text x="540" y="335" font-size="11" fill="#94a3b8" text-anchor="middle">「换海边」「加雪」「卡通化」</text>
+    <text x="540" y="355" font-size="11" fill="#64748b" text-anchor="middle">一句自然语言 = 一个剪辑操作</text>
+    <text x="540" y="375" font-size="11" fill="#64748b" text-anchor="middle">不用剪辑软件 · 消费级显卡实时</text>
+    <!-- Game card -->
+    <rect x="712" y="78" width="320" height="300" rx="16" fill="#0f172a" fill-opacity="0.6" stroke="#60a5fa" stroke-opacity="0.7" stroke-width="1.6"/>
+    <circle cx="872" cy="135" r="26" fill="#1e3a8a" fill-opacity="0.5" stroke="#60a5fa" stroke-width="1.4"/>
+    <text x="872" y="142" font-size="15" fill="#93c5fd" text-anchor="middle">G</text>
+    <text x="872" y="190" font-size="15" fill="#3b82f6" text-anchor="middle" letter-spacing="2">GAME</text>
+    <text x="872" y="212" font-size="12" fill="#cbd5e1" text-anchor="middle">它写游戏，也画游戏</text>
+    <rect x="736" y="232" width="272" height="30" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+    <text x="872" y="252" font-size="11" fill="#94a3b8" text-anchor="middle">🗣 你描述想要的游戏</text>
+    <path d="M872 262 v12" stroke="#60a5fa" stroke-width="2" fill="none"/><path d="M872 274 l-5 -6 h10 Z" fill="#60a5fa"/>
+    <rect x="736" y="280" width="130" height="30" rx="7" fill="#1e3a8a" fill-opacity="0.4" stroke="#60a5fa" stroke-opacity="0.6" stroke-width="1.1"/>
+    <text x="801" y="300" font-size="10.5" fill="#93c5fd" text-anchor="middle">代码 → 引擎</text>
+    <rect x="876" y="280" width="130" height="30" rx="7" fill="#1e3a8a" fill-opacity="0.4" stroke="#60a5fa" stroke-opacity="0.6" stroke-width="1.1"/>
+    <text x="941" y="300" font-size="10.5" fill="#93c5fd" text-anchor="middle">→ 风格化画面</text>
+    <text x="872" y="335" font-size="11" fill="#94a3b8" text-anchor="middle">描述 → 代码 → 可玩画面</text>
+    <text x="872" y="355" font-size="11" fill="#64748b" text-anchor="middle">整条链同一个模型闭环</text>
+    <text x="872" y="375" font-size="11" fill="#64748b" text-anchor="middle">WASD 操作 · 头追踪 VR</text>
+    <!-- footer -->
+    <rect x="48" y="400" width="984" height="76" rx="12" fill="#1e293b" fill-opacity="0.5" stroke="#64748b" stroke-width="1.2"/>
+    <text x="540" y="428" font-size="13" fill="#cbd5e1" text-anchor="middle">三件事共用一套 130B+ MoE 骨架 · 不是三个独立 demo</text>
+    <text x="540" y="452" font-size="12" fill="#94a3b8" text-anchor="middle">你拿到手是一套「实时视频生成」基础设施——能立刻搭自己的产品</text>
+    <text x="540" y="472" font-size="11" fill="#64748b" text-anchor="middle">在线 vidu.cn/vidu-stream · API platform.vidu.cn · 权重 HF / ModelScope 全免费</text>
+  </g>
+</svg>

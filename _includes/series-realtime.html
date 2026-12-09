@@ -2,7 +2,7 @@
   <div class="series-head">
     <p class="series-eyebrow">SERIES <span class="eyebrow-line"></span> 专栏</p>
     <h2 id="series-title">把视频生成从「等结果」变成「看直播」</h2>
-    <p class="series-lede">离线扩散范式里，用户输入 prompt 后只能被动等待整段视频生成完毕；实时生成把内容拆成一个个约 0.5 秒的 chunk 流式吐出，让用户在生成过程中就能发起交互——说话、改指令、换参考图。这个专栏收两类内容：覆盖这一方向文献的综述，以及具体系统对着源码与报告的拆解，重点记录消费级 GPU 上做到 1080p 实时的那套推理栈。</p>
+    <p class="series-lede">离线扩散范式里，用户输入 prompt 后只能被动等待整段视频生成完毕；实时生成把内容拆成一个个约 0.5 秒的 chunk 流式吐出，让用户在生成过程中就能发起交互——说话、改指令、换参考图。这个专栏收三层内容：面向大众的介绍（这个模型能陪你玩什么、为什么值得看）、覆盖这一方向文献的综述，以及具体系统对着源码与报告的拆解，重点记录消费级 GPU 上做到 1080p 实时的那套推理栈。</p>
   </div>
   <dl class="series-stats">
     <div><dt>流式粒度</dt><dd>≈0.5 s / chunk</dd><span>一个 caption 带多个连续 chunk 构成 segment（Vidu S3）</span></div>
@@ -14,7 +14,8 @@
     <ol class="series-list">
       <li><span class="series-year">2026-12</span><span class="series-name">实时流式音视频生成 158 篇综述</span><span class="series-note">以 Wan-Streamer 与 Vidu S3 为双锚点，五主线 + 8× RTX PRO 6000 部署分析</span></li>
       <li><span class="series-year">2026-12</span><span class="series-name">Vidu S3 系统拆解</span><span class="series-note">Avatar / Editing / Game 三任务，对着报告与开源仓库读流式架构与推理栈</span></li>
+      <li><span class="series-year">2026-12</span><span class="series-name">把视频生成变成「直播」（面向大众）</span><span class="series-note">不讲公式：三个任务怎么陪你玩、为什么全开源、三条体验路径</span></li>
     </ol>
   </div>
-  <p class="series-foot">阅读顺序建议：先看《158 篇综述》建立全方向地图，再进《Vidu S3 系统拆解》看一个真实系统怎么把 130B MoE 压进消费级 GPU 跑出 1080p 实时流。</p>
+  <p class="series-foot">阅读顺序建议：想先懂个大概，看《把视频生成变成「直播」》——面向大众的介绍，三个任务怎么陪你玩；要建全方向地图，进《158 篇综述》；要看一个真实系统怎么把 130B MoE 压进消费级 GPU 跑出 1080p 实时流，读《Vidu S3 系统拆解》。</p>
 </section>

@@ -1,0 +1,50 @@
+---
+layout: "blog-post"
+post_id: "vidu-s3-realtime-for-people"
+title: "把视频生成变成「直播」：新开源的 Vidu S3，是第一个能陪你边看边改的视频模型"
+description: '生数科技开源了 Vidu S3：给一张照片加一段说话音频，它变成一个能听指令、换道具、改场景的视频角色；对着任意视频流，它实时换背景加特效；它甚至能自己写游戏代码，然后把游戏渲染成能玩的世界。12 月 7 日全部免费开放——在线就能体验，权重直接下载。这篇用大白话介绍这个模型。'
+---
+{% raw %}
+<p>你大概用过文生视频：写一段提示词，转个圈等几分钟，下载一个 MP4。整个过程像寄快递——你只能等，寄出之后想改地址都不行。</p>
+<p>12 月 7 日，生数科技（Shengshu Technology）开源了一个叫 <strong>Vidu S3</strong> 的模型，把这件事彻底变了：<strong>视频不再是一个寄给你的文件，而是一场直播。</strong>它一边播，你一边说话、一边指挥、一边改。想换背景？说一声，下一个半秒的画面就是新的。想给角色换个道具？递张图过去，它自己接上。</p>
+<p>这件事以前只有大厂在闭源产品里偷偷做。Vidu S3 把整套东西——模型、代码、部署方法——全部放到了开源仓库里，任何人都能在线体验、能下载权重、能用 API 接到自己产品里。</p>
+<span id="more"></span>
+
+<h1 id="xian-kua-qu-wan-kan">先去看一眼：三个任务，三种「陪你」</h1>
+<p>打开在线体验页面 <a href="https://vidu.cn/vidu-stream" rel="nofollow noopener" target="_blank">vidu.cn/vidu-stream</a>，你会看到三个入口。它们对应 Vidu S3 会的三件事：</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/vidu-s3-three-tasks.svg" alt="Vidu S3 三个任务" width="1080" height="520" loading="lazy" decoding="async">
+  <figcaption>图 A · Vidu S3 的三个任务（我根据官方页面与报告绘制）：Avatar 让你和角色实时对话；Editing 让你在播放中改视频；Game 让模型自己写游戏、自己渲染成能玩的世界。</figcaption>
+</figure>
+
+<h1 id="avatar-ni-shuo-ta-dong">Avatar：你说什么，它就动什么</h1>
+<p>给 Vidu S3 一张人脸照片，再给它一段说话的音频（或者让它自己接住你的实时语音），它会做一个视频：这个人在听你说话、会回应、会做动作。关键是<strong>实时</strong>——你不用等它把整段视频生成完，它播到哪儿你指挥到哪儿。你可以中途说「现在停下来，拿个杯子」，它就在下一个镜头接上。</p>
+<p>它还能换参考图：你递一张新照片，它从指定的那个半秒处开始，把画面里的东西换成新的，前面播过的保持不动。这在以前需要剪片、重新生成、再拼起来——现在一句话的事。</p>
+<p>报告里的说法是「观众语音进模型、VLM 当导演、状态机管切换」。翻译成人话：有个 AI 一直在听你说话、理解你的意思、决定角色下一步该干什么。</p>
+
+<h1 id="editing-bian-bo-bian-gai">Editing：对着正在播的视频，实时下指令</h1>
+<p>这是最「直播感」的任务。给 Vidu S3 一段正在播放的视频流（它自己的输出，或任何外部视频），你可以随时对它说话：「把背景换成海边」「加个下雪效果」「把这个人换成卡通风格」。它<strong>边播边改</strong>，改完继续播，原视频的声音和节奏不动。</p>
+<p>以前的视频编辑是「剪辑时间线」——先导出、再进剪辑软件、拖拽、渲染、导出。Vidu S3 把编辑变成了「和正在播的节目说话」：你不需要任何剪辑软件，一句自然语言就是一个剪辑操作。</p>
+<p>技术报告里给 Editing 专门配了 6.5B 的细化模型和一整套加速栈，让它能在消费级显卡上跑 1080p 实时。这是「边播边改」真正能落地的前提——以前这种实时编辑只存在于云端实验室，现在一张工作站显卡就能跑。</p>
+
+<h1 id="game-ta-xie-code-ta-hua">Game：它写游戏，也画游戏</h1>
+<p>第三个任务最像「魔法」。Vidu S3 里有一个 coding agent：你用自然语言描述你想要的游戏——「一个俯视角的迷宫，里面有个会巡逻的守卫，玩家要偷到钥匙」——它真的会写出一段能跑的游戏代码。然后游戏引擎把这段代码跑成画面（低保真的、像素级的 RGB 流），Vidu S3 再用自己的渲染模型，把这段低保真画面<strong>实时转换成你选的视觉风格</strong>——写实、水彩、赛博朋克、像素风，都行。</p>
+<p>也就是说：描述 → 代码 → 可玩画面，整条链在同一个模型里完成。你不用先写完代码再画场景，也不用先画场景再想逻辑。它自己闭环。报告里给了 WASD 操作和头追踪 VR 两种玩法——你描述一个世界，它给你造一个能走进去的世界。</p>
+
+<h1 id="wei-shen-me-zhe-ge-da">为什么这件事这么大</h1>
+<p>有三个原因叠在一起，缺一不可：</p>
+<p><strong>第一，全开源。</strong>模型权重在 <a href="https://huggingface.co/GensPI/Vidu-S3" rel="nofollow noopener" target="_blank">Hugging Face</a> 和 <a href="https://modelscope.cn/models/GensPI/Vidu-S3" rel="nofollow noopener" target="_blank">ModelScope</a> 上，代码在 <a href="https://github.com/shengshu-ai/Vidu-S3" rel="nofollow noopener" target="_blank">GitHub</a> 上，全部免费。报告（<a href="https://arxiv.org/abs/2612.05429" rel="nofollow noopener" target="_blank">arXiv:2612.05429</a>）里连训练配方和评测基准都写了。这不是「API 给你用、底层黑箱」的那种开放——是真的把发动机拆开给你看。</p>
+<p><strong>第二，消费级显卡能跑。</strong>报告给了两套硬件配置：8 张 NVIDIA GPU（每张 32GB 以上显存）跑实时交互的 Studio，4 张跑离线生成。这不是数据中心级别的「几千张 H100」，而是一台工作站的钱。对研究者、小团队、想接 API 的开发者来说，门槛从「拿不到卡」降到了「买得到卡」。</p>
+<p><strong>第三，它不是单点突破。</strong>很多「实时视频」方案只做一件事——比如只会做说话头，或者只会做单镜头。Vidu S3 一口气做了 Avatar、Editing、Game 三个完全不同的任务，共用一套 130B+ 参数的模型骨架。这意味着它不是某个 trick 的演示，而是一套完整的「实时视频生成」基础设施：你拿到手，能立刻开始搭自己的产品。</p>
+<p>它和 Wan-Streamer（阿里通义的另一个流式视频模型）的区别在任务边界：Wan-Streamer 做「世界 + 事件流」的通用全双工对话，Vidu S3 做三个具体任务，每个任务有专门的细化模型和专门的交互通道。两条路线，殊途同归——都在把视频生成从「离线文件」变成「实时流」。</p>
+
+<h1 id="zen-me-shi-yong">怎么用：三条路</h1>
+<p><strong>在线体验</strong>——打开 <a href="https://vidu.cn/vidu-stream" rel="nofollow noopener" target="_blank">vidu.cn/vidu-stream</a>，Avatar 和 Editing 各自有独立页面，浏览器里直接玩，不用装任何东西。这是最快看到效果的路。</p>
+<p><strong>API</strong>——平台文档在 <a href="https://platform.vidu.cn/vidu-stream/doc" rel="nofollow noopener" target="_blank">platform.vidu.cn/vidu-stream/doc</a>，Avatar 有实时组件和离线异步两条快速上手，Editing 有流式和离线两套接口。适合想接到自己产品里的开发者。</p>
+<p><strong>本地部署</strong>——GitHub 仓库里的 <code>start-all.sh</code> 一条命令拉起 8 卡 Studio，离线 CLI 4 卡出 MP4。Python 3.14 + PyTorch 2.11，磁盘 70–150GB。适合研究者想改模型、跑实验、或搭私有服务。部署细节我上一篇<a href="/vidu-s3-realtime-system.html">Vidu S3 系统拆解</a>里写得比较全——推理栈的量化策略、CUDA Graph、多卡并行那套——这篇就不重复了。</p>
+
+<h1 id="can-kao">参考</h1>
+<p>技术报告：<a href="https://arxiv.org/abs/2612.05429" rel="nofollow noopener" target="_blank">arXiv:2612.05429</a>（Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming）。开源仓库：<a href="https://github.com/shengshu-ai/Vidu-S3" rel="nofollow noopener" target="_blank">shengshu-ai/Vidu-S3</a>。权重：<a href="https://huggingface.co/GensPI/Vidu-S3" rel="nofollow noopener" target="_blank">Hugging Face</a> / <a href="https://modelscope.cn/models/GensPI/Vidu-S3" rel="nofollow noopener" target="_blank">ModelScope</a>。在线体验：<a href="https://vidu.cn/vidu-stream" rel="nofollow noopener" target="_blank">vidu.cn/vidu-stream</a>。API 文档：<a href="https://platform.vidu.cn/vidu-stream/doc" rel="nofollow noopener" target="_blank">platform.vidu.cn/vidu-stream/doc</a>。本站对照：<a href="/vidu-s3-realtime-system.html">Vidu S3 系统拆解：130B MoE 怎么在消费级 GPU 上跑出 1080p 实时流</a>、<a href="/realtime-streaming-survey.html">实时流式音视频生成：158 篇综述</a>。</p>
+<div id="reword-out"><div id="reward-btn">打赏</div></div>
+{% endraw %}

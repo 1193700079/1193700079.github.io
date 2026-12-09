@@ -44,6 +44,25 @@ description: '生数科技开源了 Vidu S3：给一张照片加一段说话音�
 <p><strong>API</strong>——平台文档在 <a href="https://platform.vidu.cn/vidu-stream/doc" rel="nofollow noopener" target="_blank">platform.vidu.cn/vidu-stream/doc</a>，Avatar 有实时组件和离线异步两条快速上手，Editing 有流式和离线两套接口。适合想接到自己产品里的开发者。</p>
 <p><strong>本地部署</strong>——GitHub 仓库里的 <code>start-all.sh</code> 一条命令拉起 8 卡 Studio，离线 CLI 4 卡出 MP4。Python 3.14 + PyTorch 2.11，磁盘 70–150GB。适合研究者想改模型、跑实验、或搭私有服务。部署细节我上一篇<a href="/vidu-s3-realtime-system.html">Vidu S3 系统拆解</a>里写得比较全——推理栈的量化策略、CUDA Graph、多卡并行那套——这篇就不重复了。</p>
 
+<h1 id="bushu-quan-cheng-walkthrough">部署全程：从装环境到看见画面</h1>
+<p>仓库的 README 把部署写成了三步，照着敲就行。前提是一台 Linux GPU 服务器——8 张 NVIDIA GPU（每张建议 32GB 显存以上）跑实时 Studio，4 张跑离线 CLI，磁盘留 70–150GB 给模型权重。</p>
+<p><strong>第一步，装环境。</strong>Python 3.14 + PyTorch 2.11.0+cu130。仓库自带预编译的 SageAttention 和 FlashAttention wheel，不用自己编译 CUDA 算子，<code>pip install -r requirements.txt</code> 一条命令装完：</p>
+<pre><code>conda create -n vidu-s3 python=3.14 pip -y
+conda activate vidu-s3
+git clone https://github.com/shengshu-ai/Vidu-S3.git
+cd Vidu-S3
+pip install -r requirements.txt</code></pre>
+<p><strong>第二步，拿权重。</strong>用一个能访问 <a href="https://huggingface.co/GensPI/Vidu-S3" rel="nofollow noopener" target="_blank">GensPI/Vidu-S3</a> 的 Hugging Face 账号登录（需要先接受 T5Gemma 的条款），之后 Studio 和 CLI 会在首次运行时自动下载、共享同一个缓存。也可以提前把四个量化模型都拉下来占好盘：</p>
+<pre><code>hf auth login
+hf download GensPI/Vidu-S3 --include '*/quantized/*'   # 提前拉全部量化权重</code></pre>
+<p><strong>第三步，启动。</strong>实时 Studio 一条命令，它会拉起 S3-Engine、S3-Director 和浏览器端，首次运行会要你的 DashScope API key，跑完打开 <code>localhost:8000</code> 就能用了——上传一张人像或直接用默认帧，开麦和角色说话，或者切到 Editing 开摄像头实时改画面：</p>
+<pre><code>bash scripts/start-all.sh --local    # 8 卡 · 实时 Studio</code></pre>
+<p>离线出片是另一条路，4 卡：Avatar 给首帧 + 驱动音频 + caption（或时间轴 JSON），Editing 给源视频 + 编辑指令，各跑一条命令出 MP4：</p>
+<pre><code>bash scripts/run_avatar.sh  --variant mini --image portrait.png --audio speech.wav --prompt-file timeline.json --duration 6
+bash scripts/run_editing.sh --variant mini --video source.mp4 --reference-image ref.png --prompt-file edit.txt</code></pre>
+<p><code>--variant</code> 选 mini 或 pro：Mini 是 19.2B（Avatar）/12.8B（Editing）的稠密小骨架，显存压力小得多，适合先跑通；Pro 是 130B+ 的 MoE 大骨架，画质上限高。参考图想中途换的话，写个 <code>references.json</code>，每个条目用 <code>start</code> 字段指定从哪个 0.5 秒 chunk 起生效——这也是「流式」在接口上的直接体现：条件本身是一条时间序列。</p>
+<p>不想自己起服务、只想用 API 接产品？官方另有一个 <a href="https://github.com/shengshu-ai/vidu-s-api" rel="nofollow noopener" target="_blank">vidu-s-api</a> 仓库，Node.js 快速上手：注册一个 API key 填进 <code>.env</code>，<code>npm install &amp;&amp; npm run dev</code>，打开 <code>localhost:8787</code> 就是带麦克风和摄像头的实时 demo。它里面还附了一个 agent skill，把会话创建、WebSocket 控制、中途换参考图这套流程都写成了给 AI 编程助手看的说明书。</p>
+
 <h1 id="can-kao">参考</h1>
 <p>技术报告：<a href="https://arxiv.org/abs/2612.05429" rel="nofollow noopener" target="_blank">arXiv:2612.05429</a>（Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming）。开源仓库：<a href="https://github.com/shengshu-ai/Vidu-S3" rel="nofollow noopener" target="_blank">shengshu-ai/Vidu-S3</a>。权重：<a href="https://huggingface.co/GensPI/Vidu-S3" rel="nofollow noopener" target="_blank">Hugging Face</a> / <a href="https://modelscope.cn/models/GensPI/Vidu-S3" rel="nofollow noopener" target="_blank">ModelScope</a>。在线体验：<a href="https://vidu.cn/vidu-stream" rel="nofollow noopener" target="_blank">vidu.cn/vidu-stream</a>。API 文档：<a href="https://platform.vidu.cn/vidu-stream/doc" rel="nofollow noopener" target="_blank">platform.vidu.cn/vidu-stream/doc</a>。本站对照：<a href="/vidu-s3-realtime-system.html">Vidu S3 系统拆解：130B MoE 怎么在消费级 GPU 上跑出 1080p 实时流</a>、<a href="/realtime-streaming-survey.html">实时流式音视频生成：158 篇综述</a>。</p>
 <div id="reword-out"><div id="reward-btn">打赏</div></div>

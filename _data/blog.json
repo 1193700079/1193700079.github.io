@@ -1,3417 +1,3417 @@
 {
-  "posts": [
+ "posts": [
+  {
+   "id": "math-bench-level1",
+   "url": "/math-bench-level1.html",
+   "title": "大模型数学能力测试集 · Level 1：四套试卷 325 题（本科 / 研究生资格考 / 博士前沿 / 证明卷）",
+   "date": "2026-12-09T14:00:00.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "把四套数学试卷公开为可复现的大模型数学能力测试集 Level 1：本科混合 25 题、研究生资格考 100 题、博士研究前沿 100 题、纯证明 100 题，共 325 题。每套附 PDF 下载、题量分值、领域覆盖与评分口径，并给出已测模型的基线分数与外部独立批改方法。",
+   "minutes": 6,
+   "toc": [
     {
-      "id": "math-bench-level1",
-      "url": "/math-bench-level1.html",
-      "title": "大模型数学能力测试集 · Level 1：四套试卷 325 题（本科 / 研究生资格考 / 博士前沿 / 证明卷）",
-      "date": "2026-12-09T14:00:00.000Z",
-      "year": "2026",
-      "month": "2026-12",
-      "summary": "把四套数学试卷公开为可复现的大模型数学能力测试集 Level 1：本科混合 25 题、研究生资格考 100 题、博士研究前沿 100 题、纯证明 100 题，共 325 题。每套附 PDF 下载、题量分值、领域覆盖与评分口径，并给出已测模型的基线分数与外部独立批改方法。",
-      "minutes": 6,
-      "toc": [
-        {
-          "id": "what",
-          "title": "这是什么",
-          "level": 1
-        },
-        {
-          "id": "papers",
-          "title": "四套试卷（Level 1）",
-          "level": 1
-        },
-        {
-          "id": "howto",
-          "title": "如何用作大模型测试",
-          "level": 1
-        },
-        {
-          "id": "scoring",
-          "title": "评分口径与已有基线",
-          "level": 1
-        },
-        {
-          "id": "license",
-          "title": "使用与引用",
-          "level": 1
-        }
-      ],
-      "body_sha256": "0673d31984fa136682be7e517fd74777e78a35c0c53185d589b7e64eaa434fe5",
-      "category": "工程实践",
-      "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
-      "tags": [
-        "engineering"
-      ],
-      "tag": "engineering",
-      "tag_url": "/tags/engineering/",
-      "cover": "/assets/blog/covers/math-bench-level1.svg"
+     "id": "what",
+     "title": "这是什么",
+     "level": 1
     },
     {
-      "id": "knowledge-wiki-vs-rag",
-      "url": "/knowledge-wiki-vs-rag.html",
-      "title": "对着源码读 Anthropic 的 Knowledge Wiki：为什么它比 RAG 便宜 15 倍、答得更稳",
-      "date": "2026-12-08T09:51:29.000Z",
-      "year": "2026",
-      "month": "2026-12",
-      "summary": "Anthropic 在 claude-quickstarts 里放了一个 managed-agents/knowledge-wiki 教程：把一份慢变语料一次性蒸馏成 markdown 知识库，之后只读查询。这篇对着源码把五类 agent、动态 workflow、provenance 标记、冲突保留和成本账全部拆开，最后专门回答两个问题：它比传统 RAG 好在哪、什么时候该用它而不是 RAG。",
-      "minutes": 12,
-      "toc": [
-        {
-          "id": "shen-me-shi-knowledge-wiki",
-          "title": "一、Knowledge Wiki 是什么",
-          "level": 1
-        },
-        {
-          "id": "san-jie-yi-dong-wei-yi-ge-session",
-          "title": "二、三级代理，一次会话",
-          "level": 1
-        },
-        {
-          "id": "yitiao-xinxi-dong-cheng-lei-whole-workflow",
-          "title": "三、一条消息驱动整个动态 workflow",
-          "level": 1
-        },
-        {
-          "id": "wiki-li-daog-di-cun-le-shen-me",
-          "title": "四、Wiki 里到底存了什么",
-          "level": 1
-        },
-        {
-          "id": "chen-xun-agent-zen-yang-du",
-          "title": "五、查询 agent 怎么读",
-          "level": 1
-        },
-        {
-          "id": "cheng-ben-zhang",
-          "title": "六、成本账",
-          "level": 1
-        },
-        {
-          "id": "ta-dui-bi-cha-tong-rag-hao-zai-na",
-          "title": "七、它对比传统 RAG 好在哪",
-          "level": 1
-        },
-        {
-          "id": "shi-shen-me-shi-hou-gai-yong-ta",
-          "title": "八、什么时候该用它，什么时候该用 RAG",
-          "level": 1
-        },
-        {
-          "id": "can-kao",
-          "title": "参考",
-          "level": 1
-        }
-      ],
-      "body_sha256": "728cdbd598a92ca1f8ca13a45e7735db2c602627d17dd6f4dd4c42348ba1d6ff",
-      "category": "架构与机制",
-      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
-      "tags": [
-        "agent",
-        "architecture"
-      ],
-      "tag": "agent",
-      "tag_url": "/tags/agent/",
-      "cover": "/assets/blog/covers/knowledge-wiki-vs-rag.svg"
+     "id": "papers",
+     "title": "四套试卷（Level 1）",
+     "level": 1
     },
     {
-      "id": "sambanova-rdu-ai-inference",
-      "url": "/sambanova-rdu-ai-inference.html",
-      "title": "下一代 AI 推理架构：为什么未来的 AI 芯片不再只拼算力？",
-      "date": "2026-12-08T01:12:00.000Z",
-      "year": "2026",
-      "month": "2026-12",
-      "summary": "讨论 AI 性能时，人们总想到 GPU、算力、参数与 FLOPS。但大模型生成 Token 时，真正的瓶颈往往不是计算，而是内存带宽——Agent 工作流里模型推理占 71%～98% 的时间，Decode 的等待被无限放大。这篇逐字搬运「艾算立方AIX³」对 SambaNova RDU 可重构数据流架构的拆解：为什么 GPU 在等数据、MBU 这个指标怎么算、传统架构的数据搬运代价，以及 RDU 把计算流水线搬上片上 SRAM 后首 Token 延迟最高 4 倍提升的来历。四张手绘配图一并保留。",
-      "minutes": 9,
-      "toc": [
-        {
-          "id": "wei-shen-me-zui-jin-de-shu-lan",
-          "title": "一、为什么 AI 推理越来越受内存带宽限制？",
-          "level": 1
-        },
-        {
-          "id": "wei-shen-me-agent-yu-tou-ke-dao",
-          "title": "二、为什么这个问题对 AI Agent 尤其重要？",
-          "level": 1
-        },
-        {
-          "id": "mbu-yi-ge-shu-zi",
-          "title": "三、一个关键指标：MBU",
-          "level": 1
-        },
-        {
-          "id": "zhuan-tong-gpu-de-dan-xian",
-          "title": "四、传统 GPU 架构的问题：数据需要不断搬运",
-          "level": 1
-        },
-        {
-          "id": "sambanova-rdu",
-          "title": "五、SambaNova 的解决方案：RDU 可重构数据流架构",
-          "level": 1
-        },
-        {
-          "id": "shou-token-late-ttft",
-          "title": "六、性能表现：首 Token 延迟最高提升 4 倍",
-          "level": 1
-        },
-        {
-          "id": "zhuan-xia-yi-dai-jing-zheng",
-          "title": "七、下一代 AI 推理架构，究竟在竞争什么？",
-          "level": 1
-        },
-        {
-          "id": "zong-jie",
-          "title": "八、总结",
-          "level": 1
-        },
-        {
-          "id": "can-kao",
-          "title": "参考",
-          "level": 1
-        }
-      ],
-      "body_sha256": "73387283cf6473f862c57f3a77ce6338180e6c4b13551d7295a223cd688bf3e3",
-      "category": "推理优化",
-      "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
-      "tags": [
-        "inference",
-        "architecture",
-        "agent"
-      ],
-      "tag": "inference",
-      "tag_url": "/tags/inference/",
-      "cover": "/assets/blog/covers/sambanova-rdu.svg"
+     "id": "howto",
+     "title": "如何用作大模型测试",
+     "level": 1
     },
     {
-      "id": "skills-over-mcp",
-      "url": "/skills-over-mcp.html",
-      "title": "深度拆解 Skills over MCP：如何让远程工具也能自带“说明书”",
-      "date": "2026-12-08T01:00:00.000Z",
-      "year": "2026",
-      "month": "2026-12",
-      "summary": "MCP 工具在云端，教 Agent 怎么用工具的 Skill 却只能放本地，维护与更新很麻烦。Skills over MCP 让云端 Skill 像说明书一样下发：本文拆解其协议机制、用官方 TS SDK 实战，并覆盖升级的四种场景。",
-      "minutes": 10,
-      "toc": [
-        {
-          "id": "wei-shen-me-xu-yao-skm",
-          "title": "为什么需要 Skills over MCP",
-          "level": 1
-        },
-        {
-          "id": "yuan-li-ji-zhi",
-          "title": "原理机制：远程 Skill 如何工作",
-          "level": 1
-        },
-        {
-          "id": "jiao-ni-shi-zhan",
-          "title": "教你实战 Skills over MCP",
-          "level": 1
-        },
-        {
-          "id": "sheng-ji-geng-xin",
-          "title": "升级：远程 Skill 如何更新",
-          "level": 1
-        },
-        {
-          "id": "zong-jie",
-          "title": "总结",
-          "level": 1
-        },
-        {
-          "id": "can-kao",
-          "title": "参考",
-          "level": 1
-        }
-      ],
-      "body_sha256": "8ba9f7d9f1c2f9368793ad3b3ceea3b7a955c6de2bab5da16f92fa7a01538d14",
-      "category": "架构与机制",
-      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
-      "tags": [
-        "agent",
-        "architecture"
-      ],
-      "tag": "agent",
-      "tag_url": "/tags/agent/",
-      "cover": "/assets/blog/covers/skills-over-mcp.svg"
+     "id": "scoring",
+     "title": "评分口径与已有基线",
+     "level": 1
     },
     {
-      "id": "looped-qwen4-loopcd",
-      "url": "/looped-qwen4-loopcd.html",
-      "title": "不改一个底座参数，22.8MB 接线盒把循环 Qwen4 的编程分推到 66.7%——以及 4305 次受控重测后的反转",
-      "date": "2026-12-07T17:30:00.000Z",
-      "year": "2026",
-      "month": "2026-12",
-      "summary": "Tilta 把 Qwen4-35B-A3B 的中间 16 层包进 T=3 循环，40 层底座零改动，只加一个跨轮工作区入口和四个交叉轮混合器。v1.0 表格 LiveCodeBench 48.3% 跳到 66.7%，但 12 月 7 日 4,305 次受控重测把 +18.3pp 拆成单种子方差：通用精度追平而非超越满预算 xhigh，真正站住的是对低投入底座的 +2.75pp 优势和思考 token 的因果压缩。LoopCD 再免费砍 14.5% token。",
-      "minutes": 14,
-      "toc": [
-        {
-          "id": "wei-shen-me-zui-zhong-dian-qing",
-          "title": "为什么这个案例最重要",
-          "level": 1
-        },
-        {
-          "id": "xian-jin-he-de-jiegou",
-          "title": "接线盒的结构",
-          "level": 1
-        },
-        {
-          "id": "ban-ben-biao-ge",
-          "title": "v1.0 表格：+18.3pp 的编程跃升",
-          "level": 1
-        },
-        {
-          "id": "loopcd-de-mian-fei-jie-ma",
-          "title": "LoopCD：解码侧的免费增益",
-          "level": 1
-        },
-        {
-          "id": "shi-er-yue-qi-de-fan-zhuan",
-          "title": "12 月 7 日的反转：+18.3pp 是单种子方差",
-          "level": 1
-        },
-        {
-          "id": "si-ge-mo-ting-jia-shi",
-          "title": "四个模型家族的横向印证",
-          "level": 1
-        },
-        {
-          "id": "zhun-bei-quan-shu",
-          "title": "与 SenseNova-Loop-9B 的对照",
-          "level": 1
-        },
-        {
-          "id": "can-kao",
-          "title": "参考",
-          "level": 1
-        }
-      ],
-      "body_sha256": "40c1eb3f7b65336fc52c6e51ac335b43bb15d61631a2a3ec3b6b3a74b72a95c8",
-      "category": "Loop Transformer",
-      "category_url": "/topics/loop-transformer/",
-      "tags": [
-        "loop-transformer",
-        "inference"
-      ],
-      "tag": "loop-transformer",
-      "tag_url": "/tags/loop-transformer/",
-      "cover": "/assets/blog/covers/looped-qwen4-loopcd.svg"
-    },
-    {
-      "id": "loopdrive-selective-looping",
-      "url": "/loopdrive-selective-looping.html",
-      "title": "别再一律循环了：LoopDrive 让三个模块各循环各的，21M 参数 91.5% 还小了 48%",
-      "description": "同一个 block 循环 N 次，N 取几、哪些层值得循环，一直拍脑袋。LoopDrive 把决定写成结构：编码器循环 1 次、解码器循环 4 次、检测器循环 4 次。两阶段蒸馏从 41M 基线直接蒸到 91.5，COCO 上 21M 参数比 41M 还准、GFLOPs 省 28%、显存省 22%、还快 4.5%。消融证明统一循环根本不行，循环次数超过 4 次开始掉分，20 次拟合曲线 R² 只有 0.27。",
-      "date": "2026-12-07T17:00:00.000Z",
-      "year": "2026",
-      "month": "2026-12",
-      "summary": "同一个 block 循环 N 次，N 取几、哪些层值得循环，一直拍脑袋。LoopDrive 把决定写成结构：编码器循环 1 次、解码器循环 4 次、检测器循环 4 次。两阶段蒸馏从 41M 基线直接蒸到 91.5，COCO 上 21M 参数比 41M 还准、GFLOPs 省 28%、显存省 22%、还快 4.5%。消融证明统一循环根本不行，循环次数超过 4 次开始掉分，20 次拟合曲线 R² 只有 0.27。",
-      "minutes": 16,
-      "toc": [
-        {
-          "id": "xun-huan-yao-an-mo-kuai-xuan",
-          "title": "循环，要按模块来选",
-          "level": 1
-        },
-        {
-          "id": "san-ge-mo-kuai-san-ge-jia-she",
-          "title": "三个模块，三个假设",
-          "level": 1
-        },
-        {
-          "id": "jue-ding-xie-gou-zuo",
-          "title": "决定写进结构",
-          "level": 1
-        },
-        {
-          "id": "liang-jie-duan-ku-dui-jiao",
-          "title": "两阶段蒸馏是关键",
-          "level": 1
-        },
-        {
-          "id": "xun-huan-ji-ci-shi-he",
-          "title": "循环几次合适",
-          "level": 1
-        },
-        {
-          "id": "san-ge-bi-zhun-de-qing-dan",
-          "title": "三个基准的成绩单",
-          "level": 1
-        },
-        {
-          "id": "xiao-le-duo-shao-chi-le-duo-shao",
-          "title": "小了 48%，只快 4.5%",
-          "level": 1
-        },
-        {
-          "id": "xuan-ze-xing-xun-huan-shuo-ming-le-shen-me",
-          "title": "选择性循环说明了什么",
-          "level": 1
-        },
-        {
-          "id": "can-kao",
-          "title": "参考",
-          "level": 1
-        }
-      ],
-      "body_sha256": "faa65e1909c0cc8e836a53f7ab64f275fb2d370a540bad9ccf58d946a302f3ee",
-      "category": "Loop Transformer",
-      "category_url": "/topics/loop-transformer/",
-      "tags": [
-        "loop-transformer",
-        "training",
-        "efficiency"
-      ],
-      "tag": "loop-transformer",
-      "tag_url": "/tags/loop-transformer/",
-      "cover": "/assets/blog/covers/loopdrive-selective-looping.svg"
-    },
-    {
-      "id": "ai-network-attacks-30",
-      "url": "/ai-network-attacks-30.html",
-      "title": "AI 时代的 30 种网络攻击：从提示注入到物理欺骗，一张按层切分的攻击地图",
-      "date": "2026-12-07T16:30:00.000Z",
-      "year": "2026",
-      "month": "2026-12",
-      "summary": "传统网安按 OSI 七层拆攻击，AI 把这条攻击面重新拉长了——模型、数据、Agent、人机交互、供应链、物理端，每一层都长出新的打法。这篇把 30 种典型攻击逐个讲清：提示注入、越狱、RAG 投毒、智能体劫持、MCP 投毒、深度伪造、语音克隆、成本收割……每种说清是什么、怎么打、造成什么后果，最后落到一张按层对照的地图上。",
-      "minutes": 8,
-      "toc": [
-        {
-          "id": "wei-shen-me-yao-yi-zhang-gong-ji-di-tu",
-          "title": "为什么需要一张攻击地图",
-          "level": 1
-        },
-        {
-          "id": "mo-xing-ben-ti-ceng",
-          "title": "一、模型本体层：打模型本身",
-          "level": 1
-        },
-        {
-          "id": "ti-shi-zhu-ru",
-          "title": "提示注入（Prompt Injection）",
-          "level": 2
-        },
-        {
-          "id": "ling-dian-ji-zhu-ru",
-          "title": "零点击注入（Zero-Click Injection）",
-          "level": 2
-        },
-        {
-          "id": "yue-ji",
-          "title": "越狱（Jailbreak）",
-          "level": 2
-        },
-        {
-          "id": "mo-xing-qie-qu",
-          "title": "模型窃取（Model Stealing / Extraction）",
-          "level": 2
-        },
-        {
-          "id": "hou-men-gong-ji",
-          "title": "后门攻击（Backdoor）",
-          "level": 2
-        },
-        {
-          "id": "shu-ju-tou-du",
-          "title": "数据投毒（Data Poisoning）",
-          "level": 2
-        },
-        {
-          "id": "cheng-yuan-tui-duan",
-          "title": "成员推断（Membership Inference）",
-          "level": 2
-        },
-        {
-          "id": "mo-xing-fan-yan",
-          "title": "模型反演（Model Inversion）",
-          "level": 2
-        },
-        {
-          "id": "xun-lian-xie-lu",
-          "title": "训练泄露（Training Leakage）",
-          "level": 2
-        },
-        {
-          "id": "dui-kang-yang-ben",
-          "title": "对抗样本（Adversarial Examples）",
-          "level": 2
-        },
-        {
-          "id": "shu-ju-yu-jie-suo-ceng",
-          "title": "二、数据与检索层：打模型「读」的东西",
-          "level": 1
-        },
-        {
-          "id": "rag-tou-du",
-          "title": "RAG 投毒（RAG Poisoning）",
-          "level": 2
-        },
-        {
-          "id": "ti-shi-ci-xie-lu",
-          "title": "提示词泄露（Prompt Leakage）",
-          "level": 2
-        },
-        {
-          "id": "xie-du-qie-qu",
-          "title": "梯度窃取（Gradient Stealing）",
-          "level": 2
-        },
-        {
-          "id": "shui-yin-ce-chu",
-          "title": "水印擦除（Watermark Removal）",
-          "level": 2
-        },
-        {
-          "id": "zheng-liu-klong",
-          "title": "蒸馏克隆（Distillation Cloning）",
-          "level": 2
-        },
-        {
-          "id": "agent-ceng",
-          "title": "三、Agent 层：打会动手的 AI",
-          "level": 1
-        },
-        {
-          "id": "zhi-neng-ti-jie-chi",
-          "title": "智能体劫持（Agent Hijacking）",
-          "level": 2
-        },
-        {
-          "id": "mcp-tou-du",
-          "title": "MCP 投毒（MCP Poisoning）",
-          "level": 2
-        },
-        {
-          "id": "gong-ju-ba-guan",
-          "title": "工具拔管（Tool Unplugging）",
-          "level": 2
-        },
-        {
-          "id": "shu-chu-wei-jiao-yan",
-          "title": "输出未校验（Output Not Verified）",
-          "level": 2
-        },
-        {
-          "id": "cheng-ben-shou-ge",
-          "title": "成本收割（Cost Harvesting）",
-          "level": 2
-        },
-        {
-          "id": "ren-ji-jiao-hu-ceng",
-          "title": "四、人机交互层：打「人」",
-          "level": 1
-        },
-        {
-          "id": "shen-du-wei-zao",
-          "title": "深度伪造（Deepfake）",
-          "level": 2
-        },
-        {
-          "id": "yu-yin-klong",
-          "title": "语音克隆（Voice Cloning）",
-          "level": 2
-        },
-        {
-          "id": "ai-diao-yu",
-          "title": "AI 钓鱼（AI Phishing）",
-          "level": 2
-        },
-        {
-          "id": "e-xing-ruan-jian",
-          "title": "恶意软件（Malware，AI 化）",
-          "level": 2
-        },
-        {
-          "id": "xin-xi-man-zong",
-          "title": "信息操纵（Information Manipulation）",
-          "level": 2
-        },
-        {
-          "id": "gong-ying-lian-ceng",
-          "title": "五、供应链层：打给 AI 喂料的环节",
-          "level": 1
-        },
-        {
-          "id": "cang-ku-tou-du",
-          "title": "仓库投毒（Repo Poisoning）",
-          "level": 2
-        },
-        {
-          "id": "zu-jian-wan-ran",
-          "title": "组件污染（Component Pollution）",
-          "level": 2
-        },
-        {
-          "id": "ping-zheng-shi-qie",
-          "title": "凭证失窃（Credential Theft）",
-          "level": 2
-        },
-        {
-          "id": "wu-li-yuan-duan-ce-ceng",
-          "title": "六、物理与端侧层：打 AI 和现实世界的交界",
-          "level": 1
-        },
-        {
-          "id": "duan-ce-qie-qu",
-          "title": "端侧窃取（Edge-Side Exfiltration）",
-          "level": 2
-        },
-        {
-          "id": "wu-li-qi-pian",
-          "title": "物理欺骗（Physical Deception）",
-          "level": 2
-        },
-        {
-          "id": "dui-zhao-osi-qi-ceng",
-          "title": "对照 OSI 七层",
-          "level": 1
-        },
-        {
-          "id": "xie-zai-zui-hou",
-          "title": "写在最后",
-          "level": 1
-        }
-      ],
-      "body_sha256": "5da1cec9430a028e97def61430031e5b34aa56a8e58a6b6f2a9932c48d2b9de8",
-      "category": "AI 安全",
-      "category_url": "/categories/AI%20%E5%AE%89%E5%85%A8/",
-      "tags": [
-        "security"
-      ],
-      "tag": "security",
-      "tag_url": "/tags/security/",
-      "cover": "/assets/blog/covers/ai-network-attacks-30.svg"
-    },
-    {
-      "id": "looped-qwen4-jason-titus",
-      "url": "/looped-qwen4-jason-titus.html",
-      "title": "Qwen4 也能循环了：22.8MB 零 LoRA 适配器，LiveCodeBench +18.3pp",
-      "date": "2026-12-06T03:03:00.000Z",
-      "year": "2026",
-      "month": "2026-12",
-      "summary": "Jason Titus 把循环深度做到第四个模型 Qwen4-35B-A3B：外挂适配器只有 22.8MB，训练全程没有一个 LoRA 权重被启用，最好的检查点恰好落在「LoRA 全冻结」阶段。LiveCodeBench v6 从 48.3% 到 66.7%，8 项评测零回退，token 还省了 55%。逐字搬运公众号「大模型前线观察」的解读，保留四张数据图，并新增一节把这次的外挂 LoRA 方案与之前写的 Apple LoopCD 对比解码放在一起做性能对照。",
-      "minutes": 7,
-      "toc": [
-        {
-          "id": "dao-di-zhang-le-duo-shao",
-          "title": "一、到底涨了多少",
-          "level": 1
-        },
-        {
-          "id": "22-8mb-zhong-daod-zhuang-le-shen-me",
-          "title": "二、这 22.8MB 里到底装了什么",
-          "level": 1
-        },
-        {
-          "id": "si-ge-xing-ge-jia-zu-du-chi-zhe-yi-tao",
-          "title": "三、四个模型家族都吃这一套",
-          "level": 1
-        },
-        {
-          "id": "zen-me-zai-windows-shang-pao-qi-lai",
-          "title": "四、怎么在 Windows 上跑起来",
-          "level": 1
-        },
-        {
-          "id": "waigua-lora-dui-bi-apple-loopcd",
-          "title": "五、对比：这次的外挂 LoRA，和我之前写的 Apple LoopCD",
-          "level": 1
-        },
-        {
-          "id": "can-kao",
-          "title": "参考",
-          "level": 1
-        }
-      ],
-      "body_sha256": "5018fe67bb4088d192e5cace4c49ee1da94c3be54d3477cda5aa9130abb8942f",
-      "category": "Loop Transformer",
-      "category_url": "/topics/loop-transformer/",
-      "tags": [
-        "loop-transformer",
-        "inference"
-      ],
-      "tag": "loop-transformer",
-      "tag_url": "/tags/loop-transformer/",
-      "cover": "/assets/blog/covers/looped-qwen4-jason-titus.svg"
-    },
-    {
-      "id": "realtime-streaming-survey",
-      "url": "/realtime-streaming-survey.html",
-      "title": "实时流式音视频生成：以 Wan-Streamer 与 Vidu S3 为双锚点的 158 篇综述",
-      "date": "2026-12-05T20:00:00.000Z",
-      "year": "2026",
-      "month": "2026-12",
-      "summary": "全文综述。把「生成一段视频」和「实时、可交互地生成」分开。围绕 Wan-Streamer 与 Vidu S3 两条代表性系统，梳理去重后 158 篇文献成五条创新主线，并落到一台 8× RTX PRO 6000 工作站的实时部署选型。含 6 张自制技术图与 157 条去重参考文献。",
-      "minutes": 35,
-      "toc": [
-        {
-          "id": "sec-1",
-          "title": "引言",
-          "level": 1
-        },
-        {
-          "id": "sec-2",
-          "title": "基准：Wan-Streamer 与 Vidu S3 的建模与服务栈",
-          "level": 1
-        },
-        {
-          "id": "sec-3",
-          "title": "Wan-Streamer：单一 Transformer 的全双工音视频建模",
-          "level": 2
-        },
-        {
-          "id": "sec-4",
-          "title": "Wan-Streamer v0.2/v0.3：分辨率升级与\"世界 + 事件流\"",
-          "level": 2
-        },
-        {
-          "id": "sec-5",
-          "title": "Vidu S3：消费级 GPU 上的 MoE 流式生成族",
-          "level": 2
-        },
-        {
-          "id": "sec-6",
-          "title": "双锚点对照：本文的第一个判断",
-          "level": 2
-        },
-        {
-          "id": "sec-7",
-          "title": "主线一：流式／自回归视频生成",
-          "level": 1
-        },
-        {
-          "id": "sec-8",
-          "title": "主线二：实时推理加速",
-          "level": 1
-        },
-        {
-          "id": "sec-9",
-          "title": "主线三：可交互世界模型／可玩世界",
-          "level": 1
-        },
-        {
-          "id": "sec-10",
-          "title": "主线四：实时数字人／说话头／全双工交互",
-          "level": 1
-        },
-        {
-          "id": "sec-11",
-          "title": "主线五：实时流式视频编辑",
-          "level": 1
-        },
-        {
-          "id": "sec-12",
-          "title": "8× RTX PRO 6000 单机实时部署分析",
-          "level": 1
-        },
-        {
-          "id": "sec-13",
-          "title": "实时预算",
-          "level": 2
-        },
-        {
-          "id": "sec-14",
-          "title": "三条路线",
-          "level": 2
-        },
-        {
-          "id": "sec-15",
-          "title": "工程风险清单（必须实测）",
-          "level": 2
-        },
-        {
-          "id": "sec-16",
-          "title": "可叠加的加速配方",
-          "level": 2
-        },
-        {
-          "id": "sec-17",
-          "title": "开放问题",
-          "level": 1
-        },
-        {
-          "id": "sec-18",
-          "title": "结论",
-          "level": 1
-        },
-        {
-          "id": "can-kao-wen-xian",
-          "title": "参考文献",
-          "level": 1
-        }
-      ],
-      "body_sha256": "d064742ce2b21d098499e961a76ee98cb0c4f1d52c3c0bbae8f04eafc97b84c4",
-      "category": "实时生成",
-      "category_url": "/topics/realtime-generation/",
-      "tags": [
-        "multimodal",
-        "diffusion",
-        "deployment"
-      ],
-      "tag": "multimodal",
-      "tag_url": "/tags/multimodal/",
-      "cover": "/assets/blog/covers/realtime-streaming-survey.svg"
-    },
-    {
-      "id": "sensenova-loop-9b",
-      "url": "/sensenova-loop-9b.html",
-      "title": "端侧 9B 的循环解法：SenseNova-Loop-9B 拆解与单卡实测",
-      "date": "2026-12-04T14:00:00.000Z",
-      "year": "2026",
-      "month": "2026-12",
-      "summary": "端侧卡的是显存不是算力，循环模型用计算时间换参数空间。拆 3:1 混合注意力与双流 mHC，记录 24G 4090 上的真实吞吐，以及四个实测场景的边界。",
-      "minutes": 9,
-      "toc": [
-        {
-          "id": "wei-shen-me-duan-ce-yao-zou-xun-huan",
-          "title": "为什么端侧要走循环",
-          "level": 1
-        },
-        {
-          "id": "jia-gou-san-ge-guan-jian-xuan-ze",
-          "title": "架构：三个关键选择",
-          "level": 1
-        },
-        {
-          "id": "zai-24g-4090-shang-pao-qi-lai",
-          "title": "在 24G 4090 上跑起来",
-          "level": 1
-        },
-        {
-          "id": "si-ge-shi-ce-chang-jing",
-          "title": "四个实测场景",
-          "level": 1
-        },
-        {
-          "id": "ta-li-bi-bei-hai-cha-shen-me",
-          "title": "它离“必备”还差什么",
-          "level": 1
-        },
-        {
-          "id": "can-kao",
-          "title": "参考",
-          "level": 1
-        }
-      ],
-      "body_sha256": "65da73d8da4ee15b692b8e401472efcaf6426503a1bffc095552b8951bf833b4",
-      "category": "Loop Transformer",
-      "category_url": "/topics/loop-transformer/",
-      "tags": [
-        "loop-transformer",
-        "inference"
-      ],
-      "tag": "loop-transformer",
-      "tag_url": "/tags/loop-transformer/",
-      "cover": "/assets/blog/covers/sensenova-loop-9b.svg"
-    },
-    {
-      "id": "loop-transformer-papers-2026",
-      "url": "/loop-transformer-papers-2026.html",
-      "title": "2026 年 Loop Transformer 十篇论文：循环到底换来了什么",
-      "date": "2026-12-04T13:30:00.000Z",
-      "year": "2026",
-      "month": "2026-12",
-      "summary": "同一组层反复跑几轮会变聪明吗？按「值多少参数 / 怎么训得稳 / 怎么省算力 / 怎么落地 / 怎么榨干中间结果」五条线，把今年十篇关键论文的结论与数字整理成一张地图。",
-      "minutes": 17,
-      "toc": [
-        {
-          "id": "cong-dui-shen-du-dao-xun-huan-ji-suan",
-          "title": "从堆深度到循环计算",
-          "level": 1
-        },
-        {
-          "id": "yi-ci-xun-huan-zhi-duo-shao-can-shu",
-          "title": "一次循环值多少参数",
-          "level": 1
-        },
-        {
-          "id": "rang-duo-lun-die-dai-bu-fa-san",
-          "title": "让多轮迭代不发散",
-          "level": 1
-        },
-        {
-          "id": "xun-huan-gai-zen-me-zuo-cai-dui",
-          "title": "循环该怎么做才对",
-          "level": 1
-        },
-        {
-          "id": "tong-suan-li-yu-suan-xia-de-xun-huan-moe",
-          "title": "同算力预算下的循环 MoE",
-          "level": 1
-        },
-        {
-          "id": "xun-huan-wei-zhi-yu-bing-xing-tui-li",
-          "title": "循环位置与并行推理",
-          "level": 1
-        },
-        {
-          "id": "yi-tao-quan-zhong-duo-zhong-shen-du",
-          "title": "一套权重多种深度",
-          "level": 1
-        },
-        {
-          "id": "gei-yu-xun-lian-mo-xing-jia-xun-huan",
-          "title": "给预训练模型加循环",
-          "level": 1
-        },
-        {
-          "id": "kua-xun-huan-kv-ji-yi",
-          "title": "跨循环 KV 记忆",
-          "level": 1
-        },
-        {
-          "id": "yong-zao-qi-xun-huan-jie-guo-zeng-qiang-jie-ma",
-          "title": "用早期循环结果增强解码",
-          "level": 1
-        },
-        {
-          "id": "shen-ceng-biao-shi-fan-kui-dao-hou-xu-token",
-          "title": "深层表示反馈到后续 token",
-          "level": 1
-        },
-        {
-          "id": "shi-tiao-xian-suo-pin-qi-lai",
-          "title": "十条线索拼起来",
-          "level": 1
-        },
-        {
-          "id": "can-kao",
-          "title": "参考",
-          "level": 1
-        }
-      ],
-      "body_sha256": "1ca67d2b6548a73bb2f0f1dc651e339681f11ba8127548b5183c6a52fb004ce4",
-      "category": "Loop Transformer",
-      "category_url": "/topics/loop-transformer/",
-      "tags": [
-        "loop-transformer",
-        "training"
-      ],
-      "tag": "loop-transformer",
-      "tag_url": "/tags/loop-transformer/",
-      "cover": "/assets/blog/covers/loop-transformer-papers-2026.svg"
-    },
-    {
-      "id": "loop-transformer",
-      "url": "/loop-transformer.html",
-      "title": "不堆深度：Loop Transformer 把一个 block 循环跑 N 次，还带状态记忆",
-      "date": "2026-11-27T10:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "Loop Transformer",
-      "category_url": "/topics/loop-transformer/",
-      "tag": "loop-transformer",
-      "tag_url": "/tags/loop-transformer/",
-      "tags": [
-        "loop-transformer",
-        "architecture",
-        "attention"
-      ],
-      "summary": "标准 Transformer 的宽度靠堆深度，Loop Transformer 反过来：一个 block 反复执行 N 次，配合循环参数和记忆向量。这篇讲它怎么做、梯度怎么循环展开训练、和 RNN-Transformer 混合架构的关系，以及参数量与计算量的 trade-off。",
-      "minutes": 6,
-      "toc": [
-        {
-          "id": "yi-ge-block-luan-huan-n-ci",
-          "title": "一个 block，循环 N 次",
-          "level": 1
-        },
-        {
-          "id": "xun-huan-can-shu-hui-xun-huan-wei-dou-bu-yi-yang",
-          "title": "循环参数：每次循环都不一样",
-          "level": 1
-        },
-        {
-          "id": "can-shu-yu-ji-suan-dui-bi",
-          "title": "参数与计算对比",
-          "level": 1
-        },
-        {
-          "id": "xun-lian-zhan-kai-hui-fang-ye-zhan-kai",
-          "title": "训练：展开，反向也展开",
-          "level": 1
-        },
-        {
-          "id": "xun-huan-hun-he-rnn-yu-transformer-de-qiao",
-          "title": "循环混合：RNN 与 Transformer 的桥",
-          "level": 1
-        },
-        {
-          "id": "ju-xian-yu-shi-yong-chang-jing",
-          "title": "局限与适用场景",
-          "level": 1
-        },
-        {
-          "id": "can-kao-lian-jie",
-          "title": "参考链接",
-          "level": 1
-        }
-      ],
-      "body_sha256": "4251319231e97ea40fb8e28fbdce3a8499d50decd86d28c9754dde88d8571342",
-      "cover": "/assets/blog/covers/loop-transformer.svg"
-    },
-    {
-      "id": "basalt-strata",
-      "url": "/basalt-strata.html",
-      "title": "16G 游戏卡跑 82G 千问：Strata 的内存分层，和 Basalt 快了多少",
-      "date": "2026-11-26T09:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "推理优化",
-      "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
-      "tag": "inference",
-      "tag_url": "/tags/inference/",
-      "tags": [
-        "inference",
-        "quantization"
-      ],
-      "summary": "一张 16G 显存的卡怎么跑得动 80 多 GB 的千问？Strata 把 MoE 的路由专家常驻系统内存、显存只留缓存，cache miss 从内存流式读进显存再算。从它改良出的 Basalt 只动 CPU 调度层——更细的 row-range 任务切分、i-quant 走 AVX-VNNI、单文件 .basalt。社区实测 prefill 快 35–41%、decode 1.26–1.42 倍，「2 倍」只出现在带 AVX-VNNI 的桌面 CPU 上，真正的瓶颈在 CPU 侧串行专家点积和 PCIe，不在显卡算力。",
-      "minutes": 8,
-      "toc": [
-        {
-          "id": "yi-zhang-you-xi-ka-pao-dong-da-mo-xing",
-          "title": "一张游戏卡，怎么跑得动这么大的模型",
-          "level": 1
-        },
-        {
-          "id": "strata-shi-shen-me",
-          "title": "Strata 是什么",
-          "level": 1
-        },
-        {
-          "id": "basalt-gai-le-shen-me",
-          "title": "Basalt 改了什么",
-          "level": 1
-        },
-        {
-          "id": "san-ge-gai-dong-dian",
-          "title": "三个改动点",
-          "level": 2
-        },
-        {
-          "id": "kuai-duo-shao-bu-shi-liang-bei",
-          "title": "快多少，为什么不是 2 倍",
-          "level": 1
-        },
-        {
-          "id": "shi-ce-shu-zi",
-          "title": "实测数字",
-          "level": 2
-        },
-        {
-          "id": "ping-ning-zai-cpu-he-pcie",
-          "title": "瓶颈在 CPU 和 PCIe",
-          "level": 2
-        },
-        {
-          "id": "zen-me-pao",
-          "title": "怎么跑",
-          "level": 1
-        },
-        {
-          "id": "can-kao-lian-jie",
-          "title": "参考链接",
-          "level": 1
-        }
-      ],
-      "body_sha256": "42b1f2d6f02fe68b1eeb6f1ab7067fb6a48d25a2c82b5613020ba0827d06f9e9",
-      "cover": "/assets/blog/covers/basalt-strata.svg"
-    },
-    {
-      "id": "harness-adapters-at-scale",
-      "url": "/harness-adapters-at-scale.html",
-      "title": "Harness Adapters at Scale：把 RL 训练放进真实 Agent 框架，LoRA 适配器全量交底",
-      "date": "2026-11-26T09:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "LLM 训练",
-      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
-      "tag": "training",
-      "tag_url": "/tags/training/",
-      "tags": [
-        "training",
-        "rl",
-        "agent"
-      ],
-      "summary": "<p>FineEnvs 的长文 harness adapters at scale：把 RL 训练放进真实 Agent harness，基座冻结、LoRA 训出三个 harness 专家，rollout 由 harness 原样跑、proxy 录真实 token，不重写 agent loop。工具调用 −56~72%、token −53~70%，三个专家合成 super-adapter 后开 thinking 反而测出最强，全部评测轨迹公开在 HF Bucket。</p>",
-      "minutes": 5,
-      "toc": [
-        {
-          "id": "xun-lian-xie-yi-harness-yuan-yang-pai",
-          "title": "训练协议：harness 原样跑",
-          "level": 1
-        },
-        {
-          "id": "ren-wu-ji-gou-jian",
-          "title": "任务集构建",
-          "level": 1
-        },
-        {
-          "id": "xun-lian-xi-jie",
-          "title": "训练细节",
-          "level": 1
-        },
-        {
-          "id": "super-adapter-he-cheng",
-          "title": "Super-adapter 合成",
-          "level": 1
-        },
-        {
-          "id": "jie-guo-yu-pan-zhi-nui-li-xue",
-          "title": "结果与 reasoning leakage",
-          "level": 1
-        },
-        {
-          "id": "ju-ding-shu-ju-bucket",
-          "title": "交底数据：Bucket",
-          "level": 1
-        },
-        {
-          "id": "yi-ti-pan",
-          "title": "一句话评",
-          "level": 1
-        }
-      ],
-      "body_sha256": "482e8333814db8c58f175a9820d96aad6a159832d714e17bdd302117ecc30c21",
-      "cover": "/assets/blog/covers/harness-adapters-at-scale.svg"
-    },
-    {
-      "id": "daisyrose-27b",
-      "url": "/daisyrose-27b.html",
-      "title": "DaisyRose-27B：只用强化学习、零蒸馏的多模态推理模型，Terminal Bench 4.1 从 5.6 到 12.0",
-      "date": "2026-11-23T14:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "LLM 训练",
-      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
-      "tag": "training",
-      "tag_url": "/tags/training/",
-      "tags": [
-        "training",
-        "rl",
-        "multimodal"
-      ],
-      "summary": "DaisyRose-27B 是 RadixArk 的第一个开源模型：一个<strong>多模态推理模型</strong>，底座是 Qwen3.8-27B，但后训练<strong>只用了强化学习</strong>——没有监督微调（SFT）、没有从更大的模型蒸馏。约 1,200 个精挑的长程 agent 任务、会话最长 1M token、144 张 H200 训了 18 天，把 Terminal Bench 4.1 的 pass@1 从 5.6 拉到 12.0，图像理解、tokenizer、chat template 和 256K 上下文全部原样保留，是 Qwen3.8-27B 的<strong>即插即用替换</strong>。权重 Apache-2.0 开放，BF16 / FP8 / NVFP4 三种精度，社区量化生态也已经齐了。",
-      "minutes": 5,
-      "toc": [
-        {
-          "id": "daisyrose-27b-shi-shen-me",
-          "title": "DaisyRose-27B 是什么",
-          "level": 1
-        },
-        {
-          "id": "chun-rl-xun-lian",
-          "title": "纯 RL 训练：没有 SFT，也没有蒸馏",
-          "level": 1
-        },
-        {
-          "id": "shi-ben-biao",
-          "title": "基准",
-          "level": 1
-        },
-        {
-          "id": "drop-in-replace",
-          "title": "即插即用替换",
-          "level": 1
-        },
-        {
-          "id": "liang-hua-sheng-tai",
-          "title": "量化生态",
-          "level": 1
-        },
-        {
-          "id": "ru-he-yun-xing",
-          "title": "怎么跑",
-          "level": 1
-        }
-      ],
-      "body_sha256": "c7f1f3b199d8c31b0f0e8e927159f9a2d33f346ee8236118d3e4300c9db55e37",
-      "cover": "/assets/blog/covers/daisyrose-27b.svg"
-    },
-    {
-      "id": "hrm-text",
-      "url": "/hrm-text.html",
-      "title": "HRM-Text：用 ~40B tokens、~1000 美元从零预训练一个 1B 基础模型",
-      "date": "2026-11-21T12:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "LLM 训练",
-      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
-      "tag": "training",
-      "tag_url": "/tags/training/",
-      "tags": [
-        "training",
-        "efficiency"
-      ],
-      "summary": "<p>HRM-Text 是 Sapient Intelligence 在 2026 年 5 月开源的一个 <strong>1.15B 参数文本模型</strong>。它的定位不是\"又一个 7B 小模型\"，而是一个完整的预训练框架——口号是<strong>用大约 1000 美元从零预训练一个基础模型</strong>：训练数据只有 ~40B tokens（比对照的 4–36T tokens 少 1000 倍以上），L 尺寸（0.6B）在 8 张 H100 上跑 50 小时、约 800 美元。这篇把它的架构思路、基准成绩和仓库里的完整预训练流程讲清楚。</p>",
-      "minutes": 5,
-      "toc": [
-        {
-          "id": "hrm-Text-shi-shen-me",
-          "title": "HRM-Text 是什么",
-          "level": 1
-        },
-        {
-          "id": "zui-zhong-de-yi-guan-jian-dian",
-          "title": "最扎心的一个关键点",
-          "level": 1
-        },
-        {
-          "id": "ce-shi-ben-biao",
-          "title": "测试基准",
-          "level": 1
-        },
-        {
-          "id": "xiao-kuang-de-kuai-su-qi-dong",
-          "title": "小规模的快速启动（仓库内）",
-          "level": 1
-        },
-        {
-          "id": "jia-gou-yu-xiao-mo-xing-lan-tu",
-          "title": "架构与小模型轮廓（仓库内）",
-          "level": 1
-        },
-        {
-          "id": "yi-wai",
-          "title": "意外",
-          "level": 1
-        }
-      ],
-      "body_sha256": "8242ccccec7dce7b309d17df5f750e678dd3de72b6641a90b7c6725169bc11a3",
-      "cover": "/assets/blog/covers/hrm-text.svg"
-    },
-    {
-      "id": "no-long-context-needed",
-      "url": "/no-long-context-needed.html",
-      "title": "不需要长上下文：砍掉 7 倍成本，SWE-bench 还涨了 4.6 分",
-      "date": "2026-11-21T08:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "推理优化",
-      "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
-      "tag": "inference",
-      "tag_url": "/tags/inference/",
-      "tags": [
-        "inference",
-        "long-context"
-      ],
-      "summary": "<p>这篇 NVIDIA 研究院的论文一句话：<strong>前沿模型做长程任务时，把上下文压到 16K–50K，任务准确率几乎不丢，生成成本能砍到 1/3 到 1/7。</strong>这篇精读把三个研究问题、三种上下文管理策略（全历史 / 压缩 / 单动作），和云 + 本地的成本曲线一次讲清。</p>",
-      "minutes": 7,
-      "toc": [
-        {
-          "id": "yi-wei-shen-me-chang-shang-xia-wen-zhi-jia",
-          "title": "一、为什么长上下文这么贵",
-          "level": 1
-        },
-        {
-          "id": "er-chang-shang-xia-wen-ru-he-dai-lai",
-          "title": "二、长上下文从哪来",
-          "level": 1
-        },
-        {
-          "id": "san-san-ge-yan-ji-wen-ti",
-          "title": "三、三个研究问题",
-          "level": 1
-        },
-        {
-          "id": "si-si-chu-zi-fang-fa",
-          "title": "四、四种上下文管理策略",
-          "level": 1
-        },
-        {
-          "id": "wu-wen-ti-1-chang-cheng-ren-mu-bu-yao-chang",
-          "title": "五、问题 1：长程任务要长 context 吗",
-          "level": 1
-        },
-        {
-          "id": "liu-wen-ti-2-chang-shu-ru-ren-mu-bu-yao",
-          "title": "六、问题 2：长输入任务要长 context 吗",
-          "level": 1
-        },
-        {
-          "id": "qi-wen-ti-3-mei-ge-context-zhi-qu-yi-dong",
-          "title": "七、问题 3：每个 context 只取一个动作",
-          "level": 1
-        },
-        {
-          "id": "ba-SSSM-yu-SSM-de-qu-bie",
-          "title": "八、SSSM：语义状态空间模型",
-          "level": 1
-        },
-        {
-          "id": "jiu-bu-yi-yi-di",
-          "title": "九、不意的点",
-          "level": 1
-        },
-        {
-          "id": "shi-mian-shi-zen-me-da",
-          "title": "十、面试怎么答",
-          "level": 1
-        }
-      ],
-      "body_sha256": "fe8cce0f91a65ff9afb25ff911d68d13dd4dc94b69e06247508e4ee00a443887",
-      "cover": "/assets/blog/covers/no-long-context-needed.svg"
-    },
-    {
-      "id": "rollout-rl",
-      "url": "/rollout-rl.html",
-      "title": "什么是 Rollout？RL 训练里的经验采样，四步流程 + 头号瓶颈",
-      "date": "2026-11-20T18:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "LLM 训练",
-      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
-      "tag": "training",
-      "tag_url": "/tags/training/",
-      "tags": [
-        "training",
-        "rl"
-      ],
-      "summary": "<p>大模型强化学习里，PPO 和 GRPO 都绕不开一个词：<strong>Rollout</strong>。它的本质就一句话——用当前策略模型对一批 prompt 做推理、把「模型说了什么」连同「每个 token 当时的概率」一起收集起来，形成训练要用的经验数据。它自己不动参数，只负责采数据。这篇把 Rollout 的四步流程、为什么生成时要顺手记 log-prob，以及为什么它是头号时间瓶颈一次讲透。</p>",
-      "minutes": 6,
-      "toc": [
-        {
-          "id": "yi-rollout-shen-xu-zi",
-          "title": "一、Rollout 到底是什么",
-          "level": 1
-        },
-        {
-          "id": "er-yi-ci-wan-zheng-rollout-de-si-bu",
-          "title": "二、一次完整 Rollout 的四步",
-          "level": 1
-        },
-        {
-          "id": "san-wei-shen-me-sheng-cheng-shi-yao-ji-logprob",
-          "title": "三、为什么生成时要顺手记 log-prob",
-          "level": 1
-        },
-        {
-          "id": "si-wei-shen-me-rollout-shi-tou-hao-ping-ping",
-          "title": "四、为什么 Rollout 是头号瓶颈",
-          "level": 1
-        },
-        {
-          "id": "wu-mian-shi-zen-me-da",
-          "title": "五、面试怎么答",
-          "level": 1
-        }
-      ],
-      "body_sha256": "c35420ea944122c43cf13cdfb75c1a0b91984adb7bd0da849c3c79f71bbe8dd3",
-      "cover": "/assets/blog/covers/rollout-rl.svg"
-    },
-    {
-      "id": "attention-flash-kvcache",
-      "url": "/attention-flash-kvcache.html",
-      "title": "Flash Attention 和 KV Cache：大模型面试的 Attention 双题",
-      "date": "2026-11-20T17:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "推理优化",
-      "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
-      "tag": "inference",
-      "tag_url": "/tags/inference/",
-      "tags": [
-        "inference",
-        "attention"
-      ],
-      "summary": "大模型面试里 Attention 这块，翻来覆去就考两道题：<strong>训练阶段为什么用 Flash Attention</strong>，<strong>推理阶段 KV Cache 是怎么回事</strong>。一个解决训练慢、显存爆，一个解决推理重复计算。这篇把两题各自的原理一次讲透。",
-      "minutes": 8,
-      "toc": [
-        {
-          "id": "yi-yuanzhengnanshi-shenme",
-          "title": "一、原始 Attention 的麻烦",
-          "level": 1
-        },
-        {
-          "id": "er-hbm-he-sram-de-cengji",
-          "title": "二、HBM 和 SRAM 的层级",
-          "level": 1
-        },
-        {
-          "id": "san-softmax-de-pingyi-bu-bianxing",
-          "title": "三、softmax 的平移不变性",
-          "level": 1
-        },
-        {
-          "id": "si-kv-cache-shen-xu-zi-zenme-zou",
-          "title": "四、KV Cache 是什么，怎么走",
-          "level": 1
-        },
-        {
-          "id": "wu-shenme-yuan-xi-mei-you-q-cache",
-          "title": "五、为什么没有 Q Cache",
-          "level": 1
-        },
-        {
-          "id": "liu-kv-cache-dian-duo-xian-cun",
-          "title": "六、KV Cache 占多少显存",
-          "level": 1
-        },
-        {
-          "id": "qi-mqa-he-gqa",
-          "title": "七、MQA 和 GQA",
-          "level": 1
-        }
-      ],
-      "body_sha256": "7750efc023dfdaea117f9a8f3e14a2ec7f73dfa602a3e7685e3122a1638fbe24",
-      "cover": "/assets/blog/covers/attention-flash-kvcache.svg"
-    },
-    {
-      "id": "grpo-family",
-      "url": "/grpo-family.html",
-      "title": "其实只有一个算法：从一道题看懂 GRPO、RLOO、DAPO、GSPO",
-      "date": "2026-11-20T16:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "LLM 训练",
-      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
-      "tag": "training",
-      "tag_url": "/tags/training/",
-      "tags": [
-        "training",
-        "rl"
-      ],
-      "summary": "GRPO、RLOO、DAPO、GSPO 四个名字、四篇论文，都说自己在改 GRPO 的一点什么，读起来像四个算法。其实核心机制只有一条：给每个答案算一个「比基准好多少」的推力 A，再据此调概率。这篇从一道 8 个答案的数学题开始，一步步把 A 是什么、基准选谁、GRPO 与 RLOO 差的那一个常数、DAPO 和 GSPO 各修了什么讲清楚。文中所有数字都能用脚本自己跑出来。",
-      "minutes": 5,
-      "toc": [
-        {
-          "id": "yi-xianpaoyigejutilizi",
-          "title": "一、先跑一个具体例子",
-          "level": 1
-        },
-        {
-          "id": "er-a-daodishiganmade",
-          "title": "二、A 到底是干嘛的",
-          "level": 1
-        },
-        {
-          "id": "san-weishenmebunengzhijieyongfenshudangtuili",
-          "title": "三、为什么不能直接用分数当推力",
-          "level": 1
-        },
-        {
-          "id": "si-jizhunxuanshui-rloo-he-grpo",
-          "title": "四、基准选谁：RLOO 和 GRPO",
-          "level": 1
-        },
-        {
-          "id": "wu-yigenikenengmeizhuyidaodezhenxiang",
-          "title": "五、一个你可能没注意到的真相",
-          "level": 1
-        },
-        {
-          "id": "liu-dapo-gaidebushi-a-shi-zenmeyong",
-          "title": "六、DAPO：改的不是 A，是“怎么用”",
-          "level": 1
-        },
-        {
-          "id": "qi-gspo-gaideshi-bilv",
-          "title": "七、GSPO：改的是“比率”",
-          "level": 1
-        },
-        {
-          "id": "ba-yijuhualiqingsizhedeguanxi",
-          "title": "八、一句话理清四者的关系",
-          "level": 1
-        },
-        {
-          "id": "jiu-zijidongshoupaoyibian",
-          "title": "九、自己动手跑一遍",
-          "level": 1
-        }
-      ],
-      "body_sha256": "933d1382dc8c03843ba3779f8274770306b84d5290df9b198b79d1be954025c7",
-      "cover": "/assets/blog/covers/grpo-family.svg"
-    },
-    {
-      "id": "muon-optimizer",
-      "url": "/muon-optimizer.html",
-      "title": "Muon 优化器：给隐层上「正交梯度」，和 AdamW 掰掰手腕",
-      "date": "2026-11-20T15:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "LLM 训练",
-      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
-      "tag": "training",
-      "tag_url": "/tags/training/",
-      "tags": [
-        "training",
-        "optimizer"
-      ],
-      "summary": "Muon 是 2024 年末由 Katherine Lee 与 Tri Dao（KDL）提出的优化器，专为 LLM 的隐层（矩阵权重）设计。它的核心是「动量 + 正交化」：把动量梯度用 Newton-Schulz 迭代正交化成一个旋转矩阵，再走一个固定大小的步。在 LLM 训练上，Muon 用明显更少的 token 就能达到和 AdamW 相同的 loss，而且常常更快、更稳、对超参更不敏感。这篇博客讲透 Muon 的算法直觉，并和 AdamW 逐维度对比。",
-      "minutes": 5,
-      "toc": [
-        {
-          "id": "yi-beijing-adamw-de-zhucanshuguiyihua-zaizuoshenme",
-          "title": "一、背景：AdamW 的「逐参数归一化」在做什么",
-          "level": 1
-        },
-        {
-          "id": "er-hexinzhijue-bameigefangxiangdegengxinfudulaping",
-          "title": "二、核心直觉：把每个方向的更新幅度拉平",
-          "level": 1
-        },
-        {
-          "id": "san-muon-desuanfa",
-          "title": "三、Muon 的算法",
-          "level": 1
-        },
-        {
-          "id": "si-weishenme-muon-gengkuai-gengwen",
-          "title": "四、为什么 Muon 更快、更稳",
-          "level": 1
-        },
-        {
-          "id": "wu-muon-vs-adamw-zhuweiduduibi",
-          "title": "五、Muon vs AdamW 逐维度对比",
-          "level": 1
-        },
-        {
-          "id": "liu-shiyanjieguo-kdl-yuanwen",
-          "title": "六、实验结果（KDL 原文）",
-          "level": 1
-        },
-        {
-          "id": "qi-fenbushixunlian-muon-weiyideewaidaijia",
-          "title": "七、分布式训练：Muon 唯一的额外代价",
-          "level": 1
-        },
-        {
-          "id": "ba-shijianyaodianyukeng",
-          "title": "八、实践要点与坑",
-          "level": 1
-        },
-        {
-          "id": "jiu-jielun",
-          "title": "九、结论",
-          "level": 1
-        },
-        {
-          "id": "cankaoziliao",
-          "title": "参考资料",
-          "level": 1
-        }
-      ],
-      "body_sha256": "8855feb423ec370a9b8ad5b6cc0e62da052f2f63cc8e12fdbf385cacf5f56ce0",
-      "cover": "/assets/blog/covers/muon-optimizer.svg"
-    },
-    {
-      "id": "muir-linear-attention",
-      "url": "/muir-linear-attention.html",
-      "title": "读懂 Muir：用机制分析给线性注意力的门控重新分账，FFN 白拿 30%",
-      "date": "2026-11-19T12:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "架构与机制",
-      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
-      "tag": "architecture",
-      "tag_url": "/tags/architecture/",
-      "tags": [
-        "architecture",
-        "attention"
-      ],
-      "summary": "GDN-2 把 delta rule 的四个门全做成 channel-wise，代价是两个 dense d×d 矩阵把 FFN 挤到 3d-256。Muir 用机制分析发现状态对写门的敏感度是对擦除门的 13 倍（SiLU+单位归一化把 key 能量集中到约 5% 通道），于是把擦除和衰减压到 rank 64、写入输出留 rank 128，再加一个匹配滤波读出门 γ。省下的 2d² 参数全投给 FFN（dffn 从 3d-256 拉到 4d-512），166M-1.34B 上验证 NLL 比 GDN-2 低 18-20 mnat，cooldown 后 1M token passkey recall 99.4%。",
-      "minutes": 17,
-      "toc": [
-        {
-          "id": "yi-bei-jing-g-d-n-2-de-can-shu-zhang",
-          "title": "一、背景：GDN-2 的参数账",
-          "level": 1
-        },
-        {
-          "id": "er-liang-ge-fan-zhi-jue-de-fa-xian",
-          "title": "二、两个反直觉的发现",
-          "level": 1
-        },
-        {
-          "id": "xie-ca-chu-min-gan-xing-bu-dui-cheng",
-          "title": "写/擦除敏感性不对称",
-          "level": 2
-        },
-        {
-          "id": "jing-zhi-xing-neng-liang-ding-lv",
-          "title": "静止行能量定律",
-          "level": 2
-        },
-        {
-          "id": "san-pi-pei-lv-bo-du-chu-men",
-          "title": "三、匹配滤波读出门 γ",
-          "level": 1
-        },
-        {
-          "id": "si-m-u-i-r-jia-gou-wu-ge-men-yi-ge-rong-he-tou-ying",
-          "title": "四、Muir 架构：五个门，一个融合投影",
-          "level": 1
-        },
-        {
-          "id": "wu-bian-jie-zhi-dian-c-h-u-n-k-w-i-s-e-he",
-          "title": "五、边界支点 chunkwise 核",
-          "level": 1
-        },
-        {
-          "id": "liu-shi-yan",
-          "title": "六、实验",
-          "level": 1
-        },
-        {
-          "id": "qi-xie-zai-zui-hou",
-          "title": "七、写在最后",
-          "level": 1
-        },
-        {
-          "id": "can-kao-zi-liao",
-          "title": "参考资料",
-          "level": 1
-        }
-      ],
-      "body_sha256": "5ca6b699c4ebe72b9ea11a3ed869cfeee75b642db1f679ac99285a899c87e300",
-      "cover": "/assets/blog/covers/muir-linear-attention.svg"
-    },
-    {
-      "id": "duo-rwm",
-      "url": "/duo-rwm.html",
-      "title": "Duo：一个全双工交互的互惠世界模型",
-      "date": "2026-11-19T11:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "多模态生成",
-      "category_url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
-      "tag": "multimodal",
-      "tag_url": "/tags/multimodal/",
-      "tags": [
-        "multimodal",
-        "diffusion"
-      ],
-      "summary": "inclusionAI 的 Duo v1 把「智能」从世界模型的输入侧挪到世界内部：一个全双工世界模型，一边持续感知音视频，一边实时回应。意图模块（Qwen3-VL + LoRA）每 17 帧 chunk 决定说还是等，把 hidden states 而不是文本传给因果音视频扩散实现模块。三阶段训练，核心是双 rollout 蒸馏到四步流式生成器。8 GPU 流式管线：统一 KV 管理、chunk 级重叠、设备感知并行。30 案例 × 6 标准 180 项检查过 168（93.3%），生成保真度最强，内容响应 73.3% 是下一版重点。",
-      "minutes": 14,
-      "toc": [
-        {
-          "id": "yi-bei-jing-ba-zhi-neng-nuo-jin-shi-jie-nei-bu",
-          "title": "一、背景：把「智能」挪进世界内部",
-          "level": 1
-        },
-        {
-          "id": "er-i-n-t-e-n-t-mo-kuai-yin-guo-de-c-h-u-n-k-shi-jiao-hu",
-          "title": "二、Intent 模块：因果的 chunk 式交互",
-          "level": 1
-        },
-        {
-          "id": "yin-guo-shu-ru-zu-zhuang",
-          "title": "因果输入组装",
-          "level": 2
-        },
-        {
-          "id": "yin-guo-shi-jue-bian-ma",
-          "title": "因果视觉编码",
-          "level": 2
-        },
-        {
-          "id": "a-c-t-i-o-n-a-w-a-r-e-r-e-b-a-l-a-n-c-i-n-g",
-          "title": "Action-aware rebalancing",
-          "level": 2
-        },
-        {
-          "id": "san-v-a-e-he-r-e-a-l-i-z-a-t-i-o-n-mo-kuai",
-          "title": "三、VAE 和 Realization 模块",
-          "level": 1
-        },
-        {
-          "id": "v-a-e",
-          "title": "VAE",
-          "level": 2
-        },
-        {
-          "id": "r-e-a-l-i-z-a-t-i-o-n-yin-guo-yin-shi-pin-lian-he-kuo-san",
-          "title": "Realization：因果音视频联合扩散",
-          "level": 2
-        },
-        {
-          "id": "zhu-yi-li-yan-ma",
-          "title": "注意力掩码",
-          "level": 2
-        },
-        {
-          "id": "si-san-jie-duan-xun-lian",
-          "title": "四、三阶段训练",
-          "level": 1
-        },
-        {
-          "id": "s-t-a-g-e-1-yi-tu-xun-lian",
-          "title": "Stage 1：意图训练",
-          "level": 2
-        },
-        {
-          "id": "s-t-a-g-e-2-r-e-a-l-i-z-a-t-i-o-n-xun-lian",
-          "title": "Stage 2：Realization 训练",
-          "level": 2
-        },
-        {
-          "id": "s-t-a-g-e-3-d-m-d-zheng-liu-yu-shuang-r-o-l-l-o-u-t",
-          "title": "Stage 3：DMD 蒸馏与双 rollout",
-          "level": 2
-        },
-        {
-          "id": "wu-shu-ju-gou-jian",
-          "title": "五、数据构建",
-          "level": 1
-        },
-        {
-          "id": "he-cheng-shu-ju",
-          "title": "合成数据",
-          "level": 2
-        },
-        {
-          "id": "lu-zhi-shu-ju",
-          "title": "录制数据",
-          "level": 2
-        },
-        {
-          "id": "shu-ju-chu-li-yu-zhi-jian",
-          "title": "数据处理与质检",
-          "level": 2
-        },
-        {
-          "id": "liu-liu-shi-guan-xian-yu-jia-su",
-          "title": "六、流式管线与加速",
-          "level": 1
-        },
-        {
-          "id": "8-g-p-u-bian-pai",
-          "title": "8 GPU 编排",
-          "level": 2
-        },
-        {
-          "id": "yin-guo-l-a-t-e-n-t-jie-ma",
-          "title": "因果 latent 解码",
-          "level": 2
-        },
-        {
-          "id": "tong-yi-k-v-guan-li",
-          "title": "统一 KV 管理",
-          "level": 2
-        },
-        {
-          "id": "c-h-u-n-k-ji-zhong-die-yu-jie-zhi-shi-jian-diao-du",
-          "title": "Chunk 级重叠与截止时间调度",
-          "level": 2
-        },
-        {
-          "id": "she-bei-gan-zhi-bing-xing-zhi-xing",
-          "title": "设备感知并行执行",
-          "level": 2
-        },
-        {
-          "id": "qi-ping-ce",
-          "title": "七、评测",
-          "level": 1
-        },
-        {
-          "id": "xie-yi-yu-jie-guo",
-          "title": "协议与结果",
-          "level": 2
-        },
-        {
-          "id": "hai-cha-zai-na",
-          "title": "还差在哪",
-          "level": 2
-        },
-        {
-          "id": "ba-xie-zai-zui-hou",
-          "title": "八、写在最后",
-          "level": 1
-        },
-        {
-          "id": "can-kao-zi-liao",
-          "title": "参考资料",
-          "level": 1
-        }
-      ],
-      "body_sha256": "88e3f5348f441a8bf763cedceb131360dafa914dc665c181aad8b1e4762b61fb",
-      "cover": "/assets/blog/covers/duo-rwm.svg"
-    },
-    {
-      "id": "rsi-self-evolution",
-      "url": "/rsi-self-evolution.html",
-      "title": "AI 如何自我进化：RSI 全景、被揭穿的收益与智能爆炸的倒计时",
-      "date": "2026-11-17T13:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "架构与机制",
-      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
-      "tag": "agent",
-      "tag_url": "/tags/agent/",
-      "tags": [
-        "agent",
-        "architecture"
-      ],
-      "summary": "如果 AI 能设计出一个比自己更聪明的 AI，下一代是不是又能设计出更强的下一代？递归自我改进（RSI）正把这条路径从概念推向工程。这篇梳理从哥德尔机、foundation model 自训练，到 harness 自进化的一整条谱系——并指出一个关键事实：许多 harness 进化的收益其实是过拟合和 test-time scaling。最后落在 Hinton、Bengio 的判断：软件驱动的智能爆炸在短期内是可能的，而行动的窗口可能正在关闭。",
-      "minutes": 18,
-      "toc": [
-        {
-          "id": "zhi-neng-bao-zha-yu-ge-de-er-ji",
-          "title": "一、智能爆炸与哥德尔机",
-          "level": 1
-        },
-        {
-          "id": "si-ge-fang-xiang",
-          "title": "二、RSI 的两个对象与四条线",
-          "level": 1
-        },
-        {
-          "id": "ttrl",
-          "title": "Foundation Model 线一：TTRL",
-          "level": 2
-        },
-        {
-          "id": "agent0",
-          "title": "Foundation Model 线二：Agent0",
-          "level": 2
-        },
-        {
-          "id": "harness-zi-jin-hua",
-          "title": "三、Harness 自进化",
-          "level": 1
-        },
-        {
-          "id": "stop",
-          "title": "STOP：递归自我改进的代码生成",
-          "level": 2
-        },
-        {
-          "id": "adas",
-          "title": "ADAS：agent 系统的自动化设计",
-          "level": 2
-        },
-        {
-          "id": "darwin-godel-machine",
-          "title": "达尔文哥德尔机：用进化树选 parent",
-          "level": 2
-        },
-        {
-          "id": "hyperagents",
-          "title": "Hyperagents：meta agent 与 task agent 解耦",
-          "level": 2
-        },
-        {
-          "id": "meta-harness",
-          "title": "Meta-Harness：文件系统存下所有经验",
-          "level": 2
-        },
-        {
-          "id": "ahe",
-          "title": "AHE：把可观察性引入 harness 工程",
-          "level": 2
-        },
-        {
-          "id": "harnessx",
-          "title": "HarnessX：九个维度的乐高式自进化",
-          "level": 2
-        },
-        {
-          "id": "shou-yi-gui-yin",
-          "title": "四、收益归因：过拟合、test-time scaling 与真进步",
-          "level": 1
-        },
-        {
-          "id": "rrsi",
-          "title": "五、RRSI：加正则化的递归自我改进",
-          "level": 1
-        },
-        {
-          "id": "open-endedness",
-          "title": "六、open-endedness：解决过拟合的根本出路",
-          "level": 1
-        },
-        {
-          "id": "gong-ye-jie-de-xin-hao",
-          "title": "七、工业界的信号：When AI Builds Itself",
-          "level": 1
-        },
-        {
-          "id": "hui-dao-zhe-pian-lun-wen",
-          "title": "八、回到 Hinton、Bengio 的那篇论文",
-          "level": 1
-        },
-        {
-          "id": "cai-dan",
-          "title": "彩蛋：如何追踪这些 paper",
-          "level": 1
-        },
-        {
-          "id": "can-kao-lian-jie",
-          "title": "参考链接",
-          "level": 1
-        }
-      ],
-      "body_sha256": "5fc9366dbb52bef18fef718c46a823568532a22cba0de88bf85bcf12d50de913",
-      "cover": "/assets/blog/covers/rsi-self-evolution.svg"
-    },
-    {
-      "id": "obliteration-ai",
-      "url": "/obliteration-ai.html",
-      "title": "消融（Obliteration）：给开源 AI 动手术，永久关掉「拒绝」",
-      "date": "2026-11-17T12:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "LLM 训练",
-      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
-      "tag": "training",
-      "tag_url": "/tags/training/",
-      "tags": [
-        "training",
-        "alignment"
-      ],
-      "summary": "同一个模型，改里面几个数字，它就再也不会拒绝。越狱是骗模型、微调是胶模型、消融是直接对权重动手术。安全训练只是模型内部的一根线，找到剪断，一张 3090 一下午搞定。代价：真实性掉 1-6 分、数学掉 8 分，最后几个拒绝是断崖式代价。",
-      "minutes": 13,
-      "toc": [
-        {
-          "id": "san-zhong-jie-suo",
-          "title": "一、三种「解锁」：越狱、微调、消融",
-          "level": 1
-        },
-        {
-          "id": "mo-xing-nei-bu-dao-di-you-shen-me",
-          "title": "二、模型内部到底有什么",
-          "level": 1
-        },
-        {
-          "id": "ju-jue-shi-yi-ge-dan-yi-fang-xiang",
-          "title": "三、拒绝是一个单一方向",
-          "level": 1
-        },
-        {
-          "id": "wei-shen-me-kai-guan-zhen-di-rong-yi-bao-zao-dao",
-          "title": "为什么开关这么容易被找到",
-          "level": 2
-        },
-        {
-          "id": "zen-me-zhao-dao-bi-shan-na-gen-xian",
-          "title": "四、怎么找到并剪掉那根线",
-          "level": 1
-        },
-        {
-          "id": "cong-lun-wen-dao-gong-ju-dao-chan-pin",
-          "title": "从论文到工具到产品",
-          "level": 2
-        },
-        {
-          "id": "ni-fu-chu-le-shen-me-jia-ge",
-          "title": "五、你付出了什么代价",
-          "level": 1
-        },
-        {
-          "id": "di-yi-ge-shi-zhen-shi-xing",
-          "title": "第一个：真实性",
-          "level": 2
-        },
-        {
-          "id": "di-er-ge-shi-shu-xue",
-          "title": "第二个：数学",
-          "level": 2
-        },
-        {
-          "id": "hai-you-yi-ge-da-bu-fen-ren-bu-zhi-dao-de-keng",
-          "title": "还有一个大多数人不知道的坑",
-          "level": 2
-        },
-        {
-          "id": "lian-jujue-cishu-ben-shen-ye-bu-neng-wan-quan-xin-ren",
-          "title": "就连拒绝次数本身也不能完全信任",
-          "level": 2
-        },
-        {
-          "id": "she-quan-yu-an-mian",
-          "title": "六、谁在用，以及暗面",
-          "level": 1
-        },
-        {
-          "id": "dao-di-shui-zhen-de-xiang-ying-zhe-xie-dong-xi",
-          "title": "到底谁真的想要这些东西",
-          "level": 2
-        },
-        {
-          "id": "ta-bu-jin-neng-yong-zai-jju-jue-shang",
-          "title": "它不仅能用在拒绝上",
-          "level": 2
-        },
-        {
-          "id": "dan-ran-ye-you-hei-an-de-yi-mian",
-          "title": "当然也有黑暗的一面",
-          "level": 2
-        },
-        {
-          "id": "shi-yao-shi-suo-yi-lan-bu-zhu-zhe-zhong-shi",
-          "title": "七、实验室为什么拦不住",
-          "level": 1
-        },
-        {
-          "id": "zen-me-ping-gu-zhe-lei-mo-xing",
-          "title": "八、怎么评估这类模型",
-          "level": 1
-        },
-        {
-          "id": "xie-zai-zui-hou",
-          "title": "写在最后",
-          "level": 1
-        },
-        {
-          "id": "can-kao-lian-jie",
-          "title": "参考链接",
-          "level": 1
-        }
-      ],
-      "body_sha256": "1cd3799c146775945c4eee8d2e899bbda15c747cab7aaa5fefcfb6e0d28c5420",
-      "cover": "/assets/blog/covers/obliteration-ai.svg"
-    },
-    {
-      "id": "drex-decision-models",
-      "url": "/drex-decision-models.html",
-      "title": "Drex：走向基础决策模型——不生成文字，直接读出概率分布",
-      "date": "2026-11-17T11:00:00.000Z",
-      "summary": "Nace.AI 开源了四个决策模型：用户给定选项集，模型一次前向直接返回概率分布，不生成、不解码、不解析。最大型号 Max 基于 Qwen3.8-27B，去掉因果掩码换成双向注意力，配一个无偏置 255 维读出头，183ms 出答案，在 Decision Index 上刷新决策模型纪录。",
-      "minutes": 16,
-      "category": "架构与机制",
-      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
-      "tag": "architecture",
-      "tag_url": "/tags/architecture/",
-      "tags": [
-        "architecture",
-        "loop-transformer"
-      ],
-      "body_sha256": "ba1628267da24f087ede67da0ceca95b961b521a83a700b044e9af3bc150becc",
-      "year": "2026",
-      "month": "2026-11",
-      "toc": [
-        {
-          "id": "shen-me-shi-jue-ce-mo-xing",
-          "title": "一、什么是决策模型",
-          "level": 1
-        },
-        {
-          "id": "yi-ge-jie-kou-si-ge-hun-shi",
-          "title": "一个接口，四个基座",
-          "level": 2
-        },
-        {
-          "id": "chuang-xin-dian",
-          "title": "二、创新点",
-          "level": 1
-        },
-        {
-          "id": "zhi-zhen-jia-gou",
-          "title": "指针架构：上下文编码一次，所有问题共享",
-          "level": 2
-        },
-        {
-          "id": "rlaf",
-          "title": "RLAF：用恰当评分规则做奖励",
-          "level": 2
-        },
-        {
-          "id": "yi-zhi-xing-sun-shi",
-          "title": "一致性损失项：翻转率从 6.3% 压到 4.2%",
-          "level": 2
-        },
-        {
-          "id": "drex-max",
-          "title": "Drex Max：双向注意力 + 读出头 + 图像编码器",
-          "level": 2
-        },
-        {
-          "id": "fang-fa-lun",
-          "title": "三、方法论：从训练到部署",
-          "level": 1
-        },
-        {
-          "id": "san-jie-duan-xun-lian",
-          "title": "三段训练管线",
-          "level": 2
-        },
-        {
-          "id": "jiao-zhun",
-          "title": "校准：ECE 从 1.4–4.5% 到 0.8–1.4%",
-          "level": 2
-        },
-        {
-          "id": "shu-shi-you-hua",
-          "title": "没有解码循环的部署优化",
-          "level": 2
-        },
-        {
-          "id": "jie-guo",
-          "title": "四、结果",
-          "level": 1
-        },
-        {
-          "id": "jing-xuan-wen-da",
-          "title": "常见问题",
-          "level": 1
-        },
-        {
-          "id": "can-kao-lian-jie",
-          "title": "参考链接",
-          "level": 1
-        }
-      ],
-      "cover": "/assets/blog/covers/drex-decision-models.svg"
-    },
-    {
-      "id": "infrarsi",
-      "url": "/infrarsi.html",
-      "title": "InfraRSI：让训练基础设施自主探索与自我进化的 Agent Harness",
-      "date": "2026-11-17T10:00:00.000Z",
-      "summary": "基元律动联合无问芯穹与北大、上交、清华开源 InfraRSI：首个面向大模型分布式训练基础设施的递归自我改进 Agent。一条命令完成基线剖析、启动参数与源码补丁协同搜索、16 项正确性复验，H100/H200 四大负载上 1.83× 几何平均加速（最高 2.75×），MFU 从 17.4% 拉到 30.0%。",
-      "minutes": 15,
-      "category": "工程实践",
-      "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
-      "tag": "engineering",
-      "tag_url": "/tags/engineering/",
-      "tags": [
-        "engineering",
-        "training"
-      ],
-      "body_sha256": "c7c480b823d0907f6e31b21bbfec0f5a9879f96ef941e813a37acf9f927e0111",
-      "year": "2026",
-      "month": "2026-11",
-      "toc": [
-        {
-          "id": "ta-shi-shen-me",
-          "title": "一、它是什么",
-          "level": 1
-        },
-        {
-          "id": "wu-da-dian",
-          "title": "五大产品亮点",
-          "level": 2
-        },
-        {
-          "id": "si-da-fan-chuan",
-          "title": "二、直接拿 Coding Agent 调训练为什么翻车",
-          "level": 1
-        },
-        {
-          "id": "ji-shu-ti-xi",
-          "title": "三、核心技术体系",
-          "level": 1
-        },
-        {
-          "id": "yuan-zi-hua-shi-xian",
-          "title": "贡献一：统一执行与五层十六项验证契约 Harness",
-          "level": 2
-        },
-        {
-          "id": "b-comp",
-          "title": "贡献二：预算受限组合搜索控制器 B-Comp",
-          "level": 2
-        },
-        {
-          "id": "jing-yan-qian-yi",
-          "title": "贡献三：跨硬件经验迁移与双层 RSI 自进化闭环",
-          "level": 2
-        },
-        {
-          "id": "shi-ce-zhan-ji",
-          "title": "四、实测战绩",
-          "level": 1
-        },
-        {
-          "id": "kuai-su-shang-shou",
-          "title": "五、30 秒快速上手",
-          "level": 1
-        },
-        {
-          "id": "jing-xuan-wen-da",
-          "title": "常见问题",
-          "level": 1
-        },
-        {
-          "id": "can-kao-lian-jie",
-          "title": "参考链接",
-          "level": 1
-        }
-      ],
-      "cover": "/assets/blog/covers/infrarsi.svg"
-    },
-    {
-      "id": "llm-accel-panorama",
-      "url": "/llm-accel-panorama.html",
-      "title": "大模型加速优化：从一张全景图到一套方法论",
-      "date": "2026-11-16T14:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "推理优化",
-      "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
-      "tag": "inference",
-      "tag_url": "/tags/inference/",
-      "tags": [
-        "inference",
-        "efficiency"
-      ],
-      "summary": "本书依据「大模型加速优化技术全景图」逐主题展开。全景图把 LLM 的加速优化技术划成八大板块——训练加速、模型压缩、推理加速、架构优化、长上下文加速、系统与硬件、框架与工具、效果评估。本书就按这八个板块，把每一条技术从\"是什么、为什么、怎么做、有什么坑\"讲清楚。先建立全景认知，再逐个深入。",
-      "minutes": 14,
-      "toc": [
-        {
-          "id": "quanjingdaodu",
-          "title": "全景导读",
-          "level": 1
-        },
-        {
-          "id": "yi-xunlianjiasu",
-          "title": "一、训练加速",
-          "level": 1
-        },
-        {
-          "id": "1-1-fenbushibingxing",
-          "title": "1.1 分布式并行",
-          "level": 2
-        },
-        {
-          "id": "1-2-xiancunyouhua",
-          "title": "1.2 显存优化",
-          "level": 2
-        },
-        {
-          "id": "1-3-jisuanxiaolv",
-          "title": "1.3 计算效率",
-          "level": 2
-        },
-        {
-          "id": "1-4-youhuaqiyushuju",
-          "title": "1.4 优化器与数据",
-          "level": 2
-        },
-        {
-          "id": "1-5-gaoxiaoweidiao",
-          "title": "1.5 高效微调",
-          "level": 2
-        },
-        {
-          "id": "er-moxingyasuo",
-          "title": "二、模型压缩",
-          "level": 1
-        },
-        {
-          "id": "2-1-lianghua-quantization",
-          "title": "2.1 量化 Quantization",
-          "level": 2
-        },
-        {
-          "id": "2-2-jianzhi-pruning",
-          "title": "2.2 剪枝 Pruning",
-          "level": 2
-        },
-        {
-          "id": "2-3-zhishizhengliu",
-          "title": "2.3 知识蒸馏",
-          "level": 2
-        },
-        {
-          "id": "2-4-dizhifenjie",
-          "title": "2.4 低秩分解",
-          "level": 2
-        },
-        {
-          "id": "san-tuilijiasu",
-          "title": "三、推理加速",
-          "level": 1
-        },
-        {
-          "id": "3-1-kv-cache-youhua",
-          "title": "3.1 KV Cache 优化",
-          "level": 2
-        },
-        {
-          "id": "3-2-pichulidiaodu",
-          "title": "3.2 批处理调度",
-          "level": 2
-        },
-        {
-          "id": "3-3-jiemajiasu",
-          "title": "3.3 解码加速",
-          "level": 2
-        },
-        {
-          "id": "3-4-suanziyubianyi",
-          "title": "3.4 算子与编译",
-          "level": 2
-        },
-        {
-          "id": "si-jiagouyouhua",
-          "title": "四、架构优化",
-          "level": 1
-        },
-        {
-          "id": "4-1-zhuyilijizhi",
-          "title": "4.1 注意力机制",
-          "level": 2
-        },
-        {
-          "id": "4-2-xishujihuo-moe",
-          "title": "4.2 稀疏激活 MoE",
-          "level": 2
-        },
-        {
-          "id": "4-3-weizhibianma",
-          "title": "4.3 位置编码",
-          "level": 2
-        },
-        {
-          "id": "4-4-guiyihuayujihuo",
-          "title": "4.4 归一化与激活",
-          "level": 2
-        },
-        {
-          "id": "wu-zhangshangxiawenjiasu",
-          "title": "五、长上下文加速",
-          "level": 1
-        },
-        {
-          "id": "5-1-waituifangfa",
-          "title": "5.1 外推方法",
-          "level": 2
-        },
-        {
-          "id": "5-2-zhuyiliyouhua",
-          "title": "5.2 注意力优化",
-          "level": 2
-        },
-        {
-          "id": "5-3-shangxiawenyasuo",
-          "title": "5.3 上下文压缩",
-          "level": 2
-        },
-        {
-          "id": "liu-xitongyuyingjian",
-          "title": "六、系统与硬件",
-          "level": 1
-        },
-        {
-          "id": "6-1-yingjianjiasu",
-          "title": "6.1 硬件加速",
-          "level": 2
-        },
-        {
-          "id": "6-2-neicunyucunchu",
-          "title": "6.2 内存与存储",
-          "level": 2
-        },
-        {
-          "id": "6-3-duojijiqun",
-          "title": "6.3 多机集群",
-          "level": 2
-        },
-        {
-          "id": "qi-kuangjiayugongju",
-          "title": "七、框架与工具",
-          "level": 1
-        },
-        {
-          "id": "7-1-tuilikuangjia",
-          "title": "7.1 推理框架",
-          "level": 2
-        },
-        {
-          "id": "7-2-xunliankuangjia",
-          "title": "7.2 训练框架",
-          "level": 2
-        },
-        {
-          "id": "7-3-yasuogongju",
-          "title": "7.3 压缩工具",
-          "level": 2
-        },
-        {
-          "id": "ba-xiaoguopinggu",
-          "title": "八、效果评估",
-          "level": 1
-        },
-        {
-          "id": "8-1-xiaolvzhibiao",
-          "title": "8.1 效率指标",
-          "level": 2
-        },
-        {
-          "id": "8-2-zhiliangquanheng",
-          "title": "8.2 质量权衡",
-          "level": 2
-        },
-        {
-          "id": "quanshuxiaojie",
-          "title": "全书小结",
-          "level": 1
-        }
-      ],
-      "body_sha256": "34c6b31715d187508198073fe9d7d0554ccb8546bec89095821ea8d73f7ab7c7",
-      "cover": "/assets/blog/covers/llm-accel-panorama.svg"
-    },
-    {
-      "id": "sglang-pro6000-load-test",
-      "url": "/sglang-pro6000-load-test.html",
-      "title": "8 卡 PRO 6000 推理实测：为什么「97% 利用率」在骗你",
-      "date": "2026-11-16T13:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "工程实践",
-      "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
-      "tag": "engineering",
-      "tag_url": "/tags/engineering/",
-      "tags": [
-        "engineering",
-        "deployment"
-      ],
-      "summary": "nvidia-smi 显示 97% 利用率，功耗却只有 170W/600W。SGLang 长 context 单流 decode 的假满负载、被 /metrics 404 刷屏淹掉的真实 batch 行、TTFT/TPOT 观测口径、32 并发到底扛多少用户，以及 HiCache 单机版与跨机分布式四件套的差别。",
-      "minutes": 12,
-      "toc": [
-        {
-          "id": "ji-qi-yu-yun-xing-xian-zhuang",
-          "title": "机器与运行现状",
-          "level": 1
-        },
-        {
-          "id": "li-yong-lü-shi-ge-lie-huan",
-          "title": "利用率是个谎言",
-          "level": 1
-        },
-        {
-          "id": "shi-fen-zhong-jian-kong-chuang-kou",
-          "title": "十分钟监控窗口的坑",
-          "level": 1
-        },
-        {
-          "id": "ttft-tpot-de-kou-jing",
-          "title": "TTFT / TPOT 的口径",
-          "level": 1
-        },
-        {
-          "id": "san-shi-er-yan-fa-cheng-duo-shao-yong-hu",
-          "title": "三十二并发能撑多少用户",
-          "level": 1
-        },
-        {
-          "id": "dong-tai-kuo-suo-rong-de-jie-dian",
-          "title": "动态扩缩容的节点",
-          "level": 1
-        },
-        {
-          "id": "hikache-de-jie-lu",
-          "title": "HiCache 的解路",
-          "level": 1
-        },
-        {
-          "id": "jie-lun-yu-xia-yi-bu",
-          "title": "结论与下一步",
-          "level": 1
-        }
-      ],
-      "body_sha256": "e45ddc5896215e2db800caf5777dfb2bc7ba0c4507bf97e3427a6b29ed8726a1",
-      "cover": "/assets/blog/covers/sglang-pro6000-load-test.svg"
-    },
-    {
-      "id": "tilelang",
-      "url": "/tilelang.html",
-      "title": "一篇读懂 TileLang：从编程模型演化到 DeepInfer 里的六个真实算子",
-      "date": "2026-11-16T12:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "工程实践",
-      "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
-      "tag": "engineering",
-      "tag_url": "/tags/engineering/",
-      "tags": [
-        "engineering",
-        "inference"
-      ],
-      "summary": "TileLang 把 tile 提为一等公民：数据流显式写、调度交编译器。ICLR 2026 Oral，对照 DeepInfer 真实算子讲透。",
-      "minutes": 22,
-      "toc": [
-        {
-          "id": "di-yi-zhang",
-          "title": "第一章 · 编程模型进化史：一条主线，六次抉择",
-          "level": 1
-        },
-        {
-          "id": "simd",
-          "title": "SIMD：一条指令，多个数据",
-          "level": 2
-        },
-        {
-          "id": "simt-cuda",
-          "title": "SIMT + CUDA：把内存层级摆上台面，也让程序员全责",
-          "level": 2
-        },
-        {
-          "id": "opencl",
-          "title": "OpenCL 的教训：只抽象计算、不抽象放置，注定失败",
-          "level": 2
-        },
-        {
-          "id": "triton",
-          "title": "Triton：编译器接管分块，但把旋钮藏进黑箱",
-          "level": 2
-        },
-        {
-          "id": "shou-ling",
-          "title": "收敛：为什么是 tile",
-          "level": 2
-        },
-        {
-          "id": "di-er-zhang",
-          "title": "第二章 · TileLang 是怎么被提出来的",
-          "level": 1
-        },
-        {
-          "id": "dong-ji",
-          "title": "动机：500 行只有作者能懂的调度代码",
-          "level": 2
-        },
-        {
-          "id": "she-ji-zhe-xue",
-          "title": "设计哲学：一句话，和三级用户",
-          "level": 2
-        },
-        {
-          "id": "bian-yi-qi",
-          "title": "编译器骨架：FTG 与「推荐 + 推理」两阶段",
-          "level": 2
-        },
-        {
-          "id": "xiao-guo",
-          "title": "效果与出身",
-          "level": 2
-        },
-        {
-          "id": "duo-hou-duan",
-          "title": "多后端与昇腾：一个被低估的事实",
-          "level": 2
-        },
-        {
-          "id": "lun-wen",
-          "title": "论文本身说了什么",
-          "level": 2
-        },
-        {
-          "id": "di-san-zhang",
-          "title": "第三章 · 编程模式：看懂骨架",
-          "level": 1
-        },
-        {
-          "id": "gan-jia",
-          "title": "骨架：一个 GEMM 的完整解剖",
-          "level": 2
-        },
-        {
-          "id": "fen-gong",
-          "title": "分工原则：你写数据流，编译器管调度",
-          "level": 2
-        },
-        {
-          "id": "nei-cun-ceng-ji",
-          "title": "内存层级：T.alloc_* 就是放置决策的语法",
-          "level": 2
-        },
-        {
-          "id": "liu-shui",
-          "title": "流水：一个 num_stages 参数背后",
-          "level": 2
-        },
-        {
-          "id": "bian-yi-guan-xian",
-          "title": "编译管线：五段路与三级用户",
-          "level": 2
-        },
-        {
-          "id": "di-si-zhang",
-          "title": "第四章 · 对着 DeepInfer 源码学：六个真实实例",
-          "level": 1
-        },
-        {
-          "id": "shi-li-1",
-          "title": "实例 1：SWA 索引展开——34 行的完整 TileLang 算子",
-          "level": 2
-        },
-        {
-          "id": "shi-li-2",
-          "title": "实例 2：DSpark 的置信度头——GEMV 宏与「站在草稿肩膀上」",
-          "level": 2
-        },
-        {
-          "id": "shi-li-3",
-          "title": "实例 3：置信度调度 kernel——调度本身也是 TileLang",
-          "level": 2
-        },
-        {
-          "id": "shi-li-4",
-          "title": "实例 4：同一个算子的昇腾版——同一语义，硬件感知分块",
-          "level": 2
-        },
-        {
-          "id": "shi-li-5",
-          "title": "实例 5：EPLB——负载均衡可以优雅地不是 kernel",
-          "level": 2
-        },
-        {
-          "id": "shi-li-6",
-          "title": "实例 6：用 environ.py 把六个实例串成一张图",
-          "level": 2
-        },
-        {
-          "id": "xie-zai-zui-hou",
-          "title": "写在最后：怎么把这份源码变成你的知识",
-          "level": 1
-        },
-        {
-          "id": "can-kao-lian-jie",
-          "title": "参考资料",
-          "level": 1
-        }
-      ],
-      "body_sha256": "8588d57552082635d1a9cb96847d4d094145de5b85526b94f503c6f4f3b0c113",
-      "cover": "/assets/blog/covers/tilelang.svg"
-    },
-    {
-      "id": "multi-harness-rl",
-      "url": "/multi-harness-rl.html",
-      "title": "Multi-Harness RL：把人真在用的 agent harness 当 RL 环境训开源模型",
-      "date": "2026-11-16T12:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "LLM 训练",
-      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
-      "tag": "training",
-      "tag_url": "/tags/training/",
-      "tags": [
-        "training",
-        "rl",
-        "agent"
-      ],
-      "summary": "同一模型换 harness 比换模型掉分还狠。FineEnvs 用 capture proxy 把 Claude Code/Codex/OpenCode 变成黑盒 RL 环境，2xH100 上 GRPO 的完整配方与结果。",
-      "minutes": 15,
-      "toc": [
-        {
-          "id": "wei-shen-me-harness-ying-xiang-da-da",
-          "title": "为什么 harness 影响这么大",
-          "level": 1
-        },
-        {
-          "id": "bai-hei-xiang-shui-zhu-ai",
-          "title": "白盒与黑盒：谁拥有 rollout",
-          "level": 1
-        },
-        {
-          "id": "san-kua-jia-gou",
-          "title": "三块架构：OpenEnv、Harbor 与 TRL",
-          "level": 1
-        },
-        {
-          "id": "xun-lian-yu-jie-guo",
-          "title": "训练配方与结果",
-          "level": 1
-        },
-        {
-          "id": "dui-xcoder-de-yi-yi",
-          "title": "对 xcoder 的启示",
-          "level": 1
-        },
-        {
-          "id": "can-kao-lian-jie",
-          "title": "参考链接",
-          "level": 1
-        }
-      ],
-      "body_sha256": "f10dfe505dcef39fb30e5635997371008a54a770d36dc45a9153670e128e862a",
-      "cover": "/assets/blog/covers/multi-harness-rl.svg"
-    },
-    {
-      "id": "stable-diffusion-cpp",
-      "url": "/stable-diffusion-cpp.html",
-      "title": "stable-diffusion.cpp：图像生成领域的纯 C/C++ 推理框架",
-      "date": "2026-11-16T11:30:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "多模态生成",
-      "category_url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
-      "tag": "multimodal",
-      "tag_url": "/tags/multimodal/",
-      "tags": [
-        "multimodal",
-        "diffusion",
-        "inference"
-      ],
-      "summary": "基于 GGML 的 C/C++ 扩散模型推理框架，类比 llama.cpp：多模型、多后端、内存优化与二次开发方向。",
-      "minutes": 25,
-      "toc": [
-        {
-          "id": "ta-shi-shen-me",
-          "title": "它到底是什么",
-          "level": 1
-        },
-        {
-          "id": "zhi-chi-de-mo-xing",
-          "title": "支持的模型早已不止 Stable Diffusion",
-          "level": 1
-        },
-        {
-          "id": "jia-suan-hou-duan",
-          "title": "底层计算：多种硬件后端",
-          "level": 1
-        },
-        {
-          "id": "nei-cun-guan-li",
-          "title": "内存管理：扩散模型最吃资源",
-          "level": 1
-        },
-        {
-          "id": "bian-yi-yun-xing",
-          "title": "实际怎么编译和运行",
-          "level": 1
-        },
-        {
-          "id": "bian-yi-cpu",
-          "title": "编译 CPU 版本",
-          "level": 2
-        },
-        {
-          "id": "bian-yi-cuda",
-          "title": "编译 CUDA 版本",
-          "level": 2
-        },
-        {
-          "id": "sheng-cheng-tu-xiang",
-          "title": "准备模型并生成图像",
-          "level": 2
-        },
-        {
-          "id": "er-ci-kai-fa",
-          "title": "二次开发方向",
-          "level": 1
-        },
-        {
-          "id": "yi-yi",
-          "title": "对 C++ 和边缘 AI 开发的意义",
-          "level": 1
-        },
-        {
-          "id": "xu-ke-zheng-ming",
-          "title": "许可证和实际使用注意",
-          "level": 1
-        },
-        {
-          "id": "xing-neng",
-          "title": "性能要实测",
-          "level": 1
-        },
-        {
-          "id": "shou-wei",
-          "title": "最后聊几句",
-          "level": 1
-        },
-        {
-          "id": "can-kao-lian-jie",
-          "title": "参考链接",
-          "level": 1
-        }
-      ],
-      "body_sha256": "d3898fb8281ef29f6d878e0bf6163f4d73129afa9ad2596d2208972dcb9ade28",
-      "cover": "/assets/blog/covers/stable-diffusion-cpp.svg"
-    },
-    {
-      "id": "mig-dynamic-tp",
-      "url": "/mig-dynamic-tp.html",
-      "title": "MIG 与动态 TP：GPU 切卡与张量并行弹性化的两条路",
-      "date": "2026-11-16T11:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "工程实践",
-      "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
-      "tag": "engineering",
-      "tag_url": "/tags/engineering/",
-      "tags": [
-        "engineering",
-        "deployment",
-        "inference"
-      ],
-      "summary": "阅读 MIG 硬件切卡与动态 TP 两条路线，解释为什么 RTX PRO 6000 这类工作站卡都不能运行时重组张量并行。",
-      "minutes": 15,
-      "toc": [
-        {
-          "id": "wei-shen-me",
-          "title": "为什么 tp-size 不能运行时改",
-          "level": 1
-        },
-        {
-          "id": "mig-shi-shen-me",
-          "title": "MIG 是什么",
-          "level": 1
-        },
-        {
-          "id": "wei-shen-me-bu-zhi-chi",
-          "title": "为什么 RTX PRO 6000 不支持",
-          "level": 1
-        },
-        {
-          "id": "dui-bi",
-          "title": "两条路对比",
-          "level": 1
-        },
-        {
-          "id": "shen-yi-yi",
-          "title": "落到 RTX PRO 6000 上怎么搞弹性",
-          "level": 1
-        },
-        {
-          "id": "can-kao-lian-jie",
-          "title": "参考链接",
-          "level": 1
-        }
-      ],
-      "body_sha256": "9a5ac914ed048691d040710eed4bb9f363ac008664cfe65e1906b3f7384ed540",
-      "cover": "/assets/blog/covers/mig-dynamic-tp.svg"
-    },
-    {
-      "id": "rl-diffusion-survey",
-      "url": "/rl-diffusion-survey.html",
-      "title": "Reinforcement Learning-driven Diffusion Models：语言、视觉与更远的边界",
-      "date": "2026-11-16T10:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "多模态生成",
-      "category_url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
-      "tag": "multimodal",
-      "tag_url": "/tags/multimodal/",
-      "tags": [
-        "multimodal",
-        "diffusion",
-        "rl"
-      ],
-      "summary": "梳理强化学习与扩散模型的结合：从语言、图像和视频，到机器人与科学建模。",
-      "minutes": 5,
-      "toc": [
-        {
-          "id": "bei-jing",
-          "title": "背景：从扩散到强化学习",
-          "level": 1
-        },
-        {
-          "id": "san-da-zhong-shu",
-          "title": "三大瓶颈",
-          "level": 1
-        },
-        {
-          "id": "si-da-ling-yu",
-          "title": "四大领域：RL 如何改造扩散",
-          "level": 1
-        },
-        {
-          "id": "san-san-a",
-          "title": "语言：扩散 LLM",
-          "level": 2
-        },
-        {
-          "id": "san-san-b",
-          "title": "多模态：从文本到图像、视频",
-          "level": 2
-        },
-        {
-          "id": "san-san-c",
-          "title": "机器人：扩散策略与 VLA",
-          "level": 2
-        },
-        {
-          "id": "san-san-d",
-          "title": "科学模型：从分子到物理场",
-          "level": 2
-        },
-        {
-          "id": "jie-lun",
-          "title": "结论与路线图",
-          "level": 1
-        },
-        {
-          "id": "can-kao-lian-jie",
-          "title": "参考链接",
-          "level": 1
-        }
-      ],
-      "body_sha256": "98fd64a69611161461ad56aca71408ed73346d611a17549a5be5ee6bbaa1fa28",
-      "cover": "/assets/blog/covers/rl-diffusion-survey.svg"
-    },
-    {
-      "id": "leapquant",
-      "url": "/leapquant.html",
-      "title": "LeapQuant：近乎无损的 8-bit 线性注意力递归态量化",
-      "date": "2026-11-16T09:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "推理优化",
-      "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
-      "tag": "quantization",
-      "tag_url": "/tags/quantization/",
-      "tags": [
-        "quantization",
-        "inference",
-        "attention"
-      ],
-      "summary": "阅读 LeapQuant 的递归态量化方法，梳理按窗口量化、补偿 Token 与残差平滑三项免训练技巧。",
-      "minutes": 6,
-      "toc": [
-        {
-          "id": "bei-jing",
-          "title": "背景",
-          "level": 1
-        },
-        {
-          "id": "fang-fa",
-          "title": "方法",
-          "level": 1
-        },
-        {
-          "id": "jie-guo",
-          "title": "结果",
-          "level": 1
-        },
-        {
-          "id": "shi-yong",
-          "title": "使用",
-          "level": 1
-        },
-        {
-          "id": "can-kao-lian-jie",
-          "title": "参考链接",
-          "level": 1
-        }
-      ],
-      "body_sha256": "34c0fce0ccff6a14d98f1ab8fc89aa5faabe2f12cb24e55946f3714a9e1f054d",
-      "cover": "/assets/blog/covers/leapquant.svg"
-    },
-    {
-      "id": "qwen-sft-6x",
-      "url": "/qwen-sft-6x.html",
-      "title": "Databricks：如何让 Qwen 3.8 27B 微调快6倍",
-      "date": "2026-11-16T08:00:00.000Z",
-      "year": "2026",
-      "month": "2026-11",
-      "category": "LLM 训练",
-      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
-      "tag": "training",
-      "tag_url": "/tags/training/",
-      "tags": [
-        "training",
-        "efficiency"
-      ],
-      "summary": "围绕 Qwen 3.8 27B 的微调性能，整理算子分析、融合内核与一维打包批次的实践。",
-      "minutes": 17,
-      "toc": [
-        {
-          "id": "she-zhi",
-          "title": "模型设置",
-          "level": 1
-        },
-        {
-          "id": "ji-chu-ben-zhong",
-          "title": "初始训练基准",
-          "level": 1
-        },
-        {
-          "id": "ke-gai-jin",
-          "title": "可以改进的地方",
-          "level": 1
-        },
-        {
-          "id": "rong-he-suan-zi",
-          "title": "融合内核",
-          "level": 1
-        },
-        {
-          "id": "pi-liu",
-          "title": "批处理、分词与填充",
-          "level": 1
-        },
-        {
-          "id": "jie-lun",
-          "title": "结论",
-          "level": 1
-        },
-        {
-          "id": "can-kao-lian-jie",
-          "title": "参考链接",
-          "level": 1
-        }
-      ],
-      "body_sha256": "891a3a39a439704a5c1b04611e27f880883c2659f4c9cefe285fa9ba93b97fbb",
-      "cover": "/assets/blog/covers/qwen-sft-6x.svg"
-    },
-    {
-      "id": "agent-ui-a2ui-mcp-apps-part2",
-      "url": "/agent-ui-a2ui-mcp-apps-part2.html",
-      "title": "Agent 时代，前端怎么变？AG-UI、A2UI 与 MCP Apps 的协同模式（下）",
-      "date": "2026-10-12T00:30:00.000Z",
-      "year": "2026",
-      "month": "2026-10",
-      "summary": "拆解 AG-UI、A2UI 与 MCP Apps 三个 Agent 时代 UI 标准的四种协同场景：UI 描述放进事件流、MCP 传递 A2UI、A2UI 嵌入 MCP Apps、渲染器装进 App，按需组合或全量出现，以退款工作台 Demo 贯穿。演示代码见文末。",
-      "minutes": 8,
-      "toc": [
-        {
-          "id": "ag-ui-x-a2ui",
-          "title": "AG-UI x A2UI：把 UI 描述放进事件里",
-          "level": 1
-        },
-        {
-          "id": "a2ui-x-mcp",
-          "title": "A2UI x MCP：三种组合方式",
-          "level": 1
-        },
-        {
-          "id": "san-zhong-xie-yi",
-          "title": "三种协议：按需选择，也可以一起出现",
-          "level": 1
-        },
-        {
-          "id": "can-kao",
-          "title": "参考",
-          "level": 1
-        }
-      ],
-      "body_sha256": "2b0fd5fcc8d26460b5389f107a3a77c8a9cb6a75df976918f6d4a9b9bee86a60",
-      "category": "架构与机制",
-      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
-      "tags": [
-        "agent",
-        "engineering"
-      ],
-      "tag": "agent",
-      "tag_url": "/tags/agent/",
-      "cover": "/assets/blog/covers/agent-ui-a2ui-mcp-apps-part2.svg"
-    },
-    {
-      "id": "mcp-evolution-three-changes",
-      "url": "/mcp-evolution-three-changes.html",
-      "title": "MCP 已死？不，它正在进化：三个关键变化",
-      "date": "2026-09-14T00:30:00.000Z",
-      "year": "2026",
-      "month": "2026-09",
-      "summary": "MCP 曾被人惊呼“已死”，事实证明它仍是 Agent 连接外部世界最通用的方式。解读新版 MCP 规范最重要的三个变化：会话的协议级无状态化、MRTR 多轮补充输入、Tasks 长时后端任务，并对比 MCP 与 A2A 的区别。十一张流程示意图一并保留。",
-      "minutes": 9,
-      "toc": [
-        {
-          "id": "hui-hua-xie-yi-ji-de-wu-zhuang-tai-hua",
-          "title": "会话：协议级的无状态化",
-          "level": 1
-        },
-        {
-          "id": "mrtr-duo-lun-jiao-hu-yi-ci-qing-qiu",
-          "title": "MRTR：多轮交互，一次请求",
-          "level": 1
-        },
-        {
-          "id": "tasks-chi-xu-de-hou-duan-gong-zuo-ren-wu",
-          "title": "Tasks：持续的后端工作任务",
-          "level": 1
-        },
-        {
-          "id": "mcp-yu-a2a-du-you-task-qu-bie-zai-na-li",
-          "title": "MCP 与 A2A：都有 Task，区别在哪里？",
-          "level": 1
-        },
-        {
-          "id": "can-kao",
-          "title": "参考",
-          "level": 1
-        }
-      ],
-      "body_sha256": "4b4f166b7c750096a3b1d272d4680749a918ad4b12f3d2ed27e9103aaf2d6bb4",
-      "category": "架构与机制",
-      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
-      "tags": [
-        "agent",
-        "architecture"
-      ],
-      "tag": "agent",
-      "tag_url": "/tags/agent/",
-      "cover": "/assets/blog/covers/mcp-evolution-three-changes.svg"
-    },
-    {
-      "id": "mcp-apps-deep-dive",
-      "url": "/mcp-apps-deep-dive.html",
-      "title": "万字深度解读 MCP Apps：重构 Web 应用，开启 AI 助手的“小程序”时代",
-      "date": "2026-02-24T00:30:00.000Z",
-      "year": "2026",
-      "month": "2026-02",
-      "summary": "MCP Apps 是 MCP 的官方扩展标准：工具不再只返回文本，而是直接在对话里渲染可交互的 HTML 界面——相当于 AI 助手里的“小程序”。本文从价值、概念讲到 Server/Host/View 协同机制，并动手做一个天气 MCP App，最后对比谷歌的 A2UI。",
-      "minutes": 16,
-      "toc": [
-        {
-          "id": "ren-shi-mcp-apps",
-          "title": "认识 MCP Apps：价值、概念、场景、与Web Apps的区别",
-          "level": 1
-        },
-        {
-          "id": "wei-shen-xu-yao-mcp-apps",
-          "title": "为什么需要 MCP Apps",
-          "level": 1
-        },
-        {
-          "id": "shen-me-shi-mcp-apps",
-          "title": "什么是 MCP Apps",
-          "level": 1
-        },
-        {
-          "id": "he-xin-ying-yong-chang-jing",
-          "title": "MCP Apps 的核心应用场景",
-          "level": 1
-        },
-        {
-          "id": "yu-putong-web-ying-yong-de-ben-zhi-qu-bie",
-          "title": "MCP Apps 与普通 Web 应用的本质区别",
-          "level": 1
-        },
-        {
-          "id": "shen-ru-mcp-apps",
-          "title": "深入 MCP Apps：Server + Host + View 的协同运作机制",
-          "level": 1
-        },
-        {
-          "id": "di-yi-mu-fa-xian",
-          "title": "第一幕：发现——这个工具长什么样？",
-          "level": 1
-        },
-        {
-          "id": "di-er-mu-shi-chu-hua",
-          "title": "第二幕：初始化——iframe 中的握手",
-          "level": 1
-        },
-        {
-          "id": "di-si-mu-shu-ju-zhu-ru",
-          "title": "第三幕：数据注入——工具结果送达",
-          "level": 1
-        },
-        {
-          "id": "di-si-mu-hu-dong",
-          "title": "第四幕：互动——View 不只是能看",
-          "level": 1
-        },
-        {
-          "id": "di-wu-mu-xie-mu",
-          "title": "第五幕：谢幕——优雅退出",
-          "level": 1
-        },
-        {
-          "id": "he-xin-tong-xin-ji-zhi",
-          "title": "核心通信机制：postMessage + JSON-RPC",
-          "level": 1
-        },
-        {
-          "id": "ti-yan-mcp-apps",
-          "title": "体验 MCP Apps：从零构建你的第一个 MCP App",
-          "level": 1
-        },
-        {
-          "id": "kua-i-de-fang-shi-ai-lai-xie",
-          "title": "最快的方式：让 AI 来写",
-          "level": 1
-        },
-        {
-          "id": "shou-dong-kai-fa-quan-guo-cheng",
-          "title": "手动开发全过程",
-          "level": 1
-        },
-        {
-          "id": "di-yi-bu-kai-fa-zhun-bei",
-          "title": "第一步：开发准备",
-          "level": 1
-        },
-        {
-          "id": "di-er-bu-shi-chu-hua-mcp-server-xiang-mu",
-          "title": "第二步：初始化 MCP Server 项目",
-          "level": 1
-        },
-        {
-          "id": "di-san-bu-kai-fa-mcp-server",
-          "title": "第三步：开发 MCP Server",
-          "level": 1
-        },
-        {
-          "id": "di-si-bu-kai-fa-qian-duan-view-ui",
-          "title": "第四步：开发前端 View（UI）",
-          "level": 1
-        },
-        {
-          "id": "di-wu-bu-gou-jian-yu-yun-xing",
-          "title": "第五步：构建与运行",
-          "level": 1
-        },
-        {
-          "id": "di-liu-bu-ce-shi-xiao-guo",
-          "title": "第六步：测试效果",
-          "level": 1
-        },
-        {
-          "id": "xiao-jie",
-          "title": "小结",
-          "level": 1
-        },
-        {
-          "id": "mcp-apps-yu-a2ui",
-          "title": "MCP Apps 与 A2UI：设计思路、能力边界与适用选择",
-          "level": 1
-        },
-        {
-          "id": "can-kao",
-          "title": "参考",
-          "level": 1
-        }
-      ],
-      "body_sha256": "df1ad895b40e8d88697706cbe8c6a4ee08e934cff2e33fe84844cb4967561163",
-      "category": "架构与机制",
-      "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
-      "tags": [
-        "agent",
-        "engineering"
-      ],
-      "tag": "agent",
-      "tag_url": "/tags/agent/",
-      "cover": "/assets/blog/covers/mcp-apps-deep-dive.svg"
-    },
-    {
-      "id": "vidu-s3-realtime-system",
-      "url": "/vidu-s3-realtime-system.html",
-      "title": "Vidu S3 系统拆解：130B MoE 怎么在消费级 GPU 上跑出 1080p 实时流",
-      "date": "2026-12-09T05:39:00.000Z",
-      "year": "2026",
-      "month": "2026-12",
-      "summary": "生数科技 Vidu S3 开源：Avatar / Editing / Game 三任务、130B+ MoE 骨干、1080p 实时流。对着 arXiv:2612.05429 技术报告与 GitHub 仓库，把流式 DiT 的 chunk 机制、W4A8 量化加整网 CUDA Graph 的推理栈、三套 agentic 系统全部拆开，附评测数字与本地部署命令。在线体验：vidu.cn/vidu-stream。",
-      "minutes": 13,
-      "toc": [
-        {
-          "id": "wei-shen-me-ying-gai-shi-shi-xian-cheng",
-          "title": "一、为什么要做成「流式」",
-          "level": 1
-        },
-        {
-          "id": "sangu-ren-wu-tong-yi-tou-kun",
-          "title": "二、三个任务，同一套骨架",
-          "level": 1
-        },
-        {
-          "id": "tuili-zhan-consumeji-gpu-shang-pao-1080p",
-          "title": "三、推理栈：消费级 GPU 上跑 130B+ MoE 的 1080p",
-          "level": 1
-        },
-        {
-          "id": "san-tao-tong-dao-gong-ju",
-          "title": "四、三条「通道」与配套工具",
-          "level": 1
-        },
-        {
-          "id": "ping-ce-shu-zi",
-          "title": "五、评测数字",
-          "level": 1
-        },
-        {
-          "id": "gen-dui-bi-yi-158-pian-zong-shu",
-          "title": "六、与《158 篇综述》的对照",
-          "level": 1
-        },
-        {
-          "id": "can-kao",
-          "title": "七、参考",
-          "level": 1
-        }
-      ],
-      "body_sha256": "c0cad97d4df569a313ae25c89c25bbc45a59397776e72b880cb9ae8c2a114240",
-      "category": "实时生成",
-      "category_url": "/topics/realtime-generation/",
-      "tags": [
-        "multimodal",
-        "diffusion",
-        "deployment"
-      ],
-      "tag": "multimodal",
-      "tag_url": "/tags/multimodal/",
-      "cover": "/assets/blog/covers/vidu-s3-realtime-system.svg"
-    },
-    {
-      "id": "vidu-s3-realtime-for-people",
-      "url": "/vidu-s3-realtime-for-people.html",
-      "title": "把视频生成变成「直播」：新开源的 Vidu S3，是第一个能陪你边看边改的视频模型",
-      "date": "2026-12-09T13:50:00.000Z",
-      "year": "2026",
-      "month": "2026-12",
-      "summary": "生数科技开源了 Vidu S3：给一张照片加一段说话音频，它变成一个能听指令、换道具、改场景的视频角色；对着任意视频流，它实时换背景加特效；它甚至能自己写游戏代码，然后把游戏渲染成能玩的世界。12 月 7 日全部免费开放。这篇用大白话介绍这个模型——能干什么、为什么值得看、怎么在线体验。",
-      "minutes": 8,
-      "toc": [
-        {
-          "id": "xian-kua-qu-wan-kan",
-          "title": "先去看一眼：三个任务，三种「陪你」",
-          "level": 1
-        },
-        {
-          "id": "avatar-ni-shuo-ta-dong",
-          "title": "Avatar：你说什么，它就动什么",
-          "level": 1
-        },
-        {
-          "id": "editing-bian-bo-bian-gai",
-          "title": "Editing：对着正在播的视频，实时下指令",
-          "level": 1
-        },
-        {
-          "id": "game-ta-xie-code-ta-hua",
-          "title": "Game：它写游戏，也画游戏",
-          "level": 1
-        },
-        {
-          "id": "wei-shen-me-zhe-ge-da",
-          "title": "为什么这件事这么大",
-          "level": 1
-        },
-        {
-          "id": "zen-me-shi-yong",
-          "title": "怎么用：三条路",
-          "level": 1
-        },
-        {
-          "id": "can-kao",
-          "title": "参考",
-          "level": 1
-        }
-      ],
-      "body_sha256": "0ec1563d842cccd3e3416f7c86a18a00f17ce3743c55938b2d52906c10fa15e1",
-      "category": "实时生成",
-      "category_url": "/topics/realtime-generation/",
-      "tags": [
-        "multimodal",
-        "diffusion",
-        "deployment"
-      ],
-      "tag": "multimodal",
-      "tag_url": "/tags/multimodal/",
-      "cover": "/assets/blog/covers/vidu-s3-realtime-for-people.svg"
+     "id": "license",
+     "title": "使用与引用",
+     "level": 1
     }
-  ],
-  "categories": [
+   ],
+   "body_sha256": "0673d31984fa136682be7e517fd74777e78a35c0c53185d589b7e64eaa434fe5",
+   "category": "工程实践",
+   "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
+   "tags": [
+    "engineering"
+   ],
+   "tag": "engineering",
+   "tag_url": "/tags/engineering/",
+   "cover": "/assets/blog/covers/math-bench-level1.svg"
+  },
+  {
+   "id": "knowledge-wiki-vs-rag",
+   "url": "/knowledge-wiki-vs-rag.html",
+   "title": "对着源码读 Anthropic 的 Knowledge Wiki：为什么它比 RAG 便宜 15 倍、答得更稳",
+   "date": "2026-12-08T09:51:29.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "Anthropic 在 claude-quickstarts 里放了一个 managed-agents/knowledge-wiki 教程：把一份慢变语料一次性蒸馏成 markdown 知识库，之后只读查询。这篇对着源码把五类 agent、动态 workflow、provenance 标记、冲突保留和成本账全部拆开，最后专门回答两个问题：它比传统 RAG 好在哪、什么时候该用它而不是 RAG。",
+   "minutes": 12,
+   "toc": [
     {
-      "name": "LLM 训练",
-      "url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
-      "count": 9
+     "id": "shen-me-shi-knowledge-wiki",
+     "title": "一、Knowledge Wiki 是什么",
+     "level": 1
     },
     {
-      "name": "架构与机制",
-      "url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
-      "count": 8
+     "id": "san-jie-yi-dong-wei-yi-ge-session",
+     "title": "二、三级代理，一次会话",
+     "level": 1
     },
     {
-      "name": "Loop Transformer",
-      "url": "/topics/loop-transformer/",
-      "count": 6
+     "id": "yitiao-xinxi-dong-cheng-lei-whole-workflow",
+     "title": "三、一条消息驱动整个动态 workflow",
+     "level": 1
     },
     {
-      "name": "推理优化",
-      "url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
-      "count": 6
+     "id": "wiki-li-daog-di-cun-le-shen-me",
+     "title": "四、Wiki 里到底存了什么",
+     "level": 1
     },
     {
-      "name": "工程实践",
-      "url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
-      "count": 5
+     "id": "chen-xun-agent-zen-yang-du",
+     "title": "五、查询 agent 怎么读",
+     "level": 1
     },
     {
-      "name": "多模态生成",
-      "url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
-      "count": 3
+     "id": "cheng-ben-zhang",
+     "title": "六、成本账",
+     "level": 1
     },
     {
-      "name": "实时生成",
-      "url": "/topics/realtime-generation/",
-      "count": 3
+     "id": "ta-dui-bi-cha-tong-rag-hao-zai-na",
+     "title": "七、它对比传统 RAG 好在哪",
+     "level": 1
     },
     {
-      "name": "AI 安全",
-      "url": "/categories/AI%20%E5%AE%89%E5%85%A8/",
-      "count": 1
+     "id": "shi-shen-me-shi-hou-gai-yong-ta",
+     "title": "八、什么时候该用它，什么时候该用 RAG",
+     "level": 1
+    },
+    {
+     "id": "can-kao",
+     "title": "参考",
+     "level": 1
     }
-  ],
-  "tags": [
+   ],
+   "body_sha256": "728cdbd598a92ca1f8ca13a45e7735db2c602627d17dd6f4dd4c42348ba1d6ff",
+   "category": "架构与机制",
+   "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+   "tags": [
+    "agent",
+    "architecture"
+   ],
+   "tag": "agent",
+   "tag_url": "/tags/agent/",
+   "cover": "/assets/blog/covers/knowledge-wiki-vs-rag.svg"
+  },
+  {
+   "id": "sambanova-rdu-ai-inference",
+   "url": "/sambanova-rdu-ai-inference.html",
+   "title": "下一代 AI 推理架构：为什么未来的 AI 芯片不再只拼算力？",
+   "date": "2026-12-08T01:12:00.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "讨论 AI 性能时，人们总想到 GPU、算力、参数与 FLOPS。但大模型生成 Token 时，真正的瓶颈往往不是计算，而是内存带宽——Agent 工作流里模型推理占 71%～98% 的时间，Decode 的等待被无限放大。这篇逐字搬运「艾算立方AIX³」对 SambaNova RDU 可重构数据流架构的拆解：为什么 GPU 在等数据、MBU 这个指标怎么算、传统架构的数据搬运代价，以及 RDU 把计算流水线搬上片上 SRAM 后首 Token 延迟最高 4 倍提升的来历。四张手绘配图一并保留。",
+   "minutes": 9,
+   "toc": [
     {
-      "name": "inference",
-      "url": "/tags/inference/",
-      "count": 12
+     "id": "wei-shen-me-zui-jin-de-shu-lan",
+     "title": "一、为什么 AI 推理越来越受内存带宽限制？",
+     "level": 1
     },
     {
-      "name": "training",
-      "url": "/tags/training/",
-      "count": 12
+     "id": "wei-shen-me-agent-yu-tou-ke-dao",
+     "title": "二、为什么这个问题对 AI Agent 尤其重要？",
+     "level": 1
     },
     {
-      "name": "agent",
-      "url": "/tags/agent/",
-      "count": 9
+     "id": "mbu-yi-ge-shu-zi",
+     "title": "三、一个关键指标：MBU",
+     "level": 1
     },
     {
-      "name": "architecture",
-      "url": "/tags/architecture/",
-      "count": 8
+     "id": "zhuan-tong-gpu-de-dan-xian",
+     "title": "四、传统 GPU 架构的问题：数据需要不断搬运",
+     "level": 1
     },
     {
-      "name": "loop-transformer",
-      "url": "/tags/loop-transformer/",
-      "count": 7
+     "id": "sambanova-rdu",
+     "title": "五、SambaNova 的解决方案：RDU 可重构数据流架构",
+     "level": 1
     },
     {
-      "name": "multimodal",
-      "url": "/tags/multimodal/",
-      "count": 7
+     "id": "shou-token-late-ttft",
+     "title": "六、性能表现：首 Token 延迟最高提升 4 倍",
+     "level": 1
     },
     {
-      "name": "diffusion",
-      "url": "/tags/diffusion/",
-      "count": 6
+     "id": "zhuan-xia-yi-dai-jing-zheng",
+     "title": "七、下一代 AI 推理架构，究竟在竞争什么？",
+     "level": 1
     },
     {
-      "name": "engineering",
-      "url": "/tags/engineering/",
-      "count": 7
+     "id": "zong-jie",
+     "title": "八、总结",
+     "level": 1
     },
     {
-      "name": "rl",
-      "url": "/tags/rl/",
-      "count": 6
-    },
-    {
-      "name": "deployment",
-      "url": "/tags/deployment/",
-      "count": 5
-    },
-    {
-      "name": "attention",
-      "url": "/tags/attention/",
-      "count": 4
-    },
-    {
-      "name": "efficiency",
-      "url": "/tags/efficiency/",
-      "count": 4
-    },
-    {
-      "name": "quantization",
-      "url": "/tags/quantization/",
-      "count": 2
-    },
-    {
-      "name": "alignment",
-      "url": "/tags/alignment/",
-      "count": 1
-    },
-    {
-      "name": "long-context",
-      "url": "/tags/long-context/",
-      "count": 1
-    },
-    {
-      "name": "optimizer",
-      "url": "/tags/optimizer/",
-      "count": 1
-    },
-    {
-      "name": "security",
-      "url": "/tags/security/",
-      "count": 1
+     "id": "can-kao",
+     "title": "参考",
+     "level": 1
     }
-  ]
+   ],
+   "body_sha256": "73387283cf6473f862c57f3a77ce6338180e6c4b13551d7295a223cd688bf3e3",
+   "category": "推理优化",
+   "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+   "tags": [
+    "inference",
+    "architecture",
+    "agent"
+   ],
+   "tag": "inference",
+   "tag_url": "/tags/inference/",
+   "cover": "/assets/blog/covers/sambanova-rdu.svg"
+  },
+  {
+   "id": "skills-over-mcp",
+   "url": "/skills-over-mcp.html",
+   "title": "深度拆解 Skills over MCP：如何让远程工具也能自带“说明书”",
+   "date": "2026-12-08T01:00:00.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "MCP 工具在云端，教 Agent 怎么用工具的 Skill 却只能放本地，维护与更新很麻烦。Skills over MCP 让云端 Skill 像说明书一样下发：本文拆解其协议机制、用官方 TS SDK 实战，并覆盖升级的四种场景。",
+   "minutes": 10,
+   "toc": [
+    {
+     "id": "wei-shen-me-xu-yao-skm",
+     "title": "为什么需要 Skills over MCP",
+     "level": 1
+    },
+    {
+     "id": "yuan-li-ji-zhi",
+     "title": "原理机制：远程 Skill 如何工作",
+     "level": 1
+    },
+    {
+     "id": "jiao-ni-shi-zhan",
+     "title": "教你实战 Skills over MCP",
+     "level": 1
+    },
+    {
+     "id": "sheng-ji-geng-xin",
+     "title": "升级：远程 Skill 如何更新",
+     "level": 1
+    },
+    {
+     "id": "zong-jie",
+     "title": "总结",
+     "level": 1
+    },
+    {
+     "id": "can-kao",
+     "title": "参考",
+     "level": 1
+    }
+   ],
+   "body_sha256": "8ba9f7d9f1c2f9368793ad3b3ceea3b7a955c6de2bab5da16f92fa7a01538d14",
+   "category": "架构与机制",
+   "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+   "tags": [
+    "agent",
+    "architecture"
+   ],
+   "tag": "agent",
+   "tag_url": "/tags/agent/",
+   "cover": "/assets/blog/covers/skills-over-mcp.svg"
+  },
+  {
+   "id": "looped-qwen4-loopcd",
+   "url": "/looped-qwen4-loopcd.html",
+   "title": "不改一个底座参数，22.8MB 接线盒把循环 Qwen4 的编程分推到 66.7%——以及 4305 次受控重测后的反转",
+   "date": "2026-12-07T17:30:00.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "Tilta 把 Qwen4-35B-A3B 的中间 16 层包进 T=3 循环，40 层底座零改动，只加一个跨轮工作区入口和四个交叉轮混合器。v1.0 表格 LiveCodeBench 48.3% 跳到 66.7%，但 12 月 7 日 4,305 次受控重测把 +18.3pp 拆成单种子方差：通用精度追平而非超越满预算 xhigh，真正站住的是对低投入底座的 +2.75pp 优势和思考 token 的因果压缩。LoopCD 再免费砍 14.5% token。",
+   "minutes": 14,
+   "toc": [
+    {
+     "id": "wei-shen-me-zui-zhong-dian-qing",
+     "title": "为什么这个案例最重要",
+     "level": 1
+    },
+    {
+     "id": "xian-jin-he-de-jiegou",
+     "title": "接线盒的结构",
+     "level": 1
+    },
+    {
+     "id": "ban-ben-biao-ge",
+     "title": "v1.0 表格：+18.3pp 的编程跃升",
+     "level": 1
+    },
+    {
+     "id": "loopcd-de-mian-fei-jie-ma",
+     "title": "LoopCD：解码侧的免费增益",
+     "level": 1
+    },
+    {
+     "id": "shi-er-yue-qi-de-fan-zhuan",
+     "title": "12 月 7 日的反转：+18.3pp 是单种子方差",
+     "level": 1
+    },
+    {
+     "id": "si-ge-mo-ting-jia-shi",
+     "title": "四个模型家族的横向印证",
+     "level": 1
+    },
+    {
+     "id": "zhun-bei-quan-shu",
+     "title": "与 SenseNova-Loop-9B 的对照",
+     "level": 1
+    },
+    {
+     "id": "can-kao",
+     "title": "参考",
+     "level": 1
+    }
+   ],
+   "body_sha256": "40c1eb3f7b65336fc52c6e51ac335b43bb15d61631a2a3ec3b6b3a74b72a95c8",
+   "category": "Loop Transformer",
+   "category_url": "/topics/loop-transformer/",
+   "tags": [
+    "loop-transformer",
+    "inference"
+   ],
+   "tag": "loop-transformer",
+   "tag_url": "/tags/loop-transformer/",
+   "cover": "/assets/blog/covers/looped-qwen4-loopcd.svg"
+  },
+  {
+   "id": "loopdrive-selective-looping",
+   "url": "/loopdrive-selective-looping.html",
+   "title": "别再一律循环了：LoopDrive 让三个模块各循环各的，21M 参数 91.5% 还小了 48%",
+   "description": "同一个 block 循环 N 次，N 取几、哪些层值得循环，一直拍脑袋。LoopDrive 把决定写成结构：编码器循环 1 次、解码器循环 4 次、检测器循环 4 次。两阶段蒸馏从 41M 基线直接蒸到 91.5，COCO 上 21M 参数比 41M 还准、GFLOPs 省 28%、显存省 22%、还快 4.5%。消融证明统一循环根本不行，循环次数超过 4 次开始掉分，20 次拟合曲线 R² 只有 0.27。",
+   "date": "2026-12-07T17:00:00.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "同一个 block 循环 N 次，N 取几、哪些层值得循环，一直拍脑袋。LoopDrive 把决定写成结构：编码器循环 1 次、解码器循环 4 次、检测器循环 4 次。两阶段蒸馏从 41M 基线直接蒸到 91.5，COCO 上 21M 参数比 41M 还准、GFLOPs 省 28%、显存省 22%、还快 4.5%。消融证明统一循环根本不行，循环次数超过 4 次开始掉分，20 次拟合曲线 R² 只有 0.27。",
+   "minutes": 16,
+   "toc": [
+    {
+     "id": "xun-huan-yao-an-mo-kuai-xuan",
+     "title": "循环，要按模块来选",
+     "level": 1
+    },
+    {
+     "id": "san-ge-mo-kuai-san-ge-jia-she",
+     "title": "三个模块，三个假设",
+     "level": 1
+    },
+    {
+     "id": "jue-ding-xie-gou-zuo",
+     "title": "决定写进结构",
+     "level": 1
+    },
+    {
+     "id": "liang-jie-duan-ku-dui-jiao",
+     "title": "两阶段蒸馏是关键",
+     "level": 1
+    },
+    {
+     "id": "xun-huan-ji-ci-shi-he",
+     "title": "循环几次合适",
+     "level": 1
+    },
+    {
+     "id": "san-ge-bi-zhun-de-qing-dan",
+     "title": "三个基准的成绩单",
+     "level": 1
+    },
+    {
+     "id": "xiao-le-duo-shao-chi-le-duo-shao",
+     "title": "小了 48%，只快 4.5%",
+     "level": 1
+    },
+    {
+     "id": "xuan-ze-xing-xun-huan-shuo-ming-le-shen-me",
+     "title": "选择性循环说明了什么",
+     "level": 1
+    },
+    {
+     "id": "can-kao",
+     "title": "参考",
+     "level": 1
+    }
+   ],
+   "body_sha256": "faa65e1909c0cc8e836a53f7ab64f275fb2d370a540bad9ccf58d946a302f3ee",
+   "category": "Loop Transformer",
+   "category_url": "/topics/loop-transformer/",
+   "tags": [
+    "loop-transformer",
+    "training",
+    "efficiency"
+   ],
+   "tag": "loop-transformer",
+   "tag_url": "/tags/loop-transformer/",
+   "cover": "/assets/blog/covers/loopdrive-selective-looping.svg"
+  },
+  {
+   "id": "ai-network-attacks-30",
+   "url": "/ai-network-attacks-30.html",
+   "title": "AI 时代的 30 种网络攻击：从提示注入到物理欺骗，一张按层切分的攻击地图",
+   "date": "2026-12-07T16:30:00.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "传统网安按 OSI 七层拆攻击，AI 把这条攻击面重新拉长了——模型、数据、Agent、人机交互、供应链、物理端，每一层都长出新的打法。这篇把 30 种典型攻击逐个讲清：提示注入、越狱、RAG 投毒、智能体劫持、MCP 投毒、深度伪造、语音克隆、成本收割……每种说清是什么、怎么打、造成什么后果，最后落到一张按层对照的地图上。",
+   "minutes": 8,
+   "toc": [
+    {
+     "id": "wei-shen-me-yao-yi-zhang-gong-ji-di-tu",
+     "title": "为什么需要一张攻击地图",
+     "level": 1
+    },
+    {
+     "id": "mo-xing-ben-ti-ceng",
+     "title": "一、模型本体层：打模型本身",
+     "level": 1
+    },
+    {
+     "id": "ti-shi-zhu-ru",
+     "title": "提示注入（Prompt Injection）",
+     "level": 2
+    },
+    {
+     "id": "ling-dian-ji-zhu-ru",
+     "title": "零点击注入（Zero-Click Injection）",
+     "level": 2
+    },
+    {
+     "id": "yue-ji",
+     "title": "越狱（Jailbreak）",
+     "level": 2
+    },
+    {
+     "id": "mo-xing-qie-qu",
+     "title": "模型窃取（Model Stealing / Extraction）",
+     "level": 2
+    },
+    {
+     "id": "hou-men-gong-ji",
+     "title": "后门攻击（Backdoor）",
+     "level": 2
+    },
+    {
+     "id": "shu-ju-tou-du",
+     "title": "数据投毒（Data Poisoning）",
+     "level": 2
+    },
+    {
+     "id": "cheng-yuan-tui-duan",
+     "title": "成员推断（Membership Inference）",
+     "level": 2
+    },
+    {
+     "id": "mo-xing-fan-yan",
+     "title": "模型反演（Model Inversion）",
+     "level": 2
+    },
+    {
+     "id": "xun-lian-xie-lu",
+     "title": "训练泄露（Training Leakage）",
+     "level": 2
+    },
+    {
+     "id": "dui-kang-yang-ben",
+     "title": "对抗样本（Adversarial Examples）",
+     "level": 2
+    },
+    {
+     "id": "shu-ju-yu-jie-suo-ceng",
+     "title": "二、数据与检索层：打模型「读」的东西",
+     "level": 1
+    },
+    {
+     "id": "rag-tou-du",
+     "title": "RAG 投毒（RAG Poisoning）",
+     "level": 2
+    },
+    {
+     "id": "ti-shi-ci-xie-lu",
+     "title": "提示词泄露（Prompt Leakage）",
+     "level": 2
+    },
+    {
+     "id": "xie-du-qie-qu",
+     "title": "梯度窃取（Gradient Stealing）",
+     "level": 2
+    },
+    {
+     "id": "shui-yin-ce-chu",
+     "title": "水印擦除（Watermark Removal）",
+     "level": 2
+    },
+    {
+     "id": "zheng-liu-klong",
+     "title": "蒸馏克隆（Distillation Cloning）",
+     "level": 2
+    },
+    {
+     "id": "agent-ceng",
+     "title": "三、Agent 层：打会动手的 AI",
+     "level": 1
+    },
+    {
+     "id": "zhi-neng-ti-jie-chi",
+     "title": "智能体劫持（Agent Hijacking）",
+     "level": 2
+    },
+    {
+     "id": "mcp-tou-du",
+     "title": "MCP 投毒（MCP Poisoning）",
+     "level": 2
+    },
+    {
+     "id": "gong-ju-ba-guan",
+     "title": "工具拔管（Tool Unplugging）",
+     "level": 2
+    },
+    {
+     "id": "shu-chu-wei-jiao-yan",
+     "title": "输出未校验（Output Not Verified）",
+     "level": 2
+    },
+    {
+     "id": "cheng-ben-shou-ge",
+     "title": "成本收割（Cost Harvesting）",
+     "level": 2
+    },
+    {
+     "id": "ren-ji-jiao-hu-ceng",
+     "title": "四、人机交互层：打「人」",
+     "level": 1
+    },
+    {
+     "id": "shen-du-wei-zao",
+     "title": "深度伪造（Deepfake）",
+     "level": 2
+    },
+    {
+     "id": "yu-yin-klong",
+     "title": "语音克隆（Voice Cloning）",
+     "level": 2
+    },
+    {
+     "id": "ai-diao-yu",
+     "title": "AI 钓鱼（AI Phishing）",
+     "level": 2
+    },
+    {
+     "id": "e-xing-ruan-jian",
+     "title": "恶意软件（Malware，AI 化）",
+     "level": 2
+    },
+    {
+     "id": "xin-xi-man-zong",
+     "title": "信息操纵（Information Manipulation）",
+     "level": 2
+    },
+    {
+     "id": "gong-ying-lian-ceng",
+     "title": "五、供应链层：打给 AI 喂料的环节",
+     "level": 1
+    },
+    {
+     "id": "cang-ku-tou-du",
+     "title": "仓库投毒（Repo Poisoning）",
+     "level": 2
+    },
+    {
+     "id": "zu-jian-wan-ran",
+     "title": "组件污染（Component Pollution）",
+     "level": 2
+    },
+    {
+     "id": "ping-zheng-shi-qie",
+     "title": "凭证失窃（Credential Theft）",
+     "level": 2
+    },
+    {
+     "id": "wu-li-yuan-duan-ce-ceng",
+     "title": "六、物理与端侧层：打 AI 和现实世界的交界",
+     "level": 1
+    },
+    {
+     "id": "duan-ce-qie-qu",
+     "title": "端侧窃取（Edge-Side Exfiltration）",
+     "level": 2
+    },
+    {
+     "id": "wu-li-qi-pian",
+     "title": "物理欺骗（Physical Deception）",
+     "level": 2
+    },
+    {
+     "id": "dui-zhao-osi-qi-ceng",
+     "title": "对照 OSI 七层",
+     "level": 1
+    },
+    {
+     "id": "xie-zai-zui-hou",
+     "title": "写在最后",
+     "level": 1
+    }
+   ],
+   "body_sha256": "5da1cec9430a028e97def61430031e5b34aa56a8e58a6b6f2a9932c48d2b9de8",
+   "category": "AI 安全",
+   "category_url": "/categories/AI%20%E5%AE%89%E5%85%A8/",
+   "tags": [
+    "security"
+   ],
+   "tag": "security",
+   "tag_url": "/tags/security/",
+   "cover": "/assets/blog/covers/ai-network-attacks-30.svg"
+  },
+  {
+   "id": "looped-qwen4-jason-titus",
+   "url": "/looped-qwen4-jason-titus.html",
+   "title": "Qwen4 也能循环了：22.8MB 零 LoRA 适配器，LiveCodeBench +18.3pp",
+   "date": "2026-12-06T03:03:00.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "Jason Titus 把循环深度做到第四个模型 Qwen4-35B-A3B：外挂适配器只有 22.8MB，训练全程没有一个 LoRA 权重被启用，最好的检查点恰好落在「LoRA 全冻结」阶段。LiveCodeBench v6 从 48.3% 到 66.7%，8 项评测零回退，token 还省了 55%。逐字搬运公众号「大模型前线观察」的解读，保留四张数据图，并新增一节把这次的外挂 LoRA 方案与之前写的 Apple LoopCD 对比解码放在一起做性能对照。",
+   "minutes": 7,
+   "toc": [
+    {
+     "id": "dao-di-zhang-le-duo-shao",
+     "title": "一、到底涨了多少",
+     "level": 1
+    },
+    {
+     "id": "22-8mb-zhong-daod-zhuang-le-shen-me",
+     "title": "二、这 22.8MB 里到底装了什么",
+     "level": 1
+    },
+    {
+     "id": "si-ge-xing-ge-jia-zu-du-chi-zhe-yi-tao",
+     "title": "三、四个模型家族都吃这一套",
+     "level": 1
+    },
+    {
+     "id": "zen-me-zai-windows-shang-pao-qi-lai",
+     "title": "四、怎么在 Windows 上跑起来",
+     "level": 1
+    },
+    {
+     "id": "waigua-lora-dui-bi-apple-loopcd",
+     "title": "五、对比：这次的外挂 LoRA，和我之前写的 Apple LoopCD",
+     "level": 1
+    },
+    {
+     "id": "can-kao",
+     "title": "参考",
+     "level": 1
+    }
+   ],
+   "body_sha256": "5018fe67bb4088d192e5cace4c49ee1da94c3be54d3477cda5aa9130abb8942f",
+   "category": "Loop Transformer",
+   "category_url": "/topics/loop-transformer/",
+   "tags": [
+    "loop-transformer",
+    "inference"
+   ],
+   "tag": "loop-transformer",
+   "tag_url": "/tags/loop-transformer/",
+   "cover": "/assets/blog/covers/looped-qwen4-jason-titus.svg"
+  },
+  {
+   "id": "realtime-streaming-survey",
+   "url": "/realtime-streaming-survey.html",
+   "title": "实时流式音视频生成：以 Wan-Streamer 与 Vidu S3 为双锚点的 158 篇综述",
+   "date": "2026-12-05T20:00:00.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "全文综述。把「生成一段视频」和「实时、可交互地生成」分开。围绕 Wan-Streamer 与 Vidu S3 两条代表性系统，梳理去重后 158 篇文献成五条创新主线，并落到一台 8× RTX PRO 6000 工作站的实时部署选型。含 6 张自制技术图与 157 条去重参考文献。",
+   "minutes": 35,
+   "toc": [
+    {
+     "id": "sec-1",
+     "title": "引言",
+     "level": 1
+    },
+    {
+     "id": "sec-2",
+     "title": "基准：Wan-Streamer 与 Vidu S3 的建模与服务栈",
+     "level": 1
+    },
+    {
+     "id": "sec-3",
+     "title": "Wan-Streamer：单一 Transformer 的全双工音视频建模",
+     "level": 2
+    },
+    {
+     "id": "sec-4",
+     "title": "Wan-Streamer v0.2/v0.3：分辨率升级与\"世界 + 事件流\"",
+     "level": 2
+    },
+    {
+     "id": "sec-5",
+     "title": "Vidu S3：消费级 GPU 上的 MoE 流式生成族",
+     "level": 2
+    },
+    {
+     "id": "sec-6",
+     "title": "双锚点对照：本文的第一个判断",
+     "level": 2
+    },
+    {
+     "id": "sec-7",
+     "title": "主线一：流式／自回归视频生成",
+     "level": 1
+    },
+    {
+     "id": "sec-8",
+     "title": "主线二：实时推理加速",
+     "level": 1
+    },
+    {
+     "id": "sec-9",
+     "title": "主线三：可交互世界模型／可玩世界",
+     "level": 1
+    },
+    {
+     "id": "sec-10",
+     "title": "主线四：实时数字人／说话头／全双工交互",
+     "level": 1
+    },
+    {
+     "id": "sec-11",
+     "title": "主线五：实时流式视频编辑",
+     "level": 1
+    },
+    {
+     "id": "sec-12",
+     "title": "8× RTX PRO 6000 单机实时部署分析",
+     "level": 1
+    },
+    {
+     "id": "sec-13",
+     "title": "实时预算",
+     "level": 2
+    },
+    {
+     "id": "sec-14",
+     "title": "三条路线",
+     "level": 2
+    },
+    {
+     "id": "sec-15",
+     "title": "工程风险清单（必须实测）",
+     "level": 2
+    },
+    {
+     "id": "sec-16",
+     "title": "可叠加的加速配方",
+     "level": 2
+    },
+    {
+     "id": "sec-17",
+     "title": "开放问题",
+     "level": 1
+    },
+    {
+     "id": "sec-18",
+     "title": "结论",
+     "level": 1
+    },
+    {
+     "id": "can-kao-wen-xian",
+     "title": "参考文献",
+     "level": 1
+    }
+   ],
+   "body_sha256": "d064742ce2b21d098499e961a76ee98cb0c4f1d52c3c0bbae8f04eafc97b84c4",
+   "category": "实时生成",
+   "category_url": "/topics/realtime-generation/",
+   "tags": [
+    "multimodal",
+    "diffusion",
+    "deployment"
+   ],
+   "tag": "multimodal",
+   "tag_url": "/tags/multimodal/",
+   "cover": "/assets/blog/covers/realtime-streaming-survey.svg"
+  },
+  {
+   "id": "sensenova-loop-9b",
+   "url": "/sensenova-loop-9b.html",
+   "title": "端侧 9B 的循环解法：SenseNova-Loop-9B 拆解与单卡实测",
+   "date": "2026-12-04T14:00:00.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "端侧卡的是显存不是算力，循环模型用计算时间换参数空间。拆 3:1 混合注意力与双流 mHC，记录 24G 4090 上的真实吞吐，以及四个实测场景的边界。",
+   "minutes": 9,
+   "toc": [
+    {
+     "id": "wei-shen-me-duan-ce-yao-zou-xun-huan",
+     "title": "为什么端侧要走循环",
+     "level": 1
+    },
+    {
+     "id": "jia-gou-san-ge-guan-jian-xuan-ze",
+     "title": "架构：三个关键选择",
+     "level": 1
+    },
+    {
+     "id": "zai-24g-4090-shang-pao-qi-lai",
+     "title": "在 24G 4090 上跑起来",
+     "level": 1
+    },
+    {
+     "id": "si-ge-shi-ce-chang-jing",
+     "title": "四个实测场景",
+     "level": 1
+    },
+    {
+     "id": "ta-li-bi-bei-hai-cha-shen-me",
+     "title": "它离“必备”还差什么",
+     "level": 1
+    },
+    {
+     "id": "can-kao",
+     "title": "参考",
+     "level": 1
+    }
+   ],
+   "body_sha256": "65da73d8da4ee15b692b8e401472efcaf6426503a1bffc095552b8951bf833b4",
+   "category": "Loop Transformer",
+   "category_url": "/topics/loop-transformer/",
+   "tags": [
+    "loop-transformer",
+    "inference"
+   ],
+   "tag": "loop-transformer",
+   "tag_url": "/tags/loop-transformer/",
+   "cover": "/assets/blog/covers/sensenova-loop-9b.svg"
+  },
+  {
+   "id": "loop-transformer-papers-2026",
+   "url": "/loop-transformer-papers-2026.html",
+   "title": "2026 年 Loop Transformer 十篇论文：循环到底换来了什么",
+   "date": "2026-12-04T13:30:00.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "同一组层反复跑几轮会变聪明吗？按「值多少参数 / 怎么训得稳 / 怎么省算力 / 怎么落地 / 怎么榨干中间结果」五条线，把今年十篇关键论文的结论与数字整理成一张地图。",
+   "minutes": 17,
+   "toc": [
+    {
+     "id": "cong-dui-shen-du-dao-xun-huan-ji-suan",
+     "title": "从堆深度到循环计算",
+     "level": 1
+    },
+    {
+     "id": "yi-ci-xun-huan-zhi-duo-shao-can-shu",
+     "title": "一次循环值多少参数",
+     "level": 1
+    },
+    {
+     "id": "rang-duo-lun-die-dai-bu-fa-san",
+     "title": "让多轮迭代不发散",
+     "level": 1
+    },
+    {
+     "id": "xun-huan-gai-zen-me-zuo-cai-dui",
+     "title": "循环该怎么做才对",
+     "level": 1
+    },
+    {
+     "id": "tong-suan-li-yu-suan-xia-de-xun-huan-moe",
+     "title": "同算力预算下的循环 MoE",
+     "level": 1
+    },
+    {
+     "id": "xun-huan-wei-zhi-yu-bing-xing-tui-li",
+     "title": "循环位置与并行推理",
+     "level": 1
+    },
+    {
+     "id": "yi-tao-quan-zhong-duo-zhong-shen-du",
+     "title": "一套权重多种深度",
+     "level": 1
+    },
+    {
+     "id": "gei-yu-xun-lian-mo-xing-jia-xun-huan",
+     "title": "给预训练模型加循环",
+     "level": 1
+    },
+    {
+     "id": "kua-xun-huan-kv-ji-yi",
+     "title": "跨循环 KV 记忆",
+     "level": 1
+    },
+    {
+     "id": "yong-zao-qi-xun-huan-jie-guo-zeng-qiang-jie-ma",
+     "title": "用早期循环结果增强解码",
+     "level": 1
+    },
+    {
+     "id": "shen-ceng-biao-shi-fan-kui-dao-hou-xu-token",
+     "title": "深层表示反馈到后续 token",
+     "level": 1
+    },
+    {
+     "id": "shi-tiao-xian-suo-pin-qi-lai",
+     "title": "十条线索拼起来",
+     "level": 1
+    },
+    {
+     "id": "can-kao",
+     "title": "参考",
+     "level": 1
+    }
+   ],
+   "body_sha256": "1ca67d2b6548a73bb2f0f1dc651e339681f11ba8127548b5183c6a52fb004ce4",
+   "category": "Loop Transformer",
+   "category_url": "/topics/loop-transformer/",
+   "tags": [
+    "loop-transformer",
+    "training"
+   ],
+   "tag": "loop-transformer",
+   "tag_url": "/tags/loop-transformer/",
+   "cover": "/assets/blog/covers/loop-transformer-papers-2026.svg"
+  },
+  {
+   "id": "loop-transformer",
+   "url": "/loop-transformer.html",
+   "title": "不堆深度：Loop Transformer 把一个 block 循环跑 N 次，还带状态记忆",
+   "date": "2026-11-27T10:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "Loop Transformer",
+   "category_url": "/topics/loop-transformer/",
+   "tag": "loop-transformer",
+   "tag_url": "/tags/loop-transformer/",
+   "tags": [
+    "loop-transformer",
+    "architecture",
+    "attention"
+   ],
+   "summary": "标准 Transformer 的宽度靠堆深度，Loop Transformer 反过来：一个 block 反复执行 N 次，配合循环参数和记忆向量。这篇讲它怎么做、梯度怎么循环展开训练、和 RNN-Transformer 混合架构的关系，以及参数量与计算量的 trade-off。",
+   "minutes": 6,
+   "toc": [
+    {
+     "id": "yi-ge-block-luan-huan-n-ci",
+     "title": "一个 block，循环 N 次",
+     "level": 1
+    },
+    {
+     "id": "xun-huan-can-shu-hui-xun-huan-wei-dou-bu-yi-yang",
+     "title": "循环参数：每次循环都不一样",
+     "level": 1
+    },
+    {
+     "id": "can-shu-yu-ji-suan-dui-bi",
+     "title": "参数与计算对比",
+     "level": 1
+    },
+    {
+     "id": "xun-lian-zhan-kai-hui-fang-ye-zhan-kai",
+     "title": "训练：展开，反向也展开",
+     "level": 1
+    },
+    {
+     "id": "xun-huan-hun-he-rnn-yu-transformer-de-qiao",
+     "title": "循环混合：RNN 与 Transformer 的桥",
+     "level": 1
+    },
+    {
+     "id": "ju-xian-yu-shi-yong-chang-jing",
+     "title": "局限与适用场景",
+     "level": 1
+    },
+    {
+     "id": "can-kao-lian-jie",
+     "title": "参考链接",
+     "level": 1
+    }
+   ],
+   "body_sha256": "4251319231e97ea40fb8e28fbdce3a8499d50decd86d28c9754dde88d8571342",
+   "cover": "/assets/blog/covers/loop-transformer.svg"
+  },
+  {
+   "id": "basalt-strata",
+   "url": "/basalt-strata.html",
+   "title": "16G 游戏卡跑 82G 千问：Strata 的内存分层，和 Basalt 快了多少",
+   "date": "2026-11-26T09:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "推理优化",
+   "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+   "tag": "inference",
+   "tag_url": "/tags/inference/",
+   "tags": [
+    "inference",
+    "quantization"
+   ],
+   "summary": "一张 16G 显存的卡怎么跑得动 80 多 GB 的千问？Strata 把 MoE 的路由专家常驻系统内存、显存只留缓存，cache miss 从内存流式读进显存再算。从它改良出的 Basalt 只动 CPU 调度层——更细的 row-range 任务切分、i-quant 走 AVX-VNNI、单文件 .basalt。社区实测 prefill 快 35–41%、decode 1.26–1.42 倍，「2 倍」只出现在带 AVX-VNNI 的桌面 CPU 上，真正的瓶颈在 CPU 侧串行专家点积和 PCIe，不在显卡算力。",
+   "minutes": 8,
+   "toc": [
+    {
+     "id": "yi-zhang-you-xi-ka-pao-dong-da-mo-xing",
+     "title": "一张游戏卡，怎么跑得动这么大的模型",
+     "level": 1
+    },
+    {
+     "id": "strata-shi-shen-me",
+     "title": "Strata 是什么",
+     "level": 1
+    },
+    {
+     "id": "basalt-gai-le-shen-me",
+     "title": "Basalt 改了什么",
+     "level": 1
+    },
+    {
+     "id": "san-ge-gai-dong-dian",
+     "title": "三个改动点",
+     "level": 2
+    },
+    {
+     "id": "kuai-duo-shao-bu-shi-liang-bei",
+     "title": "快多少，为什么不是 2 倍",
+     "level": 1
+    },
+    {
+     "id": "shi-ce-shu-zi",
+     "title": "实测数字",
+     "level": 2
+    },
+    {
+     "id": "ping-ning-zai-cpu-he-pcie",
+     "title": "瓶颈在 CPU 和 PCIe",
+     "level": 2
+    },
+    {
+     "id": "zen-me-pao",
+     "title": "怎么跑",
+     "level": 1
+    },
+    {
+     "id": "can-kao-lian-jie",
+     "title": "参考链接",
+     "level": 1
+    }
+   ],
+   "body_sha256": "42b1f2d6f02fe68b1eeb6f1ab7067fb6a48d25a2c82b5613020ba0827d06f9e9",
+   "cover": "/assets/blog/covers/basalt-strata.svg"
+  },
+  {
+   "id": "harness-adapters-at-scale",
+   "url": "/harness-adapters-at-scale.html",
+   "title": "Harness Adapters at Scale：把 RL 训练放进真实 Agent 框架，LoRA 适配器全量交底",
+   "date": "2026-11-26T09:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "LLM 训练",
+   "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+   "tag": "training",
+   "tag_url": "/tags/training/",
+   "tags": [
+    "training",
+    "rl",
+    "agent"
+   ],
+   "summary": "<p>FineEnvs 的长文 harness adapters at scale：把 RL 训练放进真实 Agent harness，基座冻结、LoRA 训出三个 harness 专家，rollout 由 harness 原样跑、proxy 录真实 token，不重写 agent loop。工具调用 −56~72%、token −53~70%，三个专家合成 super-adapter 后开 thinking 反而测出最强，全部评测轨迹公开在 HF Bucket。</p>",
+   "minutes": 5,
+   "toc": [
+    {
+     "id": "xun-lian-xie-yi-harness-yuan-yang-pai",
+     "title": "训练协议：harness 原样跑",
+     "level": 1
+    },
+    {
+     "id": "ren-wu-ji-gou-jian",
+     "title": "任务集构建",
+     "level": 1
+    },
+    {
+     "id": "xun-lian-xi-jie",
+     "title": "训练细节",
+     "level": 1
+    },
+    {
+     "id": "super-adapter-he-cheng",
+     "title": "Super-adapter 合成",
+     "level": 1
+    },
+    {
+     "id": "jie-guo-yu-pan-zhi-nui-li-xue",
+     "title": "结果与 reasoning leakage",
+     "level": 1
+    },
+    {
+     "id": "ju-ding-shu-ju-bucket",
+     "title": "交底数据：Bucket",
+     "level": 1
+    },
+    {
+     "id": "yi-ti-pan",
+     "title": "一句话评",
+     "level": 1
+    }
+   ],
+   "body_sha256": "482e8333814db8c58f175a9820d96aad6a159832d714e17bdd302117ecc30c21",
+   "cover": "/assets/blog/covers/harness-adapters-at-scale.svg"
+  },
+  {
+   "id": "daisyrose-27b",
+   "url": "/daisyrose-27b.html",
+   "title": "DaisyRose-27B：只用强化学习、零蒸馏的多模态推理模型，Terminal Bench 4.1 从 5.6 到 12.0",
+   "date": "2026-11-23T14:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "LLM 训练",
+   "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+   "tag": "training",
+   "tag_url": "/tags/training/",
+   "tags": [
+    "training",
+    "rl",
+    "multimodal"
+   ],
+   "summary": "DaisyRose-27B 是 RadixArk 的第一个开源模型：一个<strong>多模态推理模型</strong>，底座是 Qwen3.8-27B，但后训练<strong>只用了强化学习</strong>——没有监督微调（SFT）、没有从更大的模型蒸馏。约 1,200 个精挑的长程 agent 任务、会话最长 1M token、144 张 H200 训了 18 天，把 Terminal Bench 4.1 的 pass@1 从 5.6 拉到 12.0，图像理解、tokenizer、chat template 和 256K 上下文全部原样保留，是 Qwen3.8-27B 的<strong>即插即用替换</strong>。权重 Apache-2.0 开放，BF16 / FP8 / NVFP4 三种精度，社区量化生态也已经齐了。",
+   "minutes": 5,
+   "toc": [
+    {
+     "id": "daisyrose-27b-shi-shen-me",
+     "title": "DaisyRose-27B 是什么",
+     "level": 1
+    },
+    {
+     "id": "chun-rl-xun-lian",
+     "title": "纯 RL 训练：没有 SFT，也没有蒸馏",
+     "level": 1
+    },
+    {
+     "id": "shi-ben-biao",
+     "title": "基准",
+     "level": 1
+    },
+    {
+     "id": "drop-in-replace",
+     "title": "即插即用替换",
+     "level": 1
+    },
+    {
+     "id": "liang-hua-sheng-tai",
+     "title": "量化生态",
+     "level": 1
+    },
+    {
+     "id": "ru-he-yun-xing",
+     "title": "怎么跑",
+     "level": 1
+    }
+   ],
+   "body_sha256": "c7f1f3b199d8c31b0f0e8e927159f9a2d33f346ee8236118d3e4300c9db55e37",
+   "cover": "/assets/blog/covers/daisyrose-27b.svg"
+  },
+  {
+   "id": "hrm-text",
+   "url": "/hrm-text.html",
+   "title": "HRM-Text：用 ~40B tokens、~1000 美元从零预训练一个 1B 基础模型",
+   "date": "2026-11-21T12:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "LLM 训练",
+   "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+   "tag": "training",
+   "tag_url": "/tags/training/",
+   "tags": [
+    "training",
+    "efficiency"
+   ],
+   "summary": "<p>HRM-Text 是 Sapient Intelligence 在 2026 年 5 月开源的一个 <strong>1.15B 参数文本模型</strong>。它的定位不是\"又一个 7B 小模型\"，而是一个完整的预训练框架——口号是<strong>用大约 1000 美元从零预训练一个基础模型</strong>：训练数据只有 ~40B tokens（比对照的 4–36T tokens 少 1000 倍以上），L 尺寸（0.6B）在 8 张 H100 上跑 50 小时、约 800 美元。这篇把它的架构思路、基准成绩和仓库里的完整预训练流程讲清楚。</p>",
+   "minutes": 5,
+   "toc": [
+    {
+     "id": "hrm-Text-shi-shen-me",
+     "title": "HRM-Text 是什么",
+     "level": 1
+    },
+    {
+     "id": "zui-zhong-de-yi-guan-jian-dian",
+     "title": "最扎心的一个关键点",
+     "level": 1
+    },
+    {
+     "id": "ce-shi-ben-biao",
+     "title": "测试基准",
+     "level": 1
+    },
+    {
+     "id": "xiao-kuang-de-kuai-su-qi-dong",
+     "title": "小规模的快速启动（仓库内）",
+     "level": 1
+    },
+    {
+     "id": "jia-gou-yu-xiao-mo-xing-lan-tu",
+     "title": "架构与小模型轮廓（仓库内）",
+     "level": 1
+    },
+    {
+     "id": "yi-wai",
+     "title": "意外",
+     "level": 1
+    }
+   ],
+   "body_sha256": "8242ccccec7dce7b309d17df5f750e678dd3de72b6641a90b7c6725169bc11a3",
+   "cover": "/assets/blog/covers/hrm-text.svg"
+  },
+  {
+   "id": "no-long-context-needed",
+   "url": "/no-long-context-needed.html",
+   "title": "不需要长上下文：砍掉 7 倍成本，SWE-bench 还涨了 4.6 分",
+   "date": "2026-11-21T08:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "推理优化",
+   "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+   "tag": "inference",
+   "tag_url": "/tags/inference/",
+   "tags": [
+    "inference",
+    "long-context"
+   ],
+   "summary": "<p>这篇 NVIDIA 研究院的论文一句话：<strong>前沿模型做长程任务时，把上下文压到 16K–50K，任务准确率几乎不丢，生成成本能砍到 1/3 到 1/7。</strong>这篇精读把三个研究问题、三种上下文管理策略（全历史 / 压缩 / 单动作），和云 + 本地的成本曲线一次讲清。</p>",
+   "minutes": 7,
+   "toc": [
+    {
+     "id": "yi-wei-shen-me-chang-shang-xia-wen-zhi-jia",
+     "title": "一、为什么长上下文这么贵",
+     "level": 1
+    },
+    {
+     "id": "er-chang-shang-xia-wen-ru-he-dai-lai",
+     "title": "二、长上下文从哪来",
+     "level": 1
+    },
+    {
+     "id": "san-san-ge-yan-ji-wen-ti",
+     "title": "三、三个研究问题",
+     "level": 1
+    },
+    {
+     "id": "si-si-chu-zi-fang-fa",
+     "title": "四、四种上下文管理策略",
+     "level": 1
+    },
+    {
+     "id": "wu-wen-ti-1-chang-cheng-ren-mu-bu-yao-chang",
+     "title": "五、问题 1：长程任务要长 context 吗",
+     "level": 1
+    },
+    {
+     "id": "liu-wen-ti-2-chang-shu-ru-ren-mu-bu-yao",
+     "title": "六、问题 2：长输入任务要长 context 吗",
+     "level": 1
+    },
+    {
+     "id": "qi-wen-ti-3-mei-ge-context-zhi-qu-yi-dong",
+     "title": "七、问题 3：每个 context 只取一个动作",
+     "level": 1
+    },
+    {
+     "id": "ba-SSSM-yu-SSM-de-qu-bie",
+     "title": "八、SSSM：语义状态空间模型",
+     "level": 1
+    },
+    {
+     "id": "jiu-bu-yi-yi-di",
+     "title": "九、不意的点",
+     "level": 1
+    },
+    {
+     "id": "shi-mian-shi-zen-me-da",
+     "title": "十、面试怎么答",
+     "level": 1
+    }
+   ],
+   "body_sha256": "fe8cce0f91a65ff9afb25ff911d68d13dd4dc94b69e06247508e4ee00a443887",
+   "cover": "/assets/blog/covers/no-long-context-needed.svg"
+  },
+  {
+   "id": "rollout-rl",
+   "url": "/rollout-rl.html",
+   "title": "什么是 Rollout？RL 训练里的经验采样，四步流程 + 头号瓶颈",
+   "date": "2026-11-20T18:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "LLM 训练",
+   "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+   "tag": "training",
+   "tag_url": "/tags/training/",
+   "tags": [
+    "training",
+    "rl"
+   ],
+   "summary": "<p>大模型强化学习里，PPO 和 GRPO 都绕不开一个词：<strong>Rollout</strong>。它的本质就一句话——用当前策略模型对一批 prompt 做推理、把「模型说了什么」连同「每个 token 当时的概率」一起收集起来，形成训练要用的经验数据。它自己不动参数，只负责采数据。这篇把 Rollout 的四步流程、为什么生成时要顺手记 log-prob，以及为什么它是头号时间瓶颈一次讲透。</p>",
+   "minutes": 6,
+   "toc": [
+    {
+     "id": "yi-rollout-shen-xu-zi",
+     "title": "一、Rollout 到底是什么",
+     "level": 1
+    },
+    {
+     "id": "er-yi-ci-wan-zheng-rollout-de-si-bu",
+     "title": "二、一次完整 Rollout 的四步",
+     "level": 1
+    },
+    {
+     "id": "san-wei-shen-me-sheng-cheng-shi-yao-ji-logprob",
+     "title": "三、为什么生成时要顺手记 log-prob",
+     "level": 1
+    },
+    {
+     "id": "si-wei-shen-me-rollout-shi-tou-hao-ping-ping",
+     "title": "四、为什么 Rollout 是头号瓶颈",
+     "level": 1
+    },
+    {
+     "id": "wu-mian-shi-zen-me-da",
+     "title": "五、面试怎么答",
+     "level": 1
+    }
+   ],
+   "body_sha256": "c35420ea944122c43cf13cdfb75c1a0b91984adb7bd0da849c3c79f71bbe8dd3",
+   "cover": "/assets/blog/covers/rollout-rl.svg"
+  },
+  {
+   "id": "attention-flash-kvcache",
+   "url": "/attention-flash-kvcache.html",
+   "title": "Flash Attention 和 KV Cache：大模型面试的 Attention 双题",
+   "date": "2026-11-20T17:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "推理优化",
+   "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+   "tag": "inference",
+   "tag_url": "/tags/inference/",
+   "tags": [
+    "inference",
+    "attention"
+   ],
+   "summary": "大模型面试里 Attention 这块，翻来覆去就考两道题：<strong>训练阶段为什么用 Flash Attention</strong>，<strong>推理阶段 KV Cache 是怎么回事</strong>。一个解决训练慢、显存爆，一个解决推理重复计算。这篇把两题各自的原理一次讲透。",
+   "minutes": 8,
+   "toc": [
+    {
+     "id": "yi-yuanzhengnanshi-shenme",
+     "title": "一、原始 Attention 的麻烦",
+     "level": 1
+    },
+    {
+     "id": "er-hbm-he-sram-de-cengji",
+     "title": "二、HBM 和 SRAM 的层级",
+     "level": 1
+    },
+    {
+     "id": "san-softmax-de-pingyi-bu-bianxing",
+     "title": "三、softmax 的平移不变性",
+     "level": 1
+    },
+    {
+     "id": "si-kv-cache-shen-xu-zi-zenme-zou",
+     "title": "四、KV Cache 是什么，怎么走",
+     "level": 1
+    },
+    {
+     "id": "wu-shenme-yuan-xi-mei-you-q-cache",
+     "title": "五、为什么没有 Q Cache",
+     "level": 1
+    },
+    {
+     "id": "liu-kv-cache-dian-duo-xian-cun",
+     "title": "六、KV Cache 占多少显存",
+     "level": 1
+    },
+    {
+     "id": "qi-mqa-he-gqa",
+     "title": "七、MQA 和 GQA",
+     "level": 1
+    }
+   ],
+   "body_sha256": "7750efc023dfdaea117f9a8f3e14a2ec7f73dfa602a3e7685e3122a1638fbe24",
+   "cover": "/assets/blog/covers/attention-flash-kvcache.svg"
+  },
+  {
+   "id": "grpo-family",
+   "url": "/grpo-family.html",
+   "title": "其实只有一个算法：从一道题看懂 GRPO、RLOO、DAPO、GSPO",
+   "date": "2026-11-20T16:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "LLM 训练",
+   "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+   "tag": "training",
+   "tag_url": "/tags/training/",
+   "tags": [
+    "training",
+    "rl"
+   ],
+   "summary": "GRPO、RLOO、DAPO、GSPO 四个名字、四篇论文，都说自己在改 GRPO 的一点什么，读起来像四个算法。其实核心机制只有一条：给每个答案算一个「比基准好多少」的推力 A，再据此调概率。这篇从一道 8 个答案的数学题开始，一步步把 A 是什么、基准选谁、GRPO 与 RLOO 差的那一个常数、DAPO 和 GSPO 各修了什么讲清楚。文中所有数字都能用脚本自己跑出来。",
+   "minutes": 5,
+   "toc": [
+    {
+     "id": "yi-xianpaoyigejutilizi",
+     "title": "一、先跑一个具体例子",
+     "level": 1
+    },
+    {
+     "id": "er-a-daodishiganmade",
+     "title": "二、A 到底是干嘛的",
+     "level": 1
+    },
+    {
+     "id": "san-weishenmebunengzhijieyongfenshudangtuili",
+     "title": "三、为什么不能直接用分数当推力",
+     "level": 1
+    },
+    {
+     "id": "si-jizhunxuanshui-rloo-he-grpo",
+     "title": "四、基准选谁：RLOO 和 GRPO",
+     "level": 1
+    },
+    {
+     "id": "wu-yigenikenengmeizhuyidaodezhenxiang",
+     "title": "五、一个你可能没注意到的真相",
+     "level": 1
+    },
+    {
+     "id": "liu-dapo-gaidebushi-a-shi-zenmeyong",
+     "title": "六、DAPO：改的不是 A，是“怎么用”",
+     "level": 1
+    },
+    {
+     "id": "qi-gspo-gaideshi-bilv",
+     "title": "七、GSPO：改的是“比率”",
+     "level": 1
+    },
+    {
+     "id": "ba-yijuhualiqingsizhedeguanxi",
+     "title": "八、一句话理清四者的关系",
+     "level": 1
+    },
+    {
+     "id": "jiu-zijidongshoupaoyibian",
+     "title": "九、自己动手跑一遍",
+     "level": 1
+    }
+   ],
+   "body_sha256": "933d1382dc8c03843ba3779f8274770306b84d5290df9b198b79d1be954025c7",
+   "cover": "/assets/blog/covers/grpo-family.svg"
+  },
+  {
+   "id": "muon-optimizer",
+   "url": "/muon-optimizer.html",
+   "title": "Muon 优化器：给隐层上「正交梯度」，和 AdamW 掰掰手腕",
+   "date": "2026-11-20T15:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "LLM 训练",
+   "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+   "tag": "training",
+   "tag_url": "/tags/training/",
+   "tags": [
+    "training",
+    "optimizer"
+   ],
+   "summary": "Muon 是 2024 年末由 Katherine Lee 与 Tri Dao（KDL）提出的优化器，专为 LLM 的隐层（矩阵权重）设计。它的核心是「动量 + 正交化」：把动量梯度用 Newton-Schulz 迭代正交化成一个旋转矩阵，再走一个固定大小的步。在 LLM 训练上，Muon 用明显更少的 token 就能达到和 AdamW 相同的 loss，而且常常更快、更稳、对超参更不敏感。这篇博客讲透 Muon 的算法直觉，并和 AdamW 逐维度对比。",
+   "minutes": 5,
+   "toc": [
+    {
+     "id": "yi-beijing-adamw-de-zhucanshuguiyihua-zaizuoshenme",
+     "title": "一、背景：AdamW 的「逐参数归一化」在做什么",
+     "level": 1
+    },
+    {
+     "id": "er-hexinzhijue-bameigefangxiangdegengxinfudulaping",
+     "title": "二、核心直觉：把每个方向的更新幅度拉平",
+     "level": 1
+    },
+    {
+     "id": "san-muon-desuanfa",
+     "title": "三、Muon 的算法",
+     "level": 1
+    },
+    {
+     "id": "si-weishenme-muon-gengkuai-gengwen",
+     "title": "四、为什么 Muon 更快、更稳",
+     "level": 1
+    },
+    {
+     "id": "wu-muon-vs-adamw-zhuweiduduibi",
+     "title": "五、Muon vs AdamW 逐维度对比",
+     "level": 1
+    },
+    {
+     "id": "liu-shiyanjieguo-kdl-yuanwen",
+     "title": "六、实验结果（KDL 原文）",
+     "level": 1
+    },
+    {
+     "id": "qi-fenbushixunlian-muon-weiyideewaidaijia",
+     "title": "七、分布式训练：Muon 唯一的额外代价",
+     "level": 1
+    },
+    {
+     "id": "ba-shijianyaodianyukeng",
+     "title": "八、实践要点与坑",
+     "level": 1
+    },
+    {
+     "id": "jiu-jielun",
+     "title": "九、结论",
+     "level": 1
+    },
+    {
+     "id": "cankaoziliao",
+     "title": "参考资料",
+     "level": 1
+    }
+   ],
+   "body_sha256": "8855feb423ec370a9b8ad5b6cc0e62da052f2f63cc8e12fdbf385cacf5f56ce0",
+   "cover": "/assets/blog/covers/muon-optimizer.svg"
+  },
+  {
+   "id": "muir-linear-attention",
+   "url": "/muir-linear-attention.html",
+   "title": "读懂 Muir：用机制分析给线性注意力的门控重新分账，FFN 白拿 30%",
+   "date": "2026-11-19T12:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "架构与机制",
+   "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+   "tag": "architecture",
+   "tag_url": "/tags/architecture/",
+   "tags": [
+    "architecture",
+    "attention"
+   ],
+   "summary": "GDN-2 把 delta rule 的四个门全做成 channel-wise，代价是两个 dense d×d 矩阵把 FFN 挤到 3d-256。Muir 用机制分析发现状态对写门的敏感度是对擦除门的 13 倍（SiLU+单位归一化把 key 能量集中到约 5% 通道），于是把擦除和衰减压到 rank 64、写入输出留 rank 128，再加一个匹配滤波读出门 γ。省下的 2d² 参数全投给 FFN（dffn 从 3d-256 拉到 4d-512），166M-1.34B 上验证 NLL 比 GDN-2 低 18-20 mnat，cooldown 后 1M token passkey recall 99.4%。",
+   "minutes": 17,
+   "toc": [
+    {
+     "id": "yi-bei-jing-g-d-n-2-de-can-shu-zhang",
+     "title": "一、背景：GDN-2 的参数账",
+     "level": 1
+    },
+    {
+     "id": "er-liang-ge-fan-zhi-jue-de-fa-xian",
+     "title": "二、两个反直觉的发现",
+     "level": 1
+    },
+    {
+     "id": "xie-ca-chu-min-gan-xing-bu-dui-cheng",
+     "title": "写/擦除敏感性不对称",
+     "level": 2
+    },
+    {
+     "id": "jing-zhi-xing-neng-liang-ding-lv",
+     "title": "静止行能量定律",
+     "level": 2
+    },
+    {
+     "id": "san-pi-pei-lv-bo-du-chu-men",
+     "title": "三、匹配滤波读出门 γ",
+     "level": 1
+    },
+    {
+     "id": "si-m-u-i-r-jia-gou-wu-ge-men-yi-ge-rong-he-tou-ying",
+     "title": "四、Muir 架构：五个门，一个融合投影",
+     "level": 1
+    },
+    {
+     "id": "wu-bian-jie-zhi-dian-c-h-u-n-k-w-i-s-e-he",
+     "title": "五、边界支点 chunkwise 核",
+     "level": 1
+    },
+    {
+     "id": "liu-shi-yan",
+     "title": "六、实验",
+     "level": 1
+    },
+    {
+     "id": "qi-xie-zai-zui-hou",
+     "title": "七、写在最后",
+     "level": 1
+    },
+    {
+     "id": "can-kao-zi-liao",
+     "title": "参考资料",
+     "level": 1
+    }
+   ],
+   "body_sha256": "5ca6b699c4ebe72b9ea11a3ed869cfeee75b642db1f679ac99285a899c87e300",
+   "cover": "/assets/blog/covers/muir-linear-attention.svg"
+  },
+  {
+   "id": "duo-rwm",
+   "url": "/duo-rwm.html",
+   "title": "Duo：一个全双工交互的互惠世界模型",
+   "date": "2026-11-19T11:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "多模态生成",
+   "category_url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
+   "tag": "multimodal",
+   "tag_url": "/tags/multimodal/",
+   "tags": [
+    "multimodal",
+    "diffusion"
+   ],
+   "summary": "inclusionAI 的 Duo v1 把「智能」从世界模型的输入侧挪到世界内部：一个全双工世界模型，一边持续感知音视频，一边实时回应。意图模块（Qwen3-VL + LoRA）每 17 帧 chunk 决定说还是等，把 hidden states 而不是文本传给因果音视频扩散实现模块。三阶段训练，核心是双 rollout 蒸馏到四步流式生成器。8 GPU 流式管线：统一 KV 管理、chunk 级重叠、设备感知并行。30 案例 × 6 标准 180 项检查过 168（93.3%），生成保真度最强，内容响应 73.3% 是下一版重点。",
+   "minutes": 14,
+   "toc": [
+    {
+     "id": "yi-bei-jing-ba-zhi-neng-nuo-jin-shi-jie-nei-bu",
+     "title": "一、背景：把「智能」挪进世界内部",
+     "level": 1
+    },
+    {
+     "id": "er-i-n-t-e-n-t-mo-kuai-yin-guo-de-c-h-u-n-k-shi-jiao-hu",
+     "title": "二、Intent 模块：因果的 chunk 式交互",
+     "level": 1
+    },
+    {
+     "id": "yin-guo-shu-ru-zu-zhuang",
+     "title": "因果输入组装",
+     "level": 2
+    },
+    {
+     "id": "yin-guo-shi-jue-bian-ma",
+     "title": "因果视觉编码",
+     "level": 2
+    },
+    {
+     "id": "a-c-t-i-o-n-a-w-a-r-e-r-e-b-a-l-a-n-c-i-n-g",
+     "title": "Action-aware rebalancing",
+     "level": 2
+    },
+    {
+     "id": "san-v-a-e-he-r-e-a-l-i-z-a-t-i-o-n-mo-kuai",
+     "title": "三、VAE 和 Realization 模块",
+     "level": 1
+    },
+    {
+     "id": "v-a-e",
+     "title": "VAE",
+     "level": 2
+    },
+    {
+     "id": "r-e-a-l-i-z-a-t-i-o-n-yin-guo-yin-shi-pin-lian-he-kuo-san",
+     "title": "Realization：因果音视频联合扩散",
+     "level": 2
+    },
+    {
+     "id": "zhu-yi-li-yan-ma",
+     "title": "注意力掩码",
+     "level": 2
+    },
+    {
+     "id": "si-san-jie-duan-xun-lian",
+     "title": "四、三阶段训练",
+     "level": 1
+    },
+    {
+     "id": "s-t-a-g-e-1-yi-tu-xun-lian",
+     "title": "Stage 1：意图训练",
+     "level": 2
+    },
+    {
+     "id": "s-t-a-g-e-2-r-e-a-l-i-z-a-t-i-o-n-xun-lian",
+     "title": "Stage 2：Realization 训练",
+     "level": 2
+    },
+    {
+     "id": "s-t-a-g-e-3-d-m-d-zheng-liu-yu-shuang-r-o-l-l-o-u-t",
+     "title": "Stage 3：DMD 蒸馏与双 rollout",
+     "level": 2
+    },
+    {
+     "id": "wu-shu-ju-gou-jian",
+     "title": "五、数据构建",
+     "level": 1
+    },
+    {
+     "id": "he-cheng-shu-ju",
+     "title": "合成数据",
+     "level": 2
+    },
+    {
+     "id": "lu-zhi-shu-ju",
+     "title": "录制数据",
+     "level": 2
+    },
+    {
+     "id": "shu-ju-chu-li-yu-zhi-jian",
+     "title": "数据处理与质检",
+     "level": 2
+    },
+    {
+     "id": "liu-liu-shi-guan-xian-yu-jia-su",
+     "title": "六、流式管线与加速",
+     "level": 1
+    },
+    {
+     "id": "8-g-p-u-bian-pai",
+     "title": "8 GPU 编排",
+     "level": 2
+    },
+    {
+     "id": "yin-guo-l-a-t-e-n-t-jie-ma",
+     "title": "因果 latent 解码",
+     "level": 2
+    },
+    {
+     "id": "tong-yi-k-v-guan-li",
+     "title": "统一 KV 管理",
+     "level": 2
+    },
+    {
+     "id": "c-h-u-n-k-ji-zhong-die-yu-jie-zhi-shi-jian-diao-du",
+     "title": "Chunk 级重叠与截止时间调度",
+     "level": 2
+    },
+    {
+     "id": "she-bei-gan-zhi-bing-xing-zhi-xing",
+     "title": "设备感知并行执行",
+     "level": 2
+    },
+    {
+     "id": "qi-ping-ce",
+     "title": "七、评测",
+     "level": 1
+    },
+    {
+     "id": "xie-yi-yu-jie-guo",
+     "title": "协议与结果",
+     "level": 2
+    },
+    {
+     "id": "hai-cha-zai-na",
+     "title": "还差在哪",
+     "level": 2
+    },
+    {
+     "id": "ba-xie-zai-zui-hou",
+     "title": "八、写在最后",
+     "level": 1
+    },
+    {
+     "id": "can-kao-zi-liao",
+     "title": "参考资料",
+     "level": 1
+    }
+   ],
+   "body_sha256": "88e3f5348f441a8bf763cedceb131360dafa914dc665c181aad8b1e4762b61fb",
+   "cover": "/assets/blog/covers/duo-rwm.svg"
+  },
+  {
+   "id": "rsi-self-evolution",
+   "url": "/rsi-self-evolution.html",
+   "title": "AI 如何自我进化：RSI 全景、被揭穿的收益与智能爆炸的倒计时",
+   "date": "2026-11-17T13:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "架构与机制",
+   "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+   "tag": "agent",
+   "tag_url": "/tags/agent/",
+   "tags": [
+    "agent",
+    "architecture"
+   ],
+   "summary": "如果 AI 能设计出一个比自己更聪明的 AI，下一代是不是又能设计出更强的下一代？递归自我改进（RSI）正把这条路径从概念推向工程。这篇梳理从哥德尔机、foundation model 自训练，到 harness 自进化的一整条谱系——并指出一个关键事实：许多 harness 进化的收益其实是过拟合和 test-time scaling。最后落在 Hinton、Bengio 的判断：软件驱动的智能爆炸在短期内是可能的，而行动的窗口可能正在关闭。",
+   "minutes": 18,
+   "toc": [
+    {
+     "id": "zhi-neng-bao-zha-yu-ge-de-er-ji",
+     "title": "一、智能爆炸与哥德尔机",
+     "level": 1
+    },
+    {
+     "id": "si-ge-fang-xiang",
+     "title": "二、RSI 的两个对象与四条线",
+     "level": 1
+    },
+    {
+     "id": "ttrl",
+     "title": "Foundation Model 线一：TTRL",
+     "level": 2
+    },
+    {
+     "id": "agent0",
+     "title": "Foundation Model 线二：Agent0",
+     "level": 2
+    },
+    {
+     "id": "harness-zi-jin-hua",
+     "title": "三、Harness 自进化",
+     "level": 1
+    },
+    {
+     "id": "stop",
+     "title": "STOP：递归自我改进的代码生成",
+     "level": 2
+    },
+    {
+     "id": "adas",
+     "title": "ADAS：agent 系统的自动化设计",
+     "level": 2
+    },
+    {
+     "id": "darwin-godel-machine",
+     "title": "达尔文哥德尔机：用进化树选 parent",
+     "level": 2
+    },
+    {
+     "id": "hyperagents",
+     "title": "Hyperagents：meta agent 与 task agent 解耦",
+     "level": 2
+    },
+    {
+     "id": "meta-harness",
+     "title": "Meta-Harness：文件系统存下所有经验",
+     "level": 2
+    },
+    {
+     "id": "ahe",
+     "title": "AHE：把可观察性引入 harness 工程",
+     "level": 2
+    },
+    {
+     "id": "harnessx",
+     "title": "HarnessX：九个维度的乐高式自进化",
+     "level": 2
+    },
+    {
+     "id": "shou-yi-gui-yin",
+     "title": "四、收益归因：过拟合、test-time scaling 与真进步",
+     "level": 1
+    },
+    {
+     "id": "rrsi",
+     "title": "五、RRSI：加正则化的递归自我改进",
+     "level": 1
+    },
+    {
+     "id": "open-endedness",
+     "title": "六、open-endedness：解决过拟合的根本出路",
+     "level": 1
+    },
+    {
+     "id": "gong-ye-jie-de-xin-hao",
+     "title": "七、工业界的信号：When AI Builds Itself",
+     "level": 1
+    },
+    {
+     "id": "hui-dao-zhe-pian-lun-wen",
+     "title": "八、回到 Hinton、Bengio 的那篇论文",
+     "level": 1
+    },
+    {
+     "id": "cai-dan",
+     "title": "彩蛋：如何追踪这些 paper",
+     "level": 1
+    },
+    {
+     "id": "can-kao-lian-jie",
+     "title": "参考链接",
+     "level": 1
+    }
+   ],
+   "body_sha256": "5fc9366dbb52bef18fef718c46a823568532a22cba0de88bf85bcf12d50de913",
+   "cover": "/assets/blog/covers/rsi-self-evolution.svg"
+  },
+  {
+   "id": "obliteration-ai",
+   "url": "/obliteration-ai.html",
+   "title": "消融（Obliteration）：给开源 AI 动手术，永久关掉「拒绝」",
+   "date": "2026-11-17T12:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "LLM 训练",
+   "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+   "tag": "training",
+   "tag_url": "/tags/training/",
+   "tags": [
+    "training",
+    "alignment"
+   ],
+   "summary": "同一个模型，改里面几个数字，它就再也不会拒绝。越狱是骗模型、微调是胶模型、消融是直接对权重动手术。安全训练只是模型内部的一根线，找到剪断，一张 3090 一下午搞定。代价：真实性掉 1-6 分、数学掉 8 分，最后几个拒绝是断崖式代价。",
+   "minutes": 13,
+   "toc": [
+    {
+     "id": "san-zhong-jie-suo",
+     "title": "一、三种「解锁」：越狱、微调、消融",
+     "level": 1
+    },
+    {
+     "id": "mo-xing-nei-bu-dao-di-you-shen-me",
+     "title": "二、模型内部到底有什么",
+     "level": 1
+    },
+    {
+     "id": "ju-jue-shi-yi-ge-dan-yi-fang-xiang",
+     "title": "三、拒绝是一个单一方向",
+     "level": 1
+    },
+    {
+     "id": "wei-shen-me-kai-guan-zhen-di-rong-yi-bao-zao-dao",
+     "title": "为什么开关这么容易被找到",
+     "level": 2
+    },
+    {
+     "id": "zen-me-zhao-dao-bi-shan-na-gen-xian",
+     "title": "四、怎么找到并剪掉那根线",
+     "level": 1
+    },
+    {
+     "id": "cong-lun-wen-dao-gong-ju-dao-chan-pin",
+     "title": "从论文到工具到产品",
+     "level": 2
+    },
+    {
+     "id": "ni-fu-chu-le-shen-me-jia-ge",
+     "title": "五、你付出了什么代价",
+     "level": 1
+    },
+    {
+     "id": "di-yi-ge-shi-zhen-shi-xing",
+     "title": "第一个：真实性",
+     "level": 2
+    },
+    {
+     "id": "di-er-ge-shi-shu-xue",
+     "title": "第二个：数学",
+     "level": 2
+    },
+    {
+     "id": "hai-you-yi-ge-da-bu-fen-ren-bu-zhi-dao-de-keng",
+     "title": "还有一个大多数人不知道的坑",
+     "level": 2
+    },
+    {
+     "id": "lian-jujue-cishu-ben-shen-ye-bu-neng-wan-quan-xin-ren",
+     "title": "就连拒绝次数本身也不能完全信任",
+     "level": 2
+    },
+    {
+     "id": "she-quan-yu-an-mian",
+     "title": "六、谁在用，以及暗面",
+     "level": 1
+    },
+    {
+     "id": "dao-di-shui-zhen-de-xiang-ying-zhe-xie-dong-xi",
+     "title": "到底谁真的想要这些东西",
+     "level": 2
+    },
+    {
+     "id": "ta-bu-jin-neng-yong-zai-jju-jue-shang",
+     "title": "它不仅能用在拒绝上",
+     "level": 2
+    },
+    {
+     "id": "dan-ran-ye-you-hei-an-de-yi-mian",
+     "title": "当然也有黑暗的一面",
+     "level": 2
+    },
+    {
+     "id": "shi-yao-shi-suo-yi-lan-bu-zhu-zhe-zhong-shi",
+     "title": "七、实验室为什么拦不住",
+     "level": 1
+    },
+    {
+     "id": "zen-me-ping-gu-zhe-lei-mo-xing",
+     "title": "八、怎么评估这类模型",
+     "level": 1
+    },
+    {
+     "id": "xie-zai-zui-hou",
+     "title": "写在最后",
+     "level": 1
+    },
+    {
+     "id": "can-kao-lian-jie",
+     "title": "参考链接",
+     "level": 1
+    }
+   ],
+   "body_sha256": "1cd3799c146775945c4eee8d2e899bbda15c747cab7aaa5fefcfb6e0d28c5420",
+   "cover": "/assets/blog/covers/obliteration-ai.svg"
+  },
+  {
+   "id": "drex-decision-models",
+   "url": "/drex-decision-models.html",
+   "title": "Drex：走向基础决策模型——不生成文字，直接读出概率分布",
+   "date": "2026-11-17T11:00:00.000Z",
+   "summary": "Nace.AI 开源了四个决策模型：用户给定选项集，模型一次前向直接返回概率分布，不生成、不解码、不解析。最大型号 Max 基于 Qwen3.8-27B，去掉因果掩码换成双向注意力，配一个无偏置 255 维读出头，183ms 出答案，在 Decision Index 上刷新决策模型纪录。",
+   "minutes": 16,
+   "category": "架构与机制",
+   "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+   "tag": "architecture",
+   "tag_url": "/tags/architecture/",
+   "tags": [
+    "architecture",
+    "loop-transformer"
+   ],
+   "body_sha256": "ba1628267da24f087ede67da0ceca95b961b521a83a700b044e9af3bc150becc",
+   "year": "2026",
+   "month": "2026-11",
+   "toc": [
+    {
+     "id": "shen-me-shi-jue-ce-mo-xing",
+     "title": "一、什么是决策模型",
+     "level": 1
+    },
+    {
+     "id": "yi-ge-jie-kou-si-ge-hun-shi",
+     "title": "一个接口，四个基座",
+     "level": 2
+    },
+    {
+     "id": "chuang-xin-dian",
+     "title": "二、创新点",
+     "level": 1
+    },
+    {
+     "id": "zhi-zhen-jia-gou",
+     "title": "指针架构：上下文编码一次，所有问题共享",
+     "level": 2
+    },
+    {
+     "id": "rlaf",
+     "title": "RLAF：用恰当评分规则做奖励",
+     "level": 2
+    },
+    {
+     "id": "yi-zhi-xing-sun-shi",
+     "title": "一致性损失项：翻转率从 6.3% 压到 4.2%",
+     "level": 2
+    },
+    {
+     "id": "drex-max",
+     "title": "Drex Max：双向注意力 + 读出头 + 图像编码器",
+     "level": 2
+    },
+    {
+     "id": "fang-fa-lun",
+     "title": "三、方法论：从训练到部署",
+     "level": 1
+    },
+    {
+     "id": "san-jie-duan-xun-lian",
+     "title": "三段训练管线",
+     "level": 2
+    },
+    {
+     "id": "jiao-zhun",
+     "title": "校准：ECE 从 1.4–4.5% 到 0.8–1.4%",
+     "level": 2
+    },
+    {
+     "id": "shu-shi-you-hua",
+     "title": "没有解码循环的部署优化",
+     "level": 2
+    },
+    {
+     "id": "jie-guo",
+     "title": "四、结果",
+     "level": 1
+    },
+    {
+     "id": "jing-xuan-wen-da",
+     "title": "常见问题",
+     "level": 1
+    },
+    {
+     "id": "can-kao-lian-jie",
+     "title": "参考链接",
+     "level": 1
+    }
+   ],
+   "cover": "/assets/blog/covers/drex-decision-models.svg"
+  },
+  {
+   "id": "infrarsi",
+   "url": "/infrarsi.html",
+   "title": "InfraRSI：让训练基础设施自主探索与自我进化的 Agent Harness",
+   "date": "2026-11-17T10:00:00.000Z",
+   "summary": "基元律动联合无问芯穹与北大、上交、清华开源 InfraRSI：首个面向大模型分布式训练基础设施的递归自我改进 Agent。一条命令完成基线剖析、启动参数与源码补丁协同搜索、16 项正确性复验，H100/H200 四大负载上 1.83× 几何平均加速（最高 2.75×），MFU 从 17.4% 拉到 30.0%。",
+   "minutes": 15,
+   "category": "工程实践",
+   "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
+   "tag": "engineering",
+   "tag_url": "/tags/engineering/",
+   "tags": [
+    "engineering",
+    "training"
+   ],
+   "body_sha256": "c7c480b823d0907f6e31b21bbfec0f5a9879f96ef941e813a37acf9f927e0111",
+   "year": "2026",
+   "month": "2026-11",
+   "toc": [
+    {
+     "id": "ta-shi-shen-me",
+     "title": "一、它是什么",
+     "level": 1
+    },
+    {
+     "id": "wu-da-dian",
+     "title": "五大产品亮点",
+     "level": 2
+    },
+    {
+     "id": "si-da-fan-chuan",
+     "title": "二、直接拿 Coding Agent 调训练为什么翻车",
+     "level": 1
+    },
+    {
+     "id": "ji-shu-ti-xi",
+     "title": "三、核心技术体系",
+     "level": 1
+    },
+    {
+     "id": "yuan-zi-hua-shi-xian",
+     "title": "贡献一：统一执行与五层十六项验证契约 Harness",
+     "level": 2
+    },
+    {
+     "id": "b-comp",
+     "title": "贡献二：预算受限组合搜索控制器 B-Comp",
+     "level": 2
+    },
+    {
+     "id": "jing-yan-qian-yi",
+     "title": "贡献三：跨硬件经验迁移与双层 RSI 自进化闭环",
+     "level": 2
+    },
+    {
+     "id": "shi-ce-zhan-ji",
+     "title": "四、实测战绩",
+     "level": 1
+    },
+    {
+     "id": "kuai-su-shang-shou",
+     "title": "五、30 秒快速上手",
+     "level": 1
+    },
+    {
+     "id": "jing-xuan-wen-da",
+     "title": "常见问题",
+     "level": 1
+    },
+    {
+     "id": "can-kao-lian-jie",
+     "title": "参考链接",
+     "level": 1
+    }
+   ],
+   "cover": "/assets/blog/covers/infrarsi.svg"
+  },
+  {
+   "id": "llm-accel-panorama",
+   "url": "/llm-accel-panorama.html",
+   "title": "大模型加速优化：从一张全景图到一套方法论",
+   "date": "2026-11-16T14:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "推理优化",
+   "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+   "tag": "inference",
+   "tag_url": "/tags/inference/",
+   "tags": [
+    "inference",
+    "efficiency"
+   ],
+   "summary": "本书依据「大模型加速优化技术全景图」逐主题展开。全景图把 LLM 的加速优化技术划成八大板块——训练加速、模型压缩、推理加速、架构优化、长上下文加速、系统与硬件、框架与工具、效果评估。本书就按这八个板块，把每一条技术从\"是什么、为什么、怎么做、有什么坑\"讲清楚。先建立全景认知，再逐个深入。",
+   "minutes": 14,
+   "toc": [
+    {
+     "id": "quanjingdaodu",
+     "title": "全景导读",
+     "level": 1
+    },
+    {
+     "id": "yi-xunlianjiasu",
+     "title": "一、训练加速",
+     "level": 1
+    },
+    {
+     "id": "1-1-fenbushibingxing",
+     "title": "1.1 分布式并行",
+     "level": 2
+    },
+    {
+     "id": "1-2-xiancunyouhua",
+     "title": "1.2 显存优化",
+     "level": 2
+    },
+    {
+     "id": "1-3-jisuanxiaolv",
+     "title": "1.3 计算效率",
+     "level": 2
+    },
+    {
+     "id": "1-4-youhuaqiyushuju",
+     "title": "1.4 优化器与数据",
+     "level": 2
+    },
+    {
+     "id": "1-5-gaoxiaoweidiao",
+     "title": "1.5 高效微调",
+     "level": 2
+    },
+    {
+     "id": "er-moxingyasuo",
+     "title": "二、模型压缩",
+     "level": 1
+    },
+    {
+     "id": "2-1-lianghua-quantization",
+     "title": "2.1 量化 Quantization",
+     "level": 2
+    },
+    {
+     "id": "2-2-jianzhi-pruning",
+     "title": "2.2 剪枝 Pruning",
+     "level": 2
+    },
+    {
+     "id": "2-3-zhishizhengliu",
+     "title": "2.3 知识蒸馏",
+     "level": 2
+    },
+    {
+     "id": "2-4-dizhifenjie",
+     "title": "2.4 低秩分解",
+     "level": 2
+    },
+    {
+     "id": "san-tuilijiasu",
+     "title": "三、推理加速",
+     "level": 1
+    },
+    {
+     "id": "3-1-kv-cache-youhua",
+     "title": "3.1 KV Cache 优化",
+     "level": 2
+    },
+    {
+     "id": "3-2-pichulidiaodu",
+     "title": "3.2 批处理调度",
+     "level": 2
+    },
+    {
+     "id": "3-3-jiemajiasu",
+     "title": "3.3 解码加速",
+     "level": 2
+    },
+    {
+     "id": "3-4-suanziyubianyi",
+     "title": "3.4 算子与编译",
+     "level": 2
+    },
+    {
+     "id": "si-jiagouyouhua",
+     "title": "四、架构优化",
+     "level": 1
+    },
+    {
+     "id": "4-1-zhuyilijizhi",
+     "title": "4.1 注意力机制",
+     "level": 2
+    },
+    {
+     "id": "4-2-xishujihuo-moe",
+     "title": "4.2 稀疏激活 MoE",
+     "level": 2
+    },
+    {
+     "id": "4-3-weizhibianma",
+     "title": "4.3 位置编码",
+     "level": 2
+    },
+    {
+     "id": "4-4-guiyihuayujihuo",
+     "title": "4.4 归一化与激活",
+     "level": 2
+    },
+    {
+     "id": "wu-zhangshangxiawenjiasu",
+     "title": "五、长上下文加速",
+     "level": 1
+    },
+    {
+     "id": "5-1-waituifangfa",
+     "title": "5.1 外推方法",
+     "level": 2
+    },
+    {
+     "id": "5-2-zhuyiliyouhua",
+     "title": "5.2 注意力优化",
+     "level": 2
+    },
+    {
+     "id": "5-3-shangxiawenyasuo",
+     "title": "5.3 上下文压缩",
+     "level": 2
+    },
+    {
+     "id": "liu-xitongyuyingjian",
+     "title": "六、系统与硬件",
+     "level": 1
+    },
+    {
+     "id": "6-1-yingjianjiasu",
+     "title": "6.1 硬件加速",
+     "level": 2
+    },
+    {
+     "id": "6-2-neicunyucunchu",
+     "title": "6.2 内存与存储",
+     "level": 2
+    },
+    {
+     "id": "6-3-duojijiqun",
+     "title": "6.3 多机集群",
+     "level": 2
+    },
+    {
+     "id": "qi-kuangjiayugongju",
+     "title": "七、框架与工具",
+     "level": 1
+    },
+    {
+     "id": "7-1-tuilikuangjia",
+     "title": "7.1 推理框架",
+     "level": 2
+    },
+    {
+     "id": "7-2-xunliankuangjia",
+     "title": "7.2 训练框架",
+     "level": 2
+    },
+    {
+     "id": "7-3-yasuogongju",
+     "title": "7.3 压缩工具",
+     "level": 2
+    },
+    {
+     "id": "ba-xiaoguopinggu",
+     "title": "八、效果评估",
+     "level": 1
+    },
+    {
+     "id": "8-1-xiaolvzhibiao",
+     "title": "8.1 效率指标",
+     "level": 2
+    },
+    {
+     "id": "8-2-zhiliangquanheng",
+     "title": "8.2 质量权衡",
+     "level": 2
+    },
+    {
+     "id": "quanshuxiaojie",
+     "title": "全书小结",
+     "level": 1
+    }
+   ],
+   "body_sha256": "34c6b31715d187508198073fe9d7d0554ccb8546bec89095821ea8d73f7ab7c7",
+   "cover": "/assets/blog/covers/llm-accel-panorama.svg"
+  },
+  {
+   "id": "sglang-pro6000-load-test",
+   "url": "/sglang-pro6000-load-test.html",
+   "title": "8 卡 PRO 6000 推理实测：为什么「97% 利用率」在骗你",
+   "date": "2026-11-16T13:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "工程实践",
+   "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
+   "tag": "engineering",
+   "tag_url": "/tags/engineering/",
+   "tags": [
+    "engineering",
+    "deployment"
+   ],
+   "summary": "nvidia-smi 显示 97% 利用率，功耗却只有 170W/600W。SGLang 长 context 单流 decode 的假满负载、被 /metrics 404 刷屏淹掉的真实 batch 行、TTFT/TPOT 观测口径、32 并发到底扛多少用户，以及 HiCache 单机版与跨机分布式四件套的差别。",
+   "minutes": 12,
+   "toc": [
+    {
+     "id": "ji-qi-yu-yun-xing-xian-zhuang",
+     "title": "机器与运行现状",
+     "level": 1
+    },
+    {
+     "id": "li-yong-lü-shi-ge-lie-huan",
+     "title": "利用率是个谎言",
+     "level": 1
+    },
+    {
+     "id": "shi-fen-zhong-jian-kong-chuang-kou",
+     "title": "十分钟监控窗口的坑",
+     "level": 1
+    },
+    {
+     "id": "ttft-tpot-de-kou-jing",
+     "title": "TTFT / TPOT 的口径",
+     "level": 1
+    },
+    {
+     "id": "san-shi-er-yan-fa-cheng-duo-shao-yong-hu",
+     "title": "三十二并发能撑多少用户",
+     "level": 1
+    },
+    {
+     "id": "dong-tai-kuo-suo-rong-de-jie-dian",
+     "title": "动态扩缩容的节点",
+     "level": 1
+    },
+    {
+     "id": "hikache-de-jie-lu",
+     "title": "HiCache 的解路",
+     "level": 1
+    },
+    {
+     "id": "jie-lun-yu-xia-yi-bu",
+     "title": "结论与下一步",
+     "level": 1
+    }
+   ],
+   "body_sha256": "e45ddc5896215e2db800caf5777dfb2bc7ba0c4507bf97e3427a6b29ed8726a1",
+   "cover": "/assets/blog/covers/sglang-pro6000-load-test.svg"
+  },
+  {
+   "id": "tilelang",
+   "url": "/tilelang.html",
+   "title": "一篇读懂 TileLang：从编程模型演化到 DeepInfer 里的六个真实算子",
+   "date": "2026-11-16T12:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "工程实践",
+   "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
+   "tag": "engineering",
+   "tag_url": "/tags/engineering/",
+   "tags": [
+    "engineering",
+    "inference"
+   ],
+   "summary": "TileLang 把 tile 提为一等公民：数据流显式写、调度交编译器。ICLR 2026 Oral，对照 DeepInfer 真实算子讲透。",
+   "minutes": 22,
+   "toc": [
+    {
+     "id": "di-yi-zhang",
+     "title": "第一章 · 编程模型进化史：一条主线，六次抉择",
+     "level": 1
+    },
+    {
+     "id": "simd",
+     "title": "SIMD：一条指令，多个数据",
+     "level": 2
+    },
+    {
+     "id": "simt-cuda",
+     "title": "SIMT + CUDA：把内存层级摆上台面，也让程序员全责",
+     "level": 2
+    },
+    {
+     "id": "opencl",
+     "title": "OpenCL 的教训：只抽象计算、不抽象放置，注定失败",
+     "level": 2
+    },
+    {
+     "id": "triton",
+     "title": "Triton：编译器接管分块，但把旋钮藏进黑箱",
+     "level": 2
+    },
+    {
+     "id": "shou-ling",
+     "title": "收敛：为什么是 tile",
+     "level": 2
+    },
+    {
+     "id": "di-er-zhang",
+     "title": "第二章 · TileLang 是怎么被提出来的",
+     "level": 1
+    },
+    {
+     "id": "dong-ji",
+     "title": "动机：500 行只有作者能懂的调度代码",
+     "level": 2
+    },
+    {
+     "id": "she-ji-zhe-xue",
+     "title": "设计哲学：一句话，和三级用户",
+     "level": 2
+    },
+    {
+     "id": "bian-yi-qi",
+     "title": "编译器骨架：FTG 与「推荐 + 推理」两阶段",
+     "level": 2
+    },
+    {
+     "id": "xiao-guo",
+     "title": "效果与出身",
+     "level": 2
+    },
+    {
+     "id": "duo-hou-duan",
+     "title": "多后端与昇腾：一个被低估的事实",
+     "level": 2
+    },
+    {
+     "id": "lun-wen",
+     "title": "论文本身说了什么",
+     "level": 2
+    },
+    {
+     "id": "di-san-zhang",
+     "title": "第三章 · 编程模式：看懂骨架",
+     "level": 1
+    },
+    {
+     "id": "gan-jia",
+     "title": "骨架：一个 GEMM 的完整解剖",
+     "level": 2
+    },
+    {
+     "id": "fen-gong",
+     "title": "分工原则：你写数据流，编译器管调度",
+     "level": 2
+    },
+    {
+     "id": "nei-cun-ceng-ji",
+     "title": "内存层级：T.alloc_* 就是放置决策的语法",
+     "level": 2
+    },
+    {
+     "id": "liu-shui",
+     "title": "流水：一个 num_stages 参数背后",
+     "level": 2
+    },
+    {
+     "id": "bian-yi-guan-xian",
+     "title": "编译管线：五段路与三级用户",
+     "level": 2
+    },
+    {
+     "id": "di-si-zhang",
+     "title": "第四章 · 对着 DeepInfer 源码学：六个真实实例",
+     "level": 1
+    },
+    {
+     "id": "shi-li-1",
+     "title": "实例 1：SWA 索引展开——34 行的完整 TileLang 算子",
+     "level": 2
+    },
+    {
+     "id": "shi-li-2",
+     "title": "实例 2：DSpark 的置信度头——GEMV 宏与「站在草稿肩膀上」",
+     "level": 2
+    },
+    {
+     "id": "shi-li-3",
+     "title": "实例 3：置信度调度 kernel——调度本身也是 TileLang",
+     "level": 2
+    },
+    {
+     "id": "shi-li-4",
+     "title": "实例 4：同一个算子的昇腾版——同一语义，硬件感知分块",
+     "level": 2
+    },
+    {
+     "id": "shi-li-5",
+     "title": "实例 5：EPLB——负载均衡可以优雅地不是 kernel",
+     "level": 2
+    },
+    {
+     "id": "shi-li-6",
+     "title": "实例 6：用 environ.py 把六个实例串成一张图",
+     "level": 2
+    },
+    {
+     "id": "xie-zai-zui-hou",
+     "title": "写在最后：怎么把这份源码变成你的知识",
+     "level": 1
+    },
+    {
+     "id": "can-kao-lian-jie",
+     "title": "参考资料",
+     "level": 1
+    }
+   ],
+   "body_sha256": "8588d57552082635d1a9cb96847d4d094145de5b85526b94f503c6f4f3b0c113",
+   "cover": "/assets/blog/covers/tilelang.svg"
+  },
+  {
+   "id": "multi-harness-rl",
+   "url": "/multi-harness-rl.html",
+   "title": "Multi-Harness RL：把人真在用的 agent harness 当 RL 环境训开源模型",
+   "date": "2026-11-16T12:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "LLM 训练",
+   "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+   "tag": "training",
+   "tag_url": "/tags/training/",
+   "tags": [
+    "training",
+    "rl",
+    "agent"
+   ],
+   "summary": "同一模型换 harness 比换模型掉分还狠。FineEnvs 用 capture proxy 把 Claude Code/Codex/OpenCode 变成黑盒 RL 环境，2xH100 上 GRPO 的完整配方与结果。",
+   "minutes": 15,
+   "toc": [
+    {
+     "id": "wei-shen-me-harness-ying-xiang-da-da",
+     "title": "为什么 harness 影响这么大",
+     "level": 1
+    },
+    {
+     "id": "bai-hei-xiang-shui-zhu-ai",
+     "title": "白盒与黑盒：谁拥有 rollout",
+     "level": 1
+    },
+    {
+     "id": "san-kua-jia-gou",
+     "title": "三块架构：OpenEnv、Harbor 与 TRL",
+     "level": 1
+    },
+    {
+     "id": "xun-lian-yu-jie-guo",
+     "title": "训练配方与结果",
+     "level": 1
+    },
+    {
+     "id": "dui-xcoder-de-yi-yi",
+     "title": "对 xcoder 的启示",
+     "level": 1
+    },
+    {
+     "id": "can-kao-lian-jie",
+     "title": "参考链接",
+     "level": 1
+    }
+   ],
+   "body_sha256": "f10dfe505dcef39fb30e5635997371008a54a770d36dc45a9153670e128e862a",
+   "cover": "/assets/blog/covers/multi-harness-rl.svg"
+  },
+  {
+   "id": "stable-diffusion-cpp",
+   "url": "/stable-diffusion-cpp.html",
+   "title": "stable-diffusion.cpp：图像生成领域的纯 C/C++ 推理框架",
+   "date": "2026-11-16T11:30:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "多模态生成",
+   "category_url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
+   "tag": "multimodal",
+   "tag_url": "/tags/multimodal/",
+   "tags": [
+    "multimodal",
+    "diffusion",
+    "inference"
+   ],
+   "summary": "基于 GGML 的 C/C++ 扩散模型推理框架，类比 llama.cpp：多模型、多后端、内存优化与二次开发方向。",
+   "minutes": 25,
+   "toc": [
+    {
+     "id": "ta-shi-shen-me",
+     "title": "它到底是什么",
+     "level": 1
+    },
+    {
+     "id": "zhi-chi-de-mo-xing",
+     "title": "支持的模型早已不止 Stable Diffusion",
+     "level": 1
+    },
+    {
+     "id": "jia-suan-hou-duan",
+     "title": "底层计算：多种硬件后端",
+     "level": 1
+    },
+    {
+     "id": "nei-cun-guan-li",
+     "title": "内存管理：扩散模型最吃资源",
+     "level": 1
+    },
+    {
+     "id": "bian-yi-yun-xing",
+     "title": "实际怎么编译和运行",
+     "level": 1
+    },
+    {
+     "id": "bian-yi-cpu",
+     "title": "编译 CPU 版本",
+     "level": 2
+    },
+    {
+     "id": "bian-yi-cuda",
+     "title": "编译 CUDA 版本",
+     "level": 2
+    },
+    {
+     "id": "sheng-cheng-tu-xiang",
+     "title": "准备模型并生成图像",
+     "level": 2
+    },
+    {
+     "id": "er-ci-kai-fa",
+     "title": "二次开发方向",
+     "level": 1
+    },
+    {
+     "id": "yi-yi",
+     "title": "对 C++ 和边缘 AI 开发的意义",
+     "level": 1
+    },
+    {
+     "id": "xu-ke-zheng-ming",
+     "title": "许可证和实际使用注意",
+     "level": 1
+    },
+    {
+     "id": "xing-neng",
+     "title": "性能要实测",
+     "level": 1
+    },
+    {
+     "id": "shou-wei",
+     "title": "最后聊几句",
+     "level": 1
+    },
+    {
+     "id": "can-kao-lian-jie",
+     "title": "参考链接",
+     "level": 1
+    }
+   ],
+   "body_sha256": "d3898fb8281ef29f6d878e0bf6163f4d73129afa9ad2596d2208972dcb9ade28",
+   "cover": "/assets/blog/covers/stable-diffusion-cpp.svg"
+  },
+  {
+   "id": "mig-dynamic-tp",
+   "url": "/mig-dynamic-tp.html",
+   "title": "MIG 与动态 TP：GPU 切卡与张量并行弹性化的两条路",
+   "date": "2026-11-16T11:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "工程实践",
+   "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
+   "tag": "engineering",
+   "tag_url": "/tags/engineering/",
+   "tags": [
+    "engineering",
+    "deployment",
+    "inference"
+   ],
+   "summary": "阅读 MIG 硬件切卡与动态 TP 两条路线，解释为什么 RTX PRO 6000 这类工作站卡都不能运行时重组张量并行。",
+   "minutes": 15,
+   "toc": [
+    {
+     "id": "wei-shen-me",
+     "title": "为什么 tp-size 不能运行时改",
+     "level": 1
+    },
+    {
+     "id": "mig-shi-shen-me",
+     "title": "MIG 是什么",
+     "level": 1
+    },
+    {
+     "id": "wei-shen-me-bu-zhi-chi",
+     "title": "为什么 RTX PRO 6000 不支持",
+     "level": 1
+    },
+    {
+     "id": "dui-bi",
+     "title": "两条路对比",
+     "level": 1
+    },
+    {
+     "id": "shen-yi-yi",
+     "title": "落到 RTX PRO 6000 上怎么搞弹性",
+     "level": 1
+    },
+    {
+     "id": "can-kao-lian-jie",
+     "title": "参考链接",
+     "level": 1
+    }
+   ],
+   "body_sha256": "9a5ac914ed048691d040710eed4bb9f363ac008664cfe65e1906b3f7384ed540",
+   "cover": "/assets/blog/covers/mig-dynamic-tp.svg"
+  },
+  {
+   "id": "rl-diffusion-survey",
+   "url": "/rl-diffusion-survey.html",
+   "title": "Reinforcement Learning-driven Diffusion Models：语言、视觉与更远的边界",
+   "date": "2026-11-16T10:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "多模态生成",
+   "category_url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
+   "tag": "multimodal",
+   "tag_url": "/tags/multimodal/",
+   "tags": [
+    "multimodal",
+    "diffusion",
+    "rl"
+   ],
+   "summary": "梳理强化学习与扩散模型的结合：从语言、图像和视频，到机器人与科学建模。",
+   "minutes": 5,
+   "toc": [
+    {
+     "id": "bei-jing",
+     "title": "背景：从扩散到强化学习",
+     "level": 1
+    },
+    {
+     "id": "san-da-zhong-shu",
+     "title": "三大瓶颈",
+     "level": 1
+    },
+    {
+     "id": "si-da-ling-yu",
+     "title": "四大领域：RL 如何改造扩散",
+     "level": 1
+    },
+    {
+     "id": "san-san-a",
+     "title": "语言：扩散 LLM",
+     "level": 2
+    },
+    {
+     "id": "san-san-b",
+     "title": "多模态：从文本到图像、视频",
+     "level": 2
+    },
+    {
+     "id": "san-san-c",
+     "title": "机器人：扩散策略与 VLA",
+     "level": 2
+    },
+    {
+     "id": "san-san-d",
+     "title": "科学模型：从分子到物理场",
+     "level": 2
+    },
+    {
+     "id": "jie-lun",
+     "title": "结论与路线图",
+     "level": 1
+    },
+    {
+     "id": "can-kao-lian-jie",
+     "title": "参考链接",
+     "level": 1
+    }
+   ],
+   "body_sha256": "98fd64a69611161461ad56aca71408ed73346d611a17549a5be5ee6bbaa1fa28",
+   "cover": "/assets/blog/covers/rl-diffusion-survey.svg"
+  },
+  {
+   "id": "leapquant",
+   "url": "/leapquant.html",
+   "title": "LeapQuant：近乎无损的 8-bit 线性注意力递归态量化",
+   "date": "2026-11-16T09:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "推理优化",
+   "category_url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+   "tag": "quantization",
+   "tag_url": "/tags/quantization/",
+   "tags": [
+    "quantization",
+    "inference",
+    "attention"
+   ],
+   "summary": "阅读 LeapQuant 的递归态量化方法，梳理按窗口量化、补偿 Token 与残差平滑三项免训练技巧。",
+   "minutes": 6,
+   "toc": [
+    {
+     "id": "bei-jing",
+     "title": "背景",
+     "level": 1
+    },
+    {
+     "id": "fang-fa",
+     "title": "方法",
+     "level": 1
+    },
+    {
+     "id": "jie-guo",
+     "title": "结果",
+     "level": 1
+    },
+    {
+     "id": "shi-yong",
+     "title": "使用",
+     "level": 1
+    },
+    {
+     "id": "can-kao-lian-jie",
+     "title": "参考链接",
+     "level": 1
+    }
+   ],
+   "body_sha256": "34c0fce0ccff6a14d98f1ab8fc89aa5faabe2f12cb24e55946f3714a9e1f054d",
+   "cover": "/assets/blog/covers/leapquant.svg"
+  },
+  {
+   "id": "qwen-sft-6x",
+   "url": "/qwen-sft-6x.html",
+   "title": "Databricks：如何让 Qwen 3.8 27B 微调快6倍",
+   "date": "2026-11-16T08:00:00.000Z",
+   "year": "2026",
+   "month": "2026-11",
+   "category": "LLM 训练",
+   "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+   "tag": "training",
+   "tag_url": "/tags/training/",
+   "tags": [
+    "training",
+    "efficiency"
+   ],
+   "summary": "围绕 Qwen 3.8 27B 的微调性能，整理算子分析、融合内核与一维打包批次的实践。",
+   "minutes": 17,
+   "toc": [
+    {
+     "id": "she-zhi",
+     "title": "模型设置",
+     "level": 1
+    },
+    {
+     "id": "ji-chu-ben-zhong",
+     "title": "初始训练基准",
+     "level": 1
+    },
+    {
+     "id": "ke-gai-jin",
+     "title": "可以改进的地方",
+     "level": 1
+    },
+    {
+     "id": "rong-he-suan-zi",
+     "title": "融合内核",
+     "level": 1
+    },
+    {
+     "id": "pi-liu",
+     "title": "批处理、分词与填充",
+     "level": 1
+    },
+    {
+     "id": "jie-lun",
+     "title": "结论",
+     "level": 1
+    },
+    {
+     "id": "can-kao-lian-jie",
+     "title": "参考链接",
+     "level": 1
+    }
+   ],
+   "body_sha256": "891a3a39a439704a5c1b04611e27f880883c2659f4c9cefe285fa9ba93b97fbb",
+   "cover": "/assets/blog/covers/qwen-sft-6x.svg"
+  },
+  {
+   "id": "agent-ui-a2ui-mcp-apps-part2",
+   "url": "/agent-ui-a2ui-mcp-apps-part2.html",
+   "title": "Agent 时代，前端怎么变？AG-UI、A2UI 与 MCP Apps 的协同模式（下）",
+   "date": "2026-10-12T00:30:00.000Z",
+   "year": "2026",
+   "month": "2026-10",
+   "summary": "拆解 AG-UI、A2UI 与 MCP Apps 三个 Agent 时代 UI 标准的四种协同场景：UI 描述放进事件流、MCP 传递 A2UI、A2UI 嵌入 MCP Apps、渲染器装进 App，按需组合或全量出现，以退款工作台 Demo 贯穿。演示代码见文末。",
+   "minutes": 8,
+   "toc": [
+    {
+     "id": "ag-ui-x-a2ui",
+     "title": "AG-UI x A2UI：把 UI 描述放进事件里",
+     "level": 1
+    },
+    {
+     "id": "a2ui-x-mcp",
+     "title": "A2UI x MCP：三种组合方式",
+     "level": 1
+    },
+    {
+     "id": "san-zhong-xie-yi",
+     "title": "三种协议：按需选择，也可以一起出现",
+     "level": 1
+    },
+    {
+     "id": "can-kao",
+     "title": "参考",
+     "level": 1
+    }
+   ],
+   "body_sha256": "2b0fd5fcc8d26460b5389f107a3a77c8a9cb6a75df976918f6d4a9b9bee86a60",
+   "category": "架构与机制",
+   "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+   "tags": [
+    "agent",
+    "engineering"
+   ],
+   "tag": "agent",
+   "tag_url": "/tags/agent/",
+   "cover": "/assets/blog/covers/agent-ui-a2ui-mcp-apps-part2.svg"
+  },
+  {
+   "id": "mcp-evolution-three-changes",
+   "url": "/mcp-evolution-three-changes.html",
+   "title": "MCP 已死？不，它正在进化：三个关键变化",
+   "date": "2026-09-14T00:30:00.000Z",
+   "year": "2026",
+   "month": "2026-09",
+   "summary": "MCP 曾被人惊呼“已死”，事实证明它仍是 Agent 连接外部世界最通用的方式。解读新版 MCP 规范最重要的三个变化：会话的协议级无状态化、MRTR 多轮补充输入、Tasks 长时后端任务，并对比 MCP 与 A2A 的区别。十一张流程示意图一并保留。",
+   "minutes": 9,
+   "toc": [
+    {
+     "id": "hui-hua-xie-yi-ji-de-wu-zhuang-tai-hua",
+     "title": "会话：协议级的无状态化",
+     "level": 1
+    },
+    {
+     "id": "mrtr-duo-lun-jiao-hu-yi-ci-qing-qiu",
+     "title": "MRTR：多轮交互，一次请求",
+     "level": 1
+    },
+    {
+     "id": "tasks-chi-xu-de-hou-duan-gong-zuo-ren-wu",
+     "title": "Tasks：持续的后端工作任务",
+     "level": 1
+    },
+    {
+     "id": "mcp-yu-a2a-du-you-task-qu-bie-zai-na-li",
+     "title": "MCP 与 A2A：都有 Task，区别在哪里？",
+     "level": 1
+    },
+    {
+     "id": "can-kao",
+     "title": "参考",
+     "level": 1
+    }
+   ],
+   "body_sha256": "4b4f166b7c750096a3b1d272d4680749a918ad4b12f3d2ed27e9103aaf2d6bb4",
+   "category": "架构与机制",
+   "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+   "tags": [
+    "agent",
+    "architecture"
+   ],
+   "tag": "agent",
+   "tag_url": "/tags/agent/",
+   "cover": "/assets/blog/covers/mcp-evolution-three-changes.svg"
+  },
+  {
+   "id": "mcp-apps-deep-dive",
+   "url": "/mcp-apps-deep-dive.html",
+   "title": "万字深度解读 MCP Apps：重构 Web 应用，开启 AI 助手的“小程序”时代",
+   "date": "2026-02-24T00:30:00.000Z",
+   "year": "2026",
+   "month": "2026-02",
+   "summary": "MCP Apps 是 MCP 的官方扩展标准：工具不再只返回文本，而是直接在对话里渲染可交互的 HTML 界面——相当于 AI 助手里的“小程序”。本文从价值、概念讲到 Server/Host/View 协同机制，并动手做一个天气 MCP App，最后对比谷歌的 A2UI。",
+   "minutes": 16,
+   "toc": [
+    {
+     "id": "ren-shi-mcp-apps",
+     "title": "认识 MCP Apps：价值、概念、场景、与Web Apps的区别",
+     "level": 1
+    },
+    {
+     "id": "wei-shen-xu-yao-mcp-apps",
+     "title": "为什么需要 MCP Apps",
+     "level": 1
+    },
+    {
+     "id": "shen-me-shi-mcp-apps",
+     "title": "什么是 MCP Apps",
+     "level": 1
+    },
+    {
+     "id": "he-xin-ying-yong-chang-jing",
+     "title": "MCP Apps 的核心应用场景",
+     "level": 1
+    },
+    {
+     "id": "yu-putong-web-ying-yong-de-ben-zhi-qu-bie",
+     "title": "MCP Apps 与普通 Web 应用的本质区别",
+     "level": 1
+    },
+    {
+     "id": "shen-ru-mcp-apps",
+     "title": "深入 MCP Apps：Server + Host + View 的协同运作机制",
+     "level": 1
+    },
+    {
+     "id": "di-yi-mu-fa-xian",
+     "title": "第一幕：发现——这个工具长什么样？",
+     "level": 1
+    },
+    {
+     "id": "di-er-mu-shi-chu-hua",
+     "title": "第二幕：初始化——iframe 中的握手",
+     "level": 1
+    },
+    {
+     "id": "di-si-mu-shu-ju-zhu-ru",
+     "title": "第三幕：数据注入——工具结果送达",
+     "level": 1
+    },
+    {
+     "id": "di-si-mu-hu-dong",
+     "title": "第四幕：互动——View 不只是能看",
+     "level": 1
+    },
+    {
+     "id": "di-wu-mu-xie-mu",
+     "title": "第五幕：谢幕——优雅退出",
+     "level": 1
+    },
+    {
+     "id": "he-xin-tong-xin-ji-zhi",
+     "title": "核心通信机制：postMessage + JSON-RPC",
+     "level": 1
+    },
+    {
+     "id": "ti-yan-mcp-apps",
+     "title": "体验 MCP Apps：从零构建你的第一个 MCP App",
+     "level": 1
+    },
+    {
+     "id": "kua-i-de-fang-shi-ai-lai-xie",
+     "title": "最快的方式：让 AI 来写",
+     "level": 1
+    },
+    {
+     "id": "shou-dong-kai-fa-quan-guo-cheng",
+     "title": "手动开发全过程",
+     "level": 1
+    },
+    {
+     "id": "di-yi-bu-kai-fa-zhun-bei",
+     "title": "第一步：开发准备",
+     "level": 1
+    },
+    {
+     "id": "di-er-bu-shi-chu-hua-mcp-server-xiang-mu",
+     "title": "第二步：初始化 MCP Server 项目",
+     "level": 1
+    },
+    {
+     "id": "di-san-bu-kai-fa-mcp-server",
+     "title": "第三步：开发 MCP Server",
+     "level": 1
+    },
+    {
+     "id": "di-si-bu-kai-fa-qian-duan-view-ui",
+     "title": "第四步：开发前端 View（UI）",
+     "level": 1
+    },
+    {
+     "id": "di-wu-bu-gou-jian-yu-yun-xing",
+     "title": "第五步：构建与运行",
+     "level": 1
+    },
+    {
+     "id": "di-liu-bu-ce-shi-xiao-guo",
+     "title": "第六步：测试效果",
+     "level": 1
+    },
+    {
+     "id": "xiao-jie",
+     "title": "小结",
+     "level": 1
+    },
+    {
+     "id": "mcp-apps-yu-a2ui",
+     "title": "MCP Apps 与 A2UI：设计思路、能力边界与适用选择",
+     "level": 1
+    },
+    {
+     "id": "can-kao",
+     "title": "参考",
+     "level": 1
+    }
+   ],
+   "body_sha256": "df1ad895b40e8d88697706cbe8c6a4ee08e934cff2e33fe84844cb4967561163",
+   "category": "架构与机制",
+   "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+   "tags": [
+    "agent",
+    "engineering"
+   ],
+   "tag": "agent",
+   "tag_url": "/tags/agent/",
+   "cover": "/assets/blog/covers/mcp-apps-deep-dive.svg"
+  },
+  {
+   "id": "vidu-s3-realtime-system",
+   "url": "/vidu-s3-realtime-system.html",
+   "title": "Vidu S3 系统拆解：130B MoE 怎么在消费级 GPU 上跑出 1080p 实时流",
+   "date": "2026-12-09T05:39:00.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "生数科技 Vidu S3 开源：Avatar / Editing / Game 三任务、130B+ MoE 骨干、1080p 实时流。对着 arXiv:2612.05429 技术报告与 GitHub 仓库，把流式 DiT 的 chunk 机制、W4A8 量化加整网 CUDA Graph 的推理栈、三套 agentic 系统全部拆开，附评测数字与本地部署命令。在线体验：vidu.cn/vidu-stream。",
+   "minutes": 13,
+   "toc": [
+    {
+     "id": "wei-shen-me-ying-gai-shi-shi-xian-cheng",
+     "title": "一、为什么要做成「流式」",
+     "level": 1
+    },
+    {
+     "id": "sangu-ren-wu-tong-yi-tou-kun",
+     "title": "二、三个任务，同一套骨架",
+     "level": 1
+    },
+    {
+     "id": "tuili-zhan-consumeji-gpu-shang-pao-1080p",
+     "title": "三、推理栈：消费级 GPU 上跑 130B+ MoE 的 1080p",
+     "level": 1
+    },
+    {
+     "id": "san-tao-tong-dao-gong-ju",
+     "title": "四、三条「通道」与配套工具",
+     "level": 1
+    },
+    {
+     "id": "ping-ce-shu-zi",
+     "title": "五、评测数字",
+     "level": 1
+    },
+    {
+     "id": "gen-dui-bi-yi-158-pian-zong-shu",
+     "title": "六、与《158 篇综述》的对照",
+     "level": 1
+    },
+    {
+     "id": "can-kao",
+     "title": "七、参考",
+     "level": 1
+    }
+   ],
+   "body_sha256": "c0cad97d4df569a313ae25c89c25bbc45a59397776e72b880cb9ae8c2a114240",
+   "category": "实时生成",
+   "category_url": "/topics/realtime-generation/",
+   "tags": [
+    "multimodal",
+    "diffusion",
+    "deployment"
+   ],
+   "tag": "multimodal",
+   "tag_url": "/tags/multimodal/",
+   "cover": "/assets/blog/covers/vidu-s3-realtime-system.svg"
+  },
+  {
+   "id": "vidu-s3-realtime-for-people",
+   "url": "/vidu-s3-realtime-for-people.html",
+   "title": "把视频生成变成「直播」：新开源的 Vidu S3，是第一个能陪你边看边改的视频模型",
+   "date": "2026-12-09T13:50:00.000Z",
+   "year": "2026",
+   "month": "2026-12",
+   "summary": "生数科技开源了 Vidu S3：给一张照片加一段说话音频，它变成一个能听指令、换道具、改场景的视频角色；对着任意视频流，它实时换背景加特效；它甚至能自己写游戏代码，然后把游戏渲染成能玩的世界。12 月 7 日全部免费开放。这篇用大白话介绍这个模型——能干什么、为什么值得看、怎么在线体验。",
+   "minutes": 8,
+   "toc": [
+    {
+     "id": "xian-kua-qu-wan-kan",
+     "title": "先去看一眼：三个任务，三种「陪你」",
+     "level": 1
+    },
+    {
+     "id": "avatar-ni-shuo-ta-dong",
+     "title": "Avatar：你说什么，它就动什么",
+     "level": 1
+    },
+    {
+     "id": "editing-bian-bo-bian-gai",
+     "title": "Editing：对着正在播的视频，实时下指令",
+     "level": 1
+    },
+    {
+     "id": "game-ta-xie-code-ta-hua",
+     "title": "Game：它写游戏，也画游戏",
+     "level": 1
+    },
+    {
+     "id": "wei-shen-me-zhe-ge-da",
+     "title": "为什么这件事这么大",
+     "level": 1
+    },
+    {
+     "id": "zen-me-shi-yong",
+     "title": "怎么用：三条路",
+     "level": 1
+    },
+    {
+     "id": "can-kao",
+     "title": "参考",
+     "level": 1
+    }
+   ],
+   "body_sha256": "0ec1563d842cccd3e3416f7c86a18a00f17ce3743c55938b2d52906c10fa15e1",
+   "category": "实时生成",
+   "category_url": "/topics/realtime-generation/",
+   "tags": [
+    "multimodal",
+    "diffusion",
+    "deployment"
+   ],
+   "tag": "multimodal",
+   "tag_url": "/tags/multimodal/",
+   "cover": "/assets/blog/covers/vidu-s3-realtime-for-people.svg"
+  }
+ ],
+ "categories": [
+  {
+   "name": "LLM 训练",
+   "url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+   "count": 9
+  },
+  {
+   "name": "架构与机制",
+   "url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
+   "count": 8
+  },
+  {
+   "name": "Loop Transformer",
+   "url": "/topics/loop-transformer/",
+   "count": 6
+  },
+  {
+   "name": "推理优化",
+   "url": "/categories/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/",
+   "count": 6
+  },
+  {
+   "name": "工程实践",
+   "url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
+   "count": 5
+  },
+  {
+   "name": "多模态生成",
+   "url": "/categories/%E5%A4%9A%E6%A8%A1%E6%80%81%E7%94%9F%E6%88%90/",
+   "count": 3
+  },
+  {
+   "name": "实时生成",
+   "url": "/topics/realtime-generation/",
+   "count": 3
+  },
+  {
+   "name": "AI 安全",
+   "url": "/categories/AI%20%E5%AE%89%E5%85%A8/",
+   "count": 1
+  }
+ ],
+ "tags": [
+  {
+   "name": "inference",
+   "url": "/tags/inference/",
+   "count": 12
+  },
+  {
+   "name": "training",
+   "url": "/tags/training/",
+   "count": 12
+  },
+  {
+   "name": "agent",
+   "url": "/tags/agent/",
+   "count": 9
+  },
+  {
+   "name": "architecture",
+   "url": "/tags/architecture/",
+   "count": 8
+  },
+  {
+   "name": "engineering",
+   "url": "/tags/engineering/",
+   "count": 7
+  },
+  {
+   "name": "loop-transformer",
+   "url": "/tags/loop-transformer/",
+   "count": 7
+  },
+  {
+   "name": "multimodal",
+   "url": "/tags/multimodal/",
+   "count": 7
+  },
+  {
+   "name": "diffusion",
+   "url": "/tags/diffusion/",
+   "count": 6
+  },
+  {
+   "name": "rl",
+   "url": "/tags/rl/",
+   "count": 6
+  },
+  {
+   "name": "deployment",
+   "url": "/tags/deployment/",
+   "count": 5
+  },
+  {
+   "name": "attention",
+   "url": "/tags/attention/",
+   "count": 4
+  },
+  {
+   "name": "efficiency",
+   "url": "/tags/efficiency/",
+   "count": 4
+  },
+  {
+   "name": "quantization",
+   "url": "/tags/quantization/",
+   "count": 2
+  },
+  {
+   "name": "alignment",
+   "url": "/tags/alignment/",
+   "count": 1
+  },
+  {
+   "name": "long-context",
+   "url": "/tags/long-context/",
+   "count": 1
+  },
+  {
+   "name": "optimizer",
+   "url": "/tags/optimizer/",
+   "count": 1
+  },
+  {
+   "name": "security",
+   "url": "/tags/security/",
+   "count": 1
+  }
+ ]
 }

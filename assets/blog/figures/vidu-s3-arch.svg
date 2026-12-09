@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-label="S3 仓库三组件架构">
+  <defs>
+    <linearGradient id="bgD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0b1120"/></linearGradient>
+    <linearGradient id="gDir" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+    <linearGradient id="gEng" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <linearGradient id="gStu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+  </defs>
+  <rect width="1080" height="520" fill="url(#bgD)"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+    <text x="48" y="48" font-size="16" letter-spacing="1" fill="#93c5fd">shengshu-ai/Vidu-S3 仓库三组件（README Model components 表）</text>
+
+    <!-- S3-Director -->
+    <rect x="48" y="78" width="340" height="210" rx="14" fill="#0b1220" stroke="url(#gDir)" stroke-width="1.6"/>
+    <rect x="64" y="94" width="308" height="34" rx="8" fill="#4c1d95" fill-opacity="0.55"/>
+    <text x="218" y="117" font-size="14" fill="#c4b5fd" text-anchor="middle" letter-spacing="1">S3-Director</text>
+    <text x="64" y="152" font-size="12" fill="#e2e8f0">实时导演 + 媒体中继（无 GPU）</text>
+    <rect x="64" y="166" width="140" height="30" rx="7" fill="#1e293b" stroke="#818cf8" stroke-width="1.1"/>
+    <text x="134" y="186" font-size="11" fill="#a5b4fc" text-anchor="middle">Avatar 分支</text>
+    <text x="64" y="218" font-size="11.5" fill="#94a3b8">→ 音频模型（驱动语音→动作）</text>
+    <rect x="64" y="234" width="140" height="30" rx="7" fill="#1e293b" stroke="#818cf8" stroke-width="1.1"/>
+    <text x="134" y="254" font-size="11" fill="#a5b4fc" text-anchor="middle">Editing 分支</text>
+    <text x="214" y="254" font-size="11.5" fill="#94a3b8">→ VLM 导演</text>
+    <text x="214" y="186" font-size="11.5" fill="#94a3b8">指令/时间轴下发 · 参考图路由</text>
+    <text x="214" y="218" font-size="11.5" fill="#94a3b8">首帧/驱动视频接入</text>
+
+    <!-- S3-Engine -->
+    <rect x="420" y="78" width="340" height="210" rx="14" fill="#0b1220" stroke="url(#gEng)" stroke-width="1.6"/>
+    <rect x="436" y="94" width="308" height="34" rx="8" fill="#064e3b" fill-opacity="0.55"/>
+    <text x="590" y="117" font-size="14" fill="#6ee7b7" text-anchor="middle" letter-spacing="1">S3-Engine</text>
+    <text x="436" y="152" font-size="12" fill="#e2e8f0">视频推理 + H.264 流式编码</text>
+    <rect x="436" y="166" width="140" height="30" rx="7" fill="#1e293b" stroke="#34d399" stroke-width="1.1"/>
+    <text x="506" y="186" font-size="11" fill="#6ee7b7" text-anchor="middle">MoE DiT 推理</text>
+    <rect x="586" y="166" width="140" height="30" rx="7" fill="#1e293b" stroke="#34d399" stroke-width="1.1"/>
+    <text x="656" y="186" font-size="11" fill="#6ee7b7" text-anchor="middle">refiner + VAE</text>
+    <text x="436" y="218" font-size="11.5" fill="#94a3b8">EP/TP/SP 多卡 · 混合注意力</text>
+    <text x="436" y="240" font-size="11.5" fill="#94a3b8">W4A8 量化 · CUDA Graph（Editing）</text>
+    <rect x="436" y="254" width="308" height="22" rx="6" fill="#064e3b" fill-opacity="0.35" stroke="#34d399" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="590" y="269" font-size="10.5" fill="#6ee7b7" text-anchor="middle">按需拉 checkpoint（HF / ModelScope）</text>
+
+    <!-- S3-Studio -->
+    <rect x="792" y="78" width="240" height="210" rx="14" fill="#0b1220" stroke="url(#gStu)" stroke-width="1.6"/>
+    <rect x="808" y="94" width="208" height="34" rx="8" fill="#1e3a8a" fill-opacity="0.55"/>
+    <text x="912" y="117" font-size="14" fill="#93c5fd" text-anchor="middle" letter-spacing="1">S3-Studio</text>
+    <text x="808" y="152" font-size="12" fill="#e2e8f0">浏览器端 · 零安装</text>
+    <text x="808" y="178" font-size="11.5" fill="#94a3b8">指令输入 / 参考图上传</text>
+    <text x="808" y="200" font-size="11.5" fill="#94a3b8">流式解码播放 · 交互回传</text>
+    <rect x="808" y="216" width="208" height="44" rx="8" fill="#0b1220" stroke="#60a5fa" stroke-opacity="0.6" stroke-width="1.2"/>
+    <text x="912" y="235" font-size="11" fill="#93c5fd" text-anchor="middle">在线 demo: vidu.cn/vidu-stream</text>
+    <text x="912" y="252" font-size="10.5" fill="#64748b" text-anchor="middle">Studio 8 卡 · CLI 4 卡</text>
+
+    <!-- arrows -->
+    <path d="M388 183 h32" stroke="#818cf8" stroke-width="2.4" fill="none"/>
+    <path d="M420 183 l-9 -6 v12 Z" fill="#818cf8"/>
+    <text x="404" y="172" font-size="10.5" fill="#a5b4fc" text-anchor="middle">指令/音频</text>
+    <path d="M760 183 h32" stroke="#34d399" stroke-width="2.4" fill="none"/>
+    <path d="M792 183 l-9 -6 v12 Z" fill="#34d399"/>
+    <text x="776" y="172" font-size="10.5" fill="#6ee7b7" text-anchor="middle">H.264 流</text>
+    <path d="M912 150 v-14 h-210 v14" stroke="#60a5fa" stroke-width="1.6" fill="none" stroke-dasharray="5 4" opacity="0.7"/>
+    <text x="807" y="128" font-size="10.5" fill="#93c5fd" text-anchor="middle">交互回传</text>
+
+    <!-- bottom notes -->
+    <rect x="48" y="322" width="984" height="150" rx="12" fill="#1e293b" fill-opacity="0.55" stroke="#64748b" stroke-width="1.2"/>
+    <text x="72" y="352" font-size="13" fill="#cbd5e1">三任务在 Director 里的分流（§2.4 运行时分工）</text>
+    <rect x="72" y="366" width="300" height="40" rx="8" fill="#4c1d95" fill-opacity="0.4" stroke="#818cf8" stroke-width="1.1"/>
+    <text x="222" y="384" font-size="11.5" fill="#c4b5fd" text-anchor="middle">Avatar：音频模型 → 驱动语音进 DiT</text>
+    <text x="222" y="399" font-size="10.5" fill="#94a3b8" text-anchor="middle">观众语音 + 指令时间轴 + 参考图</text>
+    <rect x="392" y="366" width="300" height="40" rx="8" fill="#064e3b" fill-opacity="0.4" stroke="#34d399" stroke-width="1.1"/>
+    <text x="542" y="384" font-size="11.5" fill="#6ee7b7" text-anchor="middle">Editing：VLM 导演 → 源视频流进 DiT</text>
+    <text x="542" y="399" font-size="10.5" fill="#94a3b8" text-anchor="middle">保留源音频 · ≤2 参考图 · 指令编辑</text>
+    <rect x="712" y="366" width="300" height="40" rx="8" fill="#1e3a8a" fill-opacity="0.4" stroke="#60a5fa" stroke-width="1.1"/>
+    <text x="862" y="384" font-size="11.5" fill="#93c5fd" text-anchor="middle">Game：coding agent + 引擎 + 渲染器</text>
+    <text x="862" y="399" font-size="10.5" fill="#94a3b8" text-anchor="middle">代码世界 → 低保真 RGB → 风格化输出</text>
+    <text x="72" y="448" font-size="11.5" fill="#64748b">S3-Bench 500 case（147+229+124）· 评测用 Studio 8 卡 · 离线 CLI 4 卡跑 MP4 · 磁盘 70–150GB</text>
+  </g>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Vidu S3：流式 chunk 驱动角色，实时生成编辑与游戏">
+  <defs>
+    <linearGradient id="bgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="0.55" stop-color="#111827"/><stop offset="1" stop-color="#0b1120"/></linearGradient>
+    <linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0b1220"/></linearGradient>
+    <linearGradient id="liveC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <linearGradient id="dirC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+    <linearGradient id="engC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bgC)"/>
+  <g fill="#1e293b" fill-opacity="0.4">
+    <circle cx="120" cy="120" r="1.5"/><circle cx="1100" cy="90" r="1.5"/><circle cx="980" cy="580" r="1.5"/>
+    <circle cx="200" cy="540" r="1.5"/><circle cx="640" cy="70" r="1.5"/><circle cx="1060" cy="320" r="1.5"/>
+  </g>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+    <!-- FIG badge -->
+    <text x="60" y="84" font-size="26" font-weight="600" fill="#34d399" letter-spacing="4">FIG. 38</text>
+    <text x="205" y="84" font-size="16" fill="#94a3b8" letter-spacing="3">VIDU · S3 · REAL-TIME STREAMING VIDEO</text>
+    <rect x="60" y="98" width="1080" height="2" fill="#1e293b"/>
+    <!-- three task chips -->
+    <g>
+      <rect x="60" y="132" width="118" height="40" rx="20" fill="#4c1d95" fill-opacity="0.45" stroke="#818cf8" stroke-opacity="0.8" stroke-width="1.4"/>
+      <text x="119" y="158" font-size="15" fill="#c4b5fd" text-anchor="middle" letter-spacing="2">AVATAR</text>
+      <rect x="194" y="132" width="118" height="40" rx="20" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-opacity="0.8" stroke-width="1.4"/>
+      <text x="253" y="158" font-size="15" fill="#6ee7b7" text-anchor="middle" letter-spacing="2">EDITING</text>
+      <rect x="328" y="132" width="118" height="40" rx="20" fill="#1e3a8a" fill-opacity="0.45" stroke="#60a5fa" stroke-opacity="0.8" stroke-width="1.4"/>
+      <text x="387" y="158" font-size="15" fill="#93c5fd" text-anchor="middle" letter-spacing="2">GAME</text>
+    </g>
+    <!-- left: MoE DiT block -->
+    <g>
+      <rect x="60" y="200" width="430" height="250" rx="16" fill="url(#gC)" stroke="#334155" stroke-width="1.4"/>
+      <text x="84" y="232" font-size="15" fill="#94a3b8" letter-spacing="1">MoE DiT（Pro 骨干）</text>
+      <text x="84" y="256" font-size="13" fill="#cbd5e1">132.8B / 23.6B 激活</text>
+      <!-- stacked experts -->
+      <g fill="#1e293b" stroke="#475569" stroke-width="1.1">
+        <rect x="84" y="276" width="180" height="26" rx="6"/><rect x="84" y="310" width="180" height="26" rx="6"/><rect x="84" y="344" width="180" height="26" rx="6"/><rect x="84" y="378" width="180" height="26" rx="6"/>
+      </g>
+      <g font-size="11" fill="#94a3b8" text-anchor="middle">
+        <text x="174" y="294">router + experts</text><text x="174" y="328">fθ^ar 自回归</text><text x="174" y="362">fθ^bi 双向</text><text x="174" y="396">KV cache 历史</text>
+      </g>
+      <!-- refiner column -->
+      <rect x="290" y="276" width="176" height="26" rx="6" fill="#064e3b" fill-opacity="0.4" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.1"/>
+      <text x="378" y="294" font-size="11" fill="#6ee7b7" text-anchor="middle">refiner 12.9B</text>
+      <rect x="290" y="310" width="176" height="26" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.1"/>
+      <text x="378" y="328" font-size="11" fill="#94a3b8" text-anchor="middle">VAE 解码 1080p</text>
+      <rect x="290" y="344" width="176" height="26" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.1"/>
+      <text x="378" y="362" font-size="11" fill="#94a3b8" text-anchor="middle">W4A8 量化</text>
+      <rect x="290" y="378" width="176" height="26" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.1"/>
+      <text x="378" y="396" font-size="11" fill="#94a3b8" text-anchor="middle">混合注意力层</text>
+    </g>
+    <!-- right: chunk stream -->
+    <g>
+      <text x="560" y="232" font-size="15" fill="#94a3b8" letter-spacing="1">流式输出 · 0.5s chunk</text>
+      <g>
+        <rect x="560" y="248" width="120" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.1"/>
+        <text x="620" y="275" font-size="11" fill="#94a3b8" text-anchor="middle">c1 0–0.5s</text>
+        <rect x="694" y="248" width="120" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.1"/>
+        <text x="754" y="275" font-size="11" fill="#94a3b8" text-anchor="middle">c2 0.5–1s</text>
+        <rect x="828" y="248" width="120" height="44" rx="8" fill="#064e3b" fill-opacity="0.5" stroke="#34d399" stroke-width="1.4"/>
+        <text x="888" y="275" font-size="11" fill="#6ee7b7" text-anchor="middle">c3 生成中</text>
+        <rect x="962" y="248" width="120" height="44" rx="8" fill="#0b1220" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <text x="1022" y="275" font-size="11" fill="#94a3b8" text-anchor="middle">c4… 待生成</text>
+      </g>
+      <!-- live badge -->
+      <rect x="560" y="316" width="252" height="54" rx="12" fill="#064e3b" fill-opacity="0.35" stroke="url(#liveC)" stroke-width="1.6"/>
+      <circle cx="584" cy="343" r="6" fill="#34d399"/>
+      <text x="604" y="339" font-size="13" fill="#6ee7b7" letter-spacing="1">LIVE · 1080p 实时</text>
+      <text x="604" y="359" font-size="12" fill="#a7f3d0">H.264 流编码 · 消费级 GPU</text>
+      <!-- S3-Bench score -->
+      <rect x="828" y="316" width="252" height="54" rx="12" fill="#1e3a8a" fill-opacity="0.35" stroke="url(#engC)" stroke-width="1.6"/>
+      <text x="848" y="340" font-size="13" fill="#93c5fd" letter-spacing="1">S3-Bench · 500 case</text>
+      <text x="848" y="360" font-size="12" fill="#dbeafe">Avatar 4.601 / Editing 3.53 全第一</text>
+    </g>
+    <!-- center: Director + Engine -->
+    <g>
+      <rect x="560" y="396" width="252" height="58" rx="12" fill="#4c1d95" fill-opacity="0.35" stroke="url(#dirC)" stroke-width="1.6"/>
+      <text x="580" y="420" font-size="13" fill="#c4b5fd" letter-spacing="1">S3-Director</text>
+      <text x="580" y="440" font-size="11.5" fill="#a5b4fc">VLM 导演 · 实时交互</text>
+      <rect x="828" y="396" width="252" height="58" rx="12" fill="#064e3b" fill-opacity="0.35" stroke="url(#liveC)" stroke-width="1.6"/>
+      <text x="848" y="420" font-size="13" fill="#6ee7b7" letter-spacing="1">S3-Engine</text>
+      <text x="848" y="440" font-size="11.5" fill="#a7f3d0">推理 + 流编码 + 解码</text>
+    </g>
+    <!-- bottom: interactive controls -->
+    <g>
+      <text x="60" y="494" font-size="14" fill="#94a3b8" letter-spacing="1">交互方式</text>
+      <rect x="60" y="506" width="150" height="36" rx="9" fill="#1e293b" stroke="#64748b" stroke-width="1.1"/>
+      <text x="135" y="530" font-size="12" fill="#cbd5e1" text-anchor="middle">首帧 + 语音</text>
+      <rect x="224" y="506" width="150" height="36" rx="9" fill="#1e293b" stroke="#64748b" stroke-width="1.1"/>
+      <text x="299" y="530" font-size="12" fill="#cbd5e1" text-anchor="middle">指令时间轴</text>
+      <rect x="388" y="506" width="150" height="36" rx="9" fill="#1e293b" stroke="#64748b" stroke-width="1.1"/>
+      <text x="463" y="530" font-size="12" fill="#cbd5e1" text-anchor="middle">≤2 参考图</text>
+      <rect x="552" y="506" width="150" height="36" rx="9" fill="#1e293b" stroke="#64748b" stroke-width="1.1"/>
+      <text x="627" y="530" font-size="12" fill="#cbd5e1" text-anchor="middle">WASD 游戏控制</text>
+      <rect x="716" y="506" width="150" height="36" rx="9" fill="#1e293b" stroke="#64748b" stroke-width="1.1"/>
+      <text x="791" y="530" font-size="12" fill="#cbd5e1" text-anchor="middle">头追踪 VR</text>
+      <rect x="880" y="506" width="150" height="36" rx="9" fill="#1e3a8a" fill-opacity="0.4" stroke="#60a5fa" stroke-width="1.1"/>
+      <text x="955" y="530" font-size="12" fill="#93c5fd" text-anchor="middle">左右眼空间视图</text>
+    </g>
+    <!-- footer -->
+    <rect x="60" y="566" width="1080" height="2" fill="#1e293b"/>
+    <text x="60" y="600" font-size="13" fill="#64748b">Vidu S3（生数科技 · 2026-12-07 开源）— 角色 / 编辑 / 游戏三任务共用同一 MoE DiT 骨架</text>
+    <text x="60" y="622" font-size="12" fill="#475569">arXiv 2612.05429 · shengshu-ai/Vidu-S3 · GensPI/Vidu-S3 · platform.vidu.cn/vidu-stream</text>
+    <text x="1140" y="600" font-size="13" fill="#34d399" text-anchor="end" letter-spacing="2">REAL-TIME GENERATION</text>
+    <text x="1140" y="622" font-size="12" fill="#475569" text-anchor="end">0.5s chunk · 1080p · 流式编辑</text>
+  </g>
+</svg>

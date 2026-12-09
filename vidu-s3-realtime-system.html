@@ -1,0 +1,76 @@
+---
+layout: "blog-post"
+post_id: "vidu-s3-realtime-system"
+title: "Vidu S3 系统拆解：130B MoE 怎么在消费级 GPU 上跑出 1080p 实时流"
+description: '生数科技 Vidu S3 开源了：Avatar / Editing / Game 三任务、130B+ MoE 骨干、1080p 实时流。这篇对着 arXiv:2612.05429 技术报告和 GitHub 仓库，把流式 DiT 的 chunk 机制、W4A8 量化 + 整网 CUDA Graph 的推理栈、三套 agentic 系统全部拆开，附评测数字与本地部署命令。在线体验：vidu.cn/vidu-stream。'
+---
+{% raw %}
+<p>生数科技的 Vidu S3 开源了。三个任务、一条主线：<strong>把视频生成从「等结果」变成「看直播」</strong>。Avatar 让角色跟着你的语音、指令和参考图动起来；Editing 对着输入的视频流实时改外观、换背景、加特效；Game 让 coding agent 写游戏代码、游戏引擎渲低保真 RGB、流式神经渲染器把它变成选定视觉风格的可玩世界。三件事共用同一套骨架：130B+ MoE DiT，约 0.5 秒一个 chunk，消费级 GPU 上跑 1080p 实时，还带左右眼空间视图。</p>
+<p>模型权重从 2026 年 12 月 7 日起开放在 Hugging Face 与 ModelScope（GensPI/Vidu-S3），代码在 GitHub（shengshu-ai/Vidu-S3），报告是 arXiv:2612.05429。这篇对着报告与仓库逐层拆。</p>
+<span id="more"></span>
+
+<h1 id="wei-shen-me-ying-gai-shi-shi-xian-cheng">一、为什么要做成「流式」</h1>
+<p>报告引言里给了一个很少见的需求规模论证。设每个用户对实时交互内容的平均需求是 α、对离线生成内容的平均需求是 β。离线视频可以被回放和转发，一条视频服务 m 个观看者，所以离线需求总量约 βN/m；而实时交互是 1 对 1 的，每个用户都要一份自己的流，总量是 αN。α≈β 且 m&gt;100 时——一条热门视频被转发几百上千次很常见——实时交互内容的需求比离线生成大一个数量级以上。这是「实时」作为产品方向的第一性依据，不是工程炫技。</p>
+<p>技术上的拦路虎是离线扩散范式：模型要在多个步数里同步去噪整段视频，只在最后一次性吐出干净画面。用户在这期间只能等，不能插话。Vidu S3 的解法是把视频切成约 0.5 秒的 chunk，一个 caption（指令）带多个连续 chunk 构成一个 segment，流式地一个一个吐出来。吐下一个 chunk 时，前面所有已编辑 chunk 的历史进 KV cache，指令可以随时换，参考图可以随时加——交互因此发生在生成过程中，而不是生成完之后。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/vidu-s3-stream.svg" alt="流式 chunk 机制示意" width="1080" height="520" loading="lazy" decoding="async">
+  <figcaption>图 A · 流式粒度（我根据报告 §2.2 与 §5 绘制）：一个 caption 带多个连续 0.5s chunk 构成 segment；生成 chunk i 时，前 i−1 个 chunk 进 KV cache（历史 h&lt;i），指令与参考图可在 segment 边界更换——交互发生在生成过程中。</figcaption>
+</figure>
+
+<h1 id="sangu-ren-wu-tong-yi-tou-kun">二、三个任务，同一套骨架</h1>
+<p>README 的模型规格表很直白：</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/vidu-s3-specs.svg" alt="三任务模型规格与 backbone-refiner 结构" width="1080" height="520" loading="lazy" decoding="async">
+  <figcaption>图 B · 模型规格（README Model components 表 + 论文 Fig. 1）：Avatar 的 Pro 骨干 132.8B 总参 / 23.6B 激活 MoE，Mini 19.2B dense，refiner 12.9B dense；Editing 的 Pro 125.0B / 15.8B 激活，Mini 12.8B，refiner 6.5B。Pro/Mini 骨干产出 latent 后接任务专用 refiner 细化，VAE 解码成帧。</figcaption>
+</figure>
+
+<p><strong>Avatar</strong>（§2.2）：在 S3 基座——一个联合生成视频与音频、支持多参考图条件——的双向扩散 DiT 上继续训练。视频、语音、文本各走独立 token projection，再进 block-causal 联合注意力。视频流第一个 block 用 dense FFN，其后全是 MoE FFN；音频和文本流全程 dense。对输入语音，它加了一个 Wav2Vec2 编码器，把语义特征和 Descript Audio Codec（DAC）的 latent 拼成与视频 latent chunk 对齐的 speech token。条件有：干净的第一个画面帧、可选视觉参考图、T5 Gemma 编码的文本 prompt。推理时用 rectified-flow 的 flow matching 生成，双向（整段一次）与自回归（逐 chunk）两个速度预测器 fθ^bi 与 fθ^ar 训练同一个骨干。</p>
+<p><strong>Editing</strong>（§3.2）：复用 Avatar 的 DiT，砍掉音频条件。输入是源视频流 + 编辑指令 + 可选参考图。关键技巧是 in-context reference injection：源视频 token 和参考图 token 与带噪目标视频 token 放在同一 DiT context 里，用 M-RoPE 区分视觉流又保住源/目标帧的时间对齐——模型直接 attend 到视觉条件，而不是走一个外挂的编码器。整段用双向预测器 fθ^edit,bi，流式用自回归预测器 fθ^edit,ar，历史 KV cache 只存已编辑 chunk。输出只含视频帧，源视频的音频原样保留。</p>
+<p><strong>Game</strong>（§4.2）：两段式。第一段是 agent-based 游戏生成：coding agent 把游戏描述变成可玩游戏，一个多智能体系统（narrative agent 写剧情与角色、role-play agent 扮演 NPC、code agent 改游戏代码）维护持久世界状态，在事件里程碑或玩家交互时推进剧情。第二段是流式渲染：游戏引擎跑出生成的代码，渲出低保真 RGB 帧，一个与 Editing 同架构的扩散模型（公式里的 fθ^game,ar）拿这些帧加一张风格参考图，流式渲出玩家看到的画面。训练数据是低保真 RGB gameplay 与高保真目标视频的时间对齐对，风格参考图单独配。</p>
+<p>三件事在空间视频上共用一套立体管线（§5）：Avatar 和 Editing 延续 S2 的流式立体；Game 进一步把左右眼 RGB 帧交给同一个流式渲染器联合处理，输出头显可看的 VR gameplay。</p>
+
+<h1 id="tuili-zhan-consumeji-gpu-shang-pao-1080p">三、推理栈：消费级 GPU 上跑 130B+ MoE 的 1080p</h1>
+<p>这是整套系统最硬核的部分（§2.3，Editing 在 §3.3 复用）。软件-硬件协同设计，四个组件：</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/vidu-s3-infer.svg" alt="推理栈四组件" width="1080" height="560" loading="lazy" decoding="async">
+  <figcaption>图 C · 推理栈（我根据报告 Fig. 7 与 §2.3/§3.3 绘制）：① 逐层混合注意力——SageAttention / SpargeAttention / SLA 按层敏感度选；② W4A8 量化——SmoothQuant 校准 + 渐进分组量化 + 硬件对齐 packing；③ 整网 CUDA Graph——预分配输入缓冲、一次捕获、回放算整 chunk；④ 多 GPU 并行——EP/TP/SP 通信与计算重叠。</figcaption>
+</figure>
+
+<p><strong>逐层混合注意力</strong>：视频 DiT 里全精度 attention 占大头推理时间，但不同层对量化和稀疏化的敏感度不同。于是按层选策略——敏感层用 SageAttention 的高精度近似，不敏感层上 SpargeAttention 的稀疏化，更不敏感的用 Sparse-Linear Attention（SLA）。attention 延迟降下来，画质不掉。</p>
+<p><strong>W4A8 量化</strong>：MoE expert 权重占大量显存、推理时读权重成本高。对 MoE 线性层做 4-bit 权重 / 8-bit 激活的量化，量化前先用 SmoothQuant 校准每层的平滑参数 α，权重侧用渐进分组量化，再做硬件对齐的 packing。README 里预下载的模型名就是 <code>*/quantized/*</code>，四个量化模型各 70–150GB 磁盘。</p>
+<p><strong>整网 CUDA Graph</strong>（Editing 特有，§3.3）：Editing 的去噪步数和每 chunk 帧数都比 Avatar 少，kernel launch、调度这类固定开销占每 chunk 延迟的比例反而更高。解法是把整个网络捕获成一张 CUDA Graph：每个分辨率预设框死每帧 token 上限、参考图张数上限、caption 长度上限，初始化时按上限预分配输入缓冲并捕获整图；运行时把有效数据写到缓冲头部，attention kernel 用记录的序列长度只算有效 token。同一分辨率预设下，不同空间尺寸、不同参考图数量、不同 caption 长度的输入共享一张图。历史 KV 窗口填满后，一次 graph replay 就把整个 chunk 算完。</p>
+<p><strong>多 GPU 并行</strong>：EP/TP/SP 的通信与计算重叠。README 给的硬件：Studio 实时交互是 8 张 NVIDIA GPU（建议每卡 ≥32GB 显存），离线 CLI 生成 MP4 是 4 张。8 卡跑 132.8B 的 Avatar Pro 骨干，每卡约 17GB 权重 + 激活余量——这就是「消费级 GPU 上跑 130B+ MoE」的实际含义：不是单卡，是工作站级的多卡，但卡本身是数据中心外的消费级型号。</p>
+
+<h1 id="san-tao-tong-dao-gong-ju">四、三条「通道」与配套工具</h1>
+<p>报告里的 agentic system（§2.4）不是模型，是围绕模型的产品逻辑。Avatar 那条通道由三部分组成：一个 VLM agent 跟踪角色视觉基线、处理观众语音，返回口播回复和分阶段的英文 Recap prompt（I2V/R2V）；一个 Omni 对话模型；一个状态机把「说话中 / 静止 / 换装 / 换景 / 拿道具」这些状态切换编排进流。Editing 通道用 VLM 从文本和参考图生成编辑 caption，同时中继视频流。Game 通道的三个 agent（narrative / role-play / code）在事件里程碑时改写剧情与代码。</p>
+<p>本地跑起来，README 的 quick start 就是全部：</p>
+<pre class="highlight"><code>conda create -n vidu-s3 python=3.14 pip -y
+git clone https://github.com/shengshu-ai/Vidu-S3.git &amp;&amp; cd Vidu-S3
+pip install -r requirements.txt      # 自带预编译 SageAttention / FlashAttention wheel
+hf auth login                        # 需接受 T5Gemma 条款
+bash scripts/start-all.sh --local    # 8 卡，进 DashScope API key，开 localhost:8000</code></pre>
+<p>离线 CLI 是另一条路：4 卡，自己给首帧 + 驱动音频 + caption（或时间轴 JSON），输出 MP4。参考图可以随时间轴换——<code>references.json</code> 里每个条目的 <code>start</code> 字段指定从哪个 0.5s chunk 起替换活动参考图，<code>"images": []</code> 清空全部。这是「流式」在接口上的直接体现：条件本身是时间序列，不是一次性输入。</p>
+<p>不想自己起服务，在线体验是 <code>vidu.cn/vidu-stream</code>，Avatar 和 Editing 各自有独立页面；API 走 platform.vidu.cn 的 vidu-stream 文档，Avatar 有实时组件和离线异步两条 quickstart，Editing 也有流式和离线两套。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/vidu-s3-arch.svg" alt="S3 三组件架构" width="1080" height="520" loading="lazy" decoding="async">
+  <figcaption>图 D · 仓库三组件（README Model components 表，我据此绘制）：S3-Director 是实时导演与媒体中继（Avatar 走音频模型，Editing 走 VLM）；S3-Engine 跑视频推理与 H.264 流式编码；S3-Studio 是浏览器端。运行时按需拉 checkpoint。</figcaption>
+</figure>
+
+<h1 id="ping-ce-shu-zi">五、评测数字</h1>
+<p>自建 S3-Bench：500 case，Avatar 147 / Editing 229 / Game 124（渲染 89 + 世界模型 35）。Avatar 七个任务全赢，Editing 全面领先。挑几个有信息量的：</p>
+<p><strong>Avatar（Table 1，1–5 分制）</strong>：S3-Avatar 的 Overall 4.601，VQ 4.784、ID 4.002、Stab. 1.000、Follow. 0.773、Pres. 0.946、Cont. 0.985，七项全第一。对比 S2-Avatar（4.478）的提升主要在指令跟随（0.748→0.773）和参考图保真（N/A→有了）。流中换物这个最难的任务上，S3-Avatar Overall 3.50 vs S2 的 3.182 vs TaoMate-R1 的 2.737。HOIVG / GroundedInter 上 Sync conf 6.9911（TaoMate 8.065），Full-step 56.93%（TaoMate 50.00%）。</p>
+<p><strong>Editing（Table 3，gemini-4-argon 评判，1–5 分制）</strong>：全 229 case 上 S3-Editing Overall 3.53，XMAX X2.1 是 3.13、SANA-Streaming 2.25、EdenLive 2.24。最大优势在源视频保真 P（3.80 vs XMAX 3.06，+0.74）、画质 Q（3.71 vs 3.02）、时间稳定性 T（3.75 vs 3.11）。短视频子集上 S3-Editing 3.50，Decart Lucy 2.6 3.07。DOVER++ 感知质量 0.5950，XMAX 0.5134、EdenLive 0.4377、SANA 0.3998。公开基准 RefVIE / TryAny / Sparkle 上 S3-Editing 也全部第一。</p>
+<p><strong>Game（Table 6，人类成对偏好）</strong>：10s 世界模型赛道 35 case，tie-adjusted 偏好率对 Happy Oyster 0.8714、Genie 4 0.9000、Hy-Nomas 0.8857、LingBot World 2.0 0.9429；直接胜率 77.1%–91.4%。运动质量优势最大（tie-adjusted 0.9571–0.9857，直接胜 91.4%–97.1%）。5s 渲染赛道 89 case，对 SolarRenderer / StreamRender-H3 / Invoker-Render 同样全赢。注意：这套评测只看渲染出的视频质量，不测运行时改代码、不测交互规则正确性、不测世界状态跨场景持久性。</p>
+
+<h1 id="gen-dui-bi-yi-158-pian-zong-shu">六、与《158 篇综述》的对照</h1>
+<p>本站上一篇《实时流式音视频生成：以 Wan-Streamer 与 Vidu S3 为双锚点的 158 篇综述》把这一方向的文献按五条主线整理过。Vidu S3 在这条主线上的位置很清楚：它是「流式自回归视频生成」主线的消费级 GPU 落地代表，MoE 骨干 + refiner 细化 + 逐层混合注意力 + W4A8 量化 + 整网 CUDA Graph 这套推理栈，对应综述里「实时推理加速」主线的工程实践。它和 Wan-Streamer（单一 Transformer 全双工音视频）的区别在任务边界：Wan-Streamer 做「世界 + 事件流」的通用全双工，Vidu S3 做 Avatar / Editing / Game 三个具体任务，每个任务有专用 refiner 和专用 agentic 通道。</p>
+<p>综述里的 8× RTX PRO 6000 部署分析对 S3 直接适用：8 卡 Studio 的硬件需求恰好落在那个工作站规格上。Vidu S3 把「1080p 实时」从论文承诺变成了 <code>start-all.sh</code> 一条命令，这是综述里「可叠加的加速配方」最完整的实现样本。</p>
+
+<h1 id="can-kao">七、参考</h1>
+<p>技术报告：<a href="https://arxiv.org/abs/2612.05429" rel="nofollow noopener" target="_blank">arXiv:2612.05429</a>（Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming）。开源仓库：<a href="https://github.com/shengshu-ai/Vidu-S3" rel="nofollow noopener" target="_blank">shengshu-ai/Vidu-S3</a>。权重：<a href="https://huggingface.co/GensPI/Vidu-S3" rel="nofollow noopener" target="_blank">Hugging Face</a> / <a href="https://modelscope.cn/models/GensPI/Vidu-S3" rel="nofollow noopener" target="_blank">ModelScope</a>。在线体验：<a href="https://vidu.cn/vidu-stream" rel="nofollow noopener" target="_blank">vidu.cn/vidu-stream</a>。API 文档：<a href="https://platform.vidu.cn/vidu-stream/doc" rel="nofollow noopener" target="_blank">platform.vidu.cn/vidu-stream/doc</a>。本站对照：<a href="/realtime-streaming-survey.html">实时流式音视频生成：以 Wan-Streamer 与 Vidu S3 为双锚点的 158 篇综述</a>。</p>
+<div id="reword-out"><div id="reward-btn">打赏</div></div>
+{% endraw %}

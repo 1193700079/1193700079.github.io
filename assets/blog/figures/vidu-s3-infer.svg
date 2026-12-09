@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="Vidu S3 推理栈四组件">
+  <defs>
+    <linearGradient id="bgI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0b1120"/></linearGradient>
+    <linearGradient id="gI" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+    <linearGradient id="gG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+  </defs>
+  <rect width="1080" height="560" fill="url(#bgI)"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+    <text x="48" y="48" font-size="16" letter-spacing="1" fill="#93c5fd">推理栈：把 130B+ MoE 压进消费级 GPU 的四个协同设计（报告 Fig.7 · §2.3/§3.3）</text>
+    <!-- 1 hybrid attention -->
+    <rect x="48" y="80" width="470" height="190" rx="14" fill="#0b1220" stroke="#818cf8" stroke-opacity="0.6" stroke-width="1.4"/>
+    <text x="70" y="110" font-size="14" fill="#a5b4fc">① 逐层混合注意力</text>
+    <text x="70" y="132" font-size="11.5" fill="#cbd5e1">按层对量化/稀疏化敏感度选策略：</text>
+    <rect x="70" y="146" width="120" height="30" rx="7" fill="#4c1d95" fill-opacity="0.5" stroke="#818cf8" stroke-width="1.1"/>
+    <text x="130" y="166" font-size="10.5" fill="#c4b5fd" text-anchor="middle">SageAttention</text>
+    <rect x="200" y="146" width="120" height="30" rx="7" fill="#4c1d95" fill-opacity="0.5" stroke="#818cf8" stroke-width="1.1"/>
+    <text x="260" y="166" font-size="10.5" fill="#c4b5fd" text-anchor="middle">SpargeAttention</text>
+    <rect x="330" y="146" width="120" height="30" rx="7" fill="#4c1d95" fill-opacity="0.5" stroke="#818cf8" stroke-width="1.1"/>
+    <text x="390" y="166" font-size="10.5" fill="#c4b5fd" text-anchor="middle">SLA 稀疏线性</text>
+    <text x="70" y="200" font-size="11.5" fill="#94a3b8">敏感层→高精度近似，不敏感层→稀疏化</text>
+    <text x="70" y="222" font-size="11.5" fill="#94a3b8">attention 延迟 ↓，画质不掉</text>
+    <!-- 2 W4A8 -->
+    <rect x="562" y="80" width="470" height="190" rx="14" fill="#0b1220" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.4"/>
+    <text x="584" y="110" font-size="14" fill="#6ee7b7">② W4A8 量化（MoE 线性层）</text>
+    <text x="584" y="132" font-size="11.5" fill="#cbd5e1">4-bit 权重 / 8-bit 激活，省显存省读带宽</text>
+    <rect x="584" y="146" width="210" height="30" rx="7" fill="#064e3b" fill-opacity="0.5" stroke="#34d399" stroke-width="1.1"/>
+    <text x="689" y="166" font-size="10.5" fill="#6ee7b7" text-anchor="middle">SmoothQuant 校准 α</text>
+    <rect x="804" y="146" width="210" height="30" rx="7" fill="#064e3b" fill-opacity="0.5" stroke="#34d399" stroke-width="1.1"/>
+    <text x="909" y="166" font-size="10.5" fill="#6ee7b7" text-anchor="middle">渐进分组量化 + packing</text>
+    <text x="584" y="200" font-size="11.5" fill="#94a3b8">expert 权重占大头显存 → 量化后 70–150GB</text>
+    <text x="584" y="222" font-size="11.5" fill="#94a3b8">README 模型路径：*/quantized/*</text>
+    <!-- 3 CUDA Graph -->
+    <rect x="48" y="290" width="470" height="190" rx="14" fill="#0b1220" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="1.4"/>
+    <text x="70" y="320" font-size="14" fill="#fde68a">③ 整网 CUDA Graph（Editing 特有）</text>
+    <text x="70" y="342" font-size="11.5" fill="#cbd5e1">去噪步少→固定开销占比高，需整图捕获</text>
+    <rect x="70" y="356" width="140" height="30" rx="7" fill="#78350f" fill-opacity="0.5" stroke="#fbbf24" stroke-width="1.1"/>
+    <text x="140" y="376" font-size="10.5" fill="#fde68a" text-anchor="middle">预分配输入缓冲</text>
+    <path d="M210 371 h12" stroke="#fbbf24" stroke-width="1.6" fill="none"/><path d="M222 371 l-6 -4 v8 Z" fill="#fbbf24"/>
+    <rect x="228" y="356" width="140" height="30" rx="7" fill="#78350f" fill-opacity="0.5" stroke="#fbbf24" stroke-width="1.1"/>
+    <text x="298" y="376" font-size="10.5" fill="#fde68a" text-anchor="middle">一次捕获整图</text>
+    <path d="M368 371 h12" stroke="#fbbf24" stroke-width="1.6" fill="none"/><path d="M380 371 l-6 -4 v8 Z" fill="#fbbf24"/>
+    <rect x="388" y="356" width="140" height="30" rx="7" fill="#78350f" fill-opacity="0.5" stroke="#fbbf24" stroke-width="1.1"/>
+    <text x="458" y="376" font-size="10.5" fill="#fde68a" text-anchor="middle">回放算整 chunk</text>
+    <text x="70" y="410" font-size="11.5" fill="#94a3b8">不同空间尺寸/参考图数/caption 长度共享一张图</text>
+    <text x="70" y="432" font-size="11.5" fill="#94a3b8">KV 窗口满 → 单次 replay 出整个 chunk</text>
+    <text x="70" y="454" font-size="11.5" fill="#fbbf24">attention kernel 只算记录的序列长度</text>
+    <!-- 4 parallelism -->
+    <rect x="562" y="290" width="470" height="190" rx="14" fill="#0b1220" stroke="#60a5fa" stroke-opacity="0.6" stroke-width="1.4"/>
+    <text x="584" y="320" font-size="14" fill="#93c5fd">④ 多 GPU 并行（EP/TP/SP）</text>
+    <text x="584" y="342" font-size="11.5" fill="#cbd5e1">专家并行 / 张量并行 / 序列并行，通信与计算重叠</text>
+    <rect x="584" y="356" width="130" height="30" rx="7" fill="#1e3a8a" fill-opacity="0.5" stroke="#60a5fa" stroke-width="1.1"/>
+    <text x="649" y="376" font-size="10.5" fill="#93c5fd" text-anchor="middle">GPU 0–7</text>
+    <rect x="724" y="356" width="130" height="30" rx="7" fill="#1e3a8a" fill-opacity="0.5" stroke="#60a5fa" stroke-width="1.1"/>
+    <text x="789" y="376" font-size="10.5" fill="#93c5fd" text-anchor="middle">H.264 流编码</text>
+    <text x="584" y="410" font-size="11.5" fill="#94a3b8">8 卡跑 132.8B Avatar Pro（Studio 实时）</text>
+    <text x="584" y="432" font-size="11.5" fill="#94a3b8">4 卡跑离线 CLI 生成 MP4</text>
+    <text x="584" y="454" font-size="11.5" fill="#93c5fd">「消费级 GPU」= 工作站多卡，非单卡</text>
+    <!-- bottom summary -->
+    <rect x="48" y="500" width="984" height="42" rx="10" fill="#1e293b" fill-opacity="0.7" stroke="#64748b" stroke-width="1.2"/>
+    <text x="540" y="527" font-size="12.5" fill="#e2e8f0" text-anchor="middle">四组件协同：1080p 实时 · 130B+ MoE · 软件-硬件 co-design · 延承 TurboDiffusion / TurboServe 技术</text>
+  </g>
+</svg>

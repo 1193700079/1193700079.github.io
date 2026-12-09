@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-label="Vidu S3 三任务模型规格">
+  <defs>
+    <linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0b1120"/></linearGradient>
+  </defs>
+  <rect width="1080" height="520" fill="url(#bgB)"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+    <text x="48" y="48" font-size="16" letter-spacing="1" fill="#93c5fd">三任务 · 同一 MoE DiT 骨架（README Model components + 论文 Fig.1）</text>
+    <!-- row 1: Avatar -->
+    <rect x="48" y="76" width="984" height="104" rx="12" fill="#0f172a" fill-opacity="0.65" stroke="#3b82f6" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="72" y="104" font-size="14" fill="#60a5fa" letter-spacing="1">AVATAR（角色流式生成）</text>
+    <text x="72" y="126" font-size="11.5" fill="#cbd5e1">输入：首帧 portrait + 驱动语音 + 指令/时间轴 + 参考图</text>
+    <rect x="72" y="140" width="250" height="30" rx="7" fill="#1e3a8a" fill-opacity="0.5" stroke="#60a5fa" stroke-width="1.2"/>
+    <text x="197" y="160" font-size="11.5" fill="#93c5fd" text-anchor="middle">Pro 骨干 MoE 132.8B/23.6B激活</text>
+    <path d="M322 155 h20" stroke="#60a5fa" stroke-width="2" fill="none"/><path d="M342 155 l-7 -5 v10 Z" fill="#60a5fa"/>
+    <rect x="348" y="140" width="150" height="30" rx="7" fill="#064e3b" fill-opacity="0.5" stroke="#34d399" stroke-width="1.2"/>
+    <text x="423" y="160" font-size="11.5" fill="#6ee7b7" text-anchor="middle">Refiner 12.9B dense</text>
+    <path d="M498 155 h20" stroke="#34d399" stroke-width="2" fill="none"/><path d="M518 155 l-7 -5 v10 Z" fill="#34d399"/>
+    <rect x="524" y="140" width="90" height="30" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+    <text x="569" y="160" font-size="11.5" fill="#94a3b8" text-anchor="middle">VAE 解码</text>
+    <rect x="640" y="140" width="150" height="30" rx="7" fill="#78350f" fill-opacity="0.4" stroke="#fbbf24" stroke-width="1.1"/>
+    <text x="715" y="160" font-size="11" fill="#fde68a" text-anchor="middle">Mini 19.2B dense</text>
+    <text x="810" y="160" font-size="11" fill="#cbd5e1">音频模型处理观众语音 + VLM 导演 + 状态机（§2.4）</text>
+    <!-- row 2: Editing -->
+    <rect x="48" y="192" width="984" height="104" rx="12" fill="#0f172a" fill-opacity="0.65" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="72" y="220" font-size="14" fill="#34d399" letter-spacing="1">EDITING（流式视频编辑）</text>
+    <text x="72" y="242" font-size="11.5" fill="#cbd5e1">输入：源视频流 + 编辑指令 + ≤2 参考图（保留源音频）</text>
+    <rect x="72" y="256" width="250" height="30" rx="7" fill="#064e3b" fill-opacity="0.5" stroke="#34d399" stroke-width="1.2"/>
+    <text x="197" y="276" font-size="11.5" fill="#6ee7b7" text-anchor="middle">Pro 骨干 MoE 125.0B/15.8B激活</text>
+    <path d="M322 271 h20" stroke="#34d399" stroke-width="2" fill="none"/><path d="M342 271 l-7 -5 v10 Z" fill="#34d399"/>
+    <rect x="348" y="256" width="150" height="30" rx="7" fill="#064e3b" fill-opacity="0.5" stroke="#34d399" stroke-width="1.2"/>
+    <text x="423" y="276" font-size="11.5" fill="#6ee7b7" text-anchor="middle">Refiner 6.5B dense</text>
+    <path d="M498 271 h20" stroke="#34d399" stroke-width="2" fill="none"/><path d="M518 271 l-7 -5 v10 Z" fill="#34d399"/>
+    <rect x="524" y="256" width="90" height="30" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+    <text x="569" y="276" font-size="11.5" fill="#94a3b8" text-anchor="middle">VAE 解码</text>
+    <rect x="640" y="256" width="150" height="30" rx="7" fill="#78350f" fill-opacity="0.4" stroke="#fbbf24" stroke-width="1.1"/>
+    <text x="715" y="276" font-size="11" fill="#fde68a" text-anchor="middle">Mini 12.8B dense</text>
+    <text x="810" y="276" font-size="11" fill="#cbd5e1">ICL 注入源+参考到同一 DiT context，M-RoPE 对齐（§3.2）</text>
+    <!-- row 3: Game -->
+    <rect x="48" y="308" width="984" height="104" rx="12" fill="#0f172a" fill-opacity="0.65" stroke="#8b5cf6" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="72" y="336" font-size="14" fill="#a78bfa" letter-spacing="1">GAME（代码驱动可玩世界）</text>
+    <text x="72" y="358" font-size="11.5" fill="#cbd5e1">两段式：agent 写游戏代码 → 引擎渲低保真 RGB → 渲染器上风格</text>
+    <rect x="72" y="372" width="210" height="30" rx="7" fill="#4c1d95" fill-opacity="0.5" stroke="#8b5cf6" stroke-width="1.2"/>
+    <text x="177" y="392" font-size="11" fill="#c4b5fd" text-anchor="middle">Coding Agent（narrative/NPC/code 三智能体）</text>
+    <path d="M282 387 h16" stroke="#8b5cf6" stroke-width="2" fill="none"/><path d="M298 387 l-7 -5 v10 Z" fill="#8b5cf6"/>
+    <rect x="304" y="372" width="170" height="30" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+    <text x="389" y="392" font-size="11" fill="#94a3b8" text-anchor="middle">游戏引擎 · 低保真 RGB</text>
+    <path d="M474 387 h16" stroke="#8b5cf6" stroke-width="2" fill="none"/><path d="M490 387 l-7 -5 v10 Z" fill="#8b5cf6"/>
+    <rect x="496" y="372" width="180" height="30" rx="7" fill="#4c1d95" fill-opacity="0.5" stroke="#8b5cf6" stroke-width="1.2"/>
+    <text x="586" y="392" font-size="11" fill="#c4b5fd" text-anchor="middle">流式渲染器 fθ^game,ar + 风格参考</text>
+    <path d="M676 387 h16" stroke="#8b5cf6" stroke-width="2" fill="none"/><path d="M692 387 l-7 -5 v10 Z" fill="#8b5cf6"/>
+    <rect x="698" y="372" width="110" height="30" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+    <text x="753" y="392" font-size="11" fill="#94a3b8" text-anchor="middle">1080p 风格画面</text>
+    <text x="830" y="392" font-size="11" fill="#cbd5e1">WASD 控制 · 头追踪 VR</text>
+    <!-- footer -->
+    <rect x="48" y="428" width="984" height="60" rx="10" fill="#1e3a8a" fill-opacity="0.35" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="540" y="452" font-size="12.5" fill="#93c5fd" text-anchor="middle">三任务共用空间立体管线（§5）：左右眼 RGB 帧联合处理，输出同步空间视图</text>
+    <text x="540" y="472" font-size="11.5" fill="#ffffff" fill-opacity="0.55" text-anchor="middle">Pro/Mini 双骨干 + 任务专用 refiner —— 消费级 GPU 上跑 1080p 实时的关键参数选择</text>
+  </g>
+</svg>

@@ -3267,12 +3267,17 @@
      "level": 1
     },
     {
+     "id": "bushu-quan-cheng-walkthrough",
+     "title": "部署全程：从装环境到看见画面",
+     "level": 1
+    },
+    {
      "id": "can-kao",
      "title": "参考",
      "level": 1
     }
    ],
-   "body_sha256": "0ec1563d842cccd3e3416f7c86a18a00f17ce3743c55938b2d52906c10fa15e1",
+   "body_sha256": "c067a313c940224e604f3da4e84f7cf1d2865326d22c2edd8f93ca45b522a703",
    "category": "实时生成",
    "category_url": "/topics/realtime-generation/",
    "tags": [

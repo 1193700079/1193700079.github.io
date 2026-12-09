@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Nemotron-Cascade 级联强化学习流水线与同尺寸对照">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1018"/><stop offset="0.52" stop-color="#121722"/><stop offset="1" stop-color="#0b0e15"/>
+    </linearGradient>
+    <linearGradient id="gStage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#101725"/>
+    </linearGradient>
+    <linearGradient id="gFinal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#064e3b"/><stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g stroke="#2a3242" stroke-width="1" opacity="0.5">
+    <path d="M0 168h1200M0 337h1200M0 506h1200M300 0v675M600 0v675M900 0v675"/>
+  </g>
+  <g fill="#1e293b" fill-opacity="0.4">
+    <circle cx="110" cy="110" r="1.6"/><circle cx="1090" cy="80" r="1.6"/><circle cx="1010" cy="590" r="1.6"/>
+    <circle cx="200" cy="560" r="1.6"/><circle cx="620" cy="64" r="1.6"/><circle cx="1150" cy="340" r="1.6"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="60" y="86" font-size="26" font-weight="600" fill="#34d399" letter-spacing="4">FIG. 40</text>
+    <text x="205" y="86" font-size="15" fill="#9aa4b8" letter-spacing="3">NVIDIA NEMOTRON-CASCADE &#183; NEURIPS 2026 BEST PAPER</text>
+    <rect x="60" y="100" width="1080" height="2" fill="#1e293b"/>
+    <text x="60" y="150" font-size="14" fill="#9aa4b8" letter-spacing="2">级联后训练流水线 &#183; 越通用越靠前，越专门越靠后</text>
+    <!-- row 1 stages -->
+    <rect x="60" y="176" width="190" height="92" rx="12" fill="url(#gStage)" stroke="#475569" stroke-width="1.4"/>
+    <text x="155" y="216" font-size="18" fill="#e8ecf4" text-anchor="middle">Multi-Stage SFT</text>
+    <text x="155" y="244" font-size="12" fill="#9aa4b8" text-anchor="middle">对齐基座 &#183; Qwen3-Base</text>
+    <path d="M258 222h26" stroke="#64748b" stroke-width="2"/>
+    <path d="M284 216l12 6-12 6z" fill="#64748b"/>
+    <rect x="310" y="176" width="150" height="92" rx="12" fill="url(#gStage)" stroke="#475569" stroke-width="1.4"/>
+    <text x="385" y="216" font-size="18" fill="#e8ecf4" text-anchor="middle">RLHF</text>
+    <text x="385" y="244" font-size="12" fill="#9aa4b8" text-anchor="middle">72B 奖励模型打标</text>
+    <path d="M468 222h26" stroke="#64748b" stroke-width="2"/>
+    <path d="M494 216l12 6-12 6z" fill="#64748b"/>
+    <rect x="514" y="176" width="130" height="92" rx="12" fill="url(#gStage)" stroke="#475569" stroke-width="1.4"/>
+    <text x="579" y="216" font-size="18" fill="#e8ecf4" text-anchor="middle">IF-RL</text>
+    <text x="579" y="244" font-size="12" fill="#9aa4b8" text-anchor="middle">指令遵循 &#183; 难度递增</text>
+    <path d="M652 222h26" stroke="#64748b" stroke-width="2"/>
+    <path d="M678 216l12 6-12 6z" fill="#64748b"/>
+    <rect x="698" y="176" width="140" height="92" rx="12" fill="url(#gStage)" stroke="#475569" stroke-width="1.4"/>
+    <text x="768" y="216" font-size="18" fill="#e8ecf4" text-anchor="middle">Math RL</text>
+    <text x="768" y="244" font-size="12" fill="#9aa4b8" text-anchor="middle">24K&#8594;32K&#8594;40K 课程</text>
+    <!-- snake connector -->
+    <path d="M846 222h48c14 0 24 10 24 24v14" fill="none" stroke="#34d399" stroke-width="2" opacity="0.7"/>
+    <!-- row 2 stages -->
+    <rect x="698" y="280" width="140" height="92" rx="12" fill="url(#gStage)" stroke="#475569" stroke-width="1.4"/>
+    <text x="768" y="320" font-size="18" fill="#e8ecf4" text-anchor="middle">Code RL</text>
+    <text x="768" y="348" font-size="12" fill="#9aa4b8" text-anchor="middle">执行验证 &#183; 高温探索</text>
+    <path d="M690 326h26" stroke="#34d399" stroke-width="2"/>
+    <path d="M664 320l-12 6 12 6z" fill="#34d399"/>
+    <rect x="514" y="280" width="130" height="92" rx="12" fill="url(#gStage)" stroke="#475569" stroke-width="1.4"/>
+    <text x="579" y="320" font-size="18" fill="#e8ecf4" text-anchor="middle">SWE RL</text>
+    <text x="579" y="348" font-size="12" fill="#9aa4b8" text-anchor="middle">免执行补丁相似度</text>
+    <path d="M506 326h26" stroke="#34d399" stroke-width="2"/>
+    <path d="M480 320l-12 6 12 6z" fill="#34d399"/>
+    <rect x="310" y="280" width="150" height="92" rx="12" fill="url(#gFinal)" stroke="#34d399" stroke-width="1.8"/>
+    <text x="385" y="318" font-size="17" font-weight="600" fill="#6ee7b7" text-anchor="middle">Nemotron-</text>
+    <text x="385" y="340" font-size="17" font-weight="600" fill="#6ee7b7" text-anchor="middle">Cascade</text>
+    <text x="385" y="362" font-size="12" fill="#9ee6c8" text-anchor="middle">8B &#183; 14B Thinking</text>
+    <!-- right column: same-size comparison bars -->
+    <text x="920" y="196" font-size="14" fill="#9aa4b8" letter-spacing="2">LiveCodeBench v6</text>
+    <text x="920" y="232" font-size="13" fill="#e8ecf4">8B 统一</text>
+    <rect x="1016" y="218" width="118" height="18" rx="4" fill="#34d399"/>
+    <text x="1186" y="232" font-size="13" fill="#6ee7b7" text-anchor="end">71.1</text>
+    <text x="920" y="266" font-size="13" fill="#9aa4b8">R1-0528 671B</text>
+    <rect x="1016" y="252" width="122" height="18" rx="4" fill="#475569"/>
+    <text x="1186" y="266" font-size="13" fill="#cbd5e1" text-anchor="end">73.3</text>
+    <text x="920" y="300" font-size="13" fill="#9aa4b8">o3-mini high</text>
+    <rect x="1016" y="286" width="112" height="18" rx="4" fill="#475569" opacity="0.6"/>
+    <text x="1186" y="300" font-size="13" fill="#cbd5e1" text-anchor="end">67.4</text>
+    <text x="920" y="340" font-size="12" fill="#9aa4b8">14B Thinking 74.6 &#183; 超过 SFT 教师</text>
+    <text x="920" y="364" font-size="12" fill="#9aa4b8">SWE-bench Verified 43.1</text>
+    <!-- bottom strip -->
+    <rect x="60" y="430" width="1080" height="2" fill="#1e293b"/>
+    <text x="60" y="478" font-size="15" fill="#9aa4b8" letter-spacing="1">GRPO &#183; 严格 on-policy &#183; 无 KL &#183; 组内归一化奖励</text>
+    <text x="60" y="506" font-size="15" fill="#9aa4b8" letter-spacing="1">/think &#183; /no_think 双模式统一模型 &#183; 一个权重，两种模式</text>
+    <text x="60" y="560" font-size="22" fill="#e8ecf4" font-weight="600">不要把所有领域的强化学习混在一锅</text>
+    <text x="60" y="592" font-size="16" fill="#94a3b8">按「通用 &#8594; 专门」级联推进，中等规模模型也能逼近大得多的教师</text>
+  </g>
+</svg>

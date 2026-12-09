@@ -1,0 +1,68 @@
+---
+layout: "blog-post"
+post_id: "nemotron-cascade"
+title: "论文详解：Nemotron-Cascade级联强化学习"
+description: 'NVIDIA 拿下 NeurIPS 2026 主赛道最佳论文的 Nemotron-Cascade：数学、代码、对齐的提示不混在一批里做 RL，而是按「多阶段 SFT → RLHF → IF-RL → Math RL → Code RL → SWE RL」级联串行推进。这篇逐条讲清级联为什么不易灾难性遗忘、GRPO 算法底座、统一思考/非思考模型的关键操作，并逐图拆解六张配图——8B 在 LiveCodeBench 逼近 671B 的 DeepSeek-R1，14B Thinking 在多个代码榜超过自己的 SFT 教师。'
+---
+{% raw %}
+<p>今日论文详解：NeurIPS 2026 最佳论文之一，NVIDIA 的《Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models》。</p>
+<p><strong>题目：</strong>Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models</p>
+<p><strong>作者：</strong>Boxin Wang、Chankyu Lee、Nayeon Lee、Sheng-Chieh Lin、Wenliang Dai、Yang Chen、Yangyi Chen、Zhuolin Yang、Zihan Liu、Mohammad Shoeybi、Bryan Catanzaro、Wei Ping（前九位为共同技术贡献；Wei Ping 主导）</p>
+<p><strong>单位：</strong>NVIDIA</p>
+<p><strong>会议 / 年份：</strong>NeurIPS 2026（Neural Information Processing Systems），Main Track Best Paper</p>
+<p><strong>引用：</strong>60 次（Semantic Scholar，截至 2026 年 12 月 8 日）</p>
+<h1 id="yan-jiu-dong-ji"><a href="#yan-jiu-dong-ji" class="headerlink" title="研究动机"></a>研究动机</h1>
+<p>用强化学习（RL）把大模型训练成「通用推理模型」，听起来顺理成章：RLHF 对齐人类偏好，RLVR（可验证奖励强化学习）再把数学、代码等能力往上推。可一旦跨领域一起训，麻烦立刻冒出来——不同领域的回答长度差很多，验证速度也差很多。数学题可以靠符号规则秒验；代码和软件补丁要跑测试；对齐与创意写作又要靠奖励模型打分。这些异构性会拖慢训练、让课程设计（比如逐步放长回答）和超参选择都变得很难。</p>
+<p>社区里还有另一道裂缝：一边是「深度思考」模型，先写很长的推理再给答案；一边是「指令」模型，直接快速作答。理想当然是一个模型两种模式都能用，但实践中统一模型在思考模式下常常打不过专用思考模型——Qwen3 就曾因此拆回两条产品线。作者想回答的问题很具体：能不能用一套公开、可复现的后训练配方，把级联式跨领域强化学习做大，既训出同尺寸最强的推理模型，又把「统一模型」在思考模式下的差距真正补上？</p>
+<h1 id="wen-ti-she-ding"><a href="#wen-ti-she-ding" class="headerlink" title="问题设定"></a>问题设定</h1>
+<p>问题可以拆成三层。第一层是工程层：跨领域 RL 时，回答长度与验证延迟差异很大，混训会拖慢基础设施、打乱课程。第二层是能力层：后续领域的强化学习，会不会冲掉前面领域已经拿到的成绩？第三层是产品层：同一个模型能否同时做好「思考」与「非思考」两种生成模式，而不在思考模式下明显输给专用思考模型？作者把这三层放进同一条后训练流水线里回答，并用多阶段消融把每一级的得失摊开。</p>
+<h1 id="fang-fa-yao-dian"><a href="#fang-fa-yao-dian" class="headerlink" title="方法要点"></a>方法要点</h1>
+<p><strong>1. Cascade RL（级联强化学习）：</strong>不要把数学、代码、对齐等提示混在同一批里联合 RL，而是按领域顺序串行训练。流水线是：多阶段 SFT → RLHF → 指令遵循 RL（IF-RL）→ Math RL → Code RL → SWE RL。越通用的阶段越靠前，越专门的阶段越靠后。</p>
+<p><strong>2. 为什么级联不容易灾难性遗忘：</strong>作者给出四条结构性理由。RL 的数据分布依赖当前策略，旧行为只要仍能拿奖励就会继续被采样；优化目标是期望累计奖励，而不是逐 token 拟合新分布；RLHF 与各领域 RLVR 的奖励方向大体一致（更准、更对齐、少胡说）；再刻意减少提示重叠，例如 RLHF 阶段干脆去掉数学和竞赛编程提示。</p>
+<p><strong>3. 算法底座：</strong>全程用严格 on-policy 的 GRPO，去掉 KL 项，做成带组内归一化奖励的 token-level REINFORCE；训练基于 verl。每个问题采一组 rollout，只做一次梯度更新，重要性采样比恒为 1，有助于稳住熵、避免塌缩。</p>
+<p><strong>4. 统一思考 / 非思考模型：</strong>在用户提示末尾用 /think 与 /no_think 控制模式，可按轮切换。关键技巧有两条：SFT 里对同一提示准备并行的思考版与指令版回答；RLHF 时每个 batch 里两种模式各占一半。作者挑战了「小模型吃不下两套数据」的常见假设。</p>
+<p><strong>5. 各阶段奖励与课程：</strong>RLHF 用 72B 奖励模型打标量分，最大回复约 12K，刻意压啰嗦与重复。IF-RL 分两阶段、难度递增；统一模型只在非思考模式做 IF-RL，专用思考模型则把规则验证与偏好奖励合成。Math RL 只看答案对错，响应长度课程 24K → 32K → 40K，先压缩再拉长，并动态过滤全对 / 全错题。Code RL 用执行验证，较高采样温度更利于探索。SWE RL 用免执行的补丁相似度奖励（词法 + LLM 语义）以扩大规模，输入上下文从 16K 扩到 24K。</p>
+<p><strong>6. 起点与开放：</strong>以 Qwen3-8B-Base / Qwen3-14B-Base 为底座；SFT 教师含 DeepSeek-R1-0528。配方、数据与模型公开在 Hugging Face 合集。</p>
+<h1 id="pei-tu-fen-xi"><a href="#pei-tu-fen-xi" class="headerlink" title="配图分析"></a>配图分析</h1>
+<p><strong>首页总览：同尺寸对比</strong></p>
+<figure><img src="/assets/nemotron-cascade/fig-homepage.png" alt="首页总览：同尺寸对比" width="1640" height="1050" loading="lazy" decoding="async"></figure>
+<p>首页柱状图把 8B 统一模型与 14B Thinking 放进同尺寸甚至更大模型的对照里。8B 在 LiveCodeBench v6 拿到 71.1%，逼近 671B 的 DeepSeek-R1-0528（73.3%），并超过 o3-mini（high）的 67.4%；SWE-bench Verified（Agentless）37.2%，明显高于同尺寸开源通用模型；AIME 2025 无工具 80.1%，ArenaHard 87.9%，IFEval 90.2%。14B Thinking 在 LiveCodeBench v6 达 74.6%，超过其 SFT 教师 DeepSeek-R1-0528（73.3%）以及 Gemini-2.5-Pro-06-05、o4-mini（medium）；SWE-bench Verified 43.1%，高于 DeepSWE-32B（42.2%）与 SWE-agent-LM-32B（40.2%）。图要说明的不是「又一个开源 14B」，而是：级联 RL 可以把中等规模模型推到接近、甚至局部超过大得多的推理模型。</p>
+<p><strong>图 2：训练流水线</strong></p>
+<figure><img src="/assets/nemotron-cascade/fig2-pipeline.png" alt="图 2：训练流水线" width="1480" height="520" loading="lazy" decoding="async"></figure>
+<p>图 2 把整条后训练画成蛇形流水线：Base Model → Multi-Stage SFT → RLHF → Instruction-Following RL → Math RL → Code RL → SWE RL → Nemotron-Cascade。它强调的是「顺序」本身——先把回答质量与指令遵循稳住，再进数学与代码，最后才做软件工程；与 DeepSeek-R1、Qwen3 等把多域提示混训的做法形成对照。</p>
+<p><strong>图 1：级联过程中的 LiveCodeBench 曲线</strong></p>
+<figure><img src="/assets/nemotron-cascade/fig1-livecodebench.png" alt="图 1：级联过程中的 LiveCodeBench 曲线" width="1490" height="842" loading="lazy" decoding="async"></figure>
+<p>图 1 跟踪 14B Thinking 在总共 2232 步 RL 中的 LiveCodeBench v6（pass@1，avg@8）。SFT 起点大约 63%；RLHF 一段就抬到约 72%；指令遵循 RL 基本横盘；Math RL 继续缓升并越过 DeepSeek-R1-0528（671B）约 73% 的参考线；Code RL 再明显上冲，SWE RL 把最终点稳住在约 74.6%–75%。这条曲线是全文最硬的证据之一：后级专项 RL 没有把前级成绩打垮，代码能力还能继续涨，并最终超过自己的 SFT 教师。</p>
+<p><strong>图 5：IOI 2025 测试时扩展</strong></p>
+<figure><img src="/assets/nemotron-cascade/fig5-ioi.png" alt="图 5：IOI 2025 测试时扩展" width="1550" height="610" loading="lazy" decoding="async"></figure>
+<p>左图是全题总分随提交轮次上升：约 50 轮后到 343.37，越过银牌线 338.01，未到金牌线 438.30。右图是第 2 题 Triples：很快超过 OpenAI 内部 IOI 模型（75.29）与 DeepSeek-V3.2-Speciale（82），最终约 90.37。流程是多轮「生成—筛选—提交」：每轮每子任务生成 20 个候选，过滤无代码与不过样例的，再用 Tail-10 启发式选优；失败历史与已解子任务的正确代码会写回后续提示。这说明 Cascade RL 训出的能力，还能被反馈驱动的测试时扩展继续放大。</p>
+<p><strong>图 8：按难度看准确率与推理长度</strong></p>
+<figure><img src="/assets/nemotron-cascade/fig8-difficulty.png" alt="图 8：按难度看准确率与推理长度" width="1550" height="510" loading="lazy" decoding="async"></figure>
+<p>三张图分别对应 LiveCodeBench v6 的 Easy / Medium / Hard。共同形状是：RLHF 大幅提分并明显压短思维链；IF-RL 再减约 20% token、准确率几乎不掉；Math RL 与 Code RL 再把推理拉长，中难与困难题继续涨分。Easy 在前期就饱和到接近 100%，后续增益主要来自 Medium 与 Hard。作者据此描绘级联的分工：前期提质、压缩；后期用更长推理攻坚。</p>
+<p><strong>图 7：按题型看级联增益</strong></p>
+<figure><img src="/assets/nemotron-cascade/fig7-problem-type.png" alt="图 7：按题型看级联增益" width="590" height="420" loading="lazy" decoding="async"></figure>
+<p>热力图把题目标成 Math、String、Graph、DS、Geo。RLHF 对各题型都有明显抬升；Math RL 更利好 Math / Graph / Geo；Code RL 在几乎所有题型上给出最大一跳（如 String 72.3→91.0，Graph 41.3→59.0），Geo 则是少数在 Math RL 达到峰值的类型。它说明「数学 RL 会外溢到代码」并非空话，但真正补上字符串、数据结构等计算机题型，仍要靠 Code RL。</p>
+<h1 id="guan-jian-shi-yan-jie-guo"><a href="#guan-jian-shi-yan-jie-guo" class="headerlink" title="关键实验结果"></a>关键实验结果</h1>
+<p>完整 Cascade RL 相对初始 SFT，在对齐、指令遵循、数学、代码、软件工程上全面抬升。</p>
+<p><strong>Nemotron-Cascade-8B</strong>（思考模式报推理榜）：LiveCodeBench v5 / v6 为 74.3 / 71.1（相对 SFT 提升 15.1 / 14.4 个百分点）；AIME 2024 / 2025 为 89.5 / 80.1；ArenaHard 87.9（提升 17.9 个百分点）；IFEval 90.2（提升 19.4 个百分点）；SWE-bench Verified 37.2（提升 11.1 个百分点）。</p>
+<p><strong>Nemotron-Cascade-14B-Thinking：</strong>LiveCodeBench v5 / v6 为 77.5 / 74.6，超过 DeepSeek-R1-0528 的 74.8 / 73.3；AIME 2025 为 83.3；SWE-bench Verified 43.1，测试时扩展可到 53.8。竞赛编程总表中，14B Thinking 在 Codeforces 子集 ELO 1932（约 97.2 百分位）；8B 亦达 1789（约 95.7 百分位）。</p>
+<p><strong>统一模型 vs 专用思考模型：</strong>完整级联后，8B 统一模型在推理任务上与 8B-Thinking 基本持平，指令遵循明显更好——统一不再必然意味着思考模式吃亏。</p>
+<p><strong>阶段消融：</strong>RLHF 虽不含数学 / 代码提示，却能显著抬升数学与代码榜，并减少啰嗦；IF-RL 会短暂伤一点推理分，但后续 Math / Code RL 能收回并再创新高；SWE RL 主要抬 SWE，对其它榜影响很小。</p>
+<h1 id="wei-shen-me-zhong-yao"><a href="#wei-shen-me-zhong-yao" class="headerlink" title="为什么重要"></a>为什么重要</h1>
+<p>这是 2026 年 12 月刚刚揭晓的 NeurIPS 主赛道最佳论文之一，恰好对准当下最贵也最乱的一环：后训练里的强化学习该怎么排。它给出的不是又一个「全都混在一起、再堆算力」的故事，而是一条可公开复现的级联路线——先对齐与指令，再数学，再代码，再软件工程——并证明后级不会轻易冲掉前级，前级甚至能为后级提供更好的起点。对开源社区尤其有意义：14B 就能在多个代码榜上超过自己的 671B 教师，说明配方与课程设计，有时比单纯放大教师规模更关键。统一思考 / 非思考模型的结果，也直接回应当下产品形态：一个权重、两种模式，不必再默认拆成两条线。</p>
+<h1 id="ju-xian"><a href="#ju-xian" class="headerlink" title="局限"></a>局限</h1>
+<ul><li>IF-RL 与 RLHF 的奖励目标可能冲突，ArenaHard 会短暂下滑；作者用组合奖励与「统一模型只在非思考模式做 IF-RL」来缓解，但仍承认更强的生成式奖励模型值得继续探索。</li><li>SWE RL 为了可扩展性采用免执行奖励，语义相似度依赖另一个大模型，和真实执行环境仍有差距。</li><li>Code RL 里高温采样有利于探索，也可能带来熵爆炸；作者把「高温又稳熵」列为未来方向。</li><li>14B 只训了 Thinking 变体，统一 14B 因资源未做；更大规模底座上 Cascade RL 是否同样成立，文中未给出。</li><li>IOI 银牌依赖多轮测试时扩展与官方反馈，不是单次生成分数；复现需要相应的提交与反馈管线。</li><li>主对比集中在 2025–2026 年前后的一批开源与专用模型；榜单会滚动，数字需要放回当时的评测设定里读。</li></ul>
+<h1 id="ke-yi-dai-zou-de-jie-lun"><a href="#ke-yi-dai-zou-de-jie-lun" class="headerlink" title="可以带走的结论"></a>可以带走的结论</h1>
+<p><strong>一句话：</strong>不要急着把所有领域的强化学习混在一锅；按「通用 → 专门」级联推进，中等规模模型也能在推理榜上逼近甚至局部超过大得多的教师，还能把思考与非思考收进同一个模型。</p>
+<ul><li>后训练里，RLHF 不只是「更听话」，还可能通过压缩废话、提高回答质量，间接抬升数学与代码。</li><li>统一模型不是做不到：并行双模式 SFT，加上 RLHF 时两种模式各半，是缩小思考模式差距的关键操作。</li><li>看开源推理模型时，除了参数量，更要问训练课程有没有把验证成本不同的领域拆开、按序做完。</li></ul>
+<h1 id="zi-liao-lian-jie"><a href="#zi-liao-lian-jie" class="headerlink" title="资料链接"></a>资料链接</h1>
+<p>发表刊物 / 会议：NeurIPS 2026（Neural Information Processing Systems），Main Track Best Paper</p>
+<p>论文题目：Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models</p>
+<p>作者：Boxin Wang、Chankyu Lee、Nayeon Lee、Sheng-Chieh Lin、Wenliang Dai、Yang Chen、Yangyi Chen、Zhuolin Yang、Zihan Liu、Mohammad Shoeybi、Bryan Catanzaro、Wei Ping</p>
+<p>年份：2026</p>
+<p>论文页面：<a href="https://arxiv.org/abs/2512.13607" target="_blank" rel="noopener">https://arxiv.org/abs/2512.13607</a></p>
+<p>PDF：<a href="https://arxiv.org/pdf/2512.13607" target="_blank" rel="noopener">https://arxiv.org/pdf/2512.13607</a></p>
+<p>NeurIPS 页面：<a href="https://neurips.cc/virtual/2026/loc/sydney/oral/155023" target="_blank" rel="noopener">https://neurips.cc/virtual/2026/loc/sydney/oral/155023</a></p>
+<p>模型与训练数据合集：<a href="https://huggingface.co/collections/nvidia/nemotron-cascade" target="_blank" rel="noopener">https://huggingface.co/collections/nvidia/nemotron-cascade</a></p>
+<p>项目页：<a href="https://research.nvidia.com/labs/nemotron/nemotron-cascade/" target="_blank" rel="noopener">https://research.nvidia.com/labs/nemotron/nemotron-cascade/</a></p>
+{% endraw %}

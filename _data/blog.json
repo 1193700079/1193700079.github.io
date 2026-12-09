@@ -1,6 +1,73 @@
 {
   "posts": [
     {
+      "id": "nemotron-cascade",
+      "url": "/nemotron-cascade.html",
+      "title": "论文详解：Nemotron-Cascade级联强化学习",
+      "date": "2026-12-09T14:55:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "NVIDIA 拿下 NeurIPS 2026 主赛道最佳论文的 Nemotron-Cascade：数学、代码、对齐的提示不混在一批里做 RL，而是按「多阶段 SFT → RLHF → IF-RL → Math RL → Code RL → SWE RL」级联串行推进。这篇逐条讲清级联为什么不易灾难性遗忘、GRPO 算法底座、统一思考/非思考模型的关键操作，并逐图拆解六张配图——8B 在 LiveCodeBench 逼近 671B 的 DeepSeek-R1，14B Thinking 在多个代码榜超过自己的 SFT 教师。",
+      "minutes": 12,
+      "toc": [
+        {
+          "id": "yan-jiu-dong-ji",
+          "title": "研究动机",
+          "level": 1
+        },
+        {
+          "id": "wen-ti-she-ding",
+          "title": "问题设定",
+          "level": 1
+        },
+        {
+          "id": "fang-fa-yao-dian",
+          "title": "方法要点",
+          "level": 1
+        },
+        {
+          "id": "pei-tu-fen-xi",
+          "title": "配图分析",
+          "level": 1
+        },
+        {
+          "id": "guan-jian-shi-yan-jie-guo",
+          "title": "关键实验结果",
+          "level": 1
+        },
+        {
+          "id": "wei-shen-me-zhong-yao",
+          "title": "为什么重要",
+          "level": 1
+        },
+        {
+          "id": "ju-xian",
+          "title": "局限",
+          "level": 1
+        },
+        {
+          "id": "ke-yi-dai-zou-de-jie-lun",
+          "title": "可以带走的结论",
+          "level": 1
+        },
+        {
+          "id": "zi-liao-lian-jie",
+          "title": "资料链接",
+          "level": 1
+        }
+      ],
+      "body_sha256": "23a70739282b1da14f0180a7008261f930414852fd4ebf84227823a4c89a6158",
+      "category": "LLM 训练",
+      "category_url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
+      "tags": [
+        "rl",
+        "training"
+      ],
+      "tag": "rl",
+      "tag_url": "/tags/rl/",
+      "cover": "/assets/blog/covers/nemotron-cascade.svg"
+    },
+    {
       "id": "math-bench-level1",
       "url": "/math-bench-level1.html",
       "title": "大模型数学能力测试集 · Level 1：四套试卷 325 题（本科 / 研究生资格考 / 博士前沿 / 证明卷）",
@@ -3299,7 +3366,7 @@
     {
       "name": "LLM 训练",
       "url": "/categories/LLM%20%E8%AE%AD%E7%BB%83/",
-      "count": 9
+      "count": 10
     },
     {
       "name": "架构与机制",
@@ -3346,7 +3413,7 @@
     {
       "name": "training",
       "url": "/tags/training/",
-      "count": 12
+      "count": 13
     },
     {
       "name": "agent",
@@ -3381,7 +3448,7 @@
     {
       "name": "rl",
       "url": "/tags/rl/",
-      "count": 6
+      "count": 7
     },
     {
       "name": "deployment",

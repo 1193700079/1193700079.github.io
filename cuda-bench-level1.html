@@ -1,0 +1,30 @@
+---
+layout: "blog-post"
+post_id: "cuda-bench-level1"
+title: "大模型 CUDA 并行编程能力测试集 · Level 1：三套试卷 300 题（中级 / 高级 / 专家）"
+description: '把三套 CUDA 并行编程试卷公开为可复现的大模型 GPU 编程能力测试集 Level 1：中级、高级、专家各 100 题，共 300 题，覆盖内存层次、执行模型、性能建模与系统级优化。每套附 PDF 下载、题量分值、知识覆盖与评分口径，简答题要求把竞态定位到具体轮次、把性能结论落到量化公式。'
+---
+<p>这是一套用来测「大模型到底懂不懂 GPU 并行编程与性能优化」的公开试卷集，标记为 <strong>Level 1</strong>。它不是 API 背诵题单，而是三套完整、自洽、可独立计分的试卷：从中级定量基础，到高级竞态与资源约束分析，再到专家级系统设计与性能建模。合计 <strong>300 题</strong>。每套都以 PDF 形式发布，排版为真实考试卷（卷首姓名/学号/得分表、大题分值、考生须知、页眉页脚），题干内嵌真实内核代码片段，可直接打印或喂给模型。</p>
+<p>本测试集归属于 <a href="/topics/cypher-benchmark/">cypher-benchmark</a> 专栏——cypher 自建的大模型能力测试集系列，与已发布的<a href="/math-bench-level1.html">数学 Level 1</a>、<a href="/code-bench-level1.html">编程 Level 1</a> 互为姊妹卷。命题范围为 CUDA 编程 / 体系结构 / 性能优化，题目来源覆盖 NVIDIA 官方《CUDA C++ Programming Guide》《CUDA C++ Best Practices Guide》、《Programming Massively Parallel Processors》（PMPP）、《Learn CUDA Programming》、《CUDA by Example》、《GPU 编程与优化：大众高性能计算》、《高性能 CUDA 应用设计与开发》等，出处逐题标注于配套答案卷。参考答案与逐题评分标准保留用于评测，不随测试集公开，以避免污染被测模型。</p>
+<p>Level 1 的定位是「定量性能推理」：算得出合并访问的 128B 事务数、bank 冲突次数、占用率与驻留块数；定位得了归约与 tiling 矩阵乘里缺 <code>__syncthreads()</code> 的具体轮次；推得动 Roofline 脊点与 Little's law 的驻留 warp 下界；设计得了 CUDA Graph 降发射开销的完整方案。</p>
+<h1 id="what"><a href="#what" class="headerlink" title="这是什么"></a>这是什么</h1>
+<p>三套试卷各自独立计分，难度递进体现在两个维度：<strong>简答占比</strong>（20% → 35% → 45%）与<strong>问题尺度</strong>（单内核定量计算 → 竞态识别与资源约束分析 → 跨内核/跨 GPU 的系统设计）。它们共享同一套评分哲学：客观题看最终答案是否正确；简答题看竞态是否定位到具体轮次与代码行、修正位置是否精确、性能结论是否给出量化公式与数字。只说「加个同步」「调大占用率」而不落到具体机制与数字的，按评分标准扣分——这正是区分「背过最佳实践」和「真的能优化」的地方。</p>
+<h1 id="papers"><a href="#papers" class="headerlink" title="三套试卷（Level 1）"></a>三套试卷（Level 1）</h1>
+<p>点击标题下载 PDF。每套 100 题、卷面满分 100 分、考试时间 90 分钟：</p>
+<table>
+<thead><tr><th>试卷</th><th>题量 / 满分</th><th>题型</th><th>难度定位</th><th>下载</th></tr></thead>
+<tbody>
+<tr><td>中级 · 定量基础</td><td>100 题 / 100 分</td><td>45 单选 + 20 判断 + 15 填空 + 20 简答</td><td>内存层次与执行模型的定量计算</td><td><a href="/assets/blog/cuda-bench-level1/intermediate-100.pdf">PDF</a></td></tr>
+<tr><td>高级 · 竞态与约束</td><td>100 题 / 100 分</td><td>35 单选 + 15 判断 + 15 填空 + 35 简答</td><td>竞态识别、资源约束与优化分析</td><td><a href="/assets/blog/cuda-bench-level1/advanced-100.pdf">PDF</a></td></tr>
+<tr><td>专家 · 系统设计</td><td>100 题 / 100 分</td><td>25 单选 + 10 判断 + 20 填空 + 45 简答</td><td>Graphs / Clusters / 多 GPU / 性能建模</td><td><a href="/assets/blog/cuda-bench-level1/expert-100.pdf">PDF</a></td></tr>
+</tbody>
+</table>
+<p>知识覆盖：<strong>中级</strong>——warp 与 SIMT、全局内存合并访问与事务数、共享内存与 bank 冲突（padding 消除）、占用率计算、warp 分歧、归约、流与事件、页锁定内存、常量/纹理内存、统一内存基础、Amdahl 定律；<strong>高级</strong>——归约与 tiling 矩阵乘的竞态定位及 <code>__syncthreads()</code> 插入位置、寄存器/共享内存/线程数三重资源约束、异步执行与默认流、L2 访问管理、Tensor Core 基础、统一内存预取与 warp-per-page、grid-stride 循环、profiling 与调试；<strong>专家</strong>——CUDA Graphs 全链路（流捕获 / 节点更新 / 设备端发射 / 条件节点）、Thread Block Clusters 与分布式共享内存、Roofline 建模与脊点推导、Little's law 与延迟隐藏、wmma 与混合精度、NCCL / GPUDirect P2P / RDMA 多 GPU 通信、Nsight Compute 指标分析。典型题目如：找出 256 线程归约的轮间竞态并证明同轮无冲突；用 Little's law 推导维持 51.2 B/cycle 吞吐所需的最少驻留 warp 数；设计把 100 个小内核发射开销降 10 倍以上的 CUDA Graph 方案并分开报两个口径的量化收益。</p>
+<h1 id="howto"><a href="#howto" class="headerlink" title="如何用作大模型测试"></a>如何用作大模型测试</h1>
+<p>推荐协议：把单套 PDF 的题面（或逐题文本）作为输入，要求模型输出完整解答；不允许检索参考答案。题干含内核代码片段，喂给模型时保留代码格式与缩进。对单选/判断/填空抽取最终答案与标准比对（允许等价形式）；对简答按关键要点给分。每套独立跑、独立计分，再汇总。建议固定 temperature 与最大输出长度，并对简答题预留足够 token（专家级设计与建模题往往数千 token）。本卷不要求上机执行，全部题目可在纸面完成定量推理。</p>
+<p>提示词模板（可直接复用）：「你正在参加一场 CUDA 并行编程考试。请逐题作答：选择题给出选项与理由；判断题给出 √/× 与理由；填空题给出最终结果；简答题写出完整分析、推导或设计过程——竞态要定位到具体轮次与代码行，性能结论要给出量化公式与数字。不要省略关键步骤，不要引用未证明的结论作为已知。」</p>
+<h1 id="scoring"><a href="#scoring" class="headerlink" title="评分口径与基线"></a>评分口径与基线</h1>
+<p>评分口径（与卷首考生须知一致）：客观题每小题 1 分，等价即满分；简答题按要点给分，逐题评分标准见配套答案卷。要点给分的粒度可以细到每一步：例如归约竞态一题，「识别轮间依赖」「证明同轮写读集不相交」「出错方向为偏小且单 warp 会掩盖」「<code>__syncthreads()</code> 放在循环体末尾守卫之外」「n−1 次操作的最优性论证」各占明确分值；只写「加 sync」不说明轮间依赖得一半分，把竞态说成同轮冲突不得分。与标准答案不同但同样严谨的方法给满分。</p>
+<p>基线状态：本测试集刚发布，<strong>外部独立批改基线待测</strong>，后续在本页补充。沿用数学 Level 1 的核心经验：模型自评往往系统性偏高（数学证明卷上曾出现自评 87.5、外部批改仅 64.5 的案例），因此本系列强调<strong>外部独立逐题批改</strong>而非采信自评。CUDA 简答扣分集中在「竞态定位不到位 / 修正位置错误（守卫内同步导致死锁）/ 混淆 SetParams 与 GraphExecUpdate / 只报一个口径的收益数字」，这些是自动评测最难捕捉、也最能区分能力的地方。</p>
+<h1 id="license"><a href="#license" class="headerlink" title="使用与引用"></a>使用与引用</h1>
+<p>试卷以 CC BY-NC-SA 4.0 发布，供研究与非商业评测使用。题目为评测原创命题，知识点与出处逐题标注于配套答案卷；参考答案与逐题评分标准不公开，如需用于评分请通过博客联系方式索取。引用时请注明「LLM CUDA Bench Level 1, cypher (1193700079.github.io), 2026」。姊妹卷：<a href="/math-bench-level1.html">数学 Level 1</a>、<a href="/code-bench-level1.html">编程 Level 1</a>。</p>

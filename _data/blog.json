@@ -1,6 +1,98 @@
 {
   "posts": [
     {
+      "id": "code-bench-level1",
+      "url": "/code-bench-level1.html",
+      "title": "大模型编程能力测试集 · Level 1：三套试卷 300 题（中级 / 高级 / 专家）",
+      "date": "2026-12-10T13:55:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "把三套基于《计算机程序设计艺术》（TAOCP）卷 2 / 卷 3 / 卷 4A 的编程能力试卷公开为可复现的大模型编程能力测试集 Level 1：中级、高级、专家各 100 题，共 300 题。每套附 PDF 下载、题量分值、知识覆盖与评分口径，简答占比从 20% 递进到 45%，考定量计算、完整推导与算法设计。",
+      "minutes": 6,
+      "toc": [
+        {
+          "id": "what",
+          "title": "这是什么",
+          "level": 1
+        },
+        {
+          "id": "papers",
+          "title": "三套试卷（Level 1）",
+          "level": 1
+        },
+        {
+          "id": "howto",
+          "title": "如何用作大模型测试",
+          "level": 1
+        },
+        {
+          "id": "scoring",
+          "title": "评分口径与基线",
+          "level": 1
+        },
+        {
+          "id": "license",
+          "title": "使用与引用",
+          "level": 1
+        }
+      ],
+      "body_sha256": "9673151e0749f230a9bd9f69322302a0d46b422a35ac110b6e1320c98967e858",
+      "category": "cypher-benchmark",
+      "category_url": "/topics/cypher-benchmark/",
+      "tags": [
+        "engineering"
+      ],
+      "tag": "engineering",
+      "tag_url": "/tags/engineering/",
+      "cover": "/assets/blog/covers/code-bench-level1.svg"
+    },
+    {
+      "id": "cuda-bench-level1",
+      "url": "/cuda-bench-level1.html",
+      "title": "大模型 CUDA 并行编程能力测试集 · Level 1：三套试卷 300 题（中级 / 高级 / 专家）",
+      "date": "2026-12-10T13:50:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "把三套 CUDA 并行编程试卷公开为可复现的大模型 GPU 编程能力测试集 Level 1：中级、高级、专家各 100 题，共 300 题，覆盖合并访问、bank 冲突、占用率、竞态定位、Roofline 与 Little's law、CUDA Graphs、Tensor Cores 与多 GPU。每套附 PDF 下载、题量分值、知识覆盖与评分口径。",
+      "minutes": 6,
+      "toc": [
+        {
+          "id": "what",
+          "title": "这是什么",
+          "level": 1
+        },
+        {
+          "id": "papers",
+          "title": "三套试卷（Level 1）",
+          "level": 1
+        },
+        {
+          "id": "howto",
+          "title": "如何用作大模型测试",
+          "level": 1
+        },
+        {
+          "id": "scoring",
+          "title": "评分口径与基线",
+          "level": 1
+        },
+        {
+          "id": "license",
+          "title": "使用与引用",
+          "level": 1
+        }
+      ],
+      "body_sha256": "b7c28a287339882000d9b0bd1cd28829bb3945b7b9fa068853607c1acfe22ab3",
+      "category": "cypher-benchmark",
+      "category_url": "/topics/cypher-benchmark/",
+      "tags": [
+        "engineering"
+      ],
+      "tag": "engineering",
+      "tag_url": "/tags/engineering/",
+      "cover": "/assets/blog/covers/cuda-bench-level1.svg"
+    },
+    {
       "id": "nemotron-cascade",
       "url": "/nemotron-cascade.html",
       "title": "论文详解：Nemotron-Cascade级联强化学习",
@@ -3361,7 +3453,7 @@
     {
       "name": "cypher-benchmark",
       "url": "/topics/cypher-benchmark/",
-      "count": 1
+      "count": 3
     },
     {
       "name": "LLM 训练",
@@ -3428,7 +3520,7 @@
     {
       "name": "engineering",
       "url": "/tags/engineering/",
-      "count": 7
+      "count": 9
     },
     {
       "name": "loop-transformer",

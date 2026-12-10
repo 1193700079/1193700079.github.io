@@ -1,0 +1,203 @@
+---
+layout: "blog-post"
+post_id: "platonic-reasoning-arxiv-weekly"
+title: "Yann LeCun新作：AI理解陌生数据，除了「大力出奇迹」，还有「柏拉图式推理」？丨arXiv每周论文推荐"
+description: '逐字搬运黄大年茶思屋科技网站「arXiv每周论文推荐」（2026-12-05）：头条是 Balestriero 与 LeCun 的 Platonic Reasoning——冻结模态锚点 + 非配对文本 + 10 对配对样本，把脑电、物理模拟接进语言推理，1.09 亿参数的 Platonic JEPA 与 DINOv2 的对齐超过 2840 亿参数语言模型；同刊还有 Goldwasser 的交互式数据审计（100 万条只核查 1,158 条）、Generative Curation 的 17.1 万亿 Token Atlantic-CC、不改权重的 CDS 机器人引导与 Lattice 闪存内计算。原文 20 张配图一并保留。'
+---
+{% raw %}
+<p><strong>【编者按】</strong>柏拉图的「理想形式」，这次轮到 AI 来找了？「柏拉图式推理」：从纷繁的模态数据中，寻找共同的表征。</p>
+<p>Randall Balestriero 与 Yann LeCun 的最新研究 《Platonic Reasoning》，提出一条新的多模态推理路径：利用已有的模态编码器、非配对文本和少量配对样本，建立陌生数据与语言模型之间的连接。在图像表征对齐实验中，仅有 1.09 亿参数的 Platonic JEPA，与 DINOv2 的对齐效果超过论文测试的语言模型（最大规模达 2840 亿参数）；在物理模拟开放式问答中，仅用 10 对配对样本，就取得 66.2% 的成绩，高于对比的微调视觉语言模型 51.3%。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/platonic-editorial.jpg" alt="不配对？纯靠悟？柏拉图听了都点头——编者按 meme 图" width="1270" height="714" loading="lazy" decoding="async">
+  <figcaption>编者按图 · 「不配对？纯靠悟？柏拉图听了都点头。」公众号用猫和老鼠的 meme 追问「对齐了没？」——点出本期主题：没有配对数据，不同模态的表征还能不能对齐？（源自原文配图）</figcaption>
+</figure>
+
+<p>更多精彩论文：</p>
+<ul>
+  <li>100 万条数据，需要人工逐条核查？图灵奖得主 Shafi Goldwasser 等提出交互式审计协议，将人工核查量降至 1,158 条；</li>
+  <li>让 AI 自己整理训练数据？Generative Curation 将网页筛选和内容提取交给大模型，再蒸馏成高效系统，最终构建出 17.1 万亿 Token 的 Atlantic-CC 语料库；</li>
+  <li>不是不会，而是选错了动作？CDS 不更新模型权重，让机械臂的任务综合得分提升至 79%；</li>
+  <li>Lattice 实现闪存芯片直接互联，模拟中 GEMM、卷积性能分别达到基线的 2.6 倍和 2.5 倍。</li>
+</ul>
+
+<h1 id="platonic-reasoning">1. Yann LeCun新作：AI理解陌生数据，除了「大力出奇迹」，还有「柏拉图式推理」？</h1>
+<p>更大的模型、更多的数据和更强的算力，似乎已经成为当下 AI 发展的主流叙事。但 Yann LeCun 关注的另一个问题是：如果不一味扩大模型规模，能否让 AI 更好地理解不同模态的数据，并从中提取有用的信息、进行推理？</p>
+<p>Randall Balestriero 与 Yann LeCun 提出了 Platonic Reasoning（柏拉图式推理），试图为这个问题提供一种新的解决思路。研究聚焦于一个多模态领域的现实难题：如果我们拥有大量脑电信号、物理模拟数据，却缺乏与之配对的文本数据，能否仍然让语言模型理解这些陌生模态，并基于它们进行推理？</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/platonic-overview.jpg" alt="Platonic Reasoning 总览：核心问题、三步机制与关键结果" width="1269" height="952" loading="lazy" decoding="async">
+  <figcaption>图 1 · Platonic Reasoning 总览：左边是核心问题（脑电、物理模拟等科学模态难获大规模文字配对），中间是三步机制（冻结锚点编码器 → PVS 文本视图搜索 + Platonic JEPA → 少量样本线性映射 + 语言推理），右边是关键结果（109M 的 JEPA 对齐优于更大语言模型；10 对样本 66.2% 对 51.3%；随机替换检索文本后降至 36.4%）。（源自原文配图）</figcaption>
+</figure>
+
+<p>传统多模态模型通常依赖大规模配对数据，将图像、声音或其他模态与文本联系起来。但在科学研究中，许多数据并没有天然对应的文字描述，人工标注成本也非常高。Platonic Reasoning 则尝试绕开这条路径：不再依赖海量配对数据训练多模态网络，而是利用已有的模态表征、非配对文本和少量配对样本，建立通往语言推理的桥梁。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/platonic-jepa-training.jpg" alt="论文 Figure 1：Platonic JEPA 的搜索、放大与部署" width="1600" height="1224" loading="lazy" decoding="async">
+  <figcaption>图 2 · 论文 Figure 1：Platonic JEPA 的训练与部署。Search 阶段用少量配对样本给几个视图采样器各训一个小 JEPA 打分（imagine 视图 reward .34 胜出）；Scale 阶段把最佳采样器铺到全语料、再用 n 对样本拟合一个旋转 Q̂；Deploy 阶段在物理模拟、睡眠脑电、手腕运动等模态上做描述与检索，10 对样本即在 EEG 与模拟上胜过微调 VLM。（源自论文 Figure 1）</figcaption>
+</figure>
+
+<p>这套方法的核心包含三个环节。首先是锚点（Anchor）：研究者保留一个已经训练好的模态编码器，例如用于图像表征的 DINOv2，或针对其他科学模态训练的专用编码器，并将其冻结。它负责把原始数据转换成具有丰富信息的向量表征。</p>
+<p>其次是柏拉图式视图搜索（Platonic View Search，PVS）。研究者利用语言模型，从非配对文本中搜索和构造更适合与锚点对齐的「文本视图」，再训练一个小型 JEPA（联合嵌入预测架构）文本编码器。它的目标不是简单复述原始文字，而是寻找能够在表征空间中与目标模态建立联系的文本表达。</p>
+<p>最后，通过少量配对样本建立锚点与 Platonic JEPA 之间的线性映射。这样，原本只能处理脑电、物理模拟等数据的编码器，就获得了通往语言空间的接口。语言模型可以通过两条路径利用这些信息：一是仅使用文本进行微调，使其能够解码 JEPA 的嵌入；二是无需额外训练，通过检索相关文本和上下文学习完成推理。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/platonic-vs-vlm.jpg" alt="论文 Figure 2：微调 VLM 基线与两种 Platonic Reasoning 用法对比" width="1600" height="1487" loading="lazy" decoding="async">
+  <figcaption>图 3 · 论文 Figure 2：三条路线对照。左：用 10 对样本 LoRA 微调 27–31B 开放权重 VLM，物理题只答对 3/10；中：只用非配对文本训练解码器（JEPA 嵌入加高斯噪声），测试时经一个旋转读入输入，10/10；右：冻结 LLM + 岭回归线性映射检索 top-5 文本视图做上下文学习，同样 10/10。没有任何网络在配对数据上训练过。（源自论文 Figure 2）</figcaption>
+</figure>
+
+<p>实验结果展示了这条路线的潜力。在图像表征对齐实验中，一个仅有 1.09亿参数、仅使用维基百科文本训练的 Platonic JEPA，与 DINOv2 的对齐表现超过了论文测试的语言模型，包括参数规模达到2840亿的模型。这里比较的是表征对齐能力，而非通用语言理解能力。</p>
+<p>在物理模拟开放式问答实验中，研究团队仅使用10对配对样本，Platonic Reasoning取得了66.2%的成绩，高于论文所比较的微调视觉语言模型51.3%。当随机替换检索到的文本后，成绩下降至36.4%，说明检索到的文本视图确实为推理提供了有效信息。研究还将方法应用于睡眠脑电信号和模拟数据描述任务，展示了其跨模态应用潜力。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/platonic-scaling.jpg" alt="论文 Figure 9：十个域上从 10 对到数千对样本的缩放曲线" width="1600" height="1311" loading="lazy" decoding="async">
+  <figcaption>图 4 · 论文 Figure 9：十个域上从 10 对到数千对配对样本的缩放曲线。紫色为 Platonic Reasoning（没有任何网络在配对数据上训练）：少样本下在 EEG、物理模拟、手腕运动上胜过微调 VLM；但在照片、卫星图、胸片上仍落后——优势集中在难以配对的科学模态，而非日常视觉。（源自论文 Figure 9）</figcaption>
+</figure>
+
+<p>Platonic Reasoning 值得关注的地方，或许不在于它又创造了一个更大的模型，而在于它提供了一种不同的思路：面对那些难以获得海量文本配对的科学数据，AI未必需要从头训练一个庞大的多模态模型，也可以利用已有的世界表征，通过更有效的对齐机制，让语言模型逐步理解陌生模态。</p>
+<p><strong>标题：</strong>Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data<br><strong>作者：</strong>Randall Balestriero; Yann LeCun<br><strong>作者单位：</strong>Brown University; New York University; Advanced Machine Intelligence (AMI Labs)</p>
+<p><strong>摘要：</strong>科学通过语言之外的多种模态记录世界，从脑活动到物理模拟，自监督编码器能够学习这些模态的丰富表征。理解这些编码器学到了什么需要借助语言进行推理，但多模态推理依赖大量配对数据，而大多数模态永远无法获得这样的数据。我们提出柏拉图式推理（Platonic Reasoning），使语言模型能够对某种模态进行推理，而无需使用配对数据训练任何网络。柏拉图式推理需要四个要素：该模态的冻结编码器，即锚点；关于该模态的非配对文本；通用语言模型；以及少量配对样本。我们证明，锚点限定了任意文本编码器与其对齐的能力上限，并且每个锚点都存在一个能够达到这一上限的 Platonic JEPA，该模型仅使用文本和柏拉图式视图进行训练。柏拉图式视图搜索（PVS）能够自动寻找这些视图。我们仅使用维基百科训练的1.09亿参数 Platonic JEPA，与 DINOv2 的对齐效果优于参数量高达2840亿的语言模型。通过一个线性映射即可将锚点与 Platonic JEPA 对齐，并实现基于文本的检索。两种方法可以将这种对齐转化为推理能力：一种是仅利用文本微调语言模型，使其能够解码 Platonic JEPA 的嵌入；另一种是无需训练的上下文学习。仅使用10对样本，柏拉图式推理在物理模拟的盲测开放式问题上显著优于 Qwen3.8 和 Gemma 4 等开放权重视觉语言模型，即使这些视觉语言模型使用相同的样本进行微调，优势依然存在。当由锚点选择需要标注的样本时，性能差距进一步扩大。柏拉图式推理在单次模拟运行的动力学推理中同样领先，并且在睡眠脑电信号和模拟数据的描述任务中优于最佳的微调视觉语言模型，为使用语言理解科学领域中难以与文本配对的模态开辟了新的路径。</p>
+<p><strong>论文链接：</strong><a href="https://arxiv.org/pdf/2611.41696v1" target="_blank" rel="noopener">arxiv.org/pdf/2611.41696v1</a></p>
+
+<h1 id="interactive-data-audit">2. 100万条数据，只需人工核查1158条？Shafi Goldwasser等提出新方案</h1>
+<p>科学研究中的数据规模越来越大，但数据能否被信任，往往比能否快速处理更难解决。以罕见病研究为例：一个患者数据库可能包含数百万条记录，研究者需要知道其中究竟有多少人真正符合某项诊断标准。程序可以统计已有标签，却无法独立判断标签是否准确；如果由专家逐条核验，成本又难以承受。随机抽样虽然具有统计保证，但当目标样本占比很低、精度要求又很高时，所需人工检查量可能十分惊人。</p>
+<p>图灵奖得主Shafi Goldwasser与来自纽约联储、MIT和NYU的研究者提出了一种交互式数据审计协议。它借鉴交互式证明系统与机制设计，研究如何让掌握完整数据集的一方，通过可验证的交互过程，向独立验证者证明某项统计声明。论文首先研究满足特定条件的记录数量，并进一步推广到每条记录带有非负权重、需要验证加权总和的情形。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/audit-overview.jpg" alt="交互式数据审计总览：申报、随机路径检查与叶节点核验" width="1269" height="952" loading="lazy" decoding="async">
+  <figcaption>图 5 · 交互式数据审计总览：申报统计结果 → 按申报比例随机路径检查 → 叶节点人工核验。100 万条记录、1 万条目标、相对误差 1%、失败概率 10⁻⁵ 的条件下，人工核查量从随机抽样的 1,125,182 条降至 1,158 条，约 972 倍——注意这是理论复杂度比较，不是线上业务实测。（源自原文配图）</figcaption>
+</figure>
+
+<p>协议的核心是一棵二叉树：每个叶节点对应一条原始记录，内部节点记录其子树中符合条件的记录数量。证明方逐层给出节点计数，验证者检查父节点计数是否等于两个子节点之和，再按照子节点申报数量的比例随机选择一条路径。到达叶节点后，只需人工检查这一条记录是否确实符合条件。重复这一过程，只有所有抽查都通过，统计声明才会被接受。交互检查负责识别夸大的计数；配套的激励规则则在证明方理性这一假设下，进一步抑制少报，使协议能够给出双边的相对误差保证。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/audit-tree.jpg" alt="论文 Figure 2：近似计数协议的二叉树抽查路径" width="1600" height="1322" loading="lazy" decoding="async">
+  <figcaption>图 6 · 论文 Figure 2：近似计数协议。Seller 构造二叉树并申报子树计数，Buyer 按申报比例随机下探（3/4 → 2/3 → 1/2），到叶节点人工检查该条记录是否属于目标集合；报酬与申报计数成正比，且只有每次抽查都通过才支付——夸大计数会在随机路径上露馅。（源自论文 Figure 2）</figcaption>
+</figure>
+
+<p>论文给出了一个很有代表性的理论算例：数据库包含100万条记录，其中1万条符合目标条件；当相对误差要求为1%、错误接受概率不超过10⁻⁵时，传统随机抽样至少需要检查1,125,182条，而该协议最多只需人工核查1,158条，检查量约减少972倍。作者还证明，在大规模数据场景下，这一检查复杂度基本达到交互式验证所能实现的理论下界。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/audit-inspections.jpg" alt="论文 Figure 3：随机抽样与协议所需人工检查量对比表和曲线" width="1600" height="714" loading="lazy" decoding="async">
+  <figcaption>图 7 · 论文 Figure 3：人工检查量对照。N=10⁶、k*=10⁴、ε=1% 时随机抽样 1,125,182 条对协议 1,158 条；N=10⁹、ε=0.1% 时差距拉大到 11.25 亿条对 11,519 条。右图：罕见目标占比（k*=0.01N）下，协议检查量随精度要求变化几乎贴着零线，随机抽样则急剧上升。（源自论文 Figure 3）</figcaption>
+</figure>
+
+<p>这套方法还可以推广到AI生成数据的质量审计、医疗记录核验、碳信用统计和行政审计等场景。需要注意的是，它并没有消除对专业判断的需求：验证者仍须能够判断被抽中记录是否真实符合标准，数据持有方也仍需扫描整个数据库，完成O(N)级计算。</p>
+<p><strong>标题：</strong>Trust and Verification in the New Data Economy<br><strong>作者：</strong>Pablo D. Azar; Shafi Goldwasser; Ankur Moitra; Juan C. Perdomo<br><strong>作者单位：</strong>Federal Reserve Bank of New York; MIT; New York University</p>
+<p><strong>摘要：</strong>现代经济中数据的规模及其相关经济激励机制，带来了新的信任与安全问题。在科学和商业领域，使用数据的主要障碍越来越不在于能否高效地处理数据，而在于能否信任数据本身的质量与真实性。在这项研究中，我们借鉴交互式证明系统中的思想，开发了一种密码学协议，使买方只需人工检查尽可能少的数据库记录，即可高效验证有关卖方数据库质量的陈述。我们讨论了该方法在人工智能、碳信用市场和行政审计等多个领域的潜在应用，并展示它如何支持新型安全且激励相容的数据合同。</p>
+<p><strong>论文链接：</strong><a href="https://arxiv.org/pdf/2612.00331v1" target="_blank" rel="noopener">arxiv.org/pdf/2612.00331v1</a></p>
+
+<h1 id="generative-curation">3. 让AI自己整理训练数据：17.1万亿Token语料库这样炼成</h1>
+<p>大语言模型的能力，很大程度上取决于训练数据。但互联网并不天然是一座高质量数据金矿：网页中混杂着广告、导航栏、重复文本、代码和数学公式。传统数据处理流水线依靠一系列规则和分类器提取、筛选内容，却可能在清理噪声的同时，把真正有价值的信息也一起删掉。能不能让大模型自己判断哪些内容值得学习，并重新整理这些网页？</p>
+<p>来自Stanford University和Open Athena的Michael J. Ryan、Yejin Choi、Percy Liang等研究者提出了生成式数据整理（Generative Curation）方法，并将其具体实现为GC-LLM（Generative Curation with LLMs）。与传统方法依靠大量预设规则不同，它将数据整理要求写成自然语言规范（Spec），交给大语言模型理解网页内容，再决定保留哪些文档、如何提取其中的信息。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/gc-overview.jpg" alt="Generative Curation 总览：规则流水线的误删与 GC-LLM 三步整理" width="1269" height="952" loading="lazy" decoding="async">
+  <figcaption>图 8 · Generative Curation 总览：传统规则流水线容易误删公式、代码与表格；GC-LLM 按自然语言 Spec 做筛选、提取、检查与修复三步；再蒸馏成 FastText + 26M Transformer + 68M BERT 的级联，94.6% 决策一致、921 倍吞吐，最终构建 17.1 万亿 Token 的 Atlantic-CC。（源自原文配图）</figcaption>
+</figure>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/gc-pipelines.jpg" alt="论文 Figure 1：三种整理流水线与数据质量帕累托前沿" width="1600" height="829" loading="lazy" decoding="async">
+  <figcaption>图 9 · 论文 Figure 1：三种流水线与「更多 Token + 更低损失」的帕累托前沿。GC-LLM（约 21T）与 GC-Cascade（17T）把前沿同时往两个方向推；GC-Cascade 在 DCLM-400M-1x 池上的最小验证损失约 2.42，为图中最低。（源自论文 Figure 1）</figcaption>
+</figure>
+
+<p>GC-LLM主要分为两个环节。第一步是筛选：模型根据筛选规范判断网页是否包含值得学习的内容。第二步是提取：对于保留的网页，模型按照提取规范，从原始HTML中整理出训练文本，尽可能保留代码、公式、表格等结构。研究团队还加入自动检查与修复机制，针对内容遗漏、重复、截断等问题重新提取或调整处理方式。这里的生成式整理并不是简单地让模型改写网页，而是让模型理解上下文，减少传统规则对复杂内容的误删。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/gc-cascade-tradeoff.jpg" alt="论文 Figure 3：分类器吞吐与一致率散点，GC-Cascade 取帕累托最优" width="1107" height="1029" loading="lazy" decoding="async">
+  <figcaption>图 10 · 论文 Figure 3：吞吐–一致率散点。GC-LLM（Qwen 8B）F1=1.000 但吞吐只有 1×；GC-Cascade 取三个模型家族各自的帕累托主导配置再联调阈值，F1=0.871、吞吐 921×，用不到亿级参数保住大模型绝大部分筛选决策。（源自论文 Figure 3）</figcaption>
+</figure>
+
+<p>但直接用大模型处理整个互联网，计算成本难以承受。为此，研究团队进一步将GC-LLM蒸馏为GC-Cascade：由FastText、一个2590万参数的Transformer和一个6840万参数的BERT模型组成级联筛选系统，并配合优化后的文本提取程序。整个系统约有9400万参数，与原始GC-LLM相比，过滤决策一致率达到94.6%，筛选F1达到0.871，吞吐量提升921倍，从而具备处理互联网规模数据的可行性。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/gc-bpb-curves.jpg" alt="论文 Figure 4：157M、998M、2.9B 三个规模的 Olmix BPB 曲线" width="1600" height="905" loading="lazy" decoding="async">
+  <figcaption>图 11 · 论文 Figure 4：157M / 998M / 2.9B 三个规模下 Olmix 51 项任务的 BPB 曲线。GC-Cascade（深绿，103.5B tokens）在 1B 与 2.9B 上取得最低的最佳观测 BPB；DCLM 在小预算时最低，但独特 token 耗尽后迅速退化——整理出的「更多且更好」数据把曲线整体压了下去。（源自论文 Figure 4）</figcaption>
+</figure>
+
+<p>实验首先在相同的Common Crawl数据池上比较不同整理方法。GC-LLM最终获得1283亿Token，分别达到DCLM的13.5倍、Nemotron-CC的约1.3倍；蒸馏后的GC-Cascade也获得了1035亿Token。研究团队进一步使用157M、1B和2.9B参数的模型进行预训练，在超过500组训练实验中比较数据质量。在Olmix的51项任务评测中，2.9B模型使用GC-Cascade数据时，最佳观测BPB比基线低7.6%–14.6%（BPB越低，模型对测试文本的预测效果越好）。在1B和2.9B规模下，GC-Cascade均取得最低的最佳观测值。</p>
+<p>最终，研究团队将GC-Cascade应用于完整的Common Crawl，构建了包含17.1万亿Token的Atlantic-CC数据集，并开放数据、模型和复现代码。</p>
+<p>这项工作尝试将数据整理从依赖大量手工规则的工程流程，转变为可以通过自然语言规范描述、由模型执行、再蒸馏为高效系统的过程。当模型能力不断提升，训练数据的瓶颈或许不只是互联网还有多少内容，更在于我们能否从中识别、保留并利用真正有价值的信息。</p>
+<p><strong>标题：</strong>Generative Curation Yields Bigger and Better Data for Pretraining LLMs<br><strong>作者：</strong>Michael J. Ryan; William Held; Suhas Kotha; Yejin Choi; Diyi Yang; Percy Liang<br><strong>作者单位：</strong>Stanford University; Open Athena</p>
+<p><strong>摘要：</strong>现代大语言模型（LLMs）的预训练数据主要来自互联网。由于互联网数据规模庞大，预训练通常依赖低成本的数据整理方法，即通过启发式规则和分类器从 HTML 中提取文本并筛选文档。我们提出基于大语言模型的生成式数据整理方法（GC-LLM），利用大语言模型和自然语言描述的有用训练数据规范，替代上述两个阶段。大语言模型按照规范将原始 HTML 转换为训练文本，或直接丢弃不适合的文档。在相同的 Common Crawl 数据池上，GC-LLM 生成的训练 Token 数量分别达到 DCLM 的13.5倍和 Nemotron-CC 的1.3倍。在1.57亿、10亿和29亿参数的模型以及两套语言模型评测基准上，使用这些 Token 进行预训练的模型，相较两种基线方法的每字节比特数（BPB）最多降低12.9%。为了使这一方法能够应用于互联网规模的数据处理，我们进一步将 GC-LLM 蒸馏为一个由 FastText、2600万参数 Transformer 和6800万参数 BERT 模型组成的快速级联系统，称为 GC-Cascade。GC-Cascade 与原大语言模型在94.6%的数据筛选决策上保持一致，并在10亿和29亿参数模型上将此前观察到的最佳 BPB 进一步降低5.3%至9.1%。最终，我们利用该级联系统构建了包含17.1万亿 Token 的 Atlantic-CC 数据集，并发布代码与模型，以支持数据集的复现。</p>
+<p><strong>论文链接：</strong><a href="https://arxiv.org/pdf/2612.02061v1" target="_blank" rel="noopener">arxiv.org/pdf/2612.02061v1</a></p>
+
+<h1 id="cds-robot-steering">4. 不是不会，而是选错了动作：不改模型权重，解锁机器人的隐藏技能</h1>
+<p>让机器人拿起桌上最远的杯子，它却一次又一次伸向最近的杯子；让它把积木放进容器，它却抓起了旁边的玉米。面对这些错误，通常会认为机器人还没有学会相应的技能，需要收集更多数据、重新训练模型。但有没有另一种可能：机器人其实已经掌握了正确的动作，只是没有选择它？</p>
+<p>来自加州大学伯克利分校（UC Berkeley）的Sergey Levine、Trevor Darrell等研究者提出了对比方向引导（Contrastive Direction Steering，CDS），试图在不修改原有模型权重的情况下，激活通用机器人策略中已经存在、却难以被调用的技能。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/cds-overview.jpg" alt="CDS 总览：离线学 64 个引导方向，在线每步去噪轻推" width="1269" height="952" loading="lazy" decoding="async">
+  <figcaption>图 12 · CDS 总览：离线从无标签示范学 64 个可复用引导方向（对比学习、策略权重冻结）；在线由人工点击或 VLM 给出目标，选择方向与强度，在每一步去噪时轻推。LIBERO Hard-62 5.3%→20.6%、RoboLab-120 26.4%→33.1%、真实 Franka 综合得分 32%→79%（部分成功按半分计）。（源自原文配图）</figcaption>
+</figure>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/cds-steering.jpg" alt="论文 Figure 1：噪声引导与流引导的分布对比" width="1600" height="760" loading="lazy" decoding="async">
+  <figcaption>图 13 · 论文 Figure 1：noise steering 与 flow steering 之别。只换初始噪声时，只有极罕见的噪声样本能落到目标动作上；CDS 在每一步去噪加一个小推力，把整条动作分布推向目标。下方：方向离线一次学成，之后每次策略调用都可复用。（源自论文 Figure 1）</figcaption>
+</figure>
+
+<p>目前，许多视觉语言动作模型（VLA）和世界动作模型（WAM）采用扩散或流匹配机制生成动作，即从随机噪声出发，经过多步去噪，逐渐形成机器人的动作序列。以往的引导方法主要通过调整初始噪声来改变最终动作，但当模型强烈偏向某种熟悉的行为时，即使反复更换噪声，也很难让机器人改变选择。</p>
+<p>CDS换了一个思路：与其在起点寻找合适的噪声，不如在动作生成的每一步中施加微小的引导。</p>
+<p>研究团队利用已有的机器人示范数据，通过无监督对比学习，为每个策略学习64个可复用的引导方向。这些方向并不是人工预设的运动指令，而是模型内部动作表征的偏移量。训练目标是让同一个方向在不同场景下产生一致的运动变化，同时让不同方向覆盖不同的运动方式。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/cds-directions.jpg" alt="论文 Figure 3：无监督发现引导方向的对比学习目标" width="1600" height="726" loading="lazy" decoding="async">
+  <figcaption>图 14 · 论文 Figure 3：引导方向的无监督发现。在冻结 action expert 的每个 flow 步加偏移 αₖbₖ，用同输入同噪声下「加与不加」的预测差定义效果 Δₖ；对比目标让同一方向跨场景效果一致（pull）、不同方向效果分离（push），全程只训练方向本身。（源自论文 Figure 3）</figcaption>
+</figure>
+
+<p>实际部署时，人类可以通过点击图像、按键提供目标，也可以由视觉语言模型识别目标物体并给出空间位置。CDS根据目标位置选择或组合引导方向，在每一步去噪过程中调整动作表征，让机器人利用自身已有的操作技能完成任务，而不是简单地强制机械臂沿直线移动。</p>
+<p>实验中，在包含62项困难任务的LIBERO Hard-62基准上，CDS使四种机器人策略的成功率达到原来的3.7至7.8倍；在RoboLab-120上，π₀.₅-DROID的任务成功率从26.4%提高至33.1%。在真实Franka机械臂的10项操作任务中，综合得分由32%提升至79%（部分成功按半分计算）；若仅统计完整成功，成功率则由28%提升至67%。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/cds-franka.jpg" alt="论文 4.5 节与 Figure 9：真实 Franka 机械臂成功率柱状图" width="1222" height="1445" loading="lazy" decoding="async">
+  <figcaption>图 15 · 论文 §4.5 与 Figure 9：真实 Franka 实验。π₀.₅-DROID 权重不变，目标由点击 / VLM / 方向键给出；综合得分（部分成功计半分）策略单独 32%、FRS 45%、CDS 79%。「拿最远的杯子」一项 CDS 62% 对 FRS 14%、策略单独 0%——技能一直在，只是选不中。（源自论文 Figure 9）</figcaption>
+</figure>
+
+<p>不过，CDS并不能凭空创造机器人尚未掌握的技能，其效果也依赖外部目标定位的准确性。当原策略已经能够正确完成任务时，额外引导甚至可能降低表现。</p>
+<p><strong>标题：</strong>Unlocking Hidden Skills of Generalist Robot Policies by Steering Them in the Right Direction<br><strong>作者：</strong>Ahmet Berke Gokmen; Atakan Topcu; Fiona Ryan; Yutong Bai; Sergey Levine; Trevor Darrell<br><strong>作者单位：</strong>University of California, Berkeley</p>
+<p><strong>摘要：</strong>通用机器人策略能够学习不同场景中的操作技能，但当任务需要机器人到达不同的物体或目标位置时，它们可能反复生成错误的动作。通常，策略实际上能够生成所需的动作，却没有选择这一动作。引导（Steering）能够在测试阶段以交互式或自主的方式，将策略引向预期结果，但此前的方法作用于策略采样器的初始噪声，难以充分改变动作分布。我们发现，当正确动作在策略分布中出现的概率很低时，仅通过初始噪声采样，只有极少数样本能够得到正确动作，而在每一个去噪步骤中施加微小的引导，则可以直接得到所需动作。我们提出对比方向引导（Contrastive Direction Steering，CDS），一种无监督方法，能够从已有训练数据中学习流匹配空间中可重复使用的引导方向，无需标签或更新模型权重。每个方向都是施加于策略动作表示上的偏移，可以在不同场景中一致地改变策略预测。在推理阶段，由人类或视觉语言模型提供的目标位置决定需要应用哪些引导方向。在视觉语言动作策略和世界动作模型上，CDS 在未见过的 LIBERO 任务中的成功率达到基础策略的3.7至7.8倍，在 RoboLab-120 上实现25%的相对任务成功率提升，并将真实 Franka 机械臂上的得分由32%提升至79%。</p>
+<p><strong>论文链接：</strong><a href="https://arxiv.org/pdf/2611.39249v1" target="_blank" rel="noopener">arxiv.org/pdf/2611.39249v1</a></p>
+
+<h1 id="lattice-in-flash">5. 不再让计算结果绕经SSD控制器：Lattice实现闪存芯片间直接协作</h1>
+<p>数据密集型应用的瓶颈，常常不只在计算，而在于数据在闪存、内存和处理器之间反复搬运。闪存内计算（In-Flash Processing，IFP）希望让NAND芯片就地执行运算，但并行计算能力不等于并行通信能力。论文举例，64芯片SSD的闪存阵列内部读取带宽可达80 GiB/s，共享通道总带宽却只有9.6 GiB/s；中间结果还要经控制器和DRAM转发、汇总，通信成为扩展瓶颈。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/lattice-shared-channel.jpg" alt="论文 Figure 3：共享通道与 network-in-SSD 两种数据移动方式" width="1249" height="859" loading="lazy" decoding="async">
+  <figcaption>图 16 · 论文 Figure 3：两种 SSD 数据移动方式。(a) 共享通道：部分结果都要绕经控制器与 DRAM 转发；(b) network-in-SSD：芯片间有了点对点链路，但仍由控制器协调、还会撞通道。Lattice 在此基础上把聚合也搬进网络。（源自论文 Figure 3）</figcaption>
+</figure>
+
+<p>ETH Zürich和POSTECH团队提出Lattice：在每颗闪存芯片旁部署轻量级路由器，并用短距离高速链路连接相邻路由器。SSD控制器负责启动任务，路由器网络则直接完成操作数分发、芯片间同步和部分结果聚合，减少数据绕经控制器。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/lattice-overview.jpg" alt="Lattice 总览：瓶颈、路由器架构、计算映射与关键结果" width="1269" height="952" loading="lazy" decoding="async">
+  <figcaption>图 17 · Lattice 总览：64 芯片阵列内部读带宽约 80 GiB/s，共享通道总带宽却只有约 9.6 GiB/s；每颗 NAND 旁挂轻量路由器，控制器只发 start；GEMM / 卷积被重写为分布式向量–标量乘法、部分结果网络内聚合。模拟中 GEMM 2.6×、卷积 2.5×，单个路由器功耗约 2.2 mW、PCB 占地约为闪存裸片的 8%。（源自原文配图）</figcaption>
+</figure>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/lattice-router.jpg" alt="论文 Figure 6：Lattice 节点与路由器芯片内部结构" width="1153" height="631" loading="lazy" decoding="async">
+  <figcaption>图 18 · 论文 Figure 6：Lattice 节点与路由器芯片结构。路由器挂在闪存芯片的 8-bit I/O 总线与 R/B#（Ready/Busy）信号旁；内部执行序列器跑 SYNC_BEGIN / FORWARD / OP_MAC / AGGREGATE / SYNC_DONE 等原语，路由逻辑在传输途中做 mask / shift / compare。（源自论文 Figure 6）</figcaption>
+</figure>
+
+<p>架构上，矩阵乘法等复杂运算仍在闪存芯片内完成，路由器则在传输途中执行比较、移位、掩码和零值抑制等简单操作。为适配闪存支持的向量—标量运算，Lattice将GEMM和卷积重构为分布式向量—标量乘法：各芯片并行计算局部乘积，再把部分结果直接送至指定芯片累加。</p>
+
+<figure class="article-figure">
+  <img src="/assets/blog/figures/lattice-gemm.jpg" alt="论文 Figure 7：GEMM 与卷积在闪存上的数据映射与网络内聚合" width="1600" height="668" loading="lazy" decoding="async">
+  <figcaption>图 19 · 论文 Figure 7：GEMM 与卷积怎么映射到闪存。矩阵列进 word line、按位串行做元素乘（图中 6×5=30 的移位加示例），部分结果经路由器网络逐跳聚合到目标芯片——全程不再绕经 SSD 控制器。（源自论文 Figure 7）</figcaption>
+</figure>
+
+<p>评估覆盖10项机器学习工作负载，包括5个Transformer GEMM任务和5个CNN卷积任务。相较于基于先进SSD内部网络架构Venice的闪存内计算方案，Lattice在GEMM和卷积任务上分别实现平均2.6倍和2.5倍加速，能耗则降至基线的约1/1.3和1/1.7。每个路由器增加的PCB占地约为闪存裸片面积的8%，功耗估算为2.2 mW；每条链路在传输4 KB页面时为1.08 mW。</p>
+<p>需要注意的是，这些性能结果来自基于MQSim扩展的自研事件驱动模拟器，并非实际SSD原型实测；路由器面积和功耗也由45 nm工艺综合及模型估算。论文目前主要验证机器学习工作负载，图计算、数据库等潜在应用仍有待进一步评估。</p>
+<p><strong>标题：</strong>Lattice: Alleviating the Shared-Channel Bottleneck in Solid-State Drives to Enable Scalable In-Flash Processing<br><strong>作者：</strong>Rakesh Nadig; Manos Frouzakis; Nika Mansouri Ghiasi; Yonggon Park; Mayank Kabra; Sahand Divsalar; Harshita Gupta; Andreas Kosmas Kakolyris; Jisung Park; Mohammad Sadrosadati; Onur Mutlu<br><strong>作者单位：</strong>ETH Zürich; POSTECH</p>
+<p><strong>摘要：</strong>数据密集型应用需要消耗大量时间和能量，在存储器、内存和处理单元之间移动大量数据。闪存内计算（In-Flash Processing，IFP）通过直接在数据所在的 NAND 闪存芯片中执行计算，减少数据移动开销。此前的闪存内计算技术将计算分配至多个芯片，并对部分计算结果进行聚合。然而，固态硬盘中的两个瓶颈限制了闪存内计算的可扩展性：首先，共享通道使数据传输串行化，虽然增加芯片数量可以提高计算并行度，但通道带宽保持不变；其次，每个部分计算结果都需要经过 SSD 控制器，增加了聚合延迟和能耗。此前的 SSD 内部网络架构提供了更多传输路径，但仍然依赖控制器协调传输，并且缺乏网络内聚合能力。我们提出 Lattice，一种轻量级闪存内计算架构，使闪存芯片能够直接交换和聚合部分计算结果。Lattice 基于三个核心思想：第一，在每个闪存芯片旁部署能够感知闪存内计算任务的路由器，并通过短距离高速链路连接相邻路由器；第二，使用支持闪存内计算的通信原语，实现操作数分发、同步和网络内聚合；第三，将矩阵乘法等复杂计算分布在闪存芯片中执行，同时在数据传输过程中利用路由器完成掩码处理等简单非线性操作。我们将通用矩阵乘法（GEMM）和卷积重新表述为分布式向量—标量乘法，使其能够高效映射到闪存内计算原语。在所评估的机器学习工作负载中，对于以 GEMM 和卷积为主的任务，Lattice 相较基于先进 SSD 内部网络架构的闪存内计算方法，分别实现平均2.6倍和2.5倍的性能提升，能耗分别降至基线的约1/1.3和1/1.7。每个路由器芯片增加的印刷电路板面积相当于一个闪存裸片占地面积的8%，功耗为2.2 mW。每条链路在传输4 KB页面期间的功耗为1.08 mW。</p>
+<p><strong>论文链接：</strong><a href="https://arxiv.org/pdf/2611.41132v1" target="_blank" rel="noopener">arxiv.org/pdf/2611.41132v1</a></p>
+
+<h1 id="can-kao">参考</h1>
+<p>原文：黄大年茶思屋科技网站（茶思编辑部）《Yann LeCun新作：AI理解陌生数据，除了「大力出奇迹」，还有「柏拉图式推理」？丨arXiv每周论文推荐》，微信公众号 mp.weixin.qq.com/s/X6CujsZoEKcSjJ7yYskLdA，2026 年 12 月 5 日发布。本文为其内容的逐字搬运与配图保留，观点与数据均引自原文；原文注明部分内容由 AI 辅助生成，可能存在局限或疏漏。</p>
+<ul>
+  <li>Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data：<a href="https://arxiv.org/pdf/2611.41696v1" target="_blank" rel="noopener">arxiv.org/pdf/2611.41696v1</a></li>
+  <li>Trust and Verification in the New Data Economy：<a href="https://arxiv.org/pdf/2612.00331v1" target="_blank" rel="noopener">arxiv.org/pdf/2612.00331v1</a></li>
+  <li>Generative Curation Yields Bigger and Better Data for Pretraining LLMs：<a href="https://arxiv.org/pdf/2612.02061v1" target="_blank" rel="noopener">arxiv.org/pdf/2612.02061v1</a></li>
+  <li>Unlocking Hidden Skills of Generalist Robot Policies by Steering Them in the Right Direction：<a href="https://arxiv.org/pdf/2611.39249v1" target="_blank" rel="noopener">arxiv.org/pdf/2611.39249v1</a></li>
+  <li>Lattice: Alleviating the Shared-Channel Bottleneck in Solid-State Drives to Enable Scalable In-Flash Processing：<a href="https://arxiv.org/pdf/2611.41132v1" target="_blank" rel="noopener">arxiv.org/pdf/2611.41132v1</a></li>
+</ul>
+{% endraw %}

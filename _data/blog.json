@@ -910,6 +910,59 @@
       "cover": "/assets/blog/covers/realtime-streaming-survey.svg"
     },
     {
+      "id": "platonic-reasoning-arxiv-weekly",
+      "url": "/platonic-reasoning-arxiv-weekly.html",
+      "title": "Yann LeCun新作：AI理解陌生数据，除了「大力出奇迹」，还有「柏拉图式推理」？丨arXiv每周论文推荐",
+      "date": "2026-12-05T02:30:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "逐字搬运黄大年茶思屋「arXiv每周论文推荐」：头条是 Balestriero 与 LeCun 的 Platonic Reasoning——冻结模态锚点、非配对文本加 10 对配对样本，把脑电与物理模拟接进语言推理，1.09 亿参数的 Platonic JEPA 与 DINOv2 的对齐超过 2840 亿参数语言模型。同刊还有 Goldwasser 的交互式审计（100 万条只核查 1,158 条）、Generative Curation 的 17.1 万亿 Token Atlantic-CC、不改权重解锁机器人技能的 CDS 与 Lattice 闪存内计算，原文 20 张配图一并保留。",
+      "minutes": 14,
+      "toc": [
+        {
+          "id": "platonic-reasoning",
+          "title": "1. Yann LeCun新作：AI理解陌生数据，除了「大力出奇迹」，还有「柏拉图式推理」？",
+          "level": 1
+        },
+        {
+          "id": "interactive-data-audit",
+          "title": "2. 100万条数据，只需人工核查1158条？Shafi Goldwasser等提出新方案",
+          "level": 1
+        },
+        {
+          "id": "generative-curation",
+          "title": "3. 让AI自己整理训练数据：17.1万亿Token语料库这样炼成",
+          "level": 1
+        },
+        {
+          "id": "cds-robot-steering",
+          "title": "4. 不是不会，而是选错了动作：不改模型权重，解锁机器人的隐藏技能",
+          "level": 1
+        },
+        {
+          "id": "lattice-in-flash",
+          "title": "5. 不再让计算结果绕经SSD控制器：Lattice实现闪存芯片间直接协作",
+          "level": 1
+        },
+        {
+          "id": "can-kao",
+          "title": "参考",
+          "level": 1
+        }
+      ],
+      "body_sha256": "6f1aaabf62c1b2a5ea86f80dbaa3af369e423a942bd841fe517e2996d9291550",
+      "category": "论文周报",
+      "category_url": "/categories/%E8%AE%BA%E6%96%87%E5%91%A8%E6%8A%A5/",
+      "tags": [
+        "multimodal",
+        "alignment",
+        "training"
+      ],
+      "tag": "multimodal",
+      "tag_url": "/tags/multimodal/",
+      "cover": "/assets/blog/covers/platonic-reasoning-arxiv-weekly.svg"
+    },
+    {
       "id": "sensenova-loop-9b",
       "url": "/sensenova-loop-9b.html",
       "title": "端侧 9B 的循环解法：SenseNova-Loop-9B 拆解与单卡实测",
@@ -3494,6 +3547,11 @@
       "name": "AI 安全",
       "url": "/categories/AI%20%E5%AE%89%E5%85%A8/",
       "count": 1
+    },
+    {
+      "name": "论文周报",
+      "url": "/categories/%E8%AE%BA%E6%96%87%E5%91%A8%E6%8A%A5/",
+      "count": 1
     }
   ],
   "tags": [
@@ -3505,7 +3563,7 @@
     {
       "name": "training",
       "url": "/tags/training/",
-      "count": 13
+      "count": 14
     },
     {
       "name": "agent",
@@ -3530,7 +3588,7 @@
     {
       "name": "multimodal",
       "url": "/tags/multimodal/",
-      "count": 7
+      "count": 8
     },
     {
       "name": "diffusion",
@@ -3565,7 +3623,7 @@
     {
       "name": "alignment",
       "url": "/tags/alignment/",
-      "count": 1
+      "count": 2
     },
     {
       "name": "long-context",

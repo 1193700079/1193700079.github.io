@@ -456,7 +456,7 @@ def render(cfg, meta):
 
     title = cfg["title"]
     units = tw(title, 1)
-    size = max(64, min(108, 660 / units))
+    size = max(72, min(116, 680 / units))
     title_w = tw(title, size)
     underline_end = 66 + title_w * 0.97
 
@@ -486,16 +486,13 @@ def render(cfg, meta):
   <ellipse cx="170" cy="590" rx="260" ry="130" fill="#FBE1DA" opacity="0.45"/>
   <ellipse cx="600" cy="350" rx="300" ry="170" fill="#FFF4DC" opacity="0.4"/>
 </g>
-<g filter="url(#rough)"><rect x="64" y="58" width="{pw:.0f}" height="42" rx="21" fill="{pl}" stroke="{pa}" stroke-width="1.8"/></g>
-{txt(64 + pw/2, 86, pill_text, 18, pd)}
-<text x="62" y="330" font-family="MaShanZheng" font-size="{size:.0f}" fill="{INK}">{esc(title)}</text>
-<path d="M66,360 Q{66+title_w*0.45:.0f},378 {underline_end:.0f},356" fill="none" stroke="#DE6A5C" stroke-width="7" stroke-linecap="round" opacity="0.5" filter="url(#rough)"/>
-{txt(66, 418, cfg["sub"], 21, MUTED, anchor="start", ls=3)}
-{txt(66, 462, cfg["hook"], 18.5, BODY, anchor="start")}
-<g transform="translate(790,175)">{motif}</g>
-{txt(950, 540, cfg["cap"], 16.5, MUTED)}
-{txt(64, 627, f"技术笔记 · FIG. {cfg['fig']:02d}", 15, MUTED, anchor="start")}
-{txt(1136, 627, date, 15, MUTED, anchor="end")}
+<g filter="url(#rough)"><rect x="64" y="58" width="{pw:.0f}" height="44" rx="22" fill="{pl}" stroke="{pa}" stroke-width="1.8"/></g>
+{txt(64 + pw/2, 87, pill_text, 20, pd)}
+<text x="62" y="320" font-family="MaShanZheng" font-size="{size:.0f}" fill="{INK}">{esc(title)}</text>
+<path d="M66,352 Q{66+title_w*0.45:.0f},370 {underline_end:.0f},348" fill="none" stroke="#DE6A5C" stroke-width="8" stroke-linecap="round" opacity="0.5" filter="url(#rough)"/>
+{txt(66, 416, cfg["sub"], 26, MUTED, anchor="start", ls=3)}
+<g transform="translate(750,150) scale(1.3)">{motif}</g>
+{spark(120, 560, 1.1, a, 0.7)}{spark(210, 600, 0.8, "#7C6BCB", 0.6)}
 <rect width="1200" height="675" filter="url(#grain)" opacity="0.5"/>
 </svg>
 '''

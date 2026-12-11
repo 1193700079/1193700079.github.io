@@ -71,7 +71,7 @@ vllm serve Qwen/Qwen4-35B-A3B-FP8 `
 <p>我 12 月 7 日写过一篇 <a href="/looped-qwen4-loopcd.html">《不改一个底座参数，22.8MB 接线盒把循环 Qwen4 的编程分推到 66.7%》</a>，里面讲了 Apple 那篇 LoopCD 对比解码（arXiv:2610.02185，Huginn/Parcae/Ouro 四家族实验）和 Tilta 博客上 Looped-Qwen4 的两份成绩单。这篇 Jason Titus 的解读和它们其实是<strong>同一套东西的两个视角</strong>：Titus 把循环深度做到了第四个模型，而 Apple 的 LoopCD 是「循环之后在解码侧再挤一滴」的配套技术。把两边的数字摆到一起：</p>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/jason-titus-compare.svg" alt="外挂 LoRA 循环深度 vs Apple LoopCD 对比解码的性能对照图" width="1080" height="560" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/jason-titus-compare.svg" alt="外挂 LoRA 循环深度 vs Apple LoopCD 对比解码的性能对照图" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 E · 两路增益对照（我基于原文数据绘制，非原文配图）：上路，Titus 的外挂适配器在 Qwen4-35B-A3B 上的纯循环深度增益（零 LoRA 权重）；下路，Apple LoopCD 的对比解码增益（h' = h<sub>R</sub> + ω(h<sub>R</sub> − h<sub>1</sub>)，额外 FLOPs ≈ 0）。</figcaption>
 </figure>
 

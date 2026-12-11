@@ -1,0 +1,463 @@
+[
+ {
+  "id": "code-bench-level1",
+  "fig": 45,
+  "title": "三套卷，三百题",
+  "sub": "CODE BENCH · LEVEL 1",
+  "hook": "TAOCP 卷二 / 卷三 / 卷四A · 中级 高级 专家",
+  "motif": "exam",
+  "accent": "red",
+  "cap": "可复现 · 可外部批改"
+ },
+ {
+  "id": "cuda-bench-level1",
+  "fig": 46,
+  "title": "三百题，考 GPU",
+  "sub": "CUDA BENCH · LEVEL 1",
+  "hook": "合并访问 · bank 冲突 · Roofline · Tensor Cores",
+  "motif": "chip",
+  "accent": "green",
+  "cap": "并行编程 · 定量计算",
+  "label": "CUDA"
+ },
+ {
+  "id": "nemotron-cascade",
+  "fig": 40,
+  "title": "一级一级往上练",
+  "sub": "NEMOTRON-CASCADE",
+  "hook": "级联 RL · NeurIPS 2026 最佳论文",
+  "motif": "stairs",
+  "accent": "amber",
+  "cap": "SFT → RLHF → Math → Code → SWE"
+ },
+ {
+  "id": "math-bench-level1",
+  "fig": 44,
+  "title": "数学四卷",
+  "sub": "MATH BENCH · LEVEL 1",
+  "hook": "本科 · 资格考 · 博士前沿 · 纯证明 325 题",
+  "motif": "exam",
+  "accent": "purple",
+  "cap": "∀ ∃ ⊢ · 评分口径公开"
+ },
+ {
+  "id": "knowledge-wiki-vs-rag",
+  "fig": 37,
+  "title": "先蒸馏，再只读",
+  "sub": "KNOWLEDGE WIKI VS RAG",
+  "hook": "慢变语料一次成库 · 比 RAG 便宜 15 倍",
+  "motif": "doc",
+  "accent": "blue",
+  "cap": "provenance · 冲突保留"
+ },
+ {
+  "id": "sambanova-rdu-ai-inference",
+  "fig": 43,
+  "title": "瓶颈不在算力",
+  "sub": "SAMBANOVA RDU",
+  "hook": "内存带宽 · MBU · 片上 SRAM 数据流",
+  "motif": "chip",
+  "accent": "amber",
+  "cap": "RDU · 可重构数据流",
+  "label": "RDU"
+ },
+ {
+  "id": "skills-over-mcp",
+  "fig": 32,
+  "title": "工具自带说明书",
+  "sub": "SKILLS OVER MCP",
+  "hook": "云端 Skill 像说明书一样随 MCP 下发",
+  "motif": "plug",
+  "accent": "purple",
+  "cap": "协议机制 · TS SDK 实战"
+ },
+ {
+  "id": "looped-qwen4-loopcd",
+  "fig": 30,
+  "title": "22.8MB 接线盒",
+  "sub": "LOOPED QWEN4 + LOOPCD",
+  "hook": "底座零改动 · 4305 次受控重测的反转",
+  "motif": "loop",
+  "accent": "blue",
+  "cap": "T=3 循环 · 思考 token 压缩",
+  "label": "Qwen4"
+ },
+ {
+  "id": "loopdrive-selective-looping",
+  "fig": 28,
+  "title": "各循环各的",
+  "sub": "LOOPDRIVE",
+  "hook": "编码 1 轮 · 解码 4 轮 · 检测 4 轮",
+  "motif": "branch",
+  "accent": "green",
+  "cap": "21M 参数 · 91.5% · 小 48%"
+ },
+ {
+  "id": "ai-network-attacks-30",
+  "fig": 29,
+  "title": "三十种新攻击",
+  "sub": "AI ATTACK SURFACE",
+  "hook": "从提示注入到物理欺骗 · 按层切分的地图",
+  "motif": "shield",
+  "accent": "red",
+  "cap": "模型 · 数据 · Agent · 供应链"
+ },
+ {
+  "id": "looped-qwen4-jason-titus",
+  "fig": 36,
+  "title": "零 LoRA 也能循环",
+  "sub": "LOOPED QWEN4",
+  "hook": "22.8MB 适配器 · 循环 L12…27",
+  "motif": "loop",
+  "accent": "purple",
+  "cap": "LiveCodeBench 48.3 → 66.7",
+  "label": "L12…27"
+ },
+ {
+  "id": "realtime-streaming-survey",
+  "fig": 42,
+  "title": "158 篇综述",
+  "sub": "REALTIME STREAMING SURVEY",
+  "hook": "Wan-Streamer 与 Vidu S3 双锚点 · 五条主线",
+  "motif": "play",
+  "accent": "blue",
+  "cap": "实时 · 可交互 · 流式生成"
+ },
+ {
+  "id": "platonic-reasoning-arxiv-weekly",
+  "fig": 41,
+  "title": "柏拉图式推理",
+  "sub": "PLATONIC REASONING",
+  "hook": "LeCun 新作 · 10 对样本对齐陌生模态",
+  "motif": "brain",
+  "accent": "purple",
+  "cap": "arXiv 每周论文推荐"
+ },
+ {
+  "id": "sensenova-loop-9b",
+  "fig": 27,
+  "title": "端侧 9B 循环",
+  "sub": "SENSENOVA-LOOP-9B",
+  "hook": "3:1 混合注意力 · 双流 mHC · 单卡实测",
+  "motif": "loop",
+  "accent": "green",
+  "cap": "24G 4090 · 计算换显存",
+  "label": "9B"
+ },
+ {
+  "id": "loop-transformer-papers-2026",
+  "fig": 26,
+  "title": "十篇论文一张地图",
+  "sub": "LOOP TRANSFORMER 2026",
+  "hook": "循环到底换来了什么 · 五条线整理",
+  "motif": "layers",
+  "accent": "blue",
+  "cap": "值参数 · 训得稳 · 省算力 · 落地"
+ },
+ {
+  "id": "loop-transformer",
+  "fig": 25,
+  "title": "一个块，跑 N 遍",
+  "sub": "LOOP TRANSFORMER",
+  "hook": "同一组层反复执行 N 次 —— 用计算时间，换参数空间。",
+  "motif": "loop",
+  "accent": "blue",
+  "cap": "循环深度 · 状态记忆"
+ },
+ {
+  "id": "basalt-strata",
+  "fig": 24,
+  "title": "16G 跑 82G",
+  "sub": "STRATA → BASALT",
+  "hook": "专家常驻内存 · 显存只留缓存",
+  "motif": "db",
+  "accent": "amber",
+  "cap": "prefill +35–41% · 瓶颈在 CPU",
+  "label": "专家"
+ },
+ {
+  "id": "harness-adapters-at-scale",
+  "fig": 23,
+  "title": "把 RL 放进真框架",
+  "sub": "HARNESS ADAPTERS AT SCALE",
+  "hook": "基座冻结 · 三个 harness 专家 LoRA",
+  "motif": "chat",
+  "accent": "green",
+  "cap": "rollout 原样跑 · proxy 录 token"
+ },
+ {
+  "id": "daisyrose-27b",
+  "fig": 22,
+  "title": "只用强化学习",
+  "sub": "DAISYROSE-27B",
+  "hook": "零蒸馏 · 144 张 H200 训 18 天",
+  "motif": "trophy",
+  "accent": "red",
+  "cap": "Terminal Bench 5.6 → 12.0"
+ },
+ {
+  "id": "hrm-text",
+  "fig": 21,
+  "title": "一千美元预训练",
+  "sub": "HRM-TEXT · 1B",
+  "hook": "40B tokens 从零训出 1.15B 基础模型",
+  "motif": "rocket",
+  "accent": "amber",
+  "cap": "8×H100 · 50 小时 · ~$800"
+ },
+ {
+  "id": "no-long-context-needed",
+  "fig": 20,
+  "title": "不需要长上下文",
+  "sub": "NO LONG CONTEXT NEEDED",
+  "hook": "16K–50K 够用 · 成本砍到 1/3–1/7",
+  "motif": "compress",
+  "accent": "blue",
+  "cap": "SWE-bench 还涨 4.6 分",
+  "label": "16K"
+ },
+ {
+  "id": "rollout-rl",
+  "fig": 19,
+  "title": "Rollout 四步",
+  "sub": "ROLLOUT · RL SAMPLING",
+  "hook": "采经验 · 记 log-prob · 头号时间瓶颈",
+  "motif": "flow",
+  "accent": "green",
+  "cap": "PPO / GRPO 都绕不开"
+ },
+ {
+  "id": "attention-flash-kvcache",
+  "fig": 18,
+  "title": "面试双题",
+  "sub": "FLASH ATTENTION + KV CACHE",
+  "hook": "训练省显存 · 推理省重复计算",
+  "motif": "db",
+  "accent": "blue",
+  "cap": "Attention 两道必考题",
+  "label": "KV"
+ },
+ {
+  "id": "grpo-family",
+  "fig": 17,
+  "title": "其实只有一个算法",
+  "sub": "GRPO · RLOO · DAPO · GSPO",
+  "hook": "一条推力 A · 四个名字 · 数字可复算",
+  "motif": "balance",
+  "accent": "purple",
+  "cap": "比基准好多少 → 调概率"
+ },
+ {
+  "id": "muon-optimizer",
+  "fig": 16,
+  "title": "正交梯度",
+  "sub": "MUON VS ADAMW",
+  "hook": "动量 + Newton-Schulz 正交化",
+  "motif": "axes",
+  "accent": "blue",
+  "cap": "更少 token · 更快更稳"
+ },
+ {
+  "id": "muir-linear-attention",
+  "fig": 15,
+  "title": "给门控重新分账",
+  "sub": "MUIR · LINEAR ATTENTION",
+  "hook": "rank 64/128 分账 · FFN 白拿 30%",
+  "motif": "layers",
+  "accent": "purple",
+  "cap": "写门敏感度 13× · 匹配滤波读出"
+ },
+ {
+  "id": "duo-rwm",
+  "fig": 14,
+  "title": "边看边回应",
+  "sub": "DUO · FULL-DUPLEX WORLD MODEL",
+  "hook": "全双工互惠世界模型 · 双 rollout 蒸馏",
+  "motif": "wave",
+  "accent": "green",
+  "cap": "17 帧 chunk · 说还是等"
+ },
+ {
+  "id": "rsi-self-evolution",
+  "fig": 13,
+  "title": "AI 自我进化",
+  "sub": "RECURSIVE SELF-IMPROVEMENT",
+  "hook": "RSI 全景 · 被揭穿的收益 · 倒计时",
+  "motif": "spiral",
+  "accent": "red",
+  "cap": "哥德尔机 → harness 自进化"
+ },
+ {
+  "id": "obliteration-ai",
+  "fig": 12,
+  "title": "给权重动手术",
+  "sub": "OBLITERATION",
+  "hook": "找到拒绝的那根线 · 剪断它",
+  "motif": "scissors",
+  "accent": "red",
+  "cap": "一张 3090 · 一下午"
+ },
+ {
+  "id": "drex-decision-models",
+  "fig": 11,
+  "title": "直接读出概率",
+  "sub": "DREX · DECISION MODELS",
+  "hook": "不生成文字 · 183ms 读出分布",
+  "motif": "chart",
+  "accent": "blue",
+  "cap": "双向注意力 · 255 维读出头"
+ },
+ {
+  "id": "infrarsi",
+  "fig": 10,
+  "title": "基础设施自进化",
+  "sub": "INFRARSI",
+  "hook": "16 项正确性复验 · 1.83× 几何平均加速",
+  "motif": "gauge",
+  "accent": "green",
+  "cap": "MFU 17.4% → 30.0%",
+  "label": "1.83×"
+ },
+ {
+  "id": "llm-accel-panorama",
+  "fig": 9,
+  "title": "加速全景图",
+  "sub": "LLM ACCELERATION PANORAMA",
+  "hook": "八大板块 · 从是什么到有什么坑",
+  "motif": "tiles",
+  "accent": "amber",
+  "cap": "训练 · 压缩 · 推理 · 架构 · 系统"
+ },
+ {
+  "id": "sglang-pro6000-load-test",
+  "fig": 8,
+  "title": "97% 在骗你",
+  "sub": "SGLANG · PRO 6000 LOAD TEST",
+  "hook": "假满负载 · 170W/600W · 真实 batch 口径",
+  "motif": "gauge",
+  "accent": "red",
+  "cap": "TTFT / TPOT · 32 并发实测",
+  "label": "97%?"
+ },
+ {
+  "id": "tilelang",
+  "fig": 7,
+  "title": "Tile 是一等公民",
+  "sub": "TILELANG · ICLR 2026 ORAL",
+  "hook": "数据流显式写 · 调度交给编译器",
+  "motif": "tiles",
+  "accent": "blue",
+  "cap": "DeepInfer 六个真实算子"
+ },
+ {
+  "id": "multi-harness-rl",
+  "fig": 6,
+  "title": "真框架当环境",
+  "sub": "MULTI-HARNESS RL",
+  "hook": "capture proxy · 2×H100 上的 GRPO",
+  "motif": "chat",
+  "accent": "purple",
+  "cap": "换 harness 比换模型掉分还狠"
+ },
+ {
+  "id": "stable-diffusion-cpp",
+  "fig": 5,
+  "title": "纯 C++ 画图的",
+  "sub": "STABLE-DIFFUSION.CPP",
+  "hook": "GGML 推理框架 · 图像界的 llama.cpp",
+  "motif": "image",
+  "accent": "green",
+  "cap": "多模型 · 多后端 · 内存优化"
+ },
+ {
+  "id": "mig-dynamic-tp",
+  "fig": 4,
+  "title": "切卡两条路",
+  "sub": "MIG + DYNAMIC TP",
+  "hook": "硬件切分 vs 弹性张量并行",
+  "motif": "split",
+  "accent": "amber",
+  "cap": "工作站卡为何不能运行时重组"
+ },
+ {
+  "id": "rl-diffusion-survey",
+  "fig": 3,
+  "title": "RL 驱动扩散",
+  "sub": "RL-DRIVEN DIFFUSION",
+  "hook": "语言 图像 视频 · 机器人与科学建模",
+  "motif": "wave",
+  "accent": "purple",
+  "cap": "强化学习 × 扩散模型综述"
+ },
+ {
+  "id": "leapquant",
+  "fig": 2,
+  "title": "8-bit 近乎无损",
+  "sub": "LEAPQUANT",
+  "hook": "按窗口量化 · 补偿 Token · 残差平滑",
+  "motif": "compress",
+  "accent": "green",
+  "cap": "线性注意力递归态量化",
+  "label": "8-bit"
+ },
+ {
+  "id": "qwen-sft-6x",
+  "fig": 1,
+  "title": "微调快 6 倍",
+  "sub": "QWEN 3.8 27B SFT ×6",
+  "hook": "算子分析 · 融合内核 · 一维打包批次",
+  "motif": "rocket",
+  "accent": "blue",
+  "cap": "Databricks 微调实践"
+ },
+ {
+  "id": "agent-ui-a2ui-mcp-apps-part2",
+  "fig": 33,
+  "title": "前端怎么变",
+  "sub": "AG-UI · A2UI · MCP APPS",
+  "hook": "三个 UI 标准 · 四种协同场景",
+  "motif": "plug",
+  "accent": "blue",
+  "cap": "退款工作台 Demo 贯穿"
+ },
+ {
+  "id": "mcp-evolution-three-changes",
+  "fig": 34,
+  "title": "MCP 正在进化",
+  "sub": "MCP · THREE EVOLUTIONS",
+  "hook": "协议级无状态化 · MRTR · Tasks",
+  "motif": "plug",
+  "accent": "green",
+  "cap": "MCP 已死？不"
+ },
+ {
+  "id": "mcp-apps-deep-dive",
+  "fig": 35,
+  "title": "AI 的小程序时代",
+  "sub": "MCP APPS DEEP DIVE",
+  "hook": "对话里直接渲染可交互 HTML 界面",
+  "motif": "chat",
+  "accent": "amber",
+  "cap": "Server / Host / View 协同"
+ },
+ {
+  "id": "vidu-s3-realtime-system",
+  "fig": 38,
+  "title": "130B 实时流",
+  "sub": "VIDU S3 SYSTEM",
+  "hook": "W4A8 + 整网 CUDA Graph · 消费级 GPU",
+  "motif": "play",
+  "accent": "purple",
+  "cap": "1080p · chunk 流式 DiT"
+ },
+ {
+  "id": "vidu-s3-realtime-for-people",
+  "fig": 39,
+  "title": "视频生成变直播",
+  "sub": "VIDU S3 FOR EVERYONE",
+  "hook": "边看边改 · 12 月 7 日全部免费开放",
+  "motif": "play",
+  "accent": "red",
+  "cap": "能陪你互动的视频模型"
+ }
+]

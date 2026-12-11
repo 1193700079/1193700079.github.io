@@ -261,7 +261,7 @@
           "level": 1
         }
       ],
-      "body_sha256": "728cdbd598a92ca1f8ca13a45e7735db2c602627d17dd6f4dd4c42348ba1d6ff",
+      "body_sha256": "ba7b20650e04d4fcefe7c9c1f848ca38d2c6137b6838713a7d1ed1b35d3d7bf1",
       "category": "架构与机制",
       "category_url": "/categories/%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6/",
       "tags": [
@@ -443,7 +443,7 @@
           "level": 1
         }
       ],
-      "body_sha256": "40c1eb3f7b65336fc52c6e51ac335b43bb15d61631a2a3ec3b6b3a74b72a95c8",
+      "body_sha256": "52dfdc24613645aa04fb7e68fea152dbef2035d95639bd1f472dbef4fd4bd388",
       "category": "Loop Transformer",
       "category_url": "/topics/loop-transformer/",
       "tags": [
@@ -511,7 +511,7 @@
           "level": 1
         }
       ],
-      "body_sha256": "faa65e1909c0cc8e836a53f7ab64f275fb2d370a540bad9ccf58d946a302f3ee",
+      "body_sha256": "2b82f40fa63cfccd080526db1cd80d3855c789078657645ca46256634a6172f8",
       "category": "Loop Transformer",
       "category_url": "/topics/loop-transformer/",
       "tags": [
@@ -780,7 +780,7 @@
           "level": 1
         }
       ],
-      "body_sha256": "5018fe67bb4088d192e5cace4c49ee1da94c3be54d3477cda5aa9130abb8942f",
+      "body_sha256": "1c32211357ac85fb695994ae013b52a6f57d3bfde8ec79c14ec5c4013405301d",
       "category": "Loop Transformer",
       "category_url": "/topics/loop-transformer/",
       "tags": [
@@ -897,7 +897,7 @@
           "level": 1
         }
       ],
-      "body_sha256": "d064742ce2b21d098499e961a76ee98cb0c4f1d52c3c0bbae8f04eafc97b84c4",
+      "body_sha256": "77bfe1a2a1d7e1bd49c5a71f3cd56d3221b61877d99b2662fd4c1f4570999ff4",
       "category": "实时生成",
       "category_url": "/topics/realtime-generation/",
       "tags": [
@@ -1003,7 +1003,7 @@
           "level": 1
         }
       ],
-      "body_sha256": "65da73d8da4ee15b692b8e401472efcaf6426503a1bffc095552b8951bf833b4",
+      "body_sha256": "9772d6fd01f87da10a3b5843fa2ba29c3e197c5c35185c43d6b9588ff59566bf",
       "category": "Loop Transformer",
       "category_url": "/topics/loop-transformer/",
       "tags": [
@@ -1090,7 +1090,7 @@
           "level": 1
         }
       ],
-      "body_sha256": "1ca67d2b6548a73bb2f0f1dc651e339681f11ba8127548b5183c6a52fb004ce4",
+      "body_sha256": "5179c695b163ec0b67545f1bd6fe4a73364e2bbdbd3ba0f8d07385098d73f1a3",
       "category": "Loop Transformer",
       "category_url": "/topics/loop-transformer/",
       "tags": [
@@ -2187,7 +2187,7 @@
         "architecture",
         "loop-transformer"
       ],
-      "body_sha256": "ba1628267da24f087ede67da0ceca95b961b521a83a700b044e9af3bc150becc",
+      "body_sha256": "b2df8d297e0dbcaa134a9b987c4025c598711f8ea24be5eb4f4998d813043d7d",
       "year": "2026",
       "month": "2026-11",
       "toc": [
@@ -2279,7 +2279,7 @@
         "engineering",
         "training"
       ],
-      "body_sha256": "c7c480b823d0907f6e31b21bbfec0f5a9879f96ef941e813a37acf9f927e0111",
+      "body_sha256": "031e2fe58271a31998b9162924e628e1205f3ea33ddad800f14c7de2fac5de47",
       "year": "2026",
       "month": "2026-11",
       "toc": [
@@ -3426,7 +3426,7 @@
           "level": 1
         }
       ],
-      "body_sha256": "c0cad97d4df569a313ae25c89c25bbc45a59397776e72b880cb9ae8c2a114240",
+      "body_sha256": "102a5e13a273b92972c6de069e6829f589cf2e5b0c66770888557863dc929373",
       "category": "实时生成",
       "category_url": "/topics/realtime-generation/",
       "tags": [
@@ -3489,7 +3489,7 @@
           "level": 1
         }
       ],
-      "body_sha256": "c067a313c940224e604f3da4e84f7cf1d2865326d22c2edd8f93ca45b522a703",
+      "body_sha256": "1d666be81f6d95cbd1b5734885d923019b705bbeb9444edbcb2da7def941f610",
       "category": "实时生成",
       "category_url": "/topics/realtime-generation/",
       "tags": [

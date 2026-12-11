@@ -4,3 +4,7 @@ _site/
 .jekyll-metadata
 Gemfile.lock
 vendor/
+
+# Python
+__pycache__/
+*.pyc

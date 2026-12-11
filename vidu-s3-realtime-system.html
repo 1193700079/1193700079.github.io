@@ -14,7 +14,7 @@ description: '生数科技 Vidu S3 开源了：Avatar / Editing / Game 三任务
 <p>技术上的拦路虎是离线扩散范式：模型要在多个步数里同步去噪整段视频，只在最后一次性吐出干净画面。用户在这期间只能等，不能插话。Vidu S3 的解法是把视频切成约 0.5 秒的 chunk，一个 caption（指令）带多个连续 chunk 构成一个 segment，流式地一个一个吐出来。吐下一个 chunk 时，前面所有已编辑 chunk 的历史进 KV cache，指令可以随时换，参考图可以随时加——交互因此发生在生成过程中，而不是生成完之后。</p>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/vidu-s3-stream.svg" alt="流式 chunk 机制示意" width="1080" height="520" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/vidu-s3-stream.svg" alt="流式 chunk 机制示意" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 A · 流式粒度（我根据报告 §2.2 与 §5 绘制）：一个 caption 带多个连续 0.5s chunk 构成 segment；生成 chunk i 时，前 i−1 个 chunk 进 KV cache（历史 h&lt;i），指令与参考图可在 segment 边界更换——交互发生在生成过程中。</figcaption>
 </figure>
 
@@ -22,7 +22,7 @@ description: '生数科技 Vidu S3 开源了：Avatar / Editing / Game 三任务
 <p>README 的模型规格表很直白：</p>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/vidu-s3-specs.svg" alt="三任务模型规格与 backbone-refiner 结构" width="1080" height="520" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/vidu-s3-specs.svg" alt="三任务模型规格与 backbone-refiner 结构" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 B · 模型规格（README Model components 表 + 论文 Fig. 1）：Avatar 的 Pro 骨干 132.8B 总参 / 23.6B 激活 MoE，Mini 19.2B dense，refiner 12.9B dense；Editing 的 Pro 125.0B / 15.8B 激活，Mini 12.8B，refiner 6.5B。Pro/Mini 骨干产出 latent 后接任务专用 refiner 细化，VAE 解码成帧。</figcaption>
 </figure>
 
@@ -35,7 +35,7 @@ description: '生数科技 Vidu S3 开源了：Avatar / Editing / Game 三任务
 <p>这是整套系统最硬核的部分（§2.3，Editing 在 §3.3 复用）。软件-硬件协同设计，四个组件：</p>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/vidu-s3-infer.svg" alt="推理栈四组件" width="1080" height="560" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/vidu-s3-infer.svg" alt="推理栈四组件" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 C · 推理栈（我根据报告 Fig. 7 与 §2.3/§3.3 绘制）：① 逐层混合注意力——SageAttention / SpargeAttention / SLA 按层敏感度选；② W4A8 量化——SmoothQuant 校准 + 渐进分组量化 + 硬件对齐 packing；③ 整网 CUDA Graph——预分配输入缓冲、一次捕获、回放算整 chunk；④ 多 GPU 并行——EP/TP/SP 通信与计算重叠。</figcaption>
 </figure>
 
@@ -56,7 +56,7 @@ bash scripts/start-all.sh --local    # 8 卡，进 DashScope API key，开 local
 <p>不想自己起服务，在线体验是 <code>vidu.cn/vidu-stream</code>，Avatar 和 Editing 各自有独立页面；API 走 platform.vidu.cn 的 vidu-stream 文档，Avatar 有实时组件和离线异步两条 quickstart，Editing 也有流式和离线两套。</p>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/vidu-s3-arch.svg" alt="S3 三组件架构" width="1080" height="520" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/vidu-s3-arch.svg" alt="S3 三组件架构" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 D · 仓库三组件（README Model components 表，我据此绘制）：S3-Director 是实时导演与媒体中继（Avatar 走音频模型，Editing 走 VLM）；S3-Engine 跑视频推理与 H.264 流式编码；S3-Studio 是浏览器端。运行时按需拉 checkpoint。</figcaption>
 </figure>
 

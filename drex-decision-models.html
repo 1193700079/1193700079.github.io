@@ -8,7 +8,7 @@ description: "Nace.AI 开源了四个决策模型：用户给定选项集，模�
 <p>LLM 的自回归范式正在生产环境里露出疲态：答案不稳定、要解析输出文本、成本和延迟都压在关键路径上。Nace.AI（Nischay Dhankhar、Alisher Amantay、Zhanibek Datbayev）这篇技术报告给出了另一条路——<strong>决策模型</strong>（decision model）：给定一个状态和一组用户提供的选项，模型不做任何自回归解码，直接返回这组选项上的概率分布。最大型号 Drex Max 在真实数据决策上与前沿模型打平，单请求中位延迟 183ms，而 GPT-6 Sol 约 2 秒、Claude Opus 5.5 约 3.5 秒。四个模型全部开源。<a href="/llm-accel-panorama.html">大模型加速优化全景图</a>里梳理了训练加速与推理加速的八大板块，决策模型是这条线上「输出形态」维度的一个极端样本。</p>
 <span id="more"></span>
 <figure>
-  <img src="/assets/drex-decision-models/hero.png" alt="一个中心决策节点向多个选项发出扇形概率分布，每个选项光点的概率不同，抽象深蓝紫渐变插画" width="1200" height="630" fetchpriority="high" decoding="async">
+  <img src="/assets/drex-decision-models/hero.svg" alt="一个中心决策节点向多个选项发出扇形概率分布，每个选项光点的概率不同，抽象深蓝紫渐变插画" width="1200" height="630" fetchpriority="high" decoding="async">
   <figcaption>概念示意：一个输入状态，直接读出对一组选项的概率分布，不生成文字。</figcaption>
 </figure>
 <blockquote>

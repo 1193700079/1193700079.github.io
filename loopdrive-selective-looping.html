@@ -30,7 +30,7 @@ description: "感知和轨迹生成可以循环，评分器不行。LoopDrive �
 <p>原因不在训练技巧，在计算性质：<strong>评分要在 64 条非常相近的轨迹之间分辨细微差别，还要同时做几种不同的安全判断。</strong>4 个独立的块可以分工，1 个共享块要独自承担所有判断。感知和轨迹生成做的是「迭代细化」，评分做的是「并行分工」——前者适合循环，后者适合独立。论文把这叫选择性循环（selective looping）。</p>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/loopdrive-modules.svg" alt="三个模块的循环假设与消融结果" width="1200" height="620" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/loopdrive-modules.svg" alt="三个模块的循环假设与消融结果" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 A · 同一个 DrivoR 骨架上的四组消融：感知与解码循环都成立（21M / 91.5），评分器循环后泛化变差（18M / 90.9）。</figcaption>
 </figure>
 
@@ -44,7 +44,7 @@ description: "感知和轨迹生成可以循环，评分器不行。LoopDrive �
 <p>LoopDrive 改成两阶段。第一阶段蒸馏：以 DINOv2 为教师，只用 ImageNet 图像训练 5 个循环块复现教师各层的特征，每个块先单独学它对应的那几层，再连起来联合训练。蒸馏后的编码器 ImageNet 分类 77.1%（教师 79.7%），ADE20k 分割 39.7 mIoU（教师 43.1）。第二阶段驾驶训练：冻结蒸馏出的编码器权重只训 LoRA，轨迹解码器和评分器从头训。</p>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/loopdrive-distill.svg" alt="把预训练编码器改成循环编码器的四种路径与 PDMS" width="1200" height="520" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/loopdrive-distill.svg" alt="把预训练编码器改成循环编码器的四种路径与 PDMS" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 B · 87.5 到 91.5 之间差的就是第一阶段蒸馏。第二阶段里完全冻结编码器（86.3）和全量微调（89.5）都不如 LoRA（91.5）——线性探针显示全量微调会破坏蒸馏出的特征，完全冻结则让场景 token 无法适应驾驶。</figcaption>
 </figure>
 <p>两阶段训练后 PDMS 从 87.5 回到 91.5。这和 Iso-Depth、SMELT 那条线上反复出现的结论一致：循环改造的难点不在结构，在怎么把已有的表示能力原样搬进循环骨架。搬不进去，省下来的参数就是纯亏。</p>
@@ -54,7 +54,7 @@ description: "感知和轨迹生成可以循环，评分器不行。LoopDrive �
 <p>编码器每块只执行一次（共 5 次）时，特征图几乎是一片均匀的颜色；解码器只循环 1 次，选出的轨迹明显偏离人类驾驶，第一行测试场景只得 74.9。次数落在训练覆盖的 8 到 15 之间，特征图基本稳定，与 DINOv2 的一致性（R²）在 0.62 到 0.81；PDMS 在 8 次时 91.1，10 次时 91.5，12 次时仍 91.5——不再提高，而每多执行 2 次要加 57.5 GFLOPs，所以默认停在 10。再往上，20 次时特征图变模糊，第一行场景的 R² 掉到 0.27。解码器侧：8 次时轨迹贴近人类驾驶（91.3），10 次和 14 次反而降到 90.3 和 89.4。</p>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/loopdrive-loop-count.svg" alt="PDMS 随编码器与解码器循环次数的变化" width="1200" height="560" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/loopdrive-loop-count.svg" alt="PDMS 随编码器与解码器循环次数的变化" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 C · 两个模块同一条曲线：欠循环、最优平台、过循环。编码器的最优区在 10–12 次，解码器 8 次之后就开始过细化。</figcaption>
 </figure>
 <p>「过循环」这个词值得停一下。它不是数值不稳定——多轮迭代的发散问题 Parcae 用谱范数约束、SenseNova 用双流 mHC 解决，LoopDrive 没碰这些，因为它循环的是空间上的特征细化，不是同一条状态链的自迭代。过细化是<strong>语义层面</strong>的：同一组权重反复作用于已经收敛的表示，把有用的区分度磨平。这解释了为什么固定 2 轮、4 轮、8 轮的「全局循环次数」从来不是正确答案，正确的答案分布在每个模块内部，而且彼此不同。</p>
@@ -76,7 +76,7 @@ description: "感知和轨迹生成可以循环，评分器不行。LoopDrive �
 </tbody>
 </table>
 <figure class="article-figure">
-  <img src="/assets/blog/figures/loopdrive-efficiency.svg" alt="参数量、计算量、显存、延迟四项对比" width="1200" height="520" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/loopdrive-efficiency.svg" alt="参数量、计算量、显存、延迟四项对比" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 D · 参数减半，延迟只降 4.5%——循环省的是存储和显存，计算仍要逐次执行。</figcaption>
 </figure>
 <p>这张表是整个「循环换参数」叙事里最容易被藏起来的一行：延迟降幅（4.5%）远小于参数降幅（48%）。循环减少的是参数量，计算仍要逐次执行。对云端批量评测无所谓，对车端实时决策，<strong>省下来的 77 MiB 显存比 5 ms 延迟值钱</strong>——它决定了同一块硬件上能不能多挂一个感知模型，而延迟只能靠砍循环次数或等硬件升级。这是驾驶场景和端侧文本场景对循环诉求的差别：SenseNova-Loop-9B 的循环是在显存墙前换计算时间，LoopDrive 的循环是在算力墙前换存储空间。</p>

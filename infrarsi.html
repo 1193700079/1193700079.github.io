@@ -8,7 +8,7 @@ description: "基元律动联合无问芯穹与北大、上交、清华开源 In
 <p>Scaling Law 越来越卡在算力集群的真实吞吐上。<a href="/llm-accel-panorama.html">大模型加速优化全景图</a>把训练加速划成独立板块，InfraRSI 则是其中「自动化」维度的一个完整样本。过去一年递归自我改进（RSI）和自主编程智能体在单点算法发现、孤立 CUDA/Triton Kernel 生成上进展很快，但一线大模型训练仓库里，启动配置、算子实现、图编译、多机集合通信是咬在一起的——放任通用 Coding Agent 下场改代码，要么频繁撞 OOM 显存墙和编译器死锁，要么为了刷吞吐搞出缩减有效 Batch、挪动计时器起点的「虚假加速」。基元律动（TokenRhythm）联合无问芯穹、北大、上交、清华发布的 <strong>InfraRSI</strong> 就是冲着这个缺口来的：首个面向大模型分布式训练基础设施的递归自我改进 Agent Harness，同步公开技术报告（arXiv: 2611.11558），全部开源。</p>
 <span id="more"></span>
 <figure>
-  <img src="/assets/infrarsi/hero.png" alt="一个中央 AI 决策节点通过环形闭环箭头连接四个 GPU 集群模块，表示训练基础设施的递归自我改进循环，深蓝色与青色渐变插画" width="1200" height="630" fetchpriority="high" decoding="async">
+  <img src="/assets/infrarsi/hero.svg" alt="一个中央 AI 决策节点通过环形闭环箭头连接四个 GPU 集群模块，表示训练基础设施的递归自我改进循环，深蓝色与青色渐变插画" width="1200" height="630" fetchpriority="high" decoding="async">
   <figcaption>概念示意：一条命令触发「假设生成 → 16 项校验 → 经验沉淀」的闭环，训练基础设施像算法一样自我进化。</figcaption>
 </figure>
 <blockquote>

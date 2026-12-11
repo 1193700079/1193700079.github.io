@@ -18,7 +18,7 @@ description: 'Anthropic 在 claude-quickstarts 里放了一个 managed-agents �
 <p>源码把构建拆成五级，但只有三个 agent 真正读文档。其余两个是协调者。cell 12 把五个 prompt 全部定义出来：</p>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/kw-agents.svg" alt="五类 agent 在动态 workflow 里的分工" width="1080" height="560" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/kw-agents.svg" alt="五类 agent 在动态 workflow 里的分工" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 A · 动态 workflow 的五类 agent（我根据 cell 12 与 cell 18 绘制）：一条消息给 lead agent，lead agent 写 workflow 并发起单次 run。extractor 读一个批次文档并写入 wiki，resolver 处理 extractor 标记的开放问题，analyzer 重读同一批文档核对已写入的内容，organizer 在所有 analyzer 完成后整理全局，lead agent 汇总报告。</figcaption>
 </figure>
 
@@ -55,7 +55,7 @@ You have four predefined agents. "wiki-extractor" reads one batch of documents a
 <p>cell 26 的输出是这次构建（core 档，8 份 SEC 文件 + 2 个合成文件，共 2.8MB 文本）跑完后的 wiki 统计：<code>212 memories, 1,227,185 bytes</code>，分 5 类目录：<code>(root): 4</code>、<code>entities: 121</code>、<code>open_questions: 29</code>、<code>relations: 29</code>、<code>metrics: 29</code>。cell 22 的输出里，构建总共写了 <code>1096 memory versions</code>（884 修改、212 新建）。</p>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/kw-store.svg" alt="memory store 目录结构与 provenance 标记" width="1080" height="520" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/kw-store.svg" alt="memory store 目录结构与 provenance 标记" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 B · memory store 的目录结构（我根据 cell 26 与 cell 12 的 WIKI_INSTRUCTIONS 绘制）：根部有 <code>_index.md</code>、<code>_schema.md</code>、<code>SKILL.md</code>、<code>escalations.md</code> 四个文件。实体文件在 <code>entities/</code>，每个实体一个文件，文件内每个 fact 带 <code>[source | as-of]</code> provenance 标记，冲突用 <code>CONFLICT:</code> 并列保留。</figcaption>
 </figure>
 
@@ -78,7 +78,7 @@ You have four predefined agents. "wiki-extractor" reads one batch of documents a
 <h1 id="cheng-ben-zhang"><a href="#cheng-ben-zhang" class="headerlink" title="六、成本账"></a>六、成本账</h1>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/kw-cost.svg" alt="构建成本与查询成本对比" width="1080" height="560" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/kw-cost.svg" alt="构建成本与查询成本对比" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 C · 成本账（我根据 cell 22、cell 38 与 README 绘制）：构建 wiki 一次 list price $16.03（extractor $3.50 + resolver $0.28 + analyzer $11.50 + organizer $0.54 + lead $0.21）；查询 wiki 单次回答 $0.003-0.006；查询原始文档单次回答 $0.086。回本点约 240 次查询。</figcaption>
 </figure>
 
@@ -96,7 +96,7 @@ all threads: list $16.03, priced $4.39 (tokens only)</code></pre>
 <p>README 里直接给了答案：<em>a small model answers within a point of a larger model that searches the raw documents with no wiki, at about 1/15 of the price per answer, and about 3 points better than it does searching the documents itself</em>。下面是对比。</p>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/kw-vs-rag.svg" alt="knowledge wiki 与传统 RAG 的架构对比" width="1080" height="560" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/kw-vs-rag.svg" alt="knowledge wiki 与传统 RAG 的架构对比" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 D · 架构对比（我根据 README 与 cell 30、cell 37 绘制）：左，传统 RAG——每次提问都嵌入、检索、读原始文档，跨文档的事实关系拼不出来；右，knowledge wiki——先一次性蒸馏成结构化 markdown，之后只读，provenance 和冲突都保留。</figcaption>
 </figure>
 

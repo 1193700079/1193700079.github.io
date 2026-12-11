@@ -22,7 +22,7 @@ description: "端侧卡的是显存不是算力，Loop Transformer 用计算时�
 <p>这和当前长上下文模型的主流做法一致：不是所有层都需要"看全"，只需要少数几层真的记住全部位置。</p>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/sensenova-attention.svg" alt="3:1 混合注意力分组与双流 mHC 示意" width="1200" height="600" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/sensenova-attention.svg" alt="3:1 混合注意力分组与双流 mHC 示意" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 A · 每 4 层一组，3 层线性注意力 + 1 层全注意力；循环两轮共用同一组权重，靠双流 mHC 把信号约束在守恒的范围内。</figcaption>
 </figure>
 <h2 id="shuang-liu-mhc">双流 mHC：让循环不发散</h2>
@@ -45,7 +45,7 @@ description: "端侧卡的是显存不是算力，Loop Transformer 用计算时�
 <p>几个参数值得注意：<code>--max-num-seqs 1</code> 说明这个部署只服务单请求，不追吞吐；<code>--max-num-batched-tokens 2048</code> 配合 24G 显存在长上下文时留出余量；MTP=3 用 3 个推测 token 换解码速度。</p>
 
 <figure class="article-figure">
-  <img src="/assets/blog/figures/sensenova-bench.svg" alt="24G 4090 上 8K/64K/120K 上下文的吞吐与首 token 延迟" width="1200" height="560" loading="lazy" decoding="async">
+  <img src="/assets/blog/figures/sensenova-bench.svg" alt="24G 4090 上 8K/64K/120K 上下文的吞吐与首 token 延迟" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 B · 同一张 24G 4090：上下文从 8K 拉到 120K，稳态吞吐掉到 1/4.4，首 token 慢了 22 倍——长上下文的体验瓶颈在这里。</figcaption>
 </figure>
 <h2 id="su-du-shi-ce">速度实测</h2>

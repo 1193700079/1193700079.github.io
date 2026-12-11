@@ -156,4 +156,55 @@
     toc.addEventListener('click', (event) => { if (mobile.matches && event.target.closest?.('a')) toc.open = false; });
     updateCurrent();
   }
+
+  // 配图灯箱：点击正文配图或头图放大，fit / 100% / 150% 三档循环，Esc 或点背景关闭
+  const ZOOM_SELECTOR = '.article-entry figure.article-figure img, .article-cover img';
+  const ZOOM_MODES = ['适应屏幕', '100%', '150%'];
+  let box = null, boxImg = null, zoomLabel = null, zoomMode = 0, lastFocus = null;
+  const applyZoom = () => {
+    const natural = boxImg.naturalWidth || 1200;
+    box.classList.toggle('is-fit', zoomMode === 0);
+    boxImg.style.width = zoomMode === 0 ? '' : `${Math.round(natural * (zoomMode === 1 ? 1 : 1.5))}px`;
+    zoomLabel.textContent = ZOOM_MODES[zoomMode];
+  };
+  const closeBox = () => {
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    document.body.style.overflow = '';
+    lastFocus?.focus?.();
+  };
+  const openBox = (src, alt) => {
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'fig-lightbox is-fit';
+      box.hidden = true;
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', '配图放大查看');
+      box.innerHTML = '<div class="fig-lightbox-bar"><span>配图放大 · <b data-zoom>适应屏幕</b> · 点击图片切换缩放，Esc 或点背景关闭</span><button type="button" data-close>关闭 ✕</button></div><div class="fig-lightbox-stage"><img alt=""></div>';
+      document.body.append(box);
+      boxImg = box.querySelector('.fig-lightbox-stage img');
+      zoomLabel = box.querySelector('[data-zoom]');
+      box.addEventListener('click', (event) => {
+        if (event.target.closest('[data-close]')) { closeBox(); return; }
+        if (event.target === boxImg) { zoomMode = (zoomMode + 1) % ZOOM_MODES.length; applyZoom(); return; }
+        if (!event.target.closest('.fig-lightbox-bar')) closeBox();
+      });
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeBox(); });
+    }
+    zoomMode = 0;
+    boxImg.src = src;
+    boxImg.alt = alt || '';
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+    applyZoom();
+    box.querySelector('[data-close]').focus();
+  };
+  document.addEventListener('click', (event) => {
+    const img = event.target.closest?.(ZOOM_SELECTOR);
+    if (!img) return;
+    event.preventDefault();
+    lastFocus = img;
+    openBox(img.currentSrc || img.src, img.alt);
+  });
 })();

@@ -108,11 +108,17 @@ hook = one Chinese sentence, motif/accent/cap/fig/label), then
 
 - **自制 vs 搬运**: only redraw self-made diagrams. NEVER redraw reposted
   figures: `assets/blog/figures/*.jpg` + `jason-titus-*.png` (data charts),
-  `assets/nemotron-cascade/`, `assets/infrarsi/`, `assets/llm-accel-panorama/`,
+  `assets/nemotron-cascade/`, `assets/infrarsi/` paper figures (its hero.svg
+  is self-made), `assets/llm-accel-panorama/`,
   `assets/rl-diffusion/`, and the two `drex-pointer-*.svg` (latexml paper
   figures, `class="ltx_picture"`).
 - Article `<img>` width/height attributes MUST match the SVG viewBox
   (standard figures: width="1200" height="675").
+- Display contract (assets/blog/blog.css): figures render FULL shell width
+  (~1120px desktop; prose column capped at 880px), covers render uncropped
+  16:9, and every figure/cover opens a click lightbox (fit / 100% / 150%).
+  Design body text ≥12.5px on the 1200 canvas so it stays ≥11.6px inline —
+  never rely on the reader zooming to read a figure.
 - `scripts/check_site.py` asserts sha256 of the article body between
   `<!-- article-body:start -->` and `<!-- article-body:end -->` (`.strip()`)
   equals `_data/blog.json` `body_sha256`. The markers live in

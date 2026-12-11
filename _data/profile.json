@@ -402,6 +402,140 @@
       "zh": "本科期间获得六次校级奖学金及一次励志奖学金。"
     }
   ],
+  "oss_orgs": [
+    {
+      "login": "GZ-AI-Native-Dev",
+      "url": "https://github.com/GZ-AI-Native-Dev",
+      "tagline": {
+        "en": "AI-native development org — 52 repos, 5 open-sourced",
+        "zh": "AI Native 开发组织 — 52 个仓库，5 个开源"
+      },
+      "repos": [
+        {
+          "name": "LiveAvatar",
+          "url": "https://github.com/GZ-AI-Native-Dev/LiveAvatar",
+          "kind": {
+            "en": "Research mirror",
+            "zh": "研究代码镜像"
+          },
+          "description": {
+            "en": "Mirror of “Live Avatar: Streaming Real-time Audio-Driven Avatar Generation with Infinite Length” (ECCV 2026 Oral), tracked for the avatar pipeline.",
+            "zh": "「Live Avatar：流式实时音频驱动无限长数字人生成」（ECCV 2026 Oral）研究代码的镜像，用于跟进数字人方向的实现细节。"
+          },
+          "language": "Python",
+          "owner": "cypher"
+        },
+        {
+          "name": "SoulX-LiveAct",
+          "url": "https://github.com/GZ-AI-Native-Dev/SoulX-LiveAct",
+          "kind": {
+            "en": "Research mirror",
+            "zh": "研究代码镜像"
+          },
+          "description": {
+            "en": "Mirror of SoulX-LiveAct: hour-scale real-time human animation with Neighbor Forcing and ConvKV Memory.",
+            "zh": "SoulX-LiveAct（Neighbor Forcing + ConvKV Memory 小时级实时人体动作生成）研究代码的镜像。"
+          },
+          "language": "Python",
+          "owner": "cypher"
+        },
+        {
+          "name": "dsh-commerce-plugin",
+          "url": "https://github.com/GZ-AI-Native-Dev/dsh-commerce-plugin",
+          "kind": {
+            "en": "DSH plugin",
+            "zh": "DSH 插件"
+          },
+          "description": {
+            "en": "E-commerce video generation plugin for DeepSeek Harness Desktop.",
+            "zh": "面向 DeepSeek Harness Desktop 的电商视频生成插件。"
+          },
+          "language": "TypeScript",
+          "owner": "Gavin"
+        },
+        {
+          "name": "gamedev_plugin",
+          "url": "https://github.com/GZ-AI-Native-Dev/gamedev_plugin",
+          "kind": {
+            "en": "DSH plugin",
+            "zh": "DSH 插件"
+          },
+          "description": {
+            "en": "Game workbench plugin for DeepSeek Harness Desktop — build a web game in-session via /make-game, playtest it, then publish to a local library.",
+            "zh": "专为 DeepSeek Harness Desktop 适配的游戏工作台插件，支持在会话中用 /make-game 制作网页游戏，试玩验收后发布到本地作品库。"
+          },
+          "language": "JavaScript",
+          "owner": "Codex"
+        },
+        {
+          "name": "subway-runner",
+          "url": "https://github.com/GZ-AI-Native-Dev/subway-runner",
+          "kind": {
+            "en": "Browser game",
+            "zh": "浏览器小游戏"
+          },
+          "description": {
+            "en": "A subway-runner browser game (JavaScript).",
+            "zh": "浏览器端地铁跑酷（subway runner）小游戏。"
+          },
+          "language": "JavaScript",
+          "owner": "cypher"
+        }
+      ]
+    },
+    {
+      "login": "XAgent-Xcoder",
+      "url": "https://github.com/XAgent-Xcoder",
+      "tagline": {
+        "en": "Xagent coding-agent brand — 4 repos, 3 open-sourced",
+        "zh": "Xagent 编程智能体品牌 — 4 个仓库，3 个开源"
+      },
+      "repos": [
+        {
+          "name": "Xagent",
+          "url": "https://github.com/XAgent-Xcoder/Xagent",
+          "kind": {
+            "en": "Cross-platform client",
+            "zh": "跨端客户端"
+          },
+          "description": {
+            "en": "Xagent client (TypeScript) — the core product shell.",
+            "zh": "Xagent 客户端（TypeScript）—— 核心产品壳。"
+          },
+          "language": "TypeScript",
+          "owner": "ljx149"
+        },
+        {
+          "name": "Xagent-IOS",
+          "url": "https://github.com/XAgent-Xcoder/Xagent-IOS",
+          "kind": {
+            "en": "Mobile client",
+            "zh": "移动端客户端"
+          },
+          "description": {
+            "en": "Xagent iOS app (Dart / Flutter).",
+            "zh": "Xagent iOS 客户端（Dart / Flutter）。"
+          },
+          "language": "Dart",
+          "owner": "ljx149"
+        },
+        {
+          "name": "Xagent-Android",
+          "url": "https://github.com/XAgent-Xcoder/Xagent-Android",
+          "kind": {
+            "en": "Mobile client",
+            "zh": "移动端客户端"
+          },
+          "description": {
+            "en": "Xagent Android app (Dart / Flutter).",
+            "zh": "Xagent Android 客户端（Dart / Flutter）。"
+          },
+          "language": "Dart",
+          "owner": "ljx149"
+        }
+      ]
+    }
+  ],
   "contributions": [
     {
       "id": "cs2680-dev-pr-29",

@@ -10,6 +10,7 @@ layout: blog
   <div><p class="eyebrow">NOTES & PRACTICE <span class="eyebrow-line"></span></p>
   <h1 id="page-title">{{ page.heading | default: '技术笔记' | escape }}<span class="title-dot">.</span></h1>
   <p class="intro-description">{{ page.description | escape }}</p></div>
+  {% include field.html %}
   <div class="intro-index"><span>{% if posts.size < 10 %}0{% endif %}{{ posts | size }}</span><p>篇笔记 <span aria-hidden="true">/</span> 持续积累</p></div>
 </section>
 {% if page.series %}{% if page.series == 'realtime' %}{% include series-realtime.html %}{% else %}{% include series-loop.html %}{% endif %}{% endif %}

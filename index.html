@@ -5,11 +5,19 @@ permalink: /
 ---
 {% assign p = site.data.profile %}
 <section class="hero" id="about">
+  {% include field.html %}
   <p class="eyebrow"><span class="eyebrow-line"></span><span data-lang="en">APPLIED AI · RESEARCH & ENGINEERING</span><span data-lang="zh">应用 AI · 研究与工程实践</span></p>
   <h1>{% include bilingual.html text=p.hero_title %}<span class="title-dot">.</span></h1>
   <p class="hero-intro">{% include bilingual.html text=p.intro %}</p>
   <div class="hero-actions"><a class="button-primary" href="#projects"><span data-lang="en">Explore my work</span><span data-lang="zh">查看项目</span><span aria-hidden="true">↘</span></a><a class="text-action" href="mailto:{{ p.email }}"><span data-lang="en">Get in touch</span><span data-lang="zh">邮件联系</span><span aria-hidden="true">↗</span></a></div>
   <div class="metrics" aria-label="Selected highlights">{% for metric in p.metrics %}<div class="metric glass-soft reveal"><strong>{{ metric.value }}</strong><span class="metric-label">{% include bilingual.html text=metric.label %}</span><p>{% include bilingual.html text=metric.note %}</p></div>{% endfor %}</div>
+</section>
+<section class="lab-notes" aria-labelledby="notes-heading">
+  <div><h2 id="notes-heading"><span data-lang="en">Recent writing</span><span data-lang="zh">近期研究笔记</span></h2>
+    <a href="{{ '/blog/' | relative_url }}"><span data-lang="en">Index</span><span data-lang="zh">全部文章</span> ({{ site.data.blog.posts.size }}) ↗</a></div>
+  {% for note in site.data.blog.posts limit:3 %}
+    <a href="{{ note.url | relative_url }}"><time datetime="{{ note.date }}">{{ note.date | date: '%Y.%m.%d' }}</time><strong>{{ note.title | escape }}</strong><span aria-hidden="true">↗</span></a>
+  {% endfor %}
 </section>
 <section class="content-section focus-section" aria-labelledby="focus-title">
   <div class="section-heading"><p class="section-number">01 /</p><h2 id="focus-title"><span data-lang="en">What I work on</span><span data-lang="zh">研究与实践方向</span></h2></div>

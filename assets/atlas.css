@@ -1,0 +1,74 @@
+/* Research atlas: ink, uncoated paper and a single plotter blue. */
+@media screen {
+html:root{--paper:#fafaf7;--surface:#fff;--ink:#141c29;--muted:#495765;--faint:#566476;--line:#d4d9df;--hairline:var(--line);--accent:#154cdc;--accent-strong:#103cb2;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+html:root[data-theme=dark]{--paper:#0d1118;--surface:#151c26;--ink:#eef3fc;--muted:#b3becc;--faint:#96a9bf;--line:#2b3646;--accent:#8eb3ff;--accent-strong:#a4c6ff}
+html:root,html body.glass-site{background:var(--paper);color:var(--ink)}
+.glass-site .bg-layer,.profile-site .sidebar-note{display:none}
+html .glass-site .site-header{background:var(--paper);box-shadow:none;backdrop-filter:none;border-bottom:1px solid var(--line)}
+html .glass-site :is(.glass,.glass-soft,.article-toc,.post-row,.sidebar-section,.post-thumb,.article-cover,.profile-meta,.identity,.profile-links){
+  border:0;border-radius:0;box-shadow:none;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;transform:none
+}
+.glass-site :is(.eyebrow,.section-number,.project-category,.post-meta,.article-category,.lab-notes time,.lab-notes>div>a,.phase figcaption){font:500 11px/1.6 var(--mono);letter-spacing:.075em;color:var(--accent)}
+.glass-site .wordmark{font-style:italic;font-weight:600}
+.profile-site .hero,.blog-site .blog-intro{position:relative;isolation:isolate}
+.glass-site figure.phase{position:absolute;right:0;top:0;width:39%;margin:0;color:var(--accent);background-image:radial-gradient(circle,color-mix(in srgb,var(--muted) 26%,transparent) .7px,transparent 1px);background-size:13px 13px}
+.phase svg{width:100%;display:block}
+.phase .mesh{stroke:currentColor;stroke-width:1;fill:var(--paper)}
+.phase figcaption{text-align:center;background:var(--paper);padding-top:10px}
+.profile-site .hero h1{font:500 clamp(44px,4.25vw,64px)/1.035 var(--serif);letter-spacing:-.046em;max-width:58%;margin:26px 0}
+html[data-language=zh] .profile-site .hero h1{font:600 clamp(35px,3.6vw,54px)/1.25 var(--sans);letter-spacing:-.045em}
+.profile-site .hero-intro{max-width:61%;line-height:1.75;font-size:15px}
+.profile-site .metrics{gap:0;border-block:1px solid var(--line);margin-top:32px}
+.profile-site .metric{padding:18px 10px 18px 0}
+.profile-site .metric+.metric{border-left:1px solid var(--line);padding-left:18px}
+.profile-site :is(.identity,.profile-meta,.profile-links){padding:14px 0}
+.profile-site .identity{padding-top:0}
+.profile-site .profile-sidebar{border-right:1px solid var(--line);padding-right:24px}
+.profile-site .page-shell{gap:clamp(30px,4.2vw,68px);padding-top:52px}
+.profile-site :is(.publication,.project-card,.focus-item,.timeline-item,.education-item,.oss-org,.contact-section){border-top:1px solid var(--line);padding-inline:0}
+.profile-site .button-primary{background:var(--accent-strong);color:var(--paper);border-radius:5px;box-shadow:none}
+.profile-site .lab-notes{margin-top:42px}
+.lab-notes>div,.lab-notes>a{display:flex;align-items:baseline;gap:20px;padding-block:15px;border-bottom:1px solid var(--line)}
+.lab-notes>div{justify-content:space-between}
+.profile-site .lab-notes h2{font:500 30px/1.2 var(--serif);letter-spacing:-.025em}
+.lab-notes strong{font:500 15px/1.65 var(--sans);flex:1}
+.lab-notes>a span{color:var(--accent)}
+.blog-site .blog-intro{padding-block:64px;border-block-end:1px solid var(--line)}
+.blog-site .blog-intro>div:first-child{max-width:50%}
+.blog-site .blog-intro .phase{width:25%;right:17%;top:50%;transform:translateY(-50%)}
+.blog-site .blog-intro h1{font-weight:600;letter-spacing:-.055em}
+html .blog-site .post-row{padding:28px 0;margin:0;border-bottom:1px solid var(--line)}
+.blog-site .post-row h2{line-height:1.42;font-weight:600;letter-spacing:-.025em}
+.blog-site .post-row:hover h2 a{color:var(--accent)}
+.blog-site .article-entry{font-size:17px;line-height:1.95;overflow-wrap:anywhere}
+.blog-site .article-entry p{margin-block:1.25em}
+.blog-site .article-entry h2{margin-top:2em;padding-top:.7em;border-top:1px solid var(--line)}
+.blog-site .article-toc{border-left:1px solid var(--line)}
+@media(max-width:960px){
+ .blog-site .blog-intro .phase{display:none}
+ .blog-site .blog-intro>div:first-child{max-width:75%}
+}
+@media(max-width:800px){
+ .profile-site .profile-sidebar{border-right:none;padding:0}
+ .profile-site .page-shell{padding-top:22px}
+ .profile-site .hero h1{font-size:clamp(34px,6vw,47px)}
+ .profile-site .hero-intro{max-width:100%}
+ .profile-site .hero .phase{top:42px;width:36%}
+ .phase figcaption{display:none}
+ .blog-site .blog-intro{padding-block:32px}
+ .blog-site .article-entry{font-size:16px}
+}
+@media(max-width:620px){
+ .profile-site .hero h1,html[data-language=zh] .profile-site .hero h1{font-size:clamp(33px,8.4vw,44px);max-width:100%;margin-block:16px}
+ .profile-site .hero .phase{position:relative;top:auto;width:100%;height:132px;margin-bottom:24px}
+ .phase svg{height:100%}
+ .glass-site .hero .eyebrow{letter-spacing:.035em;font-size:10px}
+ .profile-site .metric+.metric{padding-left:10px}
+ .lab-notes>a{display:grid;grid-template-columns:1fr auto;gap:5px}
+ .lab-notes time{grid-column:1/-1}
+ .lab-notes>div{gap:8px}
+ .profile-site .lab-notes h2{font-size:23px}
+ .blog-site .blog-intro>div:first-child{max-width:100%}
+}
+}
+@media print{.phase{display:none}}

@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /life-os.json
+---
+{"version":1,"posts":[{% for post in site.data.blog.posts %}{"path":{{ post.url | jsonify }},"title":{{ post.title | jsonify }},"date":{{ post.date | slice: 0,10 | jsonify }},"category":{{ post.category | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}

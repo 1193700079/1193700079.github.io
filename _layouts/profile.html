@@ -20,6 +20,8 @@
   <script>try{var t=localStorage.getItem('profile-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0b0d12':'#eef3f8');}catch(e){}</script>
   <script>try{var language=localStorage.getItem('profile-language');if(language==='zh'){document.documentElement.dataset.language='zh';document.documentElement.lang='zh-CN';}}catch(e){}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ruiqing Yang","alternateName":"杨瑞卿","url":"https://1193700079.github.io/","jobTitle":"LLM Engineer","sameAs":["https://github.com/1193700079"]}</script>
+  <link rel="stylesheet" href="{{ '/assets/atlas.css' | relative_url }}">
+  <script defer src="{{ '/assets/atlas.js' | relative_url }}"></script>
 </head>
 <body class="profile-site glass-site{% if page.cv %} cv-page{% endif %}">
   <div class="bg-layer bg-light" aria-hidden="true"></div>

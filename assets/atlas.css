@@ -52,13 +52,13 @@ html .blog-site .post-row{padding:28px 0;margin:0;border-bottom:1px solid var(--
  .profile-site .profile-sidebar{border-right:none;padding:0}
  .profile-site .page-shell{padding-top:22px}
  .profile-site .hero h1{font-size:clamp(34px,6vw,47px)}
- .profile-site .hero-intro{max-width:100%}
  .profile-site .hero .phase{top:42px;width:36%}
  .phase figcaption{display:none}
  .blog-site .blog-intro{padding-block:32px}
  .blog-site .article-entry{font-size:16px}
 }
 @media(max-width:620px){
+ .profile-site .hero-intro{max-width:100%}
  .profile-site .hero h1,html[data-language=zh] .profile-site .hero h1{font-size:clamp(33px,8.4vw,44px);max-width:100%;margin-block:16px}
  .profile-site .hero .phase{position:relative;top:auto;width:100%;height:132px;margin-bottom:24px}
  .phase svg{height:100%}

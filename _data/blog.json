@@ -1,6 +1,113 @@
 {
   "posts": [
     {
+      "id": "life-os-01",
+      "url": "/life-os-01.html",
+      "title": "重新定义 Life OS：五年后，我想从一次面试里找回什么？",
+      "date": "2026-12-15T06:33:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "一句「有几个问题没答好」，该记进日记、求职进度，还是学习计划？从一次面试出发，梳理个人操作系统的五层能力、十个领域，以及第一版该做的取舍。",
+      "minutes": 10,
+      "toc": [
+        {
+          "id": "definition",
+          "title": "一、重新定义 Life OS",
+          "level": 1
+        },
+        {
+          "id": "priorities",
+          "title": "二、几个目标在争夺同一个晚上",
+          "level": 1
+        },
+        {
+          "id": "layers",
+          "title": "三、从留下记录到替我办事",
+          "level": 1
+        },
+        {
+          "id": "capture",
+          "title": "1. 感知：少填表，区分事实和推测",
+          "level": 2
+        },
+        {
+          "id": "memory",
+          "title": "2. 记忆：一场面试只有一份原始记录",
+          "level": 2
+        },
+        {
+          "id": "model",
+          "title": "3. 认知：允许我纠正的个人画像",
+          "level": 2
+        },
+        {
+          "id": "decisions",
+          "title": "4. 决策：建议要经得起追问",
+          "level": 2
+        },
+        {
+          "id": "assistant",
+          "title": "5. 执行：我只想面对一个助理",
+          "level": 2
+        },
+        {
+          "id": "domains",
+          "title": "四、十个领域，共用一套记忆",
+          "level": 1
+        },
+        {
+          "id": "scenarios",
+          "title": "五、用四个日常场景检验设计",
+          "level": 1
+        },
+        {
+          "id": "morning",
+          "title": "早上起床",
+          "level": 2
+        },
+        {
+          "id": "video",
+          "title": "刷到一个有价值的视频",
+          "level": 2
+        },
+        {
+          "id": "interview",
+          "title": "面试结束",
+          "level": 2
+        },
+        {
+          "id": "review",
+          "title": "月底复盘",
+          "level": 2
+        },
+        {
+          "id": "devices",
+          "title": "六、不同设备，不同分工",
+          "level": 1
+        },
+        {
+          "id": "scope",
+          "title": "七、第一版做到哪里",
+          "level": 1
+        },
+        {
+          "id": "next",
+          "title": "八、先把产品定义清楚",
+          "level": 1
+        }
+      ],
+      "body_sha256": "760fd7dcb87dd5cf65a957205eac3ab8326fafcd0ff6f98749d8508eec357bd2",
+      "category": "life-os",
+      "category_url": "/topics/life-os/",
+      "tags": [
+        "agent",
+        "architecture"
+      ],
+      "tag": "agent",
+      "tag_url": "/tags/agent/",
+      "cover": "/assets/blog/covers/life-os-01.svg"
+    },
+    {
       "id": "code-bench-level1",
       "url": "/code-bench-level1.html",
       "title": "大模型编程能力测试集 · Level 1：三套试卷 300 题（中级 / 高级 / 专家）",
@@ -3552,6 +3659,11 @@
       "name": "论文周报",
       "url": "/categories/%E8%AE%BA%E6%96%87%E5%91%A8%E6%8A%A5/",
       "count": 1
+    },
+    {
+      "name": "life-os",
+      "url": "/topics/life-os/",
+      "count": 1
     }
   ],
   "tags": [
@@ -3568,12 +3680,12 @@
     {
       "name": "agent",
       "url": "/tags/agent/",
-      "count": 9
+      "count": 10
     },
     {
       "name": "architecture",
       "url": "/tags/architecture/",
-      "count": 8
+      "count": 9
     },
     {
       "name": "engineering",

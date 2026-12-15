@@ -1,6 +1,58 @@
 {
   "posts": [
     {
+      "id": "life-os-02",
+      "url": "/life-os-02.html",
+      "title": "Life OS 的记忆层：AI 怎么知道自己记错了？",
+      "date": "2026-12-15T08:20:34.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "从一顿改过价的午餐，聊到下一次面试前的十分钟。我想给个人助理留两本日记，一本记我的经历，一本记它自己犯过的错。",
+      "minutes": 8,
+      "toc": [
+        {
+          "id": "lunch",
+          "title": "一、从一顿改过价的午餐说起",
+          "level": 1
+        },
+        {
+          "id": "identity",
+          "title": "二、我想给一段经历留两只钟",
+          "level": 1
+        },
+        {
+          "id": "topics",
+          "title": "三、有些类目，我事先想不到",
+          "level": 1
+        },
+        {
+          "id": "recall",
+          "title": "四、面试前十分钟，屏幕上只留三条",
+          "level": 1
+        },
+        {
+          "id": "reflection",
+          "title": "五、每天夜里，AI 也该复盘自己",
+          "level": 1
+        },
+        {
+          "id": "test",
+          "title": "六、怎么知道它确实更懂我了？",
+          "level": 1
+        }
+      ],
+      "body_sha256": "505fc1356e25ee1fe7ae9a199b318ca6e60d804aa4457a17744757591618737b",
+      "category": "life-os",
+      "category_url": "/topics/life-os/",
+      "tags": [
+        "agent",
+        "architecture"
+      ],
+      "tag": "agent",
+      "tag_url": "/tags/agent/",
+      "cover": "/assets/blog/covers/life-os-02.svg"
+    },
+    {
       "id": "life-os-01",
       "url": "/life-os-01.html",
       "title": "重新定义 Life OS：五年后，我想从一次面试里找回什么？",
@@ -3663,7 +3715,7 @@
     {
       "name": "life-os",
       "url": "/topics/life-os/",
-      "count": 1
+      "count": 2
     }
   ],
   "tags": [
@@ -3680,12 +3732,12 @@
     {
       "name": "agent",
       "url": "/tags/agent/",
-      "count": 10
+      "count": 11
     },
     {
       "name": "architecture",
       "url": "/tags/architecture/",
-      "count": 9
+      "count": 10
     },
     {
       "name": "engineering",

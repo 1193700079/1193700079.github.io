@@ -8,7 +8,7 @@
       "year": "2026",
       "month": "2026-12",
       "summary": "一句「有几个问题没答好」，该记进日记、求职进度，还是学习计划？从一次面试出发，梳理个人操作系统的五层能力、十个领域，以及第一版该做的取舍。",
-      "minutes": 10,
+      "minutes": 9,
       "toc": [
         {
           "id": "definition",
@@ -87,16 +87,16 @@
         },
         {
           "id": "scope",
-          "title": "七、第一版做到哪里",
+          "title": "七、下一次面试前的十分钟",
           "level": 1
         },
         {
           "id": "next",
-          "title": "八、先把产品定义清楚",
+          "title": "八、五年后，我想找回什么？",
           "level": 1
         }
       ],
-      "body_sha256": "760fd7dcb87dd5cf65a957205eac3ab8326fafcd0ff6f98749d8508eec357bd2",
+      "body_sha256": "70bf139be850cb7b03fa4ca5c164442e6fc43a2673e5246d7daa430f6ba4b569",
       "category": "life-os",
       "category_url": "/topics/life-os/",
       "tags": [

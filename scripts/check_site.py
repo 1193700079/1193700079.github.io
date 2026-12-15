@@ -8,7 +8,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 
-SITE_HOST = "1193700079.github.io"
+SITE_HOST = "cypher-llm.website"
 BODY_START = "<!-- article-body:start -->"
 BODY_END = "<!-- article-body:end -->"
 POST_PATHS = {

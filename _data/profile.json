@@ -83,7 +83,7 @@
         "en": "An independent product developed in my spare time, combining image generation, video generation, and an infinite canvas. All platform models are deployed on local GPUs, with LoRA training and ComfyUI workflow tuning for specific creative scenarios.",
         "zh": "业余时间开发的个人产品，整合图像生成、视频生成与无限画布。平台模型均基于本地 GPU 部署，面向特定创作场景开展 LoRA 训练，并基于 ComfyUI 进行工作流编排与定向调优。"
       },
-      "url": "https://ic.xshow.live",
+      "url": "https://ic.xcodex.vip/ictv",
       "tags": [
         "LoRA",
         "ComfyUI",

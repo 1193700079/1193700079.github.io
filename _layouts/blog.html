@@ -44,6 +44,6 @@
   <footer class="site-footer"><div><span>© {{ 'now' | date: '%Y' }} Ruiqing Yang <span class="footer-separator">/</span> 杨瑞卿</span><span><a href="{{ '/atom.xml' | relative_url }}">RSS 订阅</a><a href="https://github.com/1193700079/1193700079.github.io" target="_blank" rel="noopener noreferrer">网站源码 ↗</a></span></div></footer>
   <script>(function(){var b=document.querySelector('.theme-button');if(!b)return;var r=document.documentElement;var apply=function(t){r.setAttribute('data-theme',t);b.setAttribute('aria-pressed',String(t==='dark'));b.setAttribute('aria-label',t==='dark'?'切换为浅色玻璃主题':'切换为深色棱镜主题');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0b0d12':'#eef3f8');try{localStorage.setItem('profile-theme',t);}catch(e){}};apply(r.getAttribute('data-theme')||'light');b.addEventListener('click',function(){apply(r.getAttribute('data-theme')==='dark'?'light':'dark');});})();</script>
   <script src="{{ '/assets/blog/blog.js' | relative_url }}" defer></script>
-  <script id="MathJax-script" defer src="{{ '/assets/mathjax/tex-mml-chtml.js' | relative_url }}"></script>
+  {% unless page.mathjax == false %}<script id="MathJax-script" defer src="{{ '/assets/mathjax/tex-mml-chtml.js' | relative_url }}"></script>{% endunless %}
 </body>
 </html>

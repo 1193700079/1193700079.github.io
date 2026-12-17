@@ -2,13 +2,13 @@
  {
   "id": "s5000-seven-days",
   "fig": 47,
-  "title": "DPA4C 训练引擎",
-  "sub": "MUSA  /  MIXED DERIVATIVES",
-  "hook": "让力的残差穿过描述符，回到全部 17 组参数。",
+  "title": "梯度之后",
+  "sub": "S5000   /   KERNEL TUNING",
+  "hook": "原始梯度对齐以后，Adam 为何写出不同的权重？",
   "motif": "chip",
-  "accent": "green",
-  "cap": "能量与力联合训练",
-  "label": "S5000"
+  "accent": "purple",
+  "cap": "DPA4C · MUSA",
+  "label": "H96"
  },
  {
   "id": "code-bench-level1",

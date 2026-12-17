@@ -3,22 +3,32 @@
     {
       "id": "s5000-seven-days",
       "url": "/s5000-seven-days.html",
-      "title": "在 S5000 上重写 DPA4C 训练引擎｜混合二阶反传与 MUSA 内核融合",
+      "title": "梯度相同，Adam 为什么给出不同的权重？｜S5000 上的 DPA4C 算子调优",
       "date": "2026-12-17T04:54:00.000Z",
       "year": "2026",
       "month": "2026-12",
-      "summary": "一次训练更新里，哪些边可以共享计算，哪些梯度必须等全卡算完？我从力损失推到 H96 内核，用设备时间线和交替实测解释 189.81 μs/步的构成，也复盘了为什么放弃一个快 3.11% 的版本。附计时数据、梯度校验代码和 MD 性能估算器。",
-      "minutes": 20,
+      "summary": "回放 63 个 MUSA 训练算子候选。通过初始能量和力检查的 51 个候选中，有 15 个在第 12,000 步的状态摘要与对照不同。沿着梯度归约、裁剪和 Adam 拆开原因，附可交互的候选回放、MUSA 微基准和复算数据。",
+      "minutes": 26,
       "toc": [
         {
-          "id": "measurement",
-          "title": "一、183.69× 测量的是哪一段",
+          "id": "selection",
+          "title": "一、如果让调优器只看步时，它会选谁？",
           "level": 1
         },
         {
-          "id": "trace",
-          "title": "二、空核要 8.36 μs，删掉十次发射能省多少？",
+          "id": "gram",
+          "title": "二、梯度相同，为什么 Adam 还能走向不同的权重？",
           "level": 1
+        },
+        {
+          "id": "one-step",
+          "title": "从同一个第 500 步状态重放",
+          "level": 2
+        },
+        {
+          "id": "clip-test",
+          "title": "把裁剪系数单独拿出来做对照",
+          "level": 2
         },
         {
           "id": "mixed",
@@ -31,38 +41,23 @@
           "level": 2
         },
         {
-          "id": "bond",
-          "title": "四、把径向计算从有向边移到原子对",
-          "level": 1
-        },
-        {
-          "id": "memory",
-          "title": "把省下的字节算清楚",
-          "level": 2
-        },
-        {
           "id": "mapping",
-          "title": "五、一个训练步为什么还留着 12 次发射",
+          "title": "四、在不改变归约树的条件下移动计算",
           "level": 1
         },
         {
-          "id": "h96",
-          "title": "H96 的线程映射",
+          "id": "reduction",
+          "title": "把 384 个线程的归约交给 96 个线程",
           "level": 2
         },
         {
-          "id": "clip",
-          "title": "把预条件的两次矩阵乘并进 Adam",
+          "id": "effect",
+          "title": "分离四路私有化与调制位置的收益",
           "level": 2
-        },
-        {
-          "id": "ablation",
-          "title": "六、把一次快了 4.71% 的结果拆开",
-          "level": 1
         },
         {
           "id": "numerics",
-          "title": "七、数学正确、浮点一致、训练收敛，分别怎么验",
+          "title": "五、通过了哪些正确性检查？",
           "level": 1
         },
         {
@@ -77,26 +72,76 @@
         },
         {
           "id": "trajectory",
-          "title": "最后才是 42 万步",
+          "title": "从检查点回到验证集",
           "level": 2
         },
         {
           "id": "a08",
-          "title": "八、9 个构象怎样贡献了 93.68% 的新增误差",
+          "title": "为什么还要看分组误差",
+          "level": 2
+        },
+        {
+          "id": "measurement",
+          "title": "六、从独立算子回到完整训练",
           "level": 1
         },
         {
-          "id": "inference",
-          "title": "九、只把拟合层做快两倍，MD 能快多少？",
+          "id": "ablation",
+          "title": "控制执行顺序",
+          "level": 2
+        },
+        {
+          "id": "trace",
+          "title": "发射空隙能解释多少步时？",
+          "level": 2
+        },
+        {
+          "id": "clip",
+          "title": "预条件矩阵和裁剪次序",
+          "level": 2
+        },
+        {
+          "id": "related",
+          "title": "七、这组结果与已有工作的关系",
           "level": 1
         },
         {
           "id": "reproduce",
-          "title": "十、复算数据和梯度",
+          "title": "八、代码与复算",
           "level": 1
+        },
+        {
+          "id": "appendix",
+          "title": "附录　完整路径与推理成本",
+          "level": 1
+        },
+        {
+          "id": "bond",
+          "title": "把径向计算从有向边移到原子对",
+          "level": 2
+        },
+        {
+          "id": "memory",
+          "title": "把省下的字节算清楚",
+          "level": 2
+        },
+        {
+          "id": "execution",
+          "title": "一次参数更新的 12 次发射",
+          "level": 2
+        },
+        {
+          "id": "h96",
+          "title": "H96 的线程映射",
+          "level": 2
+        },
+        {
+          "id": "inference",
+          "title": "只把拟合层做快两倍，MD 能快多少？",
+          "level": 2
         }
       ],
-      "body_sha256": "ab2629cfdfdc0cee0646e9f7222ccf5a2c920c68a7adfc379f16cf574ed39fda",
+      "body_sha256": "f477d0e79c89bc928892de9c4854e4df52e9744b7cebaef5aa81d7dc4b1a1860",
       "category": "工程实践",
       "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
       "tags": [

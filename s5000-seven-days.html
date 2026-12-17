@@ -53,7 +53,7 @@ t2 = clock()</code></pre>
 <h1 id="mixed">三、把力损失写成一次混合 Hessian 向量积</h1>
 <p>设一帧有 N 个原子，坐标为 R，模型参数为 θ，预测的体系总能量为 E。力为 F = −∇<sub>R</sub>E。记总能量与力残差为 ΔE、ΔF。对当前训练步，能量和力的损失系数分别为 p<sub>E</sub> 与 p<sub>F</sub>。实现采用的标量损失是</p>
 <div class="s5-eq" tabindex="0" role="group" aria-label="公式 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo>=</mo><mfrac><msub><mi>p</mi><mi>E</mi></msub><mi>N</mi></mfrac><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>E</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mfrac><msub><mi>p</mi><mi>F</mi></msub><mrow><mn>3</mn><mi>N</mi></mrow></mfrac><mo stretchy="false">∥</mo><mi mathvariant="normal">Δ</mi><mi>F</mi><msubsup><mo stretchy="false">∥</mo><mn>2</mn><mn>2</mn></msubsup><mi mathvariant="normal">.</mi></mrow></semantics></math></div>
-<p>能量项只除一次 N，因为这里的 ΔE 是体系总能量之差。对照 PyTorch 参考实现时，这一项要先核对。把每原子误差先除以 N 再平方，会让不同尺寸的帧获得不同的相对权重。</p>
+<p>能量项只除一次 N，因为这里的 ΔE 是体系总能量之差。对照 PyTorch 参考实现时，这一项要先核对。若把总能量残差先除以 N 再平方，能量项会多出一个 1/N，等于按帧大小重新加权。</p>
 <p>先由预测能量、力和标签构造两个伴随量。标量 λ 是总能量的损失导数，向量 v 取力损失导数的负值。负号来自力的定义。</p>
 <div class="s5-eq" tabindex="0" role="group" aria-label="公式 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>p</mi><mi>E</mi></msub></mrow><mi>N</mi></mfrac><mi mathvariant="normal">Δ</mi><mi>E</mi><mo separator="true">,</mo><mspace width="2em"/><mi>v</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mn>2</mn><msub><mi>p</mi><mi>F</mi></msub></mrow><mrow><mn>3</mn><mi>N</mi></mrow></mfrac><mi mathvariant="normal">Δ</mi><mi>F</mi><mi mathvariant="normal">.</mi></mrow></semantics></math></div>
 <p>对 θ 求导，混合偏导按「参数行、坐标列」排列，就得到</p>
@@ -107,7 +107,7 @@ z = fmaf(dX[k][r], G_z[k][j], z);</code></pre>
 <p>第 06 步得到所有原子的 v。第 07 步才可以读任意邻居的 v<sub>j</sub>。如果把这两段放在常规网格的不同 CTA 里，中间只插 <code>__syncthreads()</code>，读者可能早于写者。目标机器报告 <code>cooperativeLaunch = 0</code>，所以我保留同一条流上的内核边界。仅凭 occupancy 能容纳 56 个块，推不出调度器一定让 56 个块同时前进。</p>
 <p>第 11 步则可以做横向融合。拟合网络的权重梯度和描述符末端归约写入不同参数段。两组 CTA 放进同一个 grid，按整块一致的条件分派。接下来的 <code>update</code> 才读取全局梯度范数。把 Adam 一起塞进第 11 步，某个 CTA 就可能用半份梯度算裁剪系数。</p>
 <h2 id="h96">H96 的线程映射</h2>
-<p>A01、G06 的拟合层每个中心原子使用 384 个线程。连续 4 个 lane 算一个输出神经元，每个 lane 做 6 次 <code>float4</code> 装载，刚好覆盖 4 × 6 × 4 = 96 个输入。各 lane 用四条独立累加链，最后做两级 XOR shuffle。第一层从 70 维补零到 96 维，前向读转置权重，反向读原布局。Adam 写主权重时同步维护转置副本。</p>
+<p>A01、G06 的拟合层每个中心原子使用 384 个线程。连续 4 个 lane 算一个输出神经元。每个 lane 迭代 6 轮，每轮从权重和共享内存中的输入各读一个 <code>float4</code>，用四条独立的 FMA 累加链，合起来刚好覆盖 4 × 6 × 4 = 96 个输入。最后各 lane 合并本地部分和，再做两级 XOR shuffle。这里数的是源代码中的数据访问，不能直接换算成 HBM 事务数。第一层从 70 维补零到 96 维，前向读转置权重，反向读原布局。Adam 写主权重时同步维护转置副本。</p>
 <p>这里没有把拟合层拍扁成一个“大 GEMM”就结束。要算出力残差，必须先有第一次反传的结果。要做第二次反传，又需要第一次留下的导数。A01、G06 的 <code>Tape</code> 保存 6 组 3 × 96 的 FP32 数据，每原子 6,912 B。重算能省掉一部分读写，也会延长依赖链。实测前我不会把它记作收益。</p>
 <p>A08 的公开训练帧只有 1 到 12 个原子。它的拟合前向保留 8 个 lane 对一个神经元，梯度核却从 384 线程减到 128，其中 96 个线程各负责一个输出列。旧实现由四组线程分别处理原子编号模 4 的四条子序列。新实现把四条子序列搬进同一线程的四个累加器，归约树保持原样。</p>
 <pre><code>float q[4] = {};

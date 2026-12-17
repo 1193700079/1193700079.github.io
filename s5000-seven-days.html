@@ -34,7 +34,7 @@ description: "回放 63 个 MUSA 训练算子候选。通过初始能量和力�
 <tr><td>加第 12,000 步摘要</td><td>36</td><td>按定义为 0</td><td>参照</td></tr>
 </tbody></table>
 <p>表里的两个问题有不同答案。<strong>检查梯度改变了两组的首选，检查状态缩小了可选范围。</strong>这个区别很容易被“淘汰 27 个候选”掩盖。那三个漏过梯度检查的实现都慢于本组的 base，所以状态检查没有再改变任何一组的首选。</p>
-<figure class="article-figure s5-plate" id="plate-2"><img src="/assets/blog/s5000/figures/suite-matrix.svg" width="505" height="247" alt="13 组、76 条记录从快到慢排列，三组的首选不同，额外步时为 1.609%、7.425% 和 0.105%。" loading="lazy" decoding="async"><figcaption><strong>图 2　按组重放全部 76 条记录。</strong>每行包含对照 B。E、F、G、S 表示第一次检出差异的项目，依次是原子能量、力、原始梯度和第 6,000 步摘要。黑框标出通过所有检查的最快实现。点图可放大。</figcaption></figure>
+<figure class="article-figure s5-plate" id="plate-2"><img src="/assets/blog/s5000/figures/suite-matrix.svg" width="505" height="247" alt="13 组、76 条记录从快到慢排列，三组的首选不同，额外步时为 1.609%、7.425% 和 0.105%。" loading="lazy" decoding="async"><figcaption><strong>图 2　按组重放全部 76 条记录。</strong>每行包含对照 B。E、F、G、S 表示第一次检出差异的项目，依次是原子能量、力、原始梯度和第 6,000 步摘要。黑框标出通过所有检查的最快实现。</figcaption></figure>
 <p>试试下面的回放。先选 <code>A01-hot</code>，把条件从能量和力切到原始梯度。然后换到 <code>A08-gram</code>，看增加第 6,000 步检查后，哪些行被排除。回放只读取已归档的观测，不在浏览器里执行 GPU 内核。</p>
 <div id="s5-replay" hidden>
 <div class="s5-tools"><label>实验组<select data-suite aria-label="选择实验组"></select></label>
@@ -123,6 +123,7 @@ float grad = (q[0] + q[1]) + (q[2] + q[3]);</code></pre>
 <tr><td>prime4_lane</td><td>每边 8 线程</td><td>私有四路</td><td>177.748</td></tr></tbody></table>
 <p>比较最后两行，调制分工固定，四路私有化对应约 0.45% 的吞吐差异。12 个区间中有 11 个方向一致。相邻区间在同一条训练轨迹上，不能当作 12 个独立种子。用第一行和最后一行比较，整个组合的短测提升为 5.08%。</p>
 <p>另外一轮独立进程测量中，我把 V15 和入选的 V16 依次按 ABBA 跑完。A08 的四次步时为 186.405、177.963、178.150、186.476 μs。两端分别配对，再取吞吐比的几何平均，得到 <strong>4.71%</strong>。这个数属于组合，不能全部记到四路归约上。</p>
+<figure class="article-figure s5-plate" id="plate-5"><img src="/assets/blog/s5000/figures/timing.svg" width="505" height="167" alt="对照的十二段中私有四路实现有十一段更快。独立进程实验中银钯任务的组合方案吞吐提高 4.71%。" loading="lazy" decoding="async"><figcaption><strong>图 5　局部改动和组合收益的分母不同。</strong>左边每个点是一对 500 步区间的步时差，第 10 段方向相反。右边每行的空心圆对应两个进程对的吞吐变化，方块为两对倍率的几何平均减一。原始步时见<a href="#ablation">第六节</a>。</figcaption></figure>
 
 <h1 id="numerics">五、通过了哪些正确性检查？</h1>
 <h2 id="counterexamples">先让错误实现确实失败</h2>
@@ -185,7 +186,6 @@ float grad = (q[0] + q[1]) + (q[2] + q[3]);</code></pre>
 <p><strong>V12 到 V16 的吞吐提升是 23.30%。</strong>183.69× 包含此前从通用训练路径切换到专用引擎的全部差异。R3 原版测到 12,000 步，V16 三题各完成 13 万、42 万、19 万步。把数据准备、训练、校准和导出一起计入，三个入口分别用时 151、182 和 172 秒。这组数据不能给出端到端总耗时的加速比。</p>
 <blockquote><p>截至 2026 年 12 月 17 日，我的八次提交还没有可排名的综合成绩。最近一次正式评测用的是 V12，A08 未通过隐藏精度门槛。平台只给出了失败类型，未说明是能量还是力超限。下文的 V16 是开发集实验。</p></blockquote>
 <h2 id="ablation">控制执行顺序</h2>
-<figure class="article-figure s5-plate" id="plate-5"><img src="/assets/blog/s5000/figures/timing.svg" width="505" height="167" alt="对照的十二段中私有四路实现有十一段更快。独立进程实验中银钯任务的组合方案吞吐提高 4.71%。" loading="lazy" decoding="async"><figcaption><strong>图 5　局部改动和组合收益的分母不同。</strong>左边每个点是一对 500 步区间的步时差，第 10 段方向相反。右边空心圆是两对独立进程的吞吐变化，方块是两对倍率的几何平均减一。</figcaption></figure>
 <p>再看独立进程。用 A 表示 V15，B 表示 V16。一次 ABBA 有两对，分别算首对和末对的 A 耗时除以 B 耗时，再取几何平均。下面直接给出每次进程的稳态步时，单位为 μs。</p>
 <table><thead><tr><th>任务与开发卡</th><th>次序</th><th>四次进程步时</th><th>吞吐变化</th></tr></thead><tbody>
 <tr><td>A01 · dev4</td><td>ABBA</td><td>224.14 / 222.70 / 224.51 / 223.94</td><td>+0.20%</td></tr>

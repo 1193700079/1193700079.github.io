@@ -1,6 +1,59 @@
 {
   "posts": [
     {
+      "id": "s5000-seven-days",
+      "url": "/s5000-seven-days.html",
+      "title": "S5000 参赛手记｜183.69× 和成绩单上空着的那一格",
+      "date": "2026-12-17T04:54:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "在摩尔线程 S5000 上优化原子势模型，开发卡上训练加速 183.69 倍，八次提交却还没有总分。整理实验记录时，我比对了六份银钯合金模型，发现它们的哈希一模一样。",
+      "minutes": 9,
+      "toc": [
+        {
+          "id": "atoms",
+          "title": "一、先让几个原子动起来",
+          "level": 1
+        },
+        {
+          "id": "reload",
+          "title": "二、没多训一步，力误差从 488 降到了 74",
+          "level": 1
+        },
+        {
+          "id": "five-hundred",
+          "title": "三、那条跑到 500× 的捷径，我删了",
+          "level": 1
+        },
+        {
+          "id": "one-bond",
+          "title": "四、两个方向，能省下哪一半？",
+          "level": 1
+        },
+        {
+          "id": "measurement",
+          "title": "五、少了三分之一的临时空间，快了多少？",
+          "level": 1
+        },
+        {
+          "id": "one-file",
+          "title": "六、六个版本，怎么只有一份模型？",
+          "level": 1
+        }
+      ],
+      "body_sha256": "b6a1cca6c22d44d4a0f86b50aaf2633713441c841f04b5021635582ca2636a92",
+      "category": "工程实践",
+      "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
+      "tags": [
+        "engineering",
+        "training",
+        "inference"
+      ],
+      "tag": "engineering",
+      "tag_url": "/tags/engineering/",
+      "cover": "/assets/blog/covers/s5000-seven-days.svg"
+    },
+    {
       "id": "life-os-02",
       "url": "/life-os-02.html",
       "title": "Life OS 的记忆层：AI 怎么知道自己记错了？",
@@ -3690,7 +3743,7 @@
     {
       "name": "工程实践",
       "url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
-      "count": 4
+      "count": 5
     },
     {
       "name": "多模态生成",
@@ -3722,12 +3775,12 @@
     {
       "name": "inference",
       "url": "/tags/inference/",
-      "count": 12
+      "count": 13
     },
     {
       "name": "training",
       "url": "/tags/training/",
-      "count": 14
+      "count": 15
     },
     {
       "name": "agent",
@@ -3742,7 +3795,7 @@
     {
       "name": "engineering",
       "url": "/tags/engineering/",
-      "count": 9
+      "count": 10
     },
     {
       "name": "loop-transformer",

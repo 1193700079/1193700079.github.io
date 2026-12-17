@@ -1,5 +1,16 @@
 [
  {
+  "id": "s5000-seven-days",
+  "fig": 47,
+  "title": "空着的那一格",
+  "sub": "S5000  /  SEVEN DAYS WITH DPA4C",
+  "hook": "训练加速了，银钯那一格还是空的。",
+  "motif": "chip",
+  "accent": "green",
+  "cap": "七天参赛手记",
+  "label": "S5000"
+ },
+ {
   "id": "code-bench-level1",
   "fig": 45,
   "title": "三套卷，三百题",

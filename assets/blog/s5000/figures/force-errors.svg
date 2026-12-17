@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="483" viewBox="0 0 248 161" role="img">
+<title>Force RMSE by validation atom count, dev5. Point labels give the number of frames.</title>
+<rect x="0.00" y="0.00" width="248.00" height="161.00" rx="0" fill="#ffffff" stroke="none" stroke-width="0.7"/>
+<line x1="21.00" y1="126.00" x2="242.00" y2="126.00" stroke="#c7d5df" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="16.00" y="128.50" text-anchor="end"  fill="#475e70" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">0</text>
+<line x1="21.00" y1="103.40" x2="242.00" y2="103.40" stroke="#c7d5df" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="16.00" y="105.90" text-anchor="end"  fill="#475e70" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">5</text>
+<line x1="21.00" y1="80.80" x2="242.00" y2="80.80" stroke="#c7d5df" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="16.00" y="83.30" text-anchor="end"  fill="#475e70" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">10</text>
+<line x1="21.00" y1="58.20" x2="242.00" y2="58.20" stroke="#c7d5df" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="16.00" y="60.70" text-anchor="end"  fill="#475e70" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">15</text>
+<line x1="21.00" y1="35.60" x2="242.00" y2="35.60" stroke="#c7d5df" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="16.00" y="38.10" text-anchor="end"  fill="#475e70" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">20</text>
+<text x="2.00" y="10.00" text-anchor="start" font-weight="700" fill="#152b3c" font-size="8.5" font-family="Liberation Sans,Arial,sans-serif">Force RMSE (meV/Å)</text>
+<circle cx="119.00" cy="7.00" r="2.3" stroke="#00796f" stroke-width=".9" fill="#00796f"/>
+<text x="125.00" y="10.00" text-anchor="start"  fill="#152b3c" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">Selected</text>
+<text x="28.00" y="140.00" text-anchor="middle"  fill="#475e70" font-size="8" font-family="Liberation Sans,Arial,sans-serif">1</text>
+<text x="28.00" y="24.00" text-anchor="middle"  fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">4</text>
+<line x1="25.00" y1="126.00" x2="25.00" y2="126.00" stroke="#00796f" stroke-width="1" />
+<circle cx="25.00" cy="126.00" r="2.4" stroke="#00796f" stroke-width=".9" fill="#00796f"/>
+<text x="57.40" y="140.00" text-anchor="middle"  fill="#475e70" font-size="8" font-family="Liberation Sans,Arial,sans-serif">2</text>
+<text x="57.40" y="24.00" text-anchor="middle"  fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">4</text>
+<line x1="54.40" y1="126.00" x2="54.40" y2="125.97" stroke="#00796f" stroke-width="1" />
+<circle cx="54.40" cy="125.97" r="2.4" stroke="#00796f" stroke-width=".9" fill="#00796f"/>
+<text x="86.80" y="140.00" text-anchor="middle"  fill="#475e70" font-size="8" font-family="Liberation Sans,Arial,sans-serif">3</text>
+<text x="86.80" y="24.00" text-anchor="middle"  fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">11</text>
+<line x1="83.80" y1="126.00" x2="83.80" y2="119.07" stroke="#00796f" stroke-width="1" />
+<circle cx="83.80" cy="119.07" r="2.4" stroke="#00796f" stroke-width=".9" fill="#00796f"/>
+<text x="116.20" y="140.00" text-anchor="middle"  fill="#475e70" font-size="8" font-family="Liberation Sans,Arial,sans-serif">4</text>
+<text x="116.20" y="24.00" text-anchor="middle"  fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">35</text>
+<line x1="113.20" y1="126.00" x2="113.20" y2="108.84" stroke="#00796f" stroke-width="1" />
+<circle cx="113.20" cy="108.84" r="2.4" stroke="#00796f" stroke-width=".9" fill="#00796f"/>
+<text x="145.60" y="140.00" text-anchor="middle"  fill="#475e70" font-size="8" font-family="Liberation Sans,Arial,sans-serif">5</text>
+<text x="145.60" y="24.00" text-anchor="middle"  fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">3</text>
+<line x1="142.60" y1="126.00" x2="142.60" y2="51.37" stroke="#00796f" stroke-width="1" />
+<circle cx="142.60" cy="51.37" r="2.4" stroke="#00796f" stroke-width=".9" fill="#00796f"/>
+<text x="175.00" y="140.00" text-anchor="middle"  fill="#475e70" font-size="8" font-family="Liberation Sans,Arial,sans-serif">6</text>
+<text x="175.00" y="24.00" text-anchor="middle"  fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">5</text>
+<line x1="172.00" y1="126.00" x2="172.00" y2="66.61" stroke="#00796f" stroke-width="1" />
+<circle cx="172.00" cy="66.61" r="2.4" stroke="#00796f" stroke-width=".9" fill="#00796f"/>
+<text x="204.40" y="140.00" text-anchor="middle"  fill="#475e70" font-size="8" font-family="Liberation Sans,Arial,sans-serif">7</text>
+<text x="204.40" y="24.00" text-anchor="middle"  fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">–</text>
+<text x="233.80" y="140.00" text-anchor="middle"  fill="#475e70" font-size="8" font-family="Liberation Sans,Arial,sans-serif">8</text>
+<text x="233.80" y="24.00" text-anchor="middle"  fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">1</text>
+<line x1="230.80" y1="126.00" x2="230.80" y2="64.70" stroke="#00796f" stroke-width="1" />
+<circle cx="230.80" cy="64.70" r="2.4" stroke="#00796f" stroke-width=".9" fill="#00796f"/>
+<rect x="182.40" y="4.40" width="5.20" height="5.20" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<text x="191.00" y="10.00" text-anchor="start"  fill="#152b3c" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">Faster</text>
+<line x1="31.00" y1="126.00" x2="31.00" y2="126.00" stroke="#a34115" stroke-width="1" />
+<rect x="28.50" y="123.50" width="5.00" height="5.00" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<line x1="60.40" y1="126.00" x2="60.40" y2="125.97" stroke="#a34115" stroke-width="1" />
+<rect x="57.90" y="123.47" width="5.00" height="5.00" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<line x1="89.80" y1="126.00" x2="89.80" y2="117.54" stroke="#a34115" stroke-width="1" />
+<rect x="87.30" y="115.04" width="5.00" height="5.00" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<line x1="119.20" y1="126.00" x2="119.20" y2="107.85" stroke="#a34115" stroke-width="1" />
+<rect x="116.70" y="105.35" width="5.00" height="5.00" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<line x1="148.60" y1="126.00" x2="148.60" y2="35.33" stroke="#a34115" stroke-width="1" />
+<rect x="146.10" y="32.83" width="5.00" height="5.00" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<line x1="178.00" y1="126.00" x2="178.00" y2="57.92" stroke="#a34115" stroke-width="1" />
+<rect x="175.50" y="55.42" width="5.00" height="5.00" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<line x1="236.80" y1="126.00" x2="236.80" y2="54.25" stroke="#a34115" stroke-width="1" />
+<rect x="234.30" y="51.75" width="5.00" height="5.00" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<text x="0.00" y="24.00" text-anchor="start" font-style="italic" fill="#475e70" font-size="7.5" font-family="Liberation Sans,Arial,sans-serif">n</text>
+<text x="130.00" y="156.00" text-anchor="middle"  fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">Atoms per structure</text>
+</svg>

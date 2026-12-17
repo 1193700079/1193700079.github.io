@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1515" height="429" viewBox="0 0 505 143" role="img">
+<title>A forward and gradient probe stops before the two alternative gradient norm paths.</title>
+<rect x="0.00" y="0.00" width="505.00" height="143.00" rx="0" fill="#ffffff" stroke="none" stroke-width="0.7"/>
+<text x="2.00" y="11.00" text-anchor="start" font-weight="700" fill="#152b3c" font-size="9.5" font-family="Liberation Sans,Arial,sans-serif">(a)  Where the diagnostic ends</text>
+<text x="327.00" y="11.00" text-anchor="start" font-weight="700" fill="#152b3c" font-size="9.2" font-family="Liberation Sans,Arial,sans-serif">(b)  Endpoint matches by check</text>
+<line x1="318.00" y1="3.00" x2="318.00" y2="140.00" stroke="#c7d5df" stroke-width="0.75" />
+<rect x="3.00" y="24.00" width="78.00" height="32.00" rx="2.5" fill="#dfebf8" stroke="#225f9e" stroke-width="0.7"/>
+<text x="42.00" y="38.00" text-anchor="middle" font-weight="700" fill="#225f9e" font-size="8.8" font-family="Liberation Sans,Arial,sans-serif">Energy &amp; force</text>
+<text x="42.00" y="48.00" text-anchor="middle"  fill="#152b3c" font-size="7.4" font-family="Liberation Sans,Arial,sans-serif">atomic E, force F</text>
+<rect x="99.00" y="24.00" width="82.00" height="32.00" rx="2.5" fill="#dfebf8" stroke="#225f9e" stroke-width="0.7"/>
+<text x="140.00" y="38.00" text-anchor="middle" font-weight="700" fill="#225f9e" font-size="8.8" font-family="Liberation Sans,Arial,sans-serif">Mixed backward</text>
+<text x="140.00" y="48.00" text-anchor="middle"  fill="#152b3c" font-size="7.4" font-family="Liberation Sans,Arial,sans-serif">raw gradient G</text>
+<line x1="81.00" y1="40.00" x2="98.00" y2="40.00" stroke="#152b3c" stroke-width="1" />
+<line x1="98.00" y1="40.00" x2="94.49" y2="38.08" stroke="#152b3c" stroke-width="1" />
+<line x1="98.00" y1="40.00" x2="94.49" y2="41.92" stroke="#152b3c" stroke-width="1" />
+<line x1="181.00" y1="40.00" x2="208.00" y2="40.00" stroke="#225f9e" stroke-width="1" />
+<line x1="208.00" y1="40.00" x2="204.49" y2="38.08" stroke="#225f9e" stroke-width="1" />
+<line x1="208.00" y1="40.00" x2="204.49" y2="41.92" stroke="#225f9e" stroke-width="1" />
+<rect x="210.00" y="25.00" width="94.00" height="30.00" rx="2" fill="#eff3f6" stroke="#c7d5df" stroke-width="0.8"/>
+<text x="257.00" y="37.00" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8.8" font-family="Liberation Sans,Arial,sans-serif">Probe returns</text>
+<text x="257.00" y="48.00" text-anchor="middle"  fill="#475e70" font-size="7.5" font-family="Liberation Sans,Arial,sans-serif">compare E, F, G</text>
+<line x1="140.00" y1="56.00" x2="140.00" y2="70.00" stroke="#152b3c" stroke-width="0.8" />
+<line x1="48.00" y1="70.00" x2="140.00" y2="70.00" stroke="#152b3c" stroke-width="0.8" />
+<line x1="48.00" y1="70.00" x2="48.00" y2="80.00" stroke="#152b3c" stroke-width="1" />
+<line x1="48.00" y1="80.00" x2="49.92" y2="76.49" stroke="#152b3c" stroke-width="1" />
+<line x1="48.00" y1="80.00" x2="46.08" y2="76.49" stroke="#152b3c" stroke-width="1" />
+<line x1="140.00" y1="70.00" x2="143.00" y2="70.00" stroke="#152b3c" stroke-width="0.8" />
+<line x1="143.00" y1="70.00" x2="143.00" y2="80.00" stroke="#152b3c" stroke-width="1" />
+<line x1="143.00" y1="80.00" x2="144.92" y2="76.49" stroke="#152b3c" stroke-width="1" />
+<line x1="143.00" y1="80.00" x2="141.08" y2="76.49" stroke="#152b3c" stroke-width="1" />
+<text x="151.00" y="69.00" text-anchor="start"  fill="#475e70" font-size="7.8" font-family="Liberation Sans,Arial,sans-serif">Real update selects one path</text>
+<rect x="3.00" y="81.00" width="90.00" height="29.00" rx="2.5" fill="#d8f0eb" stroke="#00796f" stroke-width="0.7"/>
+<text x="48.00" y="93.50" text-anchor="middle" font-weight="700" fill="#00796f" font-size="8.8" font-family="Liberation Sans,Arial,sans-serif">Explicit norm</text>
+<text x="48.00" y="103.50" text-anchor="middle"  fill="#152b3c" font-size="7.4" font-family="Liberation Sans,Arial,sans-serif">sum of squares</text>
+<rect x="101.00" y="81.00" width="84.00" height="29.00" rx="2.5" fill="#fbe9dd" stroke="#a34115" stroke-width="0.7"/>
+<text x="143.00" y="93.50" text-anchor="middle" font-weight="700" fill="#a34115" font-size="8.8" font-family="Liberation Sans,Arial,sans-serif">Gram norm</text>
+<text x="143.00" y="103.50" text-anchor="middle"  fill="#152b3c" font-size="7.4" font-family="Liberation Sans,Arial,sans-serif">factorized sum</text>
+<line x1="48.00" y1="110.00" x2="48.00" y2="120.00" stroke="#00796f" stroke-width="0.8" />
+<line x1="48.00" y1="120.00" x2="143.00" y2="120.00" stroke="#00796f" stroke-width="0.8" />
+<line x1="143.00" y1="110.00" x2="143.00" y2="120.00" stroke="#a34115" stroke-width="0.8" />
+<circle cx="143.00" cy="120.00" r="1.6" stroke="#152b3c" stroke-width=".9" fill="#152b3c"/>
+<line x1="143.00" y1="120.00" x2="204.00" y2="120.00" stroke="#152b3c" stroke-width="1" />
+<line x1="204.00" y1="120.00" x2="200.49" y2="118.08" stroke="#152b3c" stroke-width="1" />
+<line x1="204.00" y1="120.00" x2="200.49" y2="121.92" stroke="#152b3c" stroke-width="1" />
+<rect x="206.00" y="102.00" width="98.00" height="35.00" rx="2.5" fill="#d8f0eb" stroke="#00796f" stroke-width="0.7"/>
+<text x="255.00" y="117.50" text-anchor="middle" font-weight="700" fill="#00796f" font-size="8.8" font-family="Liberation Sans,Arial,sans-serif">Clip and Adam</text>
+<text x="255.00" y="127.50" text-anchor="middle"  fill="#152b3c" font-size="7.4" font-family="Liberation Sans,Arial,sans-serif">weights &amp; moments</text>
+<text x="3.00" y="136.00" text-anchor="start" font-style="italic" fill="#475e70" font-size="7.5" font-family="Liberation Sans,Arial,sans-serif">Same raw gradient</text>
+<text x="203.00" y="93.00" text-anchor="start" font-weight="700" fill="#a34115" font-size="7.5" font-family="Liberation Sans,Arial,sans-serif">One scalar can change</text>
+<rect x="328.00" y="20.00" width="7.00" height="7.00" rx="0" fill="#00796f" stroke="none" stroke-width="0.7"/>
+<text x="338.00" y="26.00" text-anchor="start"  fill="#152b3c" font-size="7.5" font-family="Liberation Sans,Arial,sans-serif">Match</text>
+<rect x="375.00" y="20.00" width="7.00" height="7.00" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<text x="385.00" y="26.00" text-anchor="start"  fill="#152b3c" font-size="7.5" font-family="Liberation Sans,Arial,sans-serif">Mismatch at step 12,000</text>
+<text x="360.00" y="44.00" text-anchor="end"  fill="#152b3c" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">Timing</text>
+<rect x="366.00" y="36.00" width="58.68" height="11.00" rx="0" fill="#00796f" stroke="none" stroke-width="0.7"/>
+<rect x="424.68" y="36.00" width="44.01" height="11.00" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<text x="395.34" y="44.00" text-anchor="middle" font-weight="700" fill="#ffffff" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">36</text>
+<text x="498.00" y="44.00" text-anchor="end" font-weight="700" fill="#a34115" font-size="7.8" font-family="Liberation Sans,Arial,sans-serif">27/63</text>
+<text x="360.00" y="62.00" text-anchor="end"  fill="#152b3c" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">+ E</text>
+<rect x="366.00" y="54.00" width="58.68" height="11.00" rx="0" fill="#00796f" stroke="none" stroke-width="0.7"/>
+<rect x="424.68" y="54.00" width="34.23" height="11.00" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<text x="395.34" y="62.00" text-anchor="middle" font-weight="700" fill="#ffffff" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">36</text>
+<text x="498.00" y="62.00" text-anchor="end" font-weight="700" fill="#a34115" font-size="7.8" font-family="Liberation Sans,Arial,sans-serif">21/57</text>
+<text x="360.00" y="80.00" text-anchor="end"  fill="#152b3c" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">+ F</text>
+<rect x="366.00" y="72.00" width="58.68" height="11.00" rx="0" fill="#00796f" stroke="none" stroke-width="0.7"/>
+<rect x="424.68" y="72.00" width="24.45" height="11.00" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<text x="395.34" y="80.00" text-anchor="middle" font-weight="700" fill="#ffffff" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">36</text>
+<text x="498.00" y="80.00" text-anchor="end" font-weight="700" fill="#a34115" font-size="7.8" font-family="Liberation Sans,Arial,sans-serif">15/51</text>
+<text x="360.00" y="98.00" text-anchor="end"  fill="#152b3c" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">+ G</text>
+<rect x="366.00" y="90.00" width="58.68" height="11.00" rx="0" fill="#00796f" stroke="none" stroke-width="0.7"/>
+<rect x="424.68" y="90.00" width="4.89" height="11.00" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<text x="395.34" y="98.00" text-anchor="middle" font-weight="700" fill="#ffffff" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">36</text>
+<text x="498.00" y="98.00" text-anchor="end" font-weight="700" fill="#a34115" font-size="7.8" font-family="Liberation Sans,Arial,sans-serif">3/39</text>
+<text x="360.00" y="116.00" text-anchor="end"  fill="#152b3c" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">+ 6k</text>
+<rect x="366.00" y="108.00" width="58.68" height="11.00" rx="0" fill="#00796f" stroke="none" stroke-width="0.7"/>
+<text x="395.34" y="116.00" text-anchor="middle" font-weight="700" fill="#ffffff" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">36</text>
+<text x="498.00" y="116.00" text-anchor="end" font-weight="700" fill="#152b3c" font-size="7.8" font-family="Liberation Sans,Arial,sans-serif">0/36</text>
+<text x="328.00" y="136.00" text-anchor="start"  fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">Right labels: mismatches / retained variants</text>
+</svg>

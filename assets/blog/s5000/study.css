@@ -67,3 +67,29 @@ html[data-theme="dark"] #s5-budget { --sea: #66cfba; --haze: #566b80; }
 #article-content .s5-details { margin:1.25em auto; max-width:100%; }
 #article-content .s5-details summary { color:inherit; font-size:1em; font-weight:600; cursor:pointer; }
 #article-content .s5-details summary::marker {color:#3e9e84;}
+
+/* Article-scoped paper figures, citations and two-way bibliography links. */
+#article-content .s5-plate img { background:#fff; padding:clamp(8px, 1.5vw, 18px); box-sizing:border-box; }
+#article-content .s5-plate.s5-sm { max-width:670px; margin-inline:auto; }
+#article-content .s5-plate figcaption { line-height:1.8; }
+#article-content .s5-cite { font-size: .74em; line-height:0; margin-inline: .12em; white-space:nowrap; }
+#article-content .s5-cite a { padding-inline:1px; text-decoration:none; }
+#article-content .s5-refs { margin:1.25em auto 1em; max-width:880px; }
+#article-content .s5-refs > div {
+  display:grid; grid-template-columns:2.45em minmax(0,1fr); align-items:baseline;
+  padding:14px 8px 14px 4px; line-height:1.55;
+  border-top:1px solid color-mix(in srgb,currentColor 16%, transparent);
+}
+#article-content .s5-refs span { font-size:14px; color:var(--muted); }
+#article-content .s5-paper-link { font-size:16px; font-weight:600; text-underline-offset:3px; }
+#article-content .s5-back { font-size:14px; font-variant-numeric:tabular-nums; text-decoration:none; }
+#article-content .s5-refs > div, #article-content .s5-cite a { scroll-margin-top:108px; }
+#article-content .s5-refs > div:target, #article-content .s5-cite a:target {
+  background:color-mix(in srgb, #399789 14%, transparent); border-radius:6px;
+}
+@media(max-width:530px) {
+  #article-content .s5-refs span { font-size:13px; }
+  #article-content .s5-paper-link { font-size:15px; }
+  #article-content .s5-refs > div { grid-template-columns:2em minmax(0,1fr); }
+  #article-content .s5-plate img { border-radius:6px; padding:5px; }
+}

@@ -6,23 +6,24 @@ title: "梯度相同，Adam 为什么给出不同的权重？｜S5000 上的 DPA
 description: "回放 63 个 MUSA 训练算子候选。通过初始能量和力检查的 51 个候选中，有 15 个在第 12,000 步的状态摘要与对照不同。沿着梯度归约、裁剪和 Adam 拆开原因，附可交互的候选回放、MUSA 微基准和复算数据。"
 ---
 {% raw %}
-<link rel="stylesheet" href="/assets/blog/s5000/study.css?rev=2">
+<link rel="stylesheet" href="/assets/blog/s5000/study.css?rev=3">
 <p>我给一个训练内核写了两套测试。第一套从初始权重出发，检查原子能量、力和全部原始梯度。第二套让优化器真正走一步，比较更新后的权重。</p>
 <p>在摩尔线程 S5000 上训练银钯合金的原子势模型时，三个候选都通过了第一套测试。用第 500 步的同一份状态重放，两个候选在部分构象上的梯度差仍为零，权重的最大绝对差却到了 <code>1.1921e-7</code>。</p>
 <p>最值得追的线索是这个开关。</p>
 <pre><code>bool low = a.basis &amp;&amp; n &gt; 0 &amp;&amp; n &lt;= limit &amp;&amp; mode == 1;</code></pre>
 <p>我用 <code>mode == 2</code> 比较梯度。加速路径却要在预条件矩阵就绪、原子数满足阈值、并且真正更新参数时才执行。这套梯度测试会执行改写后的梯度核，却没执行过一次 Gram 范数分支。</p>
 <p>我把<a href="https://play.bohrium.com/challenge/dpa-mtt-s5000-400f6b3d">这次比赛</a>里三道力训练任务的 13 轮算子筛选记录重新展开，共 63 个非基线的任务与变体组合。<strong>51 个通过了初始能量与力检查，其中 15 个在第 12,000 步与对照的状态摘要不同。</strong>加上原始梯度检查，可以识别其中 12 个。剩下 3 个，正好都来自上面这个分支。</p>
-<p>这篇文章讨论怎样把训练算子的验证边界从输出张量延伸到一次参数更新。读者可以直接<a href="#selection">重放 13 组选择</a>，也可以从<a href="#reproduce">四路归约的 MUSA 代码</a>开始，检查一次线程重排究竟改变了哪些浮点运算。</p>
+<figure class="article-figure s5-plate" id="plate-1"><img src="/assets/blog/s5000/figures/update-path.svg" width="505" height="143" alt="梯度探针在优化器更新前返回。51 个能量和力匹配的候选中，有 15 个末次状态摘要不同。" loading="eager" decoding="async"><figcaption><strong>图 1　诊断路径和实际更新的分界。</strong>左侧两种归约计算同一个范数，右侧每行按累计条件筛选。绿色表示末次摘要与对照一致，橙色表示不同。最右侧数字是不同数除以保留数。</figcaption></figure>
+<p>这篇文章讨论怎样把训练算子的验证边界从输出张量延伸到一次参数更新。读者可以直接<a href="#selection">重放 13 组选择</a>，也可以从<a href="#reproduce">四路归约的 MUSA 代码</a>开始，检查一次线程重排究竟改变了哪些浮点运算。<a href="#references">文末列出全部参考文献和 BibTeX</a>。</p>
 <span id="more"></span>
 
 <h1 id="selection">一、如果让调优器只看步时，它会选谁？</h1>
-<p>我的任务是优化 <a href="https://arxiv.org/abs/2608.19041">DPA4C Nano</a> 的能量与力联合训练。每次输入一个原子构象，模型通过局部邻域预测能量，再对坐标求导得到力。训练时，力的预测误差还要通过混合二阶导数传回所有 17 组参数。三道题分别是 CrCoNi（A01）、Ag-Pd（A08）和 InSe（G06）。</p>
-<p>固定数据顺序、初始权重、配方、6 Å 截断和 FP32 计算后，我给这轮优化设了一个偏严格的目标。替换内核以后，能否让训练器在指定观测点复现原实现的状态？这对逐个替换内核很有用。一旦几个改动同时上线，越早找到第一个差异，越容易把它归到具体计算上。</p>
+<p>我的任务是优化 <a href="https://arxiv.org/abs/2608.19041">DPA4C Nano</a> 的能量与力联合训练。每次输入一个原子构象，模型通过局部邻域预测能量，再对坐标求导得到力<sup class="s5-cite"><a id="use-1" href="#ref-1" aria-label="参考文献 1">[1]</a><a id="use-2" href="#ref-2" aria-label="参考文献 2">[2]</a></sup>。训练时，力的预测误差还要通过混合二阶导数传回所有 17 组参数。在这类模型里，前向和训练反传各有不同的性能热点<sup class="s5-cite"><a id="use-3" href="#ref-3" aria-label="参考文献 3">[3]</a></sup>。三道题分别是 CrCoNi（A01）、Ag-Pd（A08）和 InSe（G06）。</p>
+<p>算子调优器往往要在等价的调度方案中寻找更短的运行时间<sup class="s5-cite"><a id="use-4" href="#ref-4" aria-label="参考文献 4">[4]</a><a id="use-5" href="#ref-5" aria-label="参考文献 5">[5]</a></sup>。对 FP32 运算来说，改变并行归约次序也可能改变舍入结果<sup class="s5-cite"><a id="use-6" href="#ref-6" aria-label="参考文献 6">[6]</a><a id="use-7" href="#ref-7" aria-label="参考文献 7">[7]</a></sup>。我在这一轮把替换条件定得很具体。固定输入、初始权重、训练配方和 6 Å 截断，替换内核后，能否在指定观测点复现原来的训练状态？</p>
 <p>筛选在同一台 S5000 开发机（dev3）进行。每次更新用一帧，前 6,000 步预热，再轮换各实现跑 12 个 500 步区间。每个候选保留独立的优化器状态和转置权重。共享权重缓冲的切换与同步在计时外完成。区间包含验证，每四段取算术平均，最后对三个窗口取几何平均。以下分析是对历史记录的重新计算。</p>
 <p>在每个实验组里，我让旧实现 <code>base</code> 和一组新实现竞争。对每种原子数，取训练集第一帧与标签力范数最大的帧，比较每个原子的能量、笛卡尔力分量和参数梯度。每项取最大绝对差，要求为零。再各自从相同初始状态训练，在第 6,000 和 12,000 步按固定顺序对下列四块内存计算联合 SHA-256。</p>
 <pre><code>digest = SHA256(bytes(p) || bytes(m) || bytes(v_adam) || bytes(g_raw))</code></pre>
-<p>这里 p 是权重，m、v<sub>adam</sub> 是 Adam 的两个矩，g<sub>raw</sub> 是原始梯度。摘要不同说明这四段字节中至少有一处不同。它本身无法指出是哪一段，也没有覆盖预条件矩阵、采样器等所有训练状态。两个检查点一致，同样不能推出中间每一步都一致。</p>
+<p>这里 p 是权重，m、v<sub>adam</sub> 是 Adam 的两个矩<sup class="s5-cite"><a id="use-8" href="#ref-8" aria-label="参考文献 8">[8]</a></sup>，g<sub>raw</sub> 是原始梯度。摘要不同说明这四段字节中至少有一处不同。它本身无法指出是哪一段，也没有覆盖预条件矩阵、采样器等所有训练状态。两个检查点一致，同样不能推出中间每一步都一致。</p>
 <table><thead><tr><th>逐层增加检查</th><th>保留候选<br>共 63 个</th><th>其中第 12,000 步摘要不同</th><th>与全部检查相比，首选不同的组数</th></tr></thead>
 <tbody>
 <tr><td>只按步时</td><td>63</td><td>27</td><td>3 / 13</td></tr>
@@ -33,6 +34,7 @@ description: "回放 63 个 MUSA 训练算子候选。通过初始能量和力�
 <tr><td>加第 12,000 步摘要</td><td>36</td><td>按定义为 0</td><td>参照</td></tr>
 </tbody></table>
 <p>表里的两个问题有不同答案。<strong>检查梯度改变了两组的首选，检查状态缩小了可选范围。</strong>这个区别很容易被“淘汰 27 个候选”掩盖。那三个漏过梯度检查的实现都慢于本组的 base，所以状态检查没有再改变任何一组的首选。</p>
+<figure class="article-figure s5-plate" id="plate-2"><img src="/assets/blog/s5000/figures/suite-matrix.svg" width="505" height="247" alt="13 组、76 条记录从快到慢排列，三组的首选不同，额外步时为 1.609%、7.425% 和 0.105%。" loading="lazy" decoding="async"><figcaption><strong>图 2　按组重放全部 76 条记录。</strong>每行包含对照 B。E、F、G、S 表示第一次检出差异的项目，依次是原子能量、力、原始梯度和第 6,000 步摘要。黑框标出通过所有检查的最快实现。点图可放大。</figcaption></figure>
 <p>试试下面的回放。先选 <code>A01-hot</code>，把条件从能量和力切到原始梯度。然后换到 <code>A08-gram</code>，看增加第 6,000 步检查后，哪些行被排除。回放只读取已归档的观测，不在浏览器里执行 GPU 内核。</p>
 <div id="s5-replay" hidden>
 <div class="s5-tools"><label>实验组<select data-suite aria-label="选择实验组"></select></label>
@@ -41,7 +43,7 @@ description: "回放 63 个 MUSA 训练算子候选。通过初始能量和力�
 <table><thead><tr><th>组内实现</th><th>μs/步</th><th>首次检出差异的项目</th><th>结果</th></tr></thead><tbody></tbody></table>
 </div>
 <script defer src="/assets/blog/s5000/selection.js"></script>
-<p>63 个候选不含每组的 base，选最短步时时则允许退回 base。只按步时选择和使用全部检查，在 A01-hot、A08-sm、G06-hot 三组里选出了不同实现。选用匹配实现付出的额外步时分别为 1.609%、7.425%、0.105%。最后一个差距很小，单轮名次容易变。多个候选有共同的实现来源，15/51 是这批记录里的计数，不能解释成未来新算子分叉的概率。</p>
+<p>63 个候选不含每组的 base，选最短步时时则允许退回 base。只按步时选择和使用全部检查，在 A01-hot、A08-sm、G06-hot 三组里选出了不同实现。选用匹配实现付出的额外步时分别为 1.609%、7.425%、0.105%。分开看三个 2,000 步窗口，G06-hot 的额外步时依次为 0.39%、0.28% 和 0.00%。最后一个窗口里，两种策略选中了同一实现。多个候选有共同的实现来源，15/51 是这批记录里的计数，不能解释成未来新算子分叉的概率。</p>
 
 
 <h1 id="gram">二、梯度相同，为什么 Adam 还能走向不同的权重？</h1>
@@ -58,12 +60,13 @@ description: "回放 63 个 MUSA 训练算子候选。通过初始能量和力�
 <tr><td>gram12</td><td>9 / 9</td><td>0</td><td>5、8、12</td></tr></tbody></table>
 <p>9 个档位为 1、2、3、4、5、6、7、8、12，每档取一帧。后两种实现里，参数、一阶矩、二阶矩的最大绝对差分别为 1.19 × 10⁻⁷、1.49 × 10⁻⁸、7.45 × 10⁻⁹。<code>gram4</code> 在这些单步样本上没有暴露差异，延长到第 6,000 步才从保存的摘要中看到分叉。这里没有逐步记录，首次分叉时间未知。</p>
 <h2 id="clip-test">把裁剪系数单独拿出来做对照</h2>
-<p>全局裁剪把很多参数的归约结果压缩为一个标量。</p>
+<p>全局裁剪把很多参数的归约结果压缩为一个标量<sup class="s5-cite"><a id="use-9" href="#ref-9" aria-label="参考文献 9">[9]</a></sup>。</p>
 <div class="s5-eq" tabindex="0" role="group" aria-label="公式 3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mo>=</mo><mi>min</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mn>1</mn><mo separator="true">,</mo><mfrac><mn>1</mn><mrow><msqrt><mi>s</mi></msqrt><mo>+</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow></mfrac><mo fence="true">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"/><mi>s</mi><mo>=</mo><munder><mo>∑</mo><mi mathvariant="normal">ℓ</mi></munder><mo stretchy="false">∥</mo><msub><mi>G</mi><mi mathvariant="normal">ℓ</mi></msub><msubsup><mo stretchy="false">∥</mo><mi>F</mi><mn>2</mn></msubsup><mi mathvariant="normal">.</mi></mrow></semantics></math></div>
 <p>同一个 g 乘以不同的 c，随后写入的 m、v<sub>adam</sub> 和 p 都可能变化。为了单独检验这条路径，我写了一个<a href="/assets/blog/s5000/check_clip.py">合成干预实验</a>。每对更新共用一份已经物化的梯度和同一份初始 Adam 状态，唯一变化是传入的裁剪标量分别来自显式平方和与 Gram 内积。</p>
 <p>每个原子数档位生成 64 组输入，在 PyTorch 2.9.0 CPU 单线程 FP32 下运行。第二组对照把同源 Q 缩小到原来的 2⁻¹³，让两种写法的裁剪系数都等于 1。</p>
 <table><thead><tr><th>每组 576 对</th><th>平方范数不同</th><th>裁剪系数不同</th><th>更新后权重不同</th></tr></thead>
 <tbody><tr><td>触发裁剪</td><td>330</td><td>169</td><td>169</td></tr><tr><td>不触发裁剪</td><td>330</td><td>0</td><td>0</td></tr></tbody></table>
+<figure class="article-figure s5-plate" id="plate-3"><img src="/assets/blog/s5000/figures/clip-control.svg" width="505" height="147" alt="设备真实更新中部分 5、8、12 原子样例权重不同。另一次 CPU 干预中，裁剪激活时有 169 对权重不同，未激活时没有差异。" loading="lazy" decoding="async"><figcaption><strong>图 3　设备上的现象和合成干预分开看。</strong>左图为 S5000 的单步重放，横杠表示使用原路径，Δ 表示权重不同。右图为独立的 CPU 算例，两个条件各有 576 对。</figcaption></figure>
 <p>这个实验给出了梯度相同而权重不同的一条充分路径。它只模拟一个增广层，未复刻整网的归约、预条件和设备舍入。要在 S5000 上进一步确认具体原因，最有区分力的实验是交换两条路径产生的 c。在 Gram 路径注入原系数，看差异能否消失，再反向注入，看原路径能否复现差异。</p>
 
 <h1 id="mixed">三、把力损失写成一次混合 Hessian 向量积</h1>
@@ -74,7 +77,7 @@ description: "回放 63 个 MUSA 训练算子候选。通过初始能量和力�
 <div class="s5-eq" tabindex="0" role="group" aria-label="公式 5"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>p</mi><mi>E</mi></msub></mrow><mi>N</mi></mfrac><mi mathvariant="normal">Δ</mi><mi>E</mi><mo separator="true">,</mo><mspace width="2em"/><mi>v</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mn>2</mn><msub><mi>p</mi><mi>F</mi></msub></mrow><mrow><mn>3</mn><mi>N</mi></mrow></mfrac><mi mathvariant="normal">Δ</mi><mi>F</mi><mi mathvariant="normal">.</mi></mrow></semantics></math></div>
 <p>对 θ 求导，混合偏导按「参数行、坐标列」排列，就得到</p>
 <div class="s5-eq" tabindex="0" role="group" aria-label="公式 6"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><mi>L</mi><mo>=</mo><mi>λ</mi><mtext> </mtext><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><mi>E</mi><mo>+</mo><munder><munder><mrow><mrow><mo fence="true">(</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mtext> </mtext><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><mi>E</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>R</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mi>v</mi></mrow><mo stretchy="true">⏟</mo></munder><mrow><msub><mi>D</mi><mi>v</mi></msub><mo stretchy="false">(</mo><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><mi>E</mi><mo stretchy="false">)</mo></mrow></munder><mi mathvariant="normal">.</mi></mrow></semantics></math></div>
-<p>右边第二项只需要沿 v 做一次方向微分。实现上可以理解成对反向程序再做前向微分，即 <a href="https://docs.pytorch.org/tutorials/intermediate/jacobians_hessians.html">forward-over-reverse</a>。<strong>这里的 λ 和 v 在方向微分时保持固定。</strong>它们已经包含了一次损失求导。如果把它们当成新的可微输入，还会额外求一次残差的导数。</p>
+<p>右边第二项只需要沿 v 做一次方向微分。实现上可以理解成对反向程序再做前向微分，即 <a href="https://docs.pytorch.org/tutorials/intermediate/jacobians_hessians.html">forward-over-reverse</a><sup class="s5-cite"><a id="use-10" href="#ref-10" aria-label="参考文献 10">[10]</a><a id="use-11" href="#ref-11" aria-label="参考文献 11">[11]</a></sup>。<strong>这里的 λ 和 v 在方向微分时保持固定。</strong>它们已经包含了一次损失求导。如果把它们当成新的可微输入，还会额外求一次残差的导数。</p>
 <p>以 A01 的 108 原子帧为例，活跃参数数目是 28,881。把整个混合矩阵展开，形状为 28,881 × 324，FP32 下约 35.70 MiB。这里用这个数说明显式构造的代价，我的实现只传播方向量。这个数没有用于估计 R3 的显存开销。</p>
 <h2 id="two-fmas">两条 FMA 分别在算什么</h2>
 <p>拟合网络的维度是 70 → 96 → 96 → 96 → 1。按原子排成行，考虑其中一个 96 维残差层。令 Z = XW + b，Y = X + σ(Z)，σ 为 SiLU。第一层宽度不同，去掉恒等旁路。用上点记 D<sub>v</sub>，用 G 记总能量的一阶反向量，用 A 记合并后的反向量。</p>
@@ -102,7 +105,8 @@ for (int k = 0; k &lt; n; ++k) {
     q[s] = fmaf(dX[k][r], G_z[k][j], q[s]);
 }
 float grad = (q[0] + q[1]) + (q[2] + q[3]);</code></pre>
-<p>证明只需固定一个 s。旧线程 s 和新累加器 q[s] 从相同的零开始，依次读相同的 k = s, s+4, …，每轮执行同一对 FMA。只要输入位模式、舍入方式、FMA 语义与末端求和树相同，按子序列长度归纳，两者得到相同的输出位模式。把四份累加器压成一个会打破这个条件，哪怕代数表达式完全一样。</p>
+<figure class="article-figure s5-plate s5-sm" id="plate-4"><img src="/assets/blog/s5000/figures/h96-mapping.svg" width="249" height="159" alt="对九个原子，四个线程处理的原子子序列一一映射到一个线程的四个累加器，最终求和树相同。" loading="lazy" decoding="async"><figcaption><strong>图 4　换线程分工，保留加法树。</strong>固定梯度矩阵的一行和第 j 列。N = 9 的示例中，线程编号与私有寄存器之间的箭头表示映射关系。</figcaption></figure>
+<p>证明只需固定一个 s。旧线程 s 和新累加器 q[s] 从相同的零开始，依次读相同的 k = s, s+4, …，每轮执行同一对 FMA。只要输入位模式、舍入方式、FMA 语义与末端求和树相同，按子序列长度归纳，两者得到相同的输出位模式。把四份累加器压成一个会打破这个条件，哪怕代数表达式完全一样。如果要在改变加法顺序后仍保证可复现，则涉及另一类可复现求和算法<sup class="s5-cite"><a id="use-12" href="#ref-12" aria-label="参考文献 12">[12]</a></sup>。</p>
 <p>我把这个权重梯度单独抽成了<a href="/assets/blog/s5000/mixed96.mu" download>可编译的 MUSA 文件</a>。用三道题训练集中出现的 14 种原子数生成合成输入，每种计算 9,216 个输出。第一列为主机 C++ 的位模式检查，后两列来自 mcc 5.1.0 针对 <code>mp_31</code> 的离线编译报告。</p>
 <table><thead><tr><th>实现</th><th>与原版不同的输出</th><th>共享内存 / 块</th><th>Temp<br>32 位字</th></tr></thead>
 <tbody><tr><td>四组线程</td><td>参照</td><td>1,548 B</td><td>17</td></tr>
@@ -152,6 +156,7 @@ float grad = (q[0] + q[1]) + (q[2] + q[3]);</code></pre>
 <p>更快版比入选版吞吐高 3.11%，力误差上升 15.86%。这个比较跨越两个筛选组，和前面的组内 7.425% 步时差使用不同的对照。两版的初始能量和力就有差异，不能用这个结果证明只有加入状态检查才能发现问题。</p>
 <p>保留的 <code>prime4_lane</code> 在局部准备阶段由 8 个线程处理一条边的调制，保留原有矩归约顺序。更快的 <code>scalar_prep_lane</code> 把调制移进归约循环，并将第一次描述符前反传改为标量算术。力损失的二阶路径仍在。两个改动同时发生，只有这次对照，没法分辨哪个改动对最终精度影响更大。</p>
 <p>为了定位误差，我按每帧原子数 n 拆开 63 个公开验证构象。每一行的 F<sub>n</sub> 都是该组全部笛卡尔力分量的 RMSE，单位 meV/Å。</p>
+<figure class="article-figure s5-plate s5-sm" id="plate-6"><img src="/assets/blog/s5000/figures/force-errors.svg" width="248" height="161" alt="A08 验证集两种实现按每帧原子数分组的力误差。五原子组和六原子组差异明显，八原子组仅一帧。" loading="lazy" decoding="async"><figcaption><strong>图 6　按晶胞大小拆开的验证力误差。</strong>圆点是入选版，方块是更快版。顶行标注该组帧数，七原子组在验证集中没有样本。</figcaption></figure>
 <table><thead><tr><th>每帧原子数</th><th>帧数</th><th>入选版 F<sub>n</sub></th><th>更快版 F<sub>n</sub></th></tr></thead>
 <tbody><tr><td>1</td><td>4</td><td>0.0000</td><td>0.0000</td></tr>
 <tr><td>2</td><td>4</td><td>0.0073</td><td>0.0067</td></tr>
@@ -163,7 +168,7 @@ float grad = (q[0] + q[1]) + (q[2] + q[3]);</code></pre>
 <p>这里最容易算错的是权重。设 m<sub>n</sub> 是帧数。每个构象贡献 3n 个力分量，因此这一组的力残差平方和与整体 RMSE 是</p>
 <div class="s5-eq" tabindex="0" role="group" aria-label="公式 10"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><mn>3</mn><mi>n</mi><mtext> </mtext><msub><mi>m</mi><mi>n</mi></msub><msubsup><mi>F</mi><mi>n</mi><mn>2</mn></msubsup><mo separator="true">,</mo><mspace width="2em"/><msub><mi>F</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><msqrt><mfrac><mrow><munder><mo>∑</mo><mi>n</mi></munder><msub><mi>S</mi><mi>n</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>n</mi></munder><mn>3</mn><mi>n</mi><mtext> </mtext><msub><mi>m</mi><mi>n</mi></msub></mrow></mfrac></msqrt><mi mathvariant="normal">.</mi></mrow></semantics></math></div>
 <p>只按帧数加权会得到 6.1661，和独立回放报告的 7.3437 对不上。按分量计算，验证集总共有 238 个原子、714 个力分量。5、6、8 原子的三组共 9 帧，合计 159 个分量。</p>
-<figure class="article-figure"><img src="/assets/blog/figures/s5000-errors.svg" width="1200" height="675" loading="lazy" decoding="async" alt="至少五个原子的九帧占验证帧数的 14.29%，占力分量数的 22.27%，贡献 83.68% 的入选版力残差平方和和 93.68% 的两版净增量。"><figcaption>图 1　按未四舍五入的分组数据复算。最下一行先将两版各组的残差平方和相减，再求占比，分母是净增量。表中小数已经舍入。</figcaption></figure>
+<figure class="article-figure"><img src="/assets/blog/figures/s5000-errors.svg" width="1200" height="675" loading="lazy" decoding="async" alt="至少五个原子的九帧占验证帧数的 14.29%，占力分量数的 22.27%，贡献 83.68% 的入选版力残差平方和和 93.68% 的两版净增量。"><figcaption>图 7　按未四舍五入的分组数据复算。最下一行先将两版各组的残差平方和相减，再求占比，分母是净增量。表中小数已经舍入。</figcaption></figure>
 <p>5 和 6 原子两组单独就贡献了入选版力残差平方和的 31.86% 和 40.35%。如果只按样本数量做抽查，35 帧的四原子组会占去一半以上的注意力，它对力平方误差的贡献却只有 15.71%。</p>
 
 <p>我不会据此直接提高某一组的采样权重。分组是看过结果后做的，八原子组只有一个样本，原子数还可能和成分、几何或力的幅度相关。<strong>93.68% 描述两次公开训练之间的差值，没有解释隐藏集拒绝的原因。</strong></p>
@@ -180,6 +185,7 @@ float grad = (q[0] + q[1]) + (q[2] + q[3]);</code></pre>
 <p><strong>V12 到 V16 的吞吐提升是 23.30%。</strong>183.69× 包含此前从通用训练路径切换到专用引擎的全部差异。R3 原版测到 12,000 步，V16 三题各完成 13 万、42 万、19 万步。把数据准备、训练、校准和导出一起计入，三个入口分别用时 151、182 和 172 秒。这组数据不能给出端到端总耗时的加速比。</p>
 <blockquote><p>截至 2026 年 12 月 17 日，我的八次提交还没有可排名的综合成绩。最近一次正式评测用的是 V12，A08 未通过隐藏精度门槛。平台只给出了失败类型，未说明是能量还是力超限。下文的 V16 是开发集实验。</p></blockquote>
 <h2 id="ablation">控制执行顺序</h2>
+<figure class="article-figure s5-plate" id="plate-5"><img src="/assets/blog/s5000/figures/timing.svg" width="505" height="167" alt="对照的十二段中私有四路实现有十一段更快。独立进程实验中银钯任务的组合方案吞吐提高 4.71%。" loading="lazy" decoding="async"><figcaption><strong>图 5　局部改动和组合收益的分母不同。</strong>左边每个点是一对 500 步区间的步时差，第 10 段方向相反。右边空心圆是两对独立进程的吞吐变化，方块是两对倍率的几何平均减一。</figcaption></figure>
 <p>再看独立进程。用 A 表示 V15，B 表示 V16。一次 ABBA 有两对，分别算首对和末对的 A 耗时除以 B 耗时，再取几何平均。下面直接给出每次进程的稳态步时，单位为 μs。</p>
 <table><thead><tr><th>任务与开发卡</th><th>次序</th><th>四次进程步时</th><th>吞吐变化</th></tr></thead><tbody>
 <tr><td>A01 · dev4</td><td>ABBA</td><td>224.14 / 222.70 / 224.51 / 223.94</td><td>+0.20%</td></tr>
@@ -198,7 +204,7 @@ t1 = clock()
 sync()
 t2 = clock()</code></pre>
 <p>左图画的是 <code>t1 − t0</code>，右图是 <code>t2 − t1</code>。每段只有两端同步。为了测排队，这个探针额外加了同步点，未用于正式步时统计。</p>
-<figure class="article-figure"><img src="/assets/blog/figures/s5000-queue.svg" width="1200" height="675" loading="lazy" decoding="async" alt="段长从 96 增至 500 步，主机提交从 5.70 增至 82.40 毫秒，队尾等待从 12.63 变为 12.66 毫秒。"><figcaption>图 2　A08 分段同步实验。每个段长有 4 次观测，250 步有 8 次。各列独立取中位数，纵轴单位都是毫秒。</figcaption></figure>
+<figure class="article-figure"><img src="/assets/blog/figures/s5000-queue.svg" width="1200" height="675" loading="lazy" decoding="async" alt="段长从 96 增至 500 步，主机提交从 5.70 增至 82.40 毫秒，队尾等待从 12.63 变为 12.66 毫秒。"><figcaption>图 8　A08 分段同步实验。每个段长有 4 次观测，250 步有 8 次。各列独立取中位数，纵轴单位都是毫秒。</figcaption></figure>
 <p>96 步以后，队尾等待基本停在 12.7 ms 附近，新增时间主要落进了提交函数内部。这个现象与队列反压相符。主机提交得快，队列积压到一定程度，后面的调用需要等待设备消费前面的工作。仅凭这组时间戳，还无法确定驱动队列的容量。</p>
 <p>第二个实验直接看设备。用 Moore Perf System 采集 V15 第 501 到 700 步，选同一条流上 200 个首尾完整、内核互不重叠的区间。每步从首个内核的开始计到下一步首个内核的开始，得到 T。把区间内所有内核时长相加得 K，逐步计算空隙 G = T − K。</p>
 <table><thead><tr><th>V15 跟踪<br>单位 μs</th><th>步间隔 T</th><th>执行 K</th><th>空隙 G</th><th>仅消除空隙</th></tr></thead>
@@ -214,7 +220,7 @@ t2 = clock()</code></pre>
 <p><code>column_update&lt;3&gt;</code> 让一个 256 线程块拥有 3 个完整列，213 个位置映射到列内元素。共享内存中的 <code>buf[3][72]</code> 先存原始梯度，所有读者完成后才复用为更新量。每个块只写自己的列。代价是各块仍会重复读部分范数并做归约，换来的是不用单独发射两次矩阵变换。</p>
 
 <h1 id="related">七、这组结果与已有工作的关系</h1>
-<p><a href="https://doi.org/10.1162/neco.1994.6.1.147">Pearlmutter 的 Hessian 向量积</a>给出了沿方向对梯度程序微分的方法。<a href="https://proceedings.mlr.press/v267/lee25l.html">FlashTP</a> 通过融合、稀疏计算与路径聚合加速等变张量积，<a href="https://arxiv.org/abs/2610.20029">TrimSO(2)</a> 把表示变换并入已有数据流并支持训练所需的高阶微分。这些工作解释了如何压缩算子之间的中间状态。</p>
+<p><a href="https://doi.org/10.1162/neco.1994.6.1.147">Pearlmutter 的 Hessian 向量积</a>给出了沿方向对梯度程序微分的方法。<a href="https://proceedings.mlr.press/v267/lee25l.html">FlashTP</a> 通过融合、稀疏计算与路径聚合加速等变张量积<sup class="s5-cite"><a id="use-13" href="#ref-13" aria-label="参考文献 13">[13]</a></sup>，<a href="https://arxiv.org/abs/2610.20029">TrimSO(2)</a> 把表示变换并入已有数据流并支持训练所需的高阶微分<sup class="s5-cite"><a id="use-14" href="#ref-14" aria-label="参考文献 14">[14]</a></sup>。这些工作解释了如何压缩算子之间的中间状态。</p>
 <p>另一个更接近本文的问题是，换一种线程分块以后，算术顺序能否保持。<a href="https://arxiv.org/abs/2609.11356">Yang 等人</a>研究了张量核归约次序的重建、编译器约束和静态验证。本文的四路归约遵循同一个原则。区别在验证的终点。一次训练更新还有全局裁剪、优化器状态和条件分支。即使某个权重梯度输出完全匹配，后面仍可能有另一段归约决定实际写入的参数。</p>
 <p>我认为值得继续追的是后一个问题。若要证明增加状态检查能在新任务上挑出更好的模型，下一轮需要提前固定两套筛选条件，在从未参加这轮调优的变体上盲选。双方都跑到完整训练终点，再用独立种子和留出数据比较。用筛选时已经检查过的摘要给筛选器打分，会把判据本身误当成验证结果。</p>
 
@@ -224,10 +230,13 @@ t2 = clock()</code></pre>
 <li><a href="/assets/blog/s5000/screen.json" download>screen.json</a> 和 <a href="/assets/blog/s5000/replay.py" download>replay.py</a>　13 组共 76 行记录，含每组对照、每段计时、三类抽样差值、两次状态摘要和 Gram 单步诊断。复算首选变化与各级检查的覆盖范围。</li>
 <li><a href="/assets/blog/s5000/measurements.json" download>measurements.json</a> 和 <a href="/assets/blog/s5000/audit.py" download>audit.py</a>　完整训练的计时窗口、ABBA 对照、误差分组与九组分子动力学数据。</li>
 <li><a href="/assets/blog/s5000/check_clip.py" download>check_clip.py</a> 和 <a href="/assets/blog/s5000/check_mixed.py" download>check_mixed.py</a>　PyTorch CPU 的 FP32 裁剪干预和 FP64 混合梯度校验。两者都使用合成输入。</li>
+<li><a href="/assets/blog/s5000/make_figures.py" download>make_figures.py</a> 与 <a href="/assets/blog/s5000/clip-output.txt" download>clip-output.txt</a>　和上面的 screen.json、measurements.json 放在同一目录，使用 Python 3.10+、ReportLab 和 Liberation Sans 生成本文的 6 张科研图。脚本同时输出矢量 PDF 与 SVG。字体不在默认位置时可设置 <code>FIG_FONT_DIR</code>。</li>
 <li><a href="/assets/blog/s5000/mixed96.mu" download>mixed96.mu</a>　同一源文件提供主机浮点参照、三个 MUSA 核和设备计时入口。主机路径不需要 GPU。设备版会报告位模式差异和同流事件计时。</li>
 </ul>
 <pre><code>python3 replay.py
 python3 audit.py
+# 复现研究图，需额外安装 ReportLab 和 Liberation Sans
+python3 make_figures.py
 python3 check_clip.py
 python3 check_mixed.py
 
@@ -250,7 +259,7 @@ mcc -O2 -std=c++17 -DUSE_MUSA -resource-usage \
 <p>反向边是 (j, i, −s)。在这条边上，u 和 v<sub>j</sub> − v<sub>i</sub> 同时取反，于是 <strong>距离和它的方向导数相同，单位向量和它的方向导数均反号</strong>。这决定了哪些数据可以放进共享的 <code>Bond</code>，哪些必须留在有向的 <code>Edge</code>。</p>
 <p>这套模型用 16 个可训练频率生成径向基 <code>sin(ωr) / r</code>，通过 16 × 48 的线性层，分成两组 24 维向量做门控，再投影到 8 通道。记径向输出为 ρ(r)。有序元素对网络另行给出 8 个缩放和 8 个偏移。每个方向的幅值为</p>
 <div class="s5-eq" tabindex="0" role="group" aria-label="公式 13"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>m</mi><mi>e</mi></msub><mo>=</mo><msub><mi>γ</mi><mrow><msub><mi>t</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>t</mi><mi>j</mi></msub></mrow></msub><mo>⊙</mo><mi>ρ</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>β</mi><mrow><msub><mi>t</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>t</mi><mi>j</mi></msub></mrow></msub><mi mathvariant="normal">.</mi></mrow></semantics></math></div>
-<figure class="article-figure"><img src="/assets/blog/figures/s5000-bond.svg" width="1200" height="675" loading="lazy" decoding="async" alt="Cr 和 Ni 的两个方向共用距离与径向计算，分别保留有序元素对调制和方向信息。"><figcaption>图 3　A01 和 G06 的配对路径。键由两端原子编号和整数周期位移共同确定。漏掉位移会把相同原子的不同周期镜像误合并。</figcaption></figure>
+<figure class="article-figure"><img src="/assets/blog/figures/s5000-bond.svg" width="1200" height="675" loading="lazy" decoding="async" alt="Cr 和 Ni 的两个方向共用距离与径向计算，分别保留有序元素对调制和方向信息。"><figcaption>图 9　A01 和 G06 的配对路径。键由两端原子编号和整数周期位移共同确定。漏掉位移会把相同原子的不同周期镜像误合并。</figcaption></figure>
 <p>从 8 个幅值到拟合层之间还有两组归一化。记 χ 为平滑截断函数，B(u) 为 3 个一阶和 5 个二阶实球谐分量。每个中心原子在 warp 内归约 42 个数。</p>
 <ul>
 <li>两个归一化统计量，分别累加 χ² 和 χ⁴。</li>
@@ -272,7 +281,7 @@ mcc -O2 -std=c++17 -DUSE_MUSA -resource-usage \
 <p>真正让我保留这一实现的原因是，它给反向计算划出了一块有明确生命周期的临时区。<code>bond_tile</code> 用 4 个 warp 各处理一个原子对。每个 warp 有 240 个 FP32 槽位，四个合计 3,840 B，另有 32 B 类型索引。归约径向参数时，所有 warp 都经过同一个块级屏障，最后一个不满块里没有有效原子对的 warp 也不能提前退出。</p>
 <h2 id="execution">一次参数更新的 12 次发射</h2>
 <p>单跳模型有一个很实用的局部性。固定邻居数据和权重后，一个原子的局部能量可以由一个线程块（CTA）算完。但一个原子的<strong>总受力</strong>还包括它作为别人的邻居时产生的贡献。</p>
-<figure class="article-figure"><img src="/assets/blog/figures/s5000-schedule.svg" width="1200" height="675" loading="lazy" decoding="async" alt="V16 的 A01、G06 训练在同一流中顺序发射 12 个内核，第 6 步产生损失伴随，第 12 步执行全局剪裁和更新。"><figcaption>图 4　A01、G06 非空帧的一次更新。图中顺序对应 train_full_batch 的实际发射序列。第 03、08 步是同一读出反传的两种模板实例。</figcaption></figure>
+<figure class="article-figure"><img src="/assets/blog/figures/s5000-schedule.svg" width="1200" height="675" loading="lazy" decoding="async" alt="V16 的 A01、G06 训练在同一流中顺序发射 12 个内核，第 6 步产生损失伴随，第 12 步执行全局剪裁和更新。"><figcaption>图 10　A01、G06 非空帧的一次更新。图中顺序对应 train_full_batch 的实际发射序列。第 03、08 步是同一读出反传的两种模板实例。</figcaption></figure>
 <p>第 04 步给有向边写出力贡献。第 05 步按原子分别遍历出边和入边，正负相加。静态邻接表除了按中心原子排列的行指针，还维护按终点稳定排序的反向索引。这样每个原子的力有唯一写入者，浮点加法顺序也可以控制。</p>
 <p>第 06 步得到所有原子的 v。第 07 步才可以读任意邻居的 v<sub>j</sub>。如果把这两段放在常规网格的不同 CTA 里，中间只插 <code>__syncthreads()</code>，读者可能早于写者。目标机器报告 <code>cooperativeLaunch = 0</code>，所以我保留同一条流上的内核边界。仅凭 occupancy 能容纳 56 个块，推不出调度器一定让 56 个块同时前进。</p>
 <p>第 11 步则可以做横向融合。拟合网络的权重梯度和描述符末端归约写入不同参数段。两组 CTA 放进同一个 grid，按整块一致的条件分派。接下来的 <code>update</code> 才读取全局梯度范数。把 Adam 一起塞进第 11 步，某个 CTA 就可能用半份梯度算裁剪系数。</p>
@@ -281,7 +290,7 @@ mcc -O2 -std=c++17 -DUSE_MUSA -resource-usage \
 <p>这里没有把拟合层拍扁成一个“大 GEMM”就结束。要算出力残差，必须先有第一次反传的结果。要做第二次反传，又需要第一次留下的导数。A01、G06 的 <code>Tape</code> 保存 6 组 3 × 96 的 FP32 数据，每原子 6,912 B。重算能省掉一部分读写，也会延长依赖链。实测前我不会把它记作收益。</p>
 <p>同样是 96 个输出列，A08 更在意把原有 4 路的加法顺序保留下来。它还把有序元素对网络和径向网络放进同一次发射的不同 CTA，等两边就绪后，再用每条边 8 个线程完成调制。常规小帧由 12 次发射降至 11 次。超过 376 条有向边时，径向部分和走另一条归约路径。</p>
 <h2 id="inference">只把拟合层做快两倍，MD 能快多少？</h2>
-<p>推理有一个训练阶段不具备的条件，权重固定。我可以从同一份预训练权重生成 768 段三次 Hermite 径向插值，每段每通道四个 FP32 系数，8 通道合计 96 KiB。能量和力取自同一多项式及其导数。训练每一步都会更新径向频率和网络参数，这张固定表不能搬过去。</p>
+<p>推理有一个训练阶段不具备的条件，权重固定。我可以从同一份预训练权重生成 768 段三次 Hermite 径向插值，每段每通道四个 FP32 系数，8 通道合计 96 KiB。能量和力取自同一多项式及其导数。JET-MLIPs 也把径向查表和算子融合用于固定权重的分子动力学模拟<sup class="s5-cite"><a id="use-15" href="#ref-15" aria-label="参考文献 15">[15]</a></sup>。训练每一步都会更新径向频率和网络参数，这张固定表不能搬过去。</p>
 <p>S8 将邻居边前向、42 个量的归约和描述符读出并入同一内核。每个 warp 处理一个中心原子，局部共享内存的第 96–137 项放归约值，第 0–82 项放读出临时量。末块没有原子的 warp 整束退出，有效 warp 内同步后直接读取。反向侧相邻的两个梯度用 <code>float2</code> 加载。网络走 FP32，积分、全局能量与维里归约保留 FP64。</p>
 <p>为了判断下一步值不值得继续抠 H96，我把九组模拟各自预热 128 步，再跑 224 步 NVT，取内部连续 200 个完整区间。这里用算术平均，保证不重叠的阶段时间可以相加。</p>
 <table><thead><tr><th>均值 μs/步</th><th>A01-M</th><th>A08-M</th><th>A01-L</th></tr></thead><tbody><tr><td>前向边处理</td><td>24.06</td><td>37.55</td><td>156.20</td></tr>
@@ -306,4 +315,24 @@ mcc -O2 -std=c++17 -DUSE_MUSA -resource-usage \
 </div>
 <script defer src="/assets/blog/s5000/budget.js"></script>
 <p>完整测速另做。在 dev5 上，原版和 S8 用相同初态、相同抽检步号。每个算例独立进程预热 2,000 步，按控制器的开始与完成信号计时。九组共 22 万个生产步，几何平均 <strong>15.0367×</strong>。每组抽 6 帧，共 54 帧交给原始 DeepMD 模型独立回放。各帧力 RMSE 最大值为 1.66 × 10⁻⁶ eV/Å，最大力分量差为 1.35 × 10⁻⁵ eV/Å，最大应力差为 5.41 × 10⁻⁶ GPa。</p>
+
+<h1 id="references">参考文献</h1>
+<p>按正文首次引用顺序列出，与英文工作稿使用相同的编号。点击题名可查看原文，点击编号可返回文中引用处。<a href="/assets/blog/s5000/references.bib" download>下载 BibTeX</a>。</p>
+<div class="s5-refs" role="list">
+<div role="listitem" id="ref-1"><a class="s5-back" aria-label="返回文中引用 1" href="#use-1">[1]</a><div><a class="s5-paper-link" href="https://doi.org/10.1103/PhysRevLett.120.143001">Deep Potential Molecular Dynamics: A Scalable Model with the Accuracy of Quantum Mechanics</a><br><span>L. Zhang et al. · <i>Physical Review Letters</i> 120(14), 143001 · 2018</span></div></div>
+<div role="listitem" id="ref-2"><a class="s5-back" aria-label="返回文中引用 2" href="#use-2">[2]</a><div><a class="s5-paper-link" href="https://arxiv.org/abs/2608.19041">Universal Machine-learning Molecular Dynamics at the Speed of Empirical Potentials</a><br><span>T. Li et al. · <i>arXiv:2608.19041</i> · 2026</span></div></div>
+<div role="listitem" id="ref-3"><a class="s5-back" aria-label="返回文中引用 3" href="#use-3">[3]</a><div><a class="s5-paper-link" href="https://doi.org/10.1039/D5DD00423C">High-performance training and inference for deep equivariant interatomic potentials</a><br><span>C. W. Tan et al. · <i>Digital Discovery</i> 5(4), 1558–1567 · 2026</span></div></div>
+<div role="listitem" id="ref-4"><a class="s5-back" aria-label="返回文中引用 4" href="#use-4">[4]</a><div><a class="s5-paper-link" href="https://proceedings.neurips.cc/paper_files/paper/2018/hash/8b5700012be65c9da25f49408d959ca0-Abstract.html">Learning to Optimize Tensor Programs</a><br><span>T. Chen et al. · <i>Advances in Neural Information Processing Systems (NeurIPS)</i> 31 · 2018</span></div></div>
+<div role="listitem" id="ref-5"><a class="s5-back" aria-label="返回文中引用 5" href="#use-5">[5]</a><div><a class="s5-paper-link" href="https://www.usenix.org/conference/osdi20/presentation/zheng">Ansor: Generating High-Performance Tensor Programs for Deep Learning</a><br><span>L. Zheng et al. · <i>14th USENIX Symposium on Operating Systems Design and Implementation (OSDI)</i>, 863–879 · 2020</span></div></div>
+<div role="listitem" id="ref-6"><a class="s5-back" aria-label="返回文中引用 6" href="#use-6">[6]</a><div><a class="s5-paper-link" href="https://doi.org/10.1109/SCW63240.2024.00028">Impacts of floating-point non-associativity on reproducibility for HPC and deep learning applications</a><br><span>S. Shanmugavelu et al. · <i>SC24 Workshops (SC-W)</i>, 170–179 · 2024</span></div></div>
+<div role="listitem" id="ref-7"><a class="s5-back" aria-label="返回文中引用 7" href="#use-7">[7]</a><div><a class="s5-paper-link" href="https://arxiv.org/abs/2609.11356">Taming Bitwise Behavior in GPU Kernels with Tensor Core: Black-Box Reconstruction, Compiler Enforcement, and Static Verification</a><br><span>Z. Yang, N. J. Riasanovsky, W. Deng, V. Sarkar · <i>arXiv:2609.11356</i> · 2026</span></div></div>
+<div role="listitem" id="ref-8"><a class="s5-back" aria-label="返回文中引用 8" href="#use-8">[8]</a><div><a class="s5-paper-link" href="https://arxiv.org/abs/1412.6980">Adam: A Method for Stochastic Optimization</a><br><span>D. P. Kingma, J. Ba · <i>International Conference on Learning Representations (ICLR)</i> · 2015</span></div></div>
+<div role="listitem" id="ref-9"><a class="s5-back" aria-label="返回文中引用 9" href="#use-9">[9]</a><div><a class="s5-paper-link" href="https://proceedings.mlr.press/v28/pascanu13.html">On the difficulty of training recurrent neural networks</a><br><span>R. Pascanu, T. Mikolov, Y. Bengio · <i>Proceedings of the 30th International Conference on Machine Learning (ICML)</i> 28, 1310–1318 · 2013</span></div></div>
+<div role="listitem" id="ref-10"><a class="s5-back" aria-label="返回文中引用 10" href="#use-10">[10]</a><div><a class="s5-paper-link" href="https://doi.org/10.1162/neco.1994.6.1.147">Fast Exact Multiplication by the Hessian</a><br><span>B. A. Pearlmutter · <i>Neural Computation</i> 6(1), 147–160 · 1994</span></div></div>
+<div role="listitem" id="ref-11"><a class="s5-back" aria-label="返回文中引用 11" href="#use-11">[11]</a><div><a class="s5-paper-link" href="https://www.jmlr.org/papers/v18/17-468.html">Automatic Differentiation in Machine Learning: a Survey</a><br><span>A. G. Baydin, B. A. Pearlmutter, A. A. Radul, J. M. Siskind · <i>Journal of Machine Learning Research</i> 18(153), 1–43 · 2018</span></div></div>
+<div role="listitem" id="ref-12"><a class="s5-back" aria-label="返回文中引用 12" href="#use-12">[12]</a><div><a class="s5-paper-link" href="https://doi.org/10.1145/3389360">Algorithms for Efficient Reproducible Floating Point Summation</a><br><span>W. Ahrens, J. Demmel, H. D. Nguyen · <i>ACM Transactions on Mathematical Software</i> 46(3), 1–49 · 2020</span></div></div>
+<div role="listitem" id="ref-13"><a class="s5-back" aria-label="返回文中引用 13" href="#use-13">[13]</a><div><a class="s5-paper-link" href="https://proceedings.mlr.press/v267/lee25l.html">FlashTP: Fused, Sparsity-Aware Tensor Product for Machine Learning Interatomic Potentials</a><br><span>S. Y. Lee et al. · <i>Proceedings of the 42nd International Conference on Machine Learning (ICML)</i> 267, 33143–33156 · 2025</span></div></div>
+<div role="listitem" id="ref-14"><a class="s5-back" aria-label="返回文中引用 14" href="#use-14">[14]</a><div><a class="s5-paper-link" href="https://arxiv.org/abs/2610.20029">TrimSO(2): Fast and Memory-Efficient Training of Equivariant Interatomic Potentials</a><br><span>C. Wang et al. · <i>arXiv:2610.20029</i> · 2026</span></div></div>
+<div role="listitem" id="ref-15"><a class="s5-back" aria-label="返回文中引用 15" href="#use-15">[15]</a><div><a class="s5-paper-link" href="https://arxiv.org/abs/2611.31865">Accelerating Equivariant Interatomic Potentials for Molecular Dynamics through Radial tabulation and Kernel Fusion</a><br><span>J. Yoo, S. Ju · <i>arXiv:2611.31865</i> · 2026</span></div></div>
+</div>
 {% endraw %}

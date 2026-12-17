@@ -1,0 +1,4 @@
+PyTorch 2.9.0+cpu CPU float32, 1 thread
+active {'cases': 576, 'different_norm_sq': 330, 'different_clip': 169, 'different_p': 169, 'different_state': 169}
+inactive {'cases': 576, 'different_norm_sq': 330, 'different_clip': 0, 'different_p': 0, 'different_state': 0}
+max |parameter difference| 3.725290298461914e-09

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1515" height="441" viewBox="0 0 505 147" role="img">
+<title>Gram branch coverage on device and a separate paired CPU intervention on the clipping coefficient.</title>
+<rect x="0.00" y="0.00" width="505.00" height="147.00" rx="0" fill="#ffffff" stroke="none" stroke-width="0.7"/>
+<text x="3.00" y="11.00" text-anchor="start" font-weight="700" fill="#152b3c" font-size="9.3" font-family="Liberation Sans,Arial,sans-serif">(a)  S5000: restore step 500, then take one update</text>
+<text x="273.00" y="11.00" text-anchor="start" font-weight="700" fill="#152b3c" font-size="9.3" font-family="Liberation Sans,Arial,sans-serif">(b)  CPU: isolate the clipping coefficient</text>
+<line x1="264.00" y1="2.00" x2="264.00" y2="143.00" stroke="#c7d5df" stroke-width="0.7" />
+<text x="3.00" y="32.00" text-anchor="start"  fill="#475e70" font-size="7.5" font-family="Liberation Sans,Arial,sans-serif">Atom count</text>
+<text x="3.00" y="50.70" text-anchor="start" font-weight="700" fill="#152b3c" font-size="8.2" font-family="Liberation Sans,Arial,sans-serif">gram4</text>
+<text x="59.00" y="32.00" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">1</text>
+<rect x="49.00" y="39.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="59.00" y="51.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<text x="82.00" y="32.00" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">2</text>
+<rect x="72.00" y="39.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="82.00" y="51.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<text x="105.00" y="32.00" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">3</text>
+<rect x="95.00" y="39.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="105.00" y="51.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<text x="128.00" y="32.00" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">4</text>
+<rect x="118.00" y="39.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="128.00" y="51.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<text x="151.00" y="32.00" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">5</text>
+<rect x="141.00" y="39.00" width="20.00" height="18.00" rx="1.5" fill="#eff3f6" stroke="none" stroke-width="0.5"/>
+<text x="151.00" y="51.00" text-anchor="middle" font-weight="700" fill="#475e70" font-size="9" font-family="Liberation Sans,Arial,sans-serif">–</text>
+<text x="174.00" y="32.00" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">6</text>
+<rect x="164.00" y="39.00" width="20.00" height="18.00" rx="1.5" fill="#eff3f6" stroke="none" stroke-width="0.5"/>
+<text x="174.00" y="51.00" text-anchor="middle" font-weight="700" fill="#475e70" font-size="9" font-family="Liberation Sans,Arial,sans-serif">–</text>
+<text x="197.00" y="32.00" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">7</text>
+<rect x="187.00" y="39.00" width="20.00" height="18.00" rx="1.5" fill="#eff3f6" stroke="none" stroke-width="0.5"/>
+<text x="197.00" y="51.00" text-anchor="middle" font-weight="700" fill="#475e70" font-size="9" font-family="Liberation Sans,Arial,sans-serif">–</text>
+<text x="220.00" y="32.00" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">8</text>
+<rect x="210.00" y="39.00" width="20.00" height="18.00" rx="1.5" fill="#eff3f6" stroke="none" stroke-width="0.5"/>
+<text x="220.00" y="51.00" text-anchor="middle" font-weight="700" fill="#475e70" font-size="9" font-family="Liberation Sans,Arial,sans-serif">–</text>
+<text x="243.00" y="32.00" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">12</text>
+<rect x="233.00" y="39.00" width="20.00" height="18.00" rx="1.5" fill="#eff3f6" stroke="none" stroke-width="0.5"/>
+<text x="243.00" y="51.00" text-anchor="middle" font-weight="700" fill="#475e70" font-size="9" font-family="Liberation Sans,Arial,sans-serif">–</text>
+<text x="3.00" y="72.70" text-anchor="start" font-weight="700" fill="#152b3c" font-size="8.2" font-family="Liberation Sans,Arial,sans-serif">gram8</text>
+<rect x="49.00" y="61.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="59.00" y="73.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<rect x="72.00" y="61.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="82.00" y="73.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<rect x="95.00" y="61.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="105.00" y="73.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<rect x="118.00" y="61.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="128.00" y="73.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<rect x="141.00" y="61.00" width="20.00" height="18.00" rx="1.5" fill="#a34115" stroke="none" stroke-width="0.5"/>
+<text x="151.00" y="73.00" text-anchor="middle" font-weight="700" fill="#ffffff" font-size="9" font-family="Liberation Sans,Arial,sans-serif">Δ</text>
+<rect x="164.00" y="61.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="174.00" y="73.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<rect x="187.00" y="61.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="197.00" y="73.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<rect x="210.00" y="61.00" width="20.00" height="18.00" rx="1.5" fill="#a34115" stroke="none" stroke-width="0.5"/>
+<text x="220.00" y="73.00" text-anchor="middle" font-weight="700" fill="#ffffff" font-size="9" font-family="Liberation Sans,Arial,sans-serif">Δ</text>
+<rect x="233.00" y="61.00" width="20.00" height="18.00" rx="1.5" fill="#eff3f6" stroke="none" stroke-width="0.5"/>
+<text x="243.00" y="73.00" text-anchor="middle" font-weight="700" fill="#475e70" font-size="9" font-family="Liberation Sans,Arial,sans-serif">–</text>
+<text x="3.00" y="94.70" text-anchor="start" font-weight="700" fill="#152b3c" font-size="8.2" font-family="Liberation Sans,Arial,sans-serif">gram12</text>
+<rect x="49.00" y="83.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="59.00" y="95.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<rect x="72.00" y="83.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="82.00" y="95.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<rect x="95.00" y="83.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="105.00" y="95.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<rect x="118.00" y="83.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="128.00" y="95.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<rect x="141.00" y="83.00" width="20.00" height="18.00" rx="1.5" fill="#a34115" stroke="none" stroke-width="0.5"/>
+<text x="151.00" y="95.00" text-anchor="middle" font-weight="700" fill="#ffffff" font-size="9" font-family="Liberation Sans,Arial,sans-serif">Δ</text>
+<rect x="164.00" y="83.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="174.00" y="95.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<rect x="187.00" y="83.00" width="20.00" height="18.00" rx="1.5" fill="#d8f0eb" stroke="none" stroke-width="0.5"/>
+<text x="197.00" y="95.00" text-anchor="middle" font-weight="700" fill="#00796f" font-size="9" font-family="Liberation Sans,Arial,sans-serif">=</text>
+<rect x="210.00" y="83.00" width="20.00" height="18.00" rx="1.5" fill="#a34115" stroke="none" stroke-width="0.5"/>
+<text x="220.00" y="95.00" text-anchor="middle" font-weight="700" fill="#ffffff" font-size="9" font-family="Liberation Sans,Arial,sans-serif">Δ</text>
+<rect x="233.00" y="83.00" width="20.00" height="18.00" rx="1.5" fill="#a34115" stroke="none" stroke-width="0.5"/>
+<text x="243.00" y="95.00" text-anchor="middle" font-weight="700" fill="#ffffff" font-size="9" font-family="Liberation Sans,Arial,sans-serif">Δ</text>
+<text x="3.00" y="119.00" text-anchor="start" font-weight="700" fill="#00796f" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">=  Same weights</text>
+<text x="79.00" y="119.00" text-anchor="start" font-weight="700" fill="#a34115" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">Δ  Different weights</text>
+<text x="168.00" y="119.00" text-anchor="start" font-weight="700" fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">–  Branch inactive</text>
+<text x="3.00" y="138.00" text-anchor="start"  fill="#475e70" font-size="8" font-family="Liberation Sans,Arial,sans-serif">All raw gradients match the control on these frames.</text>
+<rect x="275.00" y="23.00" width="9.00" height="6.00" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<text x="288.00" y="29.00" text-anchor="start"  fill="#152b3c" font-size="7.5" font-family="Liberation Sans,Arial,sans-serif">Active clipping</text>
+<rect x="375.00" y="23.00" width="9.00" height="6.00" rx="0" fill="#225f9e" stroke="none" stroke-width="0.7"/>
+<text x="388.00" y="29.00" text-anchor="start"  fill="#152b3c" font-size="7.5" font-family="Liberation Sans,Arial,sans-serif">Inactive clipping</text>
+<text x="273.00" y="52.00" text-anchor="start"  fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">Squared norm</text>
+<rect x="344.00" y="42.00" width="132.00" height="6.30" rx="0" fill="#eff3f6" stroke="none" stroke-width="0.7"/>
+<rect x="344.00" y="42.00" width="75.62" height="6.30" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<text x="496.00" y="47.80" text-anchor="end" font-weight="700" fill="#a34115" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">330</text>
+<rect x="344.00" y="51.00" width="132.00" height="6.30" rx="0" fill="#eff3f6" stroke="none" stroke-width="0.7"/>
+<rect x="344.00" y="51.00" width="75.62" height="6.30" rx="0" fill="#225f9e" stroke="none" stroke-width="0.7"/>
+<text x="496.00" y="56.80" text-anchor="end" font-weight="700" fill="#225f9e" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">330</text>
+<text x="273.00" y="80.00" text-anchor="start"  fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">Clip coefficient</text>
+<rect x="344.00" y="70.00" width="132.00" height="6.30" rx="0" fill="#eff3f6" stroke="none" stroke-width="0.7"/>
+<rect x="344.00" y="70.00" width="38.73" height="6.30" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<text x="496.00" y="75.80" text-anchor="end" font-weight="700" fill="#a34115" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">169</text>
+<rect x="344.00" y="79.00" width="132.00" height="6.30" rx="0" fill="#eff3f6" stroke="none" stroke-width="0.7"/>
+<text x="496.00" y="84.80" text-anchor="end" font-weight="700" fill="#225f9e" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">0</text>
+<text x="273.00" y="108.00" text-anchor="start"  fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">Updated weights</text>
+<rect x="344.00" y="98.00" width="132.00" height="6.30" rx="0" fill="#eff3f6" stroke="none" stroke-width="0.7"/>
+<rect x="344.00" y="98.00" width="38.73" height="6.30" rx="0" fill="#a34115" stroke="none" stroke-width="0.7"/>
+<text x="496.00" y="103.80" text-anchor="end" font-weight="700" fill="#a34115" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">169</text>
+<rect x="344.00" y="107.00" width="132.00" height="6.30" rx="0" fill="#eff3f6" stroke="none" stroke-width="0.7"/>
+<text x="496.00" y="112.80" text-anchor="end" font-weight="700" fill="#225f9e" font-size="7.6" font-family="Liberation Sans,Arial,sans-serif">0</text>
+<text x="273.00" y="138.00" text-anchor="start"  fill="#475e70" font-size="8" font-family="Liberation Sans,Arial,sans-serif">Number of unequal pairs out of 576 per condition.</text>
+</svg>

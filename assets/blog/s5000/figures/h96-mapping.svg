@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="747" height="477" viewBox="0 0 249 159" role="img">
+<title>Preserving atom stripes when four lane groups become four private accumulators.</title>
+<rect x="0.00" y="0.00" width="249.00" height="159.00" rx="0" fill="#ffffff" stroke="none" stroke-width="0.7"/>
+<text x="2.00" y="10.00" text-anchor="start" font-weight="700" fill="#152b3c" font-size="8.8" font-family="Liberation Sans,Arial,sans-serif">One output element  ·  N = 9 atoms</text>
+<text x="3.00" y="27.00" text-anchor="start" font-weight="700" fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">Atom order</text>
+<text x="66.00" y="27.00" text-anchor="start" font-weight="700" fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">Four threads</text>
+<text x="130.00" y="27.00" text-anchor="start" font-weight="700" fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">One thread</text>
+<text x="192.00" y="27.00" text-anchor="start" font-weight="700" fill="#475e70" font-size="7.7" font-family="Liberation Sans,Arial,sans-serif">Same tree</text>
+<rect x="126.00" y="32.00" width="53.00" height="80.00" rx="3" fill="#d8f0eb" stroke="#00796f" stroke-width="0.75"/>
+<rect x="2.00" y="34.00" width="48.00" height="15.00" rx="1" fill="#eff3f6" stroke="none" stroke-width="0.5"/>
+<text x="26.00" y="44.50" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">0, 4, 8</text>
+<line x1="51.00" y1="41.50" x2="62.00" y2="41.50" stroke="#225f9e" stroke-width="1" />
+<line x1="62.00" y1="41.50" x2="58.49" y2="39.58" stroke="#225f9e" stroke-width="1" />
+<line x1="62.00" y1="41.50" x2="58.49" y2="43.42" stroke="#225f9e" stroke-width="1" />
+<rect x="64.00" y="34.00" width="47.00" height="15.00" rx="1" fill="#dfebf8" stroke="#225f9e" stroke-width="0.55"/>
+<text x="87.50" y="44.50" text-anchor="middle" font-weight="700" fill="#225f9e" font-size="8" font-family="Liberation Sans,Arial,sans-serif">j</text>
+<line x1="112.00" y1="41.50" x2="125.00" y2="41.50" stroke="#475e70" stroke-width="1" />
+<line x1="125.00" y1="41.50" x2="121.49" y2="39.58" stroke="#475e70" stroke-width="1" />
+<line x1="125.00" y1="41.50" x2="121.49" y2="43.42" stroke="#475e70" stroke-width="1" />
+<text x="152.00" y="44.50" text-anchor="middle" font-weight="700" fill="#00796f" font-size="8.6" font-family="Liberation Sans,Arial,sans-serif">q[0]</text>
+<line x1="179.00" y1="41.50" x2="192.00" y2="41.50" stroke="#152b3c" stroke-width="0.8" />
+<line x1="192.00" y1="41.50" x2="203.00" y2="51.50" stroke="#152b3c" stroke-width="0.8" />
+<rect x="2.00" y="54.00" width="48.00" height="15.00" rx="1" fill="#eff3f6" stroke="none" stroke-width="0.5"/>
+<text x="26.00" y="64.50" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">1, 5</text>
+<line x1="51.00" y1="61.50" x2="62.00" y2="61.50" stroke="#225f9e" stroke-width="1" />
+<line x1="62.00" y1="61.50" x2="58.49" y2="59.58" stroke="#225f9e" stroke-width="1" />
+<line x1="62.00" y1="61.50" x2="58.49" y2="63.42" stroke="#225f9e" stroke-width="1" />
+<rect x="64.00" y="54.00" width="47.00" height="15.00" rx="1" fill="#dfebf8" stroke="#225f9e" stroke-width="0.55"/>
+<text x="87.50" y="64.50" text-anchor="middle" font-weight="700" fill="#225f9e" font-size="8" font-family="Liberation Sans,Arial,sans-serif">j + 96</text>
+<line x1="112.00" y1="61.50" x2="125.00" y2="61.50" stroke="#475e70" stroke-width="1" />
+<line x1="125.00" y1="61.50" x2="121.49" y2="59.58" stroke="#475e70" stroke-width="1" />
+<line x1="125.00" y1="61.50" x2="121.49" y2="63.42" stroke="#475e70" stroke-width="1" />
+<text x="152.00" y="64.50" text-anchor="middle" font-weight="700" fill="#00796f" font-size="8.6" font-family="Liberation Sans,Arial,sans-serif">q[1]</text>
+<line x1="179.00" y1="61.50" x2="192.00" y2="61.50" stroke="#152b3c" stroke-width="0.8" />
+<line x1="192.00" y1="61.50" x2="203.00" y2="51.50" stroke="#152b3c" stroke-width="0.8" />
+<rect x="2.00" y="74.00" width="48.00" height="15.00" rx="1" fill="#eff3f6" stroke="none" stroke-width="0.5"/>
+<text x="26.00" y="84.50" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">2, 6</text>
+<line x1="51.00" y1="81.50" x2="62.00" y2="81.50" stroke="#225f9e" stroke-width="1" />
+<line x1="62.00" y1="81.50" x2="58.49" y2="79.58" stroke="#225f9e" stroke-width="1" />
+<line x1="62.00" y1="81.50" x2="58.49" y2="83.42" stroke="#225f9e" stroke-width="1" />
+<rect x="64.00" y="74.00" width="47.00" height="15.00" rx="1" fill="#dfebf8" stroke="#225f9e" stroke-width="0.55"/>
+<text x="87.50" y="84.50" text-anchor="middle" font-weight="700" fill="#225f9e" font-size="8" font-family="Liberation Sans,Arial,sans-serif">j + 192</text>
+<line x1="112.00" y1="81.50" x2="125.00" y2="81.50" stroke="#475e70" stroke-width="1" />
+<line x1="125.00" y1="81.50" x2="121.49" y2="79.58" stroke="#475e70" stroke-width="1" />
+<line x1="125.00" y1="81.50" x2="121.49" y2="83.42" stroke="#475e70" stroke-width="1" />
+<text x="152.00" y="84.50" text-anchor="middle" font-weight="700" fill="#00796f" font-size="8.6" font-family="Liberation Sans,Arial,sans-serif">q[2]</text>
+<line x1="179.00" y1="81.50" x2="192.00" y2="81.50" stroke="#152b3c" stroke-width="0.8" />
+<line x1="192.00" y1="81.50" x2="203.00" y2="91.50" stroke="#152b3c" stroke-width="0.8" />
+<rect x="2.00" y="94.00" width="48.00" height="15.00" rx="1" fill="#eff3f6" stroke="none" stroke-width="0.5"/>
+<text x="26.00" y="104.50" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="8" font-family="Liberation Sans,Arial,sans-serif">3, 7</text>
+<line x1="51.00" y1="101.50" x2="62.00" y2="101.50" stroke="#225f9e" stroke-width="1" />
+<line x1="62.00" y1="101.50" x2="58.49" y2="99.58" stroke="#225f9e" stroke-width="1" />
+<line x1="62.00" y1="101.50" x2="58.49" y2="103.42" stroke="#225f9e" stroke-width="1" />
+<rect x="64.00" y="94.00" width="47.00" height="15.00" rx="1" fill="#dfebf8" stroke="#225f9e" stroke-width="0.55"/>
+<text x="87.50" y="104.50" text-anchor="middle" font-weight="700" fill="#225f9e" font-size="8" font-family="Liberation Sans,Arial,sans-serif">j + 288</text>
+<line x1="112.00" y1="101.50" x2="125.00" y2="101.50" stroke="#475e70" stroke-width="1" />
+<line x1="125.00" y1="101.50" x2="121.49" y2="99.58" stroke="#475e70" stroke-width="1" />
+<line x1="125.00" y1="101.50" x2="121.49" y2="103.42" stroke="#475e70" stroke-width="1" />
+<text x="152.00" y="104.50" text-anchor="middle" font-weight="700" fill="#00796f" font-size="8.6" font-family="Liberation Sans,Arial,sans-serif">q[3]</text>
+<line x1="179.00" y1="101.50" x2="192.00" y2="101.50" stroke="#152b3c" stroke-width="0.8" />
+<line x1="192.00" y1="101.50" x2="203.00" y2="91.50" stroke="#152b3c" stroke-width="0.8" />
+<circle cx="209.00" cy="51.50" r="6" stroke="#152b3c" stroke-width=".9" fill="#ffffff"/>
+<text x="209.00" y="54.30" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="9" font-family="Liberation Sans,Arial,sans-serif">+</text>
+<line x1="215.00" y1="51.50" x2="232.00" y2="71.50" stroke="#152b3c" stroke-width="0.8" />
+<circle cx="209.00" cy="91.50" r="6" stroke="#152b3c" stroke-width=".9" fill="#ffffff"/>
+<text x="209.00" y="94.30" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="9" font-family="Liberation Sans,Arial,sans-serif">+</text>
+<line x1="215.00" y1="91.50" x2="232.00" y2="71.50" stroke="#152b3c" stroke-width="0.8" />
+<circle cx="238.00" cy="71.50" r="6" stroke="#152b3c" stroke-width=".9" fill="#ffffff"/>
+<text x="238.00" y="74.30" text-anchor="middle" font-weight="700" fill="#152b3c" font-size="9" font-family="Liberation Sans,Arial,sans-serif">+</text>
+<line x1="2.00" y1="119.00" x2="247.00" y2="119.00" stroke="#c7d5df" stroke-width="0.7" />
+<text x="3.00" y="132.00" text-anchor="start" font-weight="700" fill="#225f9e" font-size="7.8" font-family="Liberation Sans,Arial,sans-serif">Reference</text>
+<text x="63.00" y="132.00" text-anchor="start"  fill="#152b3c" font-size="7.8" font-family="Liberation Sans,Arial,sans-serif">384 threads, 4 × 96 shared partial sums</text>
+<text x="3.00" y="145.00" text-anchor="start" font-weight="700" fill="#00796f" font-size="7.8" font-family="Liberation Sans,Arial,sans-serif">Private four</text>
+<text x="63.00" y="145.00" text-anchor="start"  fill="#152b3c" font-size="7.8" font-family="Liberation Sans,Arial,sans-serif">128 threads, 96 active column owners</text>
+</svg>

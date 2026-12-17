@@ -8,7 +8,7 @@
       "year": "2026",
       "month": "2026-12",
       "summary": "回放 63 个 MUSA 训练算子候选。通过初始能量和力检查的 51 个候选中，有 15 个在第 12,000 步的状态摘要与对照不同。沿着梯度归约、裁剪和 Adam 拆开原因，附可交互的候选回放、MUSA 微基准和复算数据。",
-      "minutes": 26,
+      "minutes": 28,
       "toc": [
         {
           "id": "selection",
@@ -139,9 +139,14 @@
           "id": "inference",
           "title": "只把拟合层做快两倍，MD 能快多少？",
           "level": 2
+        },
+        {
+          "id": "references",
+          "title": "参考文献",
+          "level": 1
         }
       ],
-      "body_sha256": "f477d0e79c89bc928892de9c4854e4df52e9744b7cebaef5aa81d7dc4b1a1860",
+      "body_sha256": "a484eff3db720c0e395ff1206dbd96a2c1f82de92fb09a988a2d691f97209260",
       "category": "工程实践",
       "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
       "tags": [

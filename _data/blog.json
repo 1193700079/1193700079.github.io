@@ -3,45 +3,100 @@
     {
       "id": "s5000-seven-days",
       "url": "/s5000-seven-days.html",
-      "title": "S5000 参赛手记｜183.69× 和成绩单上空着的那一格",
+      "title": "在 S5000 上重写 DPA4C 训练引擎｜混合二阶反传与 MUSA 内核融合",
       "date": "2026-12-17T04:54:00.000Z",
       "year": "2026",
       "month": "2026-12",
-      "summary": "在摩尔线程 S5000 上优化原子势模型，开发卡上训练加速 183.69 倍，八次提交却还没有总分。整理实验记录时，我比对了六份银钯合金模型，发现它们的哈希一模一样。",
-      "minutes": 9,
+      "summary": "一次训练更新里，哪些边可以共享计算，哪些梯度必须等全卡算完？我从力损失推到 H96 内核，用设备时间线和交替实测解释 189.81 μs/步的构成，也复盘了为什么放弃一个快 3.11% 的版本。附计时数据、梯度校验代码和 MD 性能估算器。",
+      "minutes": 20,
       "toc": [
         {
-          "id": "atoms",
-          "title": "一、先让几个原子动起来",
-          "level": 1
-        },
-        {
-          "id": "reload",
-          "title": "二、没多训一步，力误差从 488 降到了 74",
-          "level": 1
-        },
-        {
-          "id": "five-hundred",
-          "title": "三、那条跑到 500× 的捷径，我删了",
-          "level": 1
-        },
-        {
-          "id": "one-bond",
-          "title": "四、两个方向，能省下哪一半？",
-          "level": 1
-        },
-        {
           "id": "measurement",
-          "title": "五、少了三分之一的临时空间，快了多少？",
+          "title": "一、183.69× 测量的是哪一段",
           "level": 1
         },
         {
-          "id": "one-file",
-          "title": "六、六个版本，怎么只有一份模型？",
+          "id": "trace",
+          "title": "二、空核要 8.36 μs，删掉十次发射能省多少？",
+          "level": 1
+        },
+        {
+          "id": "mixed",
+          "title": "三、把力损失写成一次混合 Hessian 向量积",
+          "level": 1
+        },
+        {
+          "id": "two-fmas",
+          "title": "两条 FMA 分别在算什么",
+          "level": 2
+        },
+        {
+          "id": "bond",
+          "title": "四、把径向计算从有向边移到原子对",
+          "level": 1
+        },
+        {
+          "id": "memory",
+          "title": "把省下的字节算清楚",
+          "level": 2
+        },
+        {
+          "id": "mapping",
+          "title": "五、一个训练步为什么还留着 12 次发射",
+          "level": 1
+        },
+        {
+          "id": "h96",
+          "title": "H96 的线程映射",
+          "level": 2
+        },
+        {
+          "id": "clip",
+          "title": "把预条件的两次矩阵乘并进 Adam",
+          "level": 2
+        },
+        {
+          "id": "ablation",
+          "title": "六、把一次快了 4.71% 的结果拆开",
+          "level": 1
+        },
+        {
+          "id": "numerics",
+          "title": "七、数学正确、浮点一致、训练收敛，分别怎么验",
+          "level": 1
+        },
+        {
+          "id": "counterexamples",
+          "title": "先让错误实现确实失败",
+          "level": 2
+        },
+        {
+          "id": "gpu-error",
+          "title": "再看真机上最差的那一组",
+          "level": 2
+        },
+        {
+          "id": "trajectory",
+          "title": "最后才是 42 万步",
+          "level": 2
+        },
+        {
+          "id": "a08",
+          "title": "八、9 个构象怎样贡献了 93.68% 的新增误差",
+          "level": 1
+        },
+        {
+          "id": "inference",
+          "title": "九、只把拟合层做快两倍，MD 能快多少？",
+          "level": 1
+        },
+        {
+          "id": "reproduce",
+          "title": "十、复算数据和梯度",
           "level": 1
         }
       ],
-      "body_sha256": "b6a1cca6c22d44d4a0f86b50aaf2633713441c841f04b5021635582ca2636a92",
+      "body_sha256": "21ba9ff8ce75a3f5612641bf843cb0da799f4cff8763f4cc41719e2483f3ed9c",
       "category": "工程实践",
       "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
       "tags": [

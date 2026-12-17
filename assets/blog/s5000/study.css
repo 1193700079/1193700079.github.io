@@ -1,0 +1,38 @@
+/* Styles are scoped to the S5000 article. All formulae are native MathML. */
+#article-content .s5-eq {
+  max-width: 100%; overflow-x: auto; margin: 1.3em auto; padding: .76em .5em;
+  font-size: 1.08em; border-block: 1px solid color-mix(in srgb,currentColor 14%,transparent);
+}
+#article-content .s5-eq math { min-width: max-content; margin: auto; font-family: math; }
+#article-content .s5-eq:focus-visible { outline: 2px solid #45947f; }
+#s5-budget {
+  --sea: #217765; --haze: #afc9c5; max-width: 880px; margin: 1.4em auto;
+  background: color-mix(in srgb, var(--sea) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sea) 30%, transparent);
+  border-radius: 12px; padding: clamp(16px, 3vw, 28px); line-height: 1.55;
+}
+html[data-theme="dark"] #s5-budget { --sea: #66cfba; --haze: #566b80; }
+#s5-budget .s5-config { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 32px; }
+#s5-budget label { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+#s5-budget label:last-child { flex: 1 1 255px; }
+#s5-budget select {
+  font: inherit; color: inherit; border-radius: 6px; border: 1px solid var(--sea);
+  padding: 6px 10px; background: transparent;
+}
+#s5-budget select option { color: CanvasText; background: Canvas; }
+#s5-budget input { width: 100%; flex: 1; min-width: 62px; accent-color: var(--sea); }
+#s5-budget .s5-bars { margin: 1.5em 0; }
+#s5-budget .s5-row { display: grid; grid-template-columns: 4em 1fr 6.6em; align-items: center; gap: .55em; margin: .7em 0; font-size: 14px; }
+#s5-budget .s5-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+#s5-budget .s5-track { display: flex; height: 20px; overflow: hidden; border-radius: 4px; background: rgb(125 145 150 / 12%); }
+#s5-budget .s5-track::before { content: ""; width: var(--other); background: var(--haze); }
+#s5-budget .s5-track::after { content: ""; width: var(--fit); background: var(--sea); }
+#s5-budget .s5-next::after { width: var(--new-fit); }
+#s5-budget .s5-note { font-size: 14px; opacity: .85; margin-top: 10px; }
+#s5-budget [data-out] { font-variant-numeric: tabular-nums; }
+#s5-budget [data-out="ratio"] { font-size: 1.34em; font-weight: 700; color: var(--sea); }
+@media(max-width: 530px) {
+  #article-content .s5-eq { font-size: 1em; }
+  #s5-budget label { font-size: 14px; gap: 7px; }
+  #s5-budget .s5-row { font-size: 12px; grid-template-columns: 3em 1fr 6.4em; }
+}

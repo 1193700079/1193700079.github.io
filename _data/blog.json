@@ -1,6 +1,167 @@
 {
   "posts": [
     {
+      "id": "intelligence-core-01",
+      "url": "/intelligence-core-01.html",
+      "title": "剪掉约 97% 的路由专家通道，留下了什么？",
+      "date": "2026-12-28T09:40:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "计算器返回 102，模型却把 36 写进了报告。从 Cale 的这道错题出发，看看剪枝、遗忘和回路干预分别能告诉我们什么。",
+      "minutes": 10,
+      "toc": [
+        {
+          "id": "cale",
+          "title": "一、被剪掉的 97% 是什么",
+          "level": 1
+        },
+        {
+          "id": "specialists",
+          "title": "二、换一组例题，剪出来的模型变了",
+          "level": 1
+        },
+        {
+          "id": "twelve",
+          "title": "三、拿掉十二个维度，数学就不会了？",
+          "level": 1
+        },
+        {
+          "id": "forget",
+          "title": "四、要是只让它忘掉城市呢",
+          "level": 1
+        },
+        {
+          "id": "circuits",
+          "title": "五、怎么认出一条回路",
+          "level": 1
+        },
+        {
+          "id": "last-token",
+          "title": "六、最后一个字也要算钱",
+          "level": 1
+        }
+      ],
+      "body_sha256": "ebbd9c9232eec29bcca40b5842f2dc8464b2f57c3c5a130dec9d0ea344617df2",
+      "category": "智能可以有多小？",
+      "category_url": "/topics/intelligence-core/",
+      "tags": [
+        "architecture",
+        "efficiency"
+      ],
+      "tag": "architecture",
+      "tag_url": "/tags/architecture/",
+      "cover": "/assets/blog/covers/intelligence-core-01.svg"
+    },
+    {
+      "id": "intelligence-core-02",
+      "url": "/intelligence-core-02.html",
+      "title": "把知识搬出模型，一道题要带多少东西？",
+      "date": "2026-12-28T09:40:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "KOFF 装一个模块是 6.65B，全部存下来是 7.54B。再看 LMLM 的数据库和分层记忆，顺着一次查询，把存储、读取和计算分开算。",
+      "minutes": 12,
+      "toc": [
+        {
+          "id": "koff",
+          "title": "一、把地理课单独装回来",
+          "level": 1
+        },
+        {
+          "id": "inventory",
+          "title": "装一次和全带走，差了多少",
+          "level": 2
+        },
+        {
+          "id": "lookup",
+          "title": "二、让模型学会把问题写成查询",
+          "level": 1
+        },
+        {
+          "id": "deletion",
+          "title": "删掉一行，还能从哪儿绕回来",
+          "level": 2
+        },
+        {
+          "id": "hierarchy",
+          "title": "三、一次只读 18M，那 4.6B 放在哪里",
+          "level": 1
+        },
+        {
+          "id": "address",
+          "title": "四、地址能不能提前算出来",
+          "level": 1
+        },
+        {
+          "id": "reuse",
+          "title": "五、一本书只读一次，还是读一万次",
+          "level": 1
+        }
+      ],
+      "body_sha256": "01f210ef7b569e04389dcae5e89fab61d0a0d5b98c614475c4df5e8760ce7279",
+      "category": "智能可以有多小？",
+      "category_url": "/topics/intelligence-core/",
+      "tags": [
+        "architecture",
+        "long-context"
+      ],
+      "tag": "architecture",
+      "tag_url": "/tags/architecture/",
+      "cover": "/assets/blog/covers/intelligence-core-02.svg"
+    },
+    {
+      "id": "intelligence-core-03",
+      "url": "/intelligence-core-03.html",
+      "title": "同一道题，换个地名，模型还会做吗？",
+      "date": "2026-12-28T09:40:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "SynthWorlds 把关系留住，把熟悉的名字换掉。沿着两封寄给图书馆的信，设计一组区分事实回忆、检索和规则推理的对照实验。",
+      "minutes": 10,
+      "toc": [
+        {
+          "id": "twins",
+          "title": "一、把一整个世界换掉",
+          "level": 1
+        },
+        {
+          "id": "recall",
+          "title": "二、闭卷多想一会儿，究竟在想什么",
+          "level": 1
+        },
+        {
+          "id": "shortcut",
+          "title": "三、连判卷的探针也会走捷径",
+          "level": 1
+        },
+        {
+          "id": "experiment",
+          "title": "四、下一轮我会怎样出题",
+          "level": 1
+        },
+        {
+          "id": "paired",
+          "title": "先留下错题编号",
+          "level": 2
+        },
+        {
+          "id": "budget",
+          "title": "让五种考法花得起同样的钱",
+          "level": 2
+        }
+      ],
+      "body_sha256": "a34a2306228e2cf018eba4917298ca6626e512bb102feca5c72931060c9f4601",
+      "category": "智能可以有多小？",
+      "category_url": "/topics/intelligence-core/",
+      "tags": [
+        "inference",
+        "rl"
+      ],
+      "tag": "inference",
+      "tag_url": "/tags/inference/",
+      "cover": "/assets/blog/covers/intelligence-core-03.svg"
+    },
+    {
       "id": "s5000-seven-days",
       "url": "/s5000-seven-days.html",
       "title": "梯度相同，Adam 为什么给出不同的权重？｜S5000 上的 DPA4C 算子调优",
@@ -3821,6 +3982,11 @@
   ],
   "categories": [
     {
+      "name": "智能可以有多小？",
+      "url": "/topics/intelligence-core/",
+      "count": 3
+    },
+    {
       "name": "cypher-benchmark",
       "url": "/topics/cypher-benchmark/",
       "count": 3
@@ -3880,7 +4046,7 @@
     {
       "name": "inference",
       "url": "/tags/inference/",
-      "count": 13
+      "count": 14
     },
     {
       "name": "training",
@@ -3895,7 +4061,7 @@
     {
       "name": "architecture",
       "url": "/tags/architecture/",
-      "count": 10
+      "count": 12
     },
     {
       "name": "engineering",
@@ -3920,7 +4086,7 @@
     {
       "name": "rl",
       "url": "/tags/rl/",
-      "count": 7
+      "count": 8
     },
     {
       "name": "deployment",
@@ -3935,7 +4101,7 @@
     {
       "name": "efficiency",
       "url": "/tags/efficiency/",
-      "count": 4
+      "count": 5
     },
     {
       "name": "quantization",
@@ -3950,7 +4116,7 @@
     {
       "name": "long-context",
       "url": "/tags/long-context/",
-      "count": 1
+      "count": 2
     },
     {
       "name": "optimizer",

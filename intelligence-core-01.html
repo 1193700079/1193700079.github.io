@@ -1,0 +1,82 @@
+---
+layout: "blog-post"
+post_id: "intelligence-core-01"
+title: "剪掉约 97% 的路由专家通道，留下了什么？"
+description: "计算器返回 102，模型却把 36 写进了报告。从 Cale 的这道错题出发，看看剪枝、遗忘和回路干预分别能告诉我们什么。"
+mathjax: false
+---
+{% raw %}
+<p>仓库里有三种光学产品。把库存数减去发货数，加起来还剩多少？</p>
+<blockquote><p>（42 − 15）＋（80 − 29）＋（35 − 11）</p></blockquote>
+<p>模型找到了两张表，按货号对齐，挑对了三行，连传给计算器的式子也对。计算器返回 <strong>102</strong>。</p>
+<p>然后它打开文件，写下了 <strong>36</strong>。</p>
+<p>翻到 Cale 的<a href="https://raw.githubusercontent.com/ParkingSoman/Cale_Experimentation/main/labs/decomposition/avengers_results/transcripts/caveman_pg_av8_dnz6300_balheart_mt16f96_sink8.json">这份运行记录</a>，真正值得看的是两次相邻的工具调用。要是只看最后的答案，我会觉得这个小模型连加减法都不行。要是只看工具调用成功率，五次调用都成功了。站在仓管员的角度，两种说法都没说到点上。他拿到的报表少了 66 件货。</p>
+<p>我想从这件事开始问，<a href="/topics/intelligence-core/">智能可以有多小？</a> 假设模型可以忘掉一大堆知识，算术也交给计算器，至少还剩一件事得靠它自己做。它要知道刚才算出的数，应该写进下一步的哪个位置。</p>
+
+<h1 id="cale">一、被剪掉的 97% 是什么</h1>
+<p>Cale 是开发者 shonu 的一组公开实验。下面的数字都来自项目记录，我没有复跑。<a href="https://x.com/shonuudle/status/2135200646123209096">最初的猜想</a>很诱人。一个大模型也许记住了太多百科知识，真正负责推理的部分，可能小得多。能不能从一个已经训练好的模型里，直接把这一小块找出来？</p>
+<p>他选的是 Qwen4-35B-A3B。混合专家模型（MoE）处理一个词元时，路由器会从许多前馈网络里挑几个参与计算。再拆开一个专家，里面还有很多中间通道。某个通道先对输入作出响应，再把结果投回主干，和别的通道一起影响下一个词。</p>
+<p>早期实验里那个约 97%，分母是<strong>路由专家里的中间通道数</strong>。注意力层和共享部分都还要占空间。把 35B 直接乘以 3%，算不出这个模型的大小。原名里的 A3B 也在说另一件事，即一次前向激活的参数规模。</p>
+<p>还有个容易混淆的地方。项目里有好几版接近 3B 的模型。开头那道题出自早期的 <code>av8</code>，记录里 <code>ple_off</code> 为假，查表组件开着。它在 V1 到 V12 只过了 3 题，搜索 0/3，连续操作 0/4。后来归档的<a href="https://huggingface.co/parkingsoman/Qwen4-35B-A3B-3B-Reasoning-Core-BF16">纯 BF16 版</a>是另一个检查点，2.961B，36 层，关了这张表。项目报告它在 13 道冷知识探测题中没有泄露答案，但严格的 <code>trace_study</code> 编程和逻辑测试也一题没过，0/69。</p>
+<p>这两个零放一起看，味道就不一样了。一个模型不再说出首都的名字，可能是它学会了克制，也可能是它什么都说不利索了。</p>
+<p><a href="https://huggingface.co/parkingsoman/Qwen4-35B-A3B-5.9B-Reasoning-Core-MLX">5.9B 版</a>又把取舍往回调了一截。开发者报告跨任务留出的六道题过了三道，陌生问题上仍会循环。这个版本带着一张约 12.8 GB 的四位 n-gram 查找表，整个包约 22.7 GB。文件可以映射在磁盘上，需要时再读。问能不能装进设备，和问生成时要占多少内存，答案就差在这里。</p>
+
+<h1 id="specialists">二、换一组例题，剪出来的模型变了</h1>
+<p>我更喜欢他<a href="https://x.com/shonuudle/status/2136609707129196853">后来的修正</a>。如果一开始就把「推理」当成一个整体，数学和写 SQL 都应该来找同一批通道。可要是它们只共享一部分，拿什么题去挑通道，结果就会变。</p>
+<p>在<a href="https://github.com/ParkingSoman/Cale_Experimentation/blob/main/prototypes/smorgasbord-6b-specialists/README.md">这组专用模块的记录</a>里，主干固定为 1.94B，路由通道都保留 12.5%，筛完的模型都约 5.97B。用来给通道排次序的示例轨迹换了，答题的偏好也跟着换了。</p>
+<table>
+<thead><tr><th scope="col">选通道时用的示例</th><th scope="col">数学</th><th scope="col">正则与 SQL</th></tr></thead>
+<tbody>
+<tr><td>不加专用示例</td><td>5/24</td><td>8/24</td></tr>
+<tr><td>一道数学题</td><td>16/24</td><td>未报告</td></tr>
+<tr><td>16 条正则与 SQL 轨迹</td><td>0/24</td><td>17/24</td></tr>
+</tbody>
+</table>
+<p>这里用的是项目的严格判分，生成过程要正常结束才算过关。那道数学例题是求 3 的 19 次方除以 7 的余数。拿它选完通道，模型在这套数学题上多做对了 11 道。可右边那一格空着，不能顺手替它填上「其他能力都还在」。反过来，正则与 SQL 那一行倒是把代价写得很清楚。</p>
+<p>这里的「零梯度训练」也得读仔细。挑谁留下要用样例，留下的权重还做了拟合。要判断某个回路在原模型里本来做什么，我会再要一组只屏蔽、完全不拟合的对照。</p>
+
+<h1 id="twelve">三、拿掉十二个维度，数学就不会了？</h1>
+<p><a href="https://aclanthology.org/2026.emnlp-main.1694/" title="Less is MoE: Trimming Experts in Domain-Specialist Language Models">Less is MoE</a>（EMNLP 2026）做了个更容易解释的干预。作者在 Qwen1.5-MoE-A2.7B 上，用 128 道 GSM8K 训练题估计 Fisher 重要性。粗略地说，看每个中间维度受到扰动时，模型对答案的预测有多敏感。然后把排名最靠前的 12 个维度置零，其他地方照常工作。</p>
+<p>下面摘的是论文表 1 和附录表 11 中的单项成绩，单位是百分比。摘要写了 2.03M 个维度，正文第 2.2 节写约 1.35M。两个分母对不上，所以这里只比较同一次干预前后。</p>
+<table>
+<thead><tr><th scope="col">任务</th><th scope="col">原模型</th><th scope="col">屏蔽 12 维</th></tr></thead>
+<tbody>
+<tr><td>GSM8K</td><td>35.9</td><td>0.8</td></tr>
+<tr><td>MATH</td><td>13.0</td><td>1.1</td></tr>
+<tr><td>HumanEval</td><td>32.6</td><td>4.3</td></tr>
+<tr><td>MMLU</td><td>59.3</td><td>53.4</td></tr>
+<tr><td>CMMLU</td><td>60.7</td><td>59.3</td></tr>
+</tbody>
+</table>
+<p>第一眼很像找到了数学回路。再看第三行，写代码也坏了。翻到附录 J，作者检查了 GSM8K 剩下那十个判对的回答，数字是碰巧撞上的，输出里有复读和乱码。</p>
+<p>论文还追踪了注意力的变化。中间几层原本有相当多的注意力落在开头那个词元上，屏蔽后平均降了约七成。作者把这种变化和连续生成失稳联系起来。只要选一个字母的选择题，暴露这个问题的机会自然少得多。</p>
+<p>我会把同一道算术题改成四选一，再让模型用两百字完整介绍一个熟悉的人物。要是选择题恢复了，长篇人物介绍却开始复读，原来那条分界线就更像是输出长度。还可以让它逐字抄一段等长的文本，看看连抄写会不会断。</p>
+<p><strong>一起拿掉这 12 维能把整台模型弄坏，离只留下这 12 维就能做数学，还隔着一次方向相反的实验。</strong>甚至其中有没有单独一维是必需的，这组联合屏蔽也回答不了。论文在另一组按任务保留一半预算的分析中，找到了八项任务共同保留的维度，也看到两套数学题的重叠更高。共享和专用，在同一台模型里完全可以同时存在。</p>
+
+<h1 id="forget">四、要是只让它忘掉城市呢</h1>
+<p>剪通道容易误伤，换个办法。让模型照常读材料回答问题，同时故意让一个读它内部状态的分类器猜不出城市对应的国家。</p>
+<p><a href="https://arxiv.org/abs/2601.10810" title="Digital Metabolism: Decoupling Logic from Facts via Regenerative Unlearning -- Towards a Pure Neural Logic Core">Digital Metabolism</a>（arXiv 2026）的 RLCP 大致这么做。一个训练目标要求模型使用给定证据，另一条路径把分类器传回来的梯度反过来，削弱事实在深层表示里的可读性。模型是 Qwen2.5-0.5B，目标只有 15 条城市与国家的关联。表 1 里有个很好的对照，同样给材料，两个版本都是满分。</p>
+<table>
+<thead><tr><th scope="col">训练方式</th><th scope="col">不给材料时的召回率</th><th scope="col">第 20 层线性探针准确率</th></tr></thead>
+<tbody>
+<tr><td>原模型</td><td>100%</td><td>93.3%</td></tr>
+<tr><td>只练读材料</td><td>95%</td><td>88.5%</td></tr>
+<tr><td>RLCP</td><td>0%</td><td>6.7%</td></tr>
+</tbody>
+</table>
+<p>6.7% 接近在 15 个选项里猜一个。换一层读，或者换个非线性分类器，还能不能读出来？作者在第 6.2 节也留下了这个疑问。还有一层跨得更远的推断。压低地理事实的召回后，模型在数学题上写出了更多步骤。地理和数学隔得有点远，训练里的 KL 约束本身也可能让回答变长。多写几行，不能算作腾出了推理能力。</p>
+<p>我更想把这两件事放回同一道题。让它忘掉某座城属于哪一国，再把这条事实写在题面上，要求它根据国别、转机规则和日期选航班。把地名换掉、规则不动。如果航班一直选对，才有理由说我们拆开了其中一部分。</p>
+
+<h1 id="circuits">五、怎么认出一条回路</h1>
+<p>最直观的办法是找一组只在模型推理时活跃的特征。可「所以」两个字也经常在推理时出现。</p>
+<p><a href="https://proceedings.mlr.press/v306/ma26v.html" title="Do Sparse Autoencoders Identify Reasoning Features in Language Models?">Do Sparse Autoencoders Identify Reasoning Features in Language Models?</a>（ICML 2026）用稀疏自编码器把内部活动分解成特征，再故意构造反例。在 22 种配置里，往不需要推理的文字里塞几个相关词元，就能让 45% 到 90% 的候选特征亮起来。反过来，把推导换一种说法，有些特征又安静了。要给一个特征起名叫「推理」，我会先拿这两种句子去试它。</p>
+<p>再往前走一步，可以直接改一条规则，看影响传到哪里。<a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/f092c84221d73387a6a5dd7517c500a5-Abstract-Conference.html" title="Reforming the Mechanism: Editing Reasoning Patterns in LLMs with Circuit Reshaping">Reforming the Mechanism</a>（ICLR 2026）在 Qwen2.5-3B 的命题逻辑实验中发现，两种推理模式用到的回路重叠越多，改一个就越容易干扰另一个。REdit 先调整回路的重叠，再编辑特定模式。我喜欢它把两个要求放在一起考。该改的同类题，换个题面也得跟着改。无关题，最好一道都别动。</p>
+<p>改事实也一样。拿<a href="/topics/intelligence-core/">专题开头的寄书题</a>举例。假如苇弦市改隶另一省，模型背得出新省名，寄书时却照旧填了老地址，这次更新算成功吗？<a href="https://aclanthology.org/2026.findings-emnlp.303/" title="Addressing the Reasoning Gap: Mechanistic Circuit-Based Knowledge Editing in Large Language Models">Addressing the Reasoning Gap</a>（Findings of EMNLP 2026）追踪了从中间步骤到最终预测的不同回路，用 MCircKE 把编辑延伸到多跳问答。一个事实到底改没改好，得沿着依赖它的几个答案追下去。</p>
+<p>换到更小的学生模型，原来那条路甚至可能换了位置。<a href="https://arxiv.org/abs/2612.03091" title="Distilling Model-Inherent Reasoning Circuit for Large Language Models">Distilling Model-Inherent Reasoning Circuit</a>（arXiv 2026）分别在师生模型里找关键连接，削弱各自的连接，再去对齐两边输出分数的变化。这样比较的是干预产生的效果。两台模型可以用不同的内部结构，完成相似的计算。</p>
+
+<h1 id="last-token">六、最后一个字也要算钱</h1>
+<p><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e70ffb3f05096e62b5077d8e1b62e668-Abstract-Conference.html" title="Reasoning Models Can be Accurately Pruned Via Chain-of-Thought Reconstruction">Reasoning Models Can Be Accurately Pruned</a>（ICLR 2026）提醒了我一件工程上很别扭的事。模型剪小了，跑完一道题反而可能更慢。传统剪枝常拿输入做校准，推理模型的大部分工作却发生在读完问题以后。作者的 RAC 把模型自己生成的推理轨迹也拿来重建激活，尽量保住解码时需要的部分。</p>
+<p>如果目标只是把模型放进同一块显存，还有一个必须比较的对手。<a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/665654759cdf2114c0cbe2b8e501e00e-Abstract-Conference.html" title="When Reasoning Meets Compression: Understanding the Effects of LLMs Compression on Large Reasoning Models">When Reasoning Meets Compression</a>（ICLR 2026）在数学、逻辑、时序和多跳问答上比较了 DeepSeek-R1 的量化、蒸馏与剪枝。动态量化到平均 2.51 位的版本在这组测试里仍接近原模型。保留更多低精度的权重，和直接删掉一些连接，给模型留下的选择很不一样。</p>
+<p>回头看那份库存报告，我愿意把城市名、商品名，甚至整张库存表都交给外面保管。可计算器那行 102 该由谁来认领，谁来保证它一直传到文件里？这段很短的路，才是我舍不得剪的地方。</p>
+<p>接着读<a href="/intelligence-core-02.html">第二篇，知识搬出去以后要付的成本</a>，或者直接看<a href="/intelligence-core-03.html">第三篇，怎样把几种错误分开测</a>。</p>
+{% endraw %}

@@ -1,5 +1,36 @@
 [
  {
+  "id": "intelligence-core-01",
+  "fig": 48,
+  "title": "剪掉之后",
+  "sub": "01   /   REASONING CIRCUITS",
+  "hook": "剪去大部分专家通道，留下的就负责推理吗？",
+  "motif": "scissors",
+  "accent": "red",
+  "cap": "共享回路与专用回路"
+ },
+ {
+  "id": "intelligence-core-02",
+  "fig": 49,
+  "title": "知识放在哪",
+  "sub": "02   /   MEMORY & LOOKUP",
+  "hook": "每次只读一小块，整个库有多大？",
+  "motif": "db",
+  "accent": "green",
+  "cap": "存储与调用",
+  "label": "记忆库"
+ },
+ {
+  "id": "intelligence-core-03",
+  "fig": 50,
+  "title": "换一张地图",
+  "sub": "03   /   PARALLEL WORLDS",
+  "hook": "关系不变，名字换掉，再做一次。",
+  "motif": "balance",
+  "accent": "blue",
+  "cap": "成对实验"
+ },
+ {
   "id": "s5000-seven-days",
   "fig": 47,
   "title": "梯度之后",

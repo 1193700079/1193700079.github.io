@@ -1,0 +1,84 @@
+---
+layout: "blog-post"
+post_id: "intelligence-core-02"
+title: "把知识搬出模型，一道题要带多少东西？"
+description: "KOFF 装一个模块是 6.65B，全部存下来是 7.54B。再看 LMLM 的数据库和分层记忆，顺着一次查询，把存储、读取和计算分开算。"
+mathjax: false
+---
+{% raw %}
+<p>假设有一份虚构的作家名录，每位作家只占一行。栖芒，出生地苇弦市。另有一张行政区划表，苇弦市，澄屿省。</p>
+<p>现在要把样书寄到作者出生地所在省的省图书馆。</p>
+<p>我会把两张表按城市连一下。哪天苇弦改隶别的省，改一行就行。要是有人建议把整份名录和地图背下来，每次寄书凭记忆填单，我大概会觉得他多此一举。</p>
+<p>可给语言模型做预训练，我们很长时间都希望它这么干。一份资料读得越熟，越有可能在下一次提问时直接说出答案。真去掉这段记忆，模型还认不认得「出生地所在省」这几个字在要求它做两次查询？</p>
+<p>沿着<a href="/intelligence-core-01.html">上一篇留下的疑问</a>，我想试着把这两行字放到几个不同的地方。最容易混在一起的三个数是，整个系统要保存多少东西，答这道题要读多少东西，读完还要算多少步。</p>
+
+<h1 id="koff">一、把地理课单独装回来</h1>
+<p>先从已经训练好的模型动手。<a href="https://arxiv.org/pdf/2605.29075v2" title="Knowledge Offloading: Decomposing LLMs into Sparse Backbones and Memory Modules">Knowledge Offloading</a>（arXiv 2026，v2），简称 KOFF。原模型的权重冻结，另学一张结构化剪枝掩码，决定注意力和前馈网络里的哪些部分保留。剩下的主干大家共用。数学、科学、技术、历史、文化、地理六个主题，各有一个可以装回去的模块。</p>
+<p>模块里装的是什么？一部分是 LoRA，用低秩矩阵调整留下来的权重。另一部分是学出来的键和值（KV），相当于给注意力准备了一小段可以反复读取的记忆。这里没有哪一行明写着「苇弦市属于澄屿省」。以后想只改一条事实，未必知道该改哪个数。</p>
+<p>作者比较了两种顺序。先剪后补，把一遍语料分成两半，前半用来学掩码，冻住掩码后再用后半学模块。联合训练则让掩码和当前领域的模块一起更新。两边看过的数据总量相同，都去拟合原模型在领域文本上预测下一个词元的分布。</p>
+<p>取 v2 表 1 的同一列。Llama-3.1-8B 基础版，全局稀疏率 20%，按主题划分，MMLU 给五个示例。下面的差值是我用表中准确率相减得到的。</p>
+<table>
+<thead><tr><th scope="col">版本</th><th scope="col">MMLU</th><th scope="col">比原版少</th></tr></thead>
+<tbody>
+<tr><td>原版</td><td>66.7%</td><td>0 个百分点</td></tr>
+<tr><td>只剪枝</td><td>40.0%</td><td>26.7 个百分点</td></tr>
+<tr><td>先剪后补</td><td>59.2%</td><td>7.5 个百分点</td></tr>
+<tr><td>联合训练</td><td>60.2%</td><td>6.5 个百分点</td></tr>
+</tbody>
+</table>
+<p>很容易把最后一行读成「九成能力还在」。60.2 除以 66.7 确实约等于九成。可要问模块补回了多少失分，分子是 60.2 减 40.0，分母是 66.7 减 40.0，算下来约 <strong>76%</strong>。而且联合训练连剪的位置也一起改了，这个差值算的是整套做法的收益。</p>
+<p>更有意思的是表 2 的反例。换成指令版，按语言装模块，只剪枝时 Global MMLU 是 53.1%，联合训练后变成 45.9%。同一栏的文本困惑度却从 16.75 降到 12.21。作者猜测，拿单语原文训练让模型更擅长续写，也可能打乱了听指令的习惯。看一段文章能不能往下接，和听完要求能不能把一件事办好，差得挺远。论文也把长推理、工具使用等留给了后续工作。</p>
+
+<h2 id="inventory">装一次和全带走，差了多少</h2>
+<p>表 6 值得单独摊开。还是这台 8B 模型，单位 B 代表十亿个参数。</p>
+<table>
+<thead><tr><th scope="col">全局稀疏率</th><th scope="col">一次推理，合入一个模块</th><th scope="col">主干与全部模块都保存</th></tr></thead>
+<tbody>
+<tr><td>原版</td><td>8.03B</td><td>8.03B</td></tr>
+<tr><td>12%</td><td>7.21B</td><td>8.10B</td></tr>
+<tr><td>20%</td><td>6.65B</td><td>7.54B</td></tr>
+</tbody>
+</table>
+<p>最值得看的是中间那行。推理用的版本小了，整套保存反而大了。一个模块约 151M，六个合计 906M。单领域推理时 LoRA 可以并入已有权重，KV 留着。要能随时切回其他领域，就得保留各自的增量。于是也不能拿 6.65B 直接加五份 151M 来推最后一格。</p>
+<p>到 20% 那行，两边才都省了。一次推理比原版少约 17.2%，全套只少约 6.1%。这里比较的是参数量，换成字节还得看精度，换成时间还得看切换和传输。寄书这道题前半问作家，后半问地理。先装哪一份？中途换不换？这几张表没有替部署的人作决定。</p>
+
+<h1 id="lookup">二、让模型学会把问题写成查询</h1>
+<p>如果只是要改一个地址，我更愿意保留开头那两张表。<a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/61f527a737e4ba61f3e10d6c3f0c4b55-Abstract-Conference.html" title="Pre-training Limited Memory Language Models with Internal and External Knowledge">Pre-training Limited Memory Language Models with Internal and External Knowledge</a>（ICLR 2026）把查表这件事提前到预训练。训练文本里标出实体、关系和返回值。模型要学会写出类似「栖芒，出生地」的请求，数据库返回「苇弦市」，再接着往下写。</p>
+<p>关键在算损失的那一刻。返回的地名会放回上下文，后面的字能看见它，但模型猜这个地名猜得准不准，不算进这段训练损失。于是它仍然有理由学好「查哪一栏」和「拿到地名之后做什么」。论文这套库从语料中抽出了约 5460 万条三元组。只报语言模型的大小，很容易把最大的一张表漏掉。</p>
+<p>我把论文里容易串起来的两个对照分开抄在这里。用的都是 LLaMA2 架构的 382M 版本。</p>
+<table>
+<thead><tr><th scope="col">对照</th><th scope="col">前者</th><th scope="col">后者</th></tr></thead>
+<tbody>
+<tr><td>表 2，常规预训练与 LMLM 的 PopQA 准确率</td><td>22.7%</td><td>50.8%</td></tr>
+<tr><td>表 4，同一个 LMLM 开库与关库的 FactScore</td><td>31.9</td><td>12.8</td></tr>
+</tbody>
+</table>
+<p>第一行连训练方法一起换了。第二行才是在用同一台模型拔掉数据库。FactScore 衡量长回答里有证据支持的原子事实占比，和 PopQA 短问答的判分也不同。关库掉了 19.1 分，说明这台模型确实在用库。至于有没有把某个人的出生地偷偷记在权重里，光看平均分无从得知。</p>
+<p>写查询本身有时比取值还难。「故乡」「出生地」「在哪里出生」接近，却未必总指同一个地方。<a href="https://arxiv.org/abs/2607.07707" title="Co-LMLM: Continuous-Query Limited Memory Language Models">Co-LMLM</a>（arXiv 2026）把生成查询字符串改成发出连续向量，联合学习知识库、检索和语言模型。改写问题更灵活了，排查错误时我倒更想看到它实际命中的记录。语义上最接近的那一行，可能恰好是籍贯。</p>
+
+<h2 id="deletion">删掉一行，还能从哪儿绕回来</h2>
+<p>假如栖芒另有笔名，删掉本名那一行，笔名下的简介还在。再彻底一点，把别名一起删了，某场读书会的介绍里还写着「本市出生的作家栖芒」。模型再答对一次，能算它自己背下来的吗？</p>
+<p><a href="https://arxiv.org/abs/2607.00605" title="Auditing Forgetting in Limited Memory Language Models">Auditing Forgetting in Limited Memory Language Models</a>（arXiv 2026）固定模型，分别保留全库、删除目标及别名后允许检索、删除后关闭检索，还把每次查询经过的记录找回来。在作者审计的 12,228 次删除中，关检索后直接答出旧答案的情形很少。仍能答对的部分主要随着近邻检索出现，换成刻意构造的库，残留会更多。以后检验删除效果，我会要求连命中的邻居一起看。</p>
+<p>要少记人名，可以把干预再往前挪。<a href="https://arxiv.org/abs/2607.12831" title="Knowledgeless Language Models: Suppressing Parametric Recall for Evidence-Grounded Language Modeling">Knowledgeless Language Models</a>（arXiv 2026）在预训练语料里把命名实体匿名化，削弱名字和事实之间的联系。作者看到闭卷回忆变差，给材料做问答、核查事实时却常有提高。这个代价放在随时能查档的编辑部可以接受，放在离线设备上就得再想想。</p>
+<p><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/7e9c2053258b1bdd32ff2654802cd594-Abstract-Conference.html" title="Knowledge Externalization: Reversible Unlearning and Modular Retrieval in Multimodal Large Language Models">Knowledge Externalization</a>（ICLR 2026）面对的是已经学会某个概念的多模态模型。它把特定概念迁到外部记忆词元，拿掉时压低相关回答，装回去又能恢复，还能把几个词元组合起来。这样就可以做一个很具体的检查。只恢复甲的资料时，乙的资料会不会也跟着回来？能单独取出和能单独撤回同样重要。</p>
+
+<h1 id="hierarchy">三、一次只读 18M，那 4.6B 放在哪里</h1>
+<p>数据库能列出关系，但一本化学书里并非每句话都适合拆成三元组。<a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/a3cc50126338b175e56bb3cad134db0b-Abstract-Conference.html" title="Pretraining with hierarchical memories: separating long-tail and common knowledge">Pretraining with hierarchical memories</a>（ICLR 2026）用了另一种办法。先把相近的文档聚到一起，一级一级细分，给不同分支配上可训练的参数块。读到问题时，检索器从粗到细选一条路径，沿路取出几块参数，接到主干上。</p>
+<p>比如接连问两个罕见元素的原子序数。理想情况下，上层的化学知识可以一直放着，只换一小块更具体的记忆。这里的「化学」是我方便理解举的例子，实际分支是文档向量聚类得到的，没有人先写好一份学科目录。</p>
+<p>看表 1 的 A3 行。固定 160M 主干，从约 4.6B 的库里一次取 18M。作者还配了同样大小、每道题都用的通用记忆。专门知识任务的平均准确率（Avg-SK）用通用记忆是 34.7%，按题取是 39.2%。这 4.5 个百分点很有价值，至少排除了「反正多给 18M 就行」这个简单解释。若连主干一起继续训练，A2 行的按题检索是 40.3%，那是另一组条件。</p>
+<p>所以，只算这一问接上的主干和记忆，大约 178M。把整套主干和库带走，已经约 4.76B，另有文本编码器和聚类中心。有人一天问一千道化学题，有人第一句问化学，第二句修代码，第三句查地名。两个人的 18M 一样，实际从慢存储搬来的字节很可能不同。论文图 5 用假设的硬件层级估算加载时间，我不会把它当作设备实测。</p>
+
+<h1 id="address">四、地址能不能提前算出来</h1>
+<p>每次都等模型读懂问题才去找资料，有点晚了。有些东西，刚看到字面就知道该去读哪里。</p>
+<p><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/082ebebc722cea31791b68a868bcd48c-Abstract-Conference.html" title="STEM: Scaling Transformers with Embedding Modules">STEM</a>（ICLR 2026）把前馈网络的上投影换成按词元编号查询的逐层嵌入表，门控和下投影还做稠密计算。输入一到就有地址，可以提前取数。表项是向量，至于同一个「行」指银行还是步行，仍要结合上下文处理。</p>
+<p><a href="https://aclanthology.org/2026.acl-long.226/" title="Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models">Conditional Memory via Scalable Lookup</a>（ACL 2026）把地址扩大到相邻的几个词元，通过局部 n-gram 的确定性哈希去查大表。正式版把实现叫作 DSE，早期预印本里的 Engram 在这里算同一项工作。固定总预算，把容量分给专家和查表记忆，论文观察到一条 U 形曲线。给表太少，常见片段要重复算。给表太多，留给组合和变换的容量也会变少。</p>
+<p>地址好算给更新添了麻烦。「栖芒生于苇弦」和「苇弦是栖芒的出生地」查到的表项可能不同，一些片段又被许多人共用。<a href="https://arxiv.org/abs/2610.10533" title="EngramEdit: Decoupled Knowledge Updates in LLMs through Conditional Memory">EngramEdit</a>（arXiv 2026）先求出多种说法各自需要的目标表示，再一起调整共享表项，对频繁复用的项施加更重的改动惩罚。改完以后，我最关心两道题。换一种说法还能寄对吗？同城另一位作家的信会不会也被转走？</p>
+
+<h1 id="reuse">五、一本书只读一次，还是读一万次</h1>
+<p>还有一种情况。今天刚收到一本新地方志，问题的答案散在几百页里。该不该先花半天整理？我会先看还有多少人等着问同一本书。</p>
+<p><a href="https://aclanthology.org/2026.findings-acl.1897/" title="Decoupled Reasoning with Implicit Fact Tokens (DRIFT): A Dual-Model Framework for Efficient Long-Context Inference">DRIFT</a>（Findings of ACL 2026）等问题来了才动手。一个小模型带着问题读文档块，把有关内容压进少量隐式事实词元，再投影到推理模型能读的空间。后者省下了长输入，前者仍要读书。如果问法一变，第一次压缩时略去的那句恰好变成关键，就得重做。</p>
+<p><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/4681359a7b1e94571598ad1adda35e6e-Abstract-Conference.html" title="Cartridges: Lightweight and general-purpose long context representations via self-study">Cartridges</a>（ICLR 2026）反过来，预先为一份语料生成模拟对话，用上下文蒸馏训练一份紧凑的 KV 缓存，之后许多问题反复使用。光拿原文练下一个词效果不好，练「别人会怎样问这本书」很关键。这里的 Cartridge 是为语料训练的缓存。上一篇 Cale 的同名模块保存的是筛选出来的专家权重，两套东西没法互换。</p>
+<p>可以先做道算术题。假定整理一次要 600 秒，每问一次省 0.3 秒，要问 2,000 次才刚好抵掉。要是明早就换新版，今晚只有十个人来看，我宁愿每次多读几页。这几个数只是举例，真实系统还要计入存储、更新和排队。</p>
+<p>我愿意把问题收得更窄一点。每次只读 18M 的模型，能不能在我一句提示都不给的时候自己找到那两行资料？如果我已经把两行都贴在题面上，它又能不能把信寄对？</p>
+<p><a href="/intelligence-core-03.html">下一篇把这两道题分开考</a>。也可以回到<a href="/topics/intelligence-core/">《智能可以有多小？》专题</a>。</p>
+{% endraw %}

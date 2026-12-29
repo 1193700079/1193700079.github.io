@@ -433,7 +433,55 @@ def m_exam(a, al, label):
 {spark(278, 46, 0.8)}'''
 
 
+def blue_mug(a, al):
+    """The same blue-handled mug across the video-understanding covers."""
+    return f'''
+<ellipse cx="187" cy="250" rx="98" ry="17" fill="{al}"/>
+<g stroke="{INK}" stroke-width="3" stroke-linejoin="round">
+  <path d="M236 153 Q296 129 287 181 Q282 210 236 213" fill="none" stroke-width="18"/>
+  <path d="M236 153 Q296 129 287 181 Q282 210 236 213" fill="none" stroke="#85BADE" stroke-width="12"/>
+  <path d="M113 130 L123 223 C125 253 238 254 240 223 L250 130 Z" fill="{CARD}"/>
+  <ellipse cx="181.5" cy="130" rx="68.5" ry="21" fill="#DCEBF7"/>
+  <path d="M133 138 Q176 122 230 136" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+  <path d="M136 163 L141 215 Q142 225 155 227" fill="none" stroke="{al}" stroke-width="8" stroke-linecap="round"/>
+</g>
+{spark(273, 92, 0.9)}{spark(71, 226, 0.65, a)}'''
+
+
+def m_gaze(a, al, _label):
+    return f'''
+{blue_mug(a, al)}
+<path d="M13 62 Q62 4 118 62 Q65 116 13 62Z" stroke="{INK}" stroke-width="3" fill="{CARD}"/>
+<circle cx="71" cy="64" r="20" fill="{al}" stroke="{INK}" stroke-width="2.5"/>
+<circle cx="77" cy="68" r="11" fill="{INK}"/><circle cx="80" cy="64" r="3" fill="white"/>
+<path d="M94 78 L174 126" stroke="{a}" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
+<circle cx="181" cy="130" r="8" fill="{a}" stroke="{CARD}" stroke-width="2"/>'''
+
+
+def m_wrist(a, al, _label):
+    return f'''
+{blue_mug(a, al)}
+{card(16, 33, 184, 62, -0.2)}
+<path d="M30 66 H51 L58 61 L66 72 L77 42 L87 87 L96 52 L105 75 L117 63 L127 68 L140 58 L146 74 L154 63 L165 66 H187"
+      stroke="{a}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42 95 Q35 171 92 184" fill="none" stroke="{a}" stroke-width="2.6" stroke-dasharray="5 6"/>
+<circle cx="93" cy="184" r="5" fill="{a}"/>'''
+
+
+def m_anticipation(a, al, _label):
+    return f'''
+{blue_mug(a, al)}
+<path d="M75 127 V217" stroke="{a}" stroke-width="2.7" stroke-dasharray="5 6" fill="none"/>
+<circle cx="75" cy="75" r="51" fill="{al}" stroke="{INK}" stroke-width="3"/>
+<circle cx="75" cy="75" r="42" fill="{CARD}"/>
+<path d="M75 34 A41 41 0 0 1 111 95 L75 75 Z" fill="{al}"/>
+<path d="M75 39 V75 L106 93" stroke="{INK}" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<circle cx="75" cy="75" r="5" fill="{a}"/>
+{txt(179, 82, "−1 s", 29, a, True)}'''
+
+
 MOTIFS = {
+    "gaze": m_gaze, "wrist": m_wrist, "anticipation": m_anticipation,
     "loop": m_loop, "chip": m_chip, "stairs": m_stairs, "doc": m_doc, "plug": m_plug,
     "branch": m_branch, "shield": m_shield, "play": m_play, "brain": m_brain,
     "layers": m_layers, "db": m_db, "chat": m_chat, "trophy": m_trophy,

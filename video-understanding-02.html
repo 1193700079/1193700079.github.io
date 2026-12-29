@@ -1,0 +1,60 @@
+---
+layout: "blog-post"
+post_id: "video-understanding-02"
+title: "摘掉腕带，还能认出刚才的动作吗？"
+description: "MotorSense 用肌电教模型看视频，IS-CLIP 用惯性信号给画面加权。再把手势、动作和运动功能分开，看看训练和使用时各要戴什么。"
+mathjax: false
+---
+{% raw %}
+<p>有两份拿杯子的视频。画面一样，标签也一样。第一份旁边多了两条随时间变化的曲线，分别来自左右前臂。第二份什么也没有。</p>
+<p>如果这两份东西交到我手里，我先问一句，<strong>哪一份是明天要用的？</strong></p>
+<p>训练时请人戴一下午腕带，来得及校准，也可以扔掉没对齐的片段。要是每次认动作都得有一条同步的曲线，明天只传过来一个视频文件，模型就少了一路输入。这点区别，光看论文标题里的「多模态」很难看出来。</p>
+
+<h1 id="teacher">一、录的时候戴，认的时候摘</h1>
+<p>先看 <a href="https://www.cs.umd.edu/~edessale/motorsense/">MotorSense</a>。有人切菜，有人拌沙拉。视频可以由眼镜拍，也可以由固定在头上的手机拍。两条前臂上的臂带同时记录肌电和惯性信号。项目把这类没有逐步脚本的操作录了约 100 小时。</p>
+<p>遮住杯把的时候，<a href="/video-understanding-01.html#fingers">EgoEMG 给视觉模型补了一段肌电</a>，帮它估计这几根手指的角度。MotorSense 有个不同的用法。把一小段视频和几段肌电放在一起，让模型找出同时发生的那段。拿杯子的画面，应该更贴近拿杯子时的肌肉活动，和旁边擦桌子的那段拉开距离。</p>
+<p>这是个便于想象的说法。<a href="https://arxiv.org/html/2610.41127v1">论文第 3.2 节，式 1</a>有两项对比损失。视频分别与肌电、与 IMU 对齐，各有自己的信号编码器。做下游动作识别时保留视觉骨干，接上分类头，测试时只喂视频。训练分类头仍然要用下游的动作标注。把预训练写成自监督，不能顺手把这笔标注也免了。</p>
+<p>为了排除「只是多看了些厨房视频」这个解释，我会挑表 1 里同样看过 MotorSense 录像的两行。两者都是 Hiera-B，都从 K400-MAE 起步。只看 EPIC-KITCHENS-100 的整项动作 Top-1，动词和物体都要对。</p>
+<table>
+<thead><tr><th scope="col">预训练方式</th><th scope="col">冻结视觉骨干</th><th scope="col">端到端微调</th></tr></thead>
+<tbody>
+<tr><td>纯视频 ρSimCLR</td><td>13.79%</td><td>41.58%</td></tr>
+<tr><td>视频与两路信号对齐</td><td>21.29%</td><td>43.81%</td></tr>
+</tbody>
+</table>
+<p>冻结时相差 7.50 个百分点，放开微调以后相差 2.23 个百分点。问「学到的特征直接拿来有多好用」和问「给了动作标注再一起调，最后还差多少」，我会分别看这两列。两个对比项同时在，光凭这张表也拆不出其中多少归肌电。</p>
+<p>同一篇 NeurIPS 2026 论文还研究了手部三维重建、接触，以及用动作信号控制视频生成。最后一项要给参考图和由传感器信号算出的控制序列。它能按这段信号生成后面的动作，跟只看一张图就猜中人要干什么，条件差得很远。</p>
+
+<h1 id="gesture">二、把相机挪到手腕上</h1>
+<p>换个角度拍，也许能把杯把后面那根食指找回来。把两枚小相机都装在手腕上，一枚顺着手背拍，一枚朝掌心拍。这回手不会轻易跑出镜头，代价是坐在对面等着接杯子的人也许压根进不了画面。</p>
+<p><a href="https://peizhezhao.github.io/EgoWrist-Gesture30/">EgoWrist-Gesture30</a> 就这样采了 13 个人的 30 类动态手势，还记录加速度、角速度和欧拉角。两路彩色相机标称每秒 12 帧，靠软件轮询近似同步。要分辨手指先动还是手腕先转，我不会拿帧号相同当成两路曝光同时发生的证据。</p>
+<p>项目页的小例子 <code>14,27,10</code> 反倒最能说明问题。起止帧都算，14 到 27 一共 14 帧，类别编号是 10，从零起算。照着这个区间把片段切好，分类器已经白得了两条消息，动作从哪儿开始、在哪儿结束。</p>
+<p><a href="https://github.com/PeizheZhao/EgoWrist-Gesture30">公开标注说明</a>里有 336 段录像和 2751 个原始区间。4255 个片段是平衡类别以后派生出来的。我会先按人分开原始录像，再在训练集里做平衡。先切后随机分，很可能让同一次表演的近邻片段分到考卷两边。</p>
+<p>配套文稿 <i>EgoWrist: Reliability-Aware and Biomechanically Grounded Dynamic Gesture Recognition</i> 在项目页标为在审。公开版没有固定训练测试划分。双视角是方法简介明确写出的，IMU 是数据集提供的，暂时不能据此断定论文里的每个模型推理都用了 IMU。即使认出了张开手掌，也很难只凭这一下判断他是要接杯子，还是刚刚松了手。</p>
+
+<h1 id="how">三、拿的是什么，和拿得怎么样</h1>
+<p>杯子里的水快满了。头一次端过去很稳，第二次手有点抖。动作分类器两次都答「端杯子」，可以全对。假如研究的恰好是这双手抖得怎么样，这个分类器把最有用的差异忽略了。</p>
+<p><a href="https://fatemah-alh.github.io/EgoInertia-MI-Page/">EgoInertia-MI</a> 把这件事分成两道题。17 名健康志愿者完成 19 种活动，包括手指敲击和起立行走测试。每种有自然执行、模拟轻度受损、模拟重度受损三种条件。相机装在胸前，另外从腕、腿、胸三处读 IMU。这里的严重程度是按要求模拟出来的，不能用来推断模型诊断真实患者的能力。</p>
+<p><a href="https://arxiv.org/html/2607.03934">预印本第 4、5 节和表 1</a>写清了分数怎么来。按人隔离做五折交叉验证。先把每次记录切成不重叠的五秒片段，每段继承整条记录的标签，尾段不够就补齐。测试时把同一次记录所有片段的分类分数（logits）求平均，再判一次。</p>
+<table>
+<thead><tr><th scope="col">测试输入</th><th scope="col">活动</th><th scope="col">模拟等级</th></tr></thead>
+<tbody>
+<tr><td>胸前视频，微调 SlowFast</td><td>0.925</td><td>0.750</td></tr>
+<tr><td>视频和 IMU，后期融合</td><td>0.934</td><td>0.784</td></tr>
+</tbody>
+</table>
+<p>这里是各类别 F1 等权平均后再取各折均值。右列的差值更大，但我不会拿两个均值宣称有显著性。更要紧的是，一条三十秒的记录有六票。第一票投完就要回答，和等齐六票一起算，是两场考试。</p>
+
+<h1 id="imu">四、手腕还在动，画面却快静止了</h1>
+<p>想象你把杯子一直端在眼前，边走边看杯里的水。杯口在图像里几乎不动，两旁的柜子却飞快往后退。让视觉模型挑运动最大的区域，很容易把票投给柜子。</p>
+<p>He 等人的 <a href="https://ieeexplore.ieee.org/document/10848575">Inertial Strengthened CLIP model for Zero-shot Multimodal Egocentric Activity Recognition</a>，简称 IS-CLIP，给了惯性信号两份工作。按<a href="https://corp.eurekamag.com/research/095/862/095862870.php">论文摘要</a>，SIRM 把惯性运动模式揉进每一帧的视觉特征，SGAM 再从惯性数据算出每一帧的权重，汇成整段表示。前者改变一帧里保留什么，后者改变这帧在整段里有多少发言权。这条多模态识别路径到使用时还得拿到配对的 IMU 数据。</p>
+<p>顺着<a href="https://doi.org/10.1109/APSIPAASC63619.2025.10848575">会议论文的 DOI</a>读下去有个容易记错的年份。编号里有 2025，<a href="https://api.crossref.org/works/10.1109/APSIPAASC63619.2025.10848575">出版记录</a>里的文献号是 10848575，<a href="https://www.proceedings.com/content/078/078476webtoc.pdf#page=13">会议论文集</a>则收在 2024 年 12 月的 APSIPA ASC 名下。</p>
+
+<h2 id="prompts">给「喝水」多写几种开头</h2>
+<p>到了 <a href="https://www.sciencedirect.com/science/article/abs/pii/S0031320325013986">Zero-shot egocentric action recognition via chain-of-imagination prompts and inertial strengthening adaptor</a>，作者在引言里用了「a substantial extension of our previous conference paper [14]」这句话。翻到<a href="https://api.crossref.org/works/10.1016/j.patcog.2025.112735">参考文献第 14 项</a>，正是上面的 IS-CLIP。<a href="https://doi.org/10.1016/j.patcog.2025.112735">扩展版</a>刊在 <i>Pattern Recognition</i> 2026 年第 172 卷，文章号 112735。两次发表，沿着同一个问题往下做。</p>
+<p>试着给「喝水」写一句话。「一个人把杯子举到嘴边。」这句很像坐在对面的人看到的。换成戴眼镜的那个人，可能是杯沿一点点挡住桌面，也可能是一根吸管凑过来，杯子根本没抬。</p>
+<p>这两句话是我举的例子。论文的 CoI-Prompt 让语言模型依次想场景、换视角、找主体、推断动作、确定物体，给一个类别准备几种第一视角描述。另一边，ISA 用 IMU 的时频特征引导视觉特征选择，再借时间上的运动信息给不同帧分配注意力。文本回答「这类动作从我的位置看会是什么样」，惯性信息帮忙从视频里找线索。</p>
+<p>会议版报告了 UESTC-MMEA-CL，期刊版还讨论了 EGTEA Gaze+。这里依据的是会议论文的公开摘要、期刊论文的摘要和引言。完整训练时各层怎么更新、每种测试设置有没有惯性输入，公开段落不足以逐项还原。尤其不能因为方法里有 ISA，就默认每套视频都配了惯性记录。</p>
+<p>这里的「零样本」考的是能不能认出训练时没拿这类标注样本教过的动作。标签本身可以写成文字，待认的那段视频也摆在眼前。至于杯子明明还在桌上，能不能猜到下一步，那要换一个切视频的办法。</p>
+<p>下一篇，<a href="/video-understanding-03.html">把视频停在动作发生之前</a>。也可以回看<a href="/video-understanding-01.html">第一篇的两种机位</a>，或返回<a href="/topics/video-understanding/">《视频理解》专栏</a>。</p>
+{% endraw %}

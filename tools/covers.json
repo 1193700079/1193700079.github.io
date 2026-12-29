@@ -1,5 +1,35 @@
 [
  {
+  "id": "video-understanding-01",
+  "fig": 51,
+  "title": "谁在看杯子",
+  "sub": "01   /   GAZE & POSE",
+  "hook": "看见杯把，能猜中下一步吗？",
+  "motif": "gaze",
+  "accent": "red",
+  "cap": "视线和手势"
+ },
+ {
+  "id": "video-understanding-02",
+  "fig": 52,
+  "title": "摘掉腕带",
+  "sub": "02   /   WEARABLE SIGNALS",
+  "hook": "训练时戴过，测试时还要戴吗？",
+  "motif": "wrist",
+  "accent": "green",
+  "cap": "肌电与惯性"
+ },
+ {
+  "id": "video-understanding-03",
+  "fig": 53,
+  "title": "提前一秒",
+  "sub": "03   /   ACTION ANTICIPATION",
+  "hook": "模型该在哪一帧交卷？",
+  "motif": "anticipation",
+  "accent": "purple",
+  "cap": "长视频与动作预判"
+ },
+ {
   "id": "intelligence-core-01",
   "fig": 48,
   "title": "剪掉之后",

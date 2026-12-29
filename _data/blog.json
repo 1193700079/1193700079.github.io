@@ -1,6 +1,151 @@
 {
   "posts": [
     {
+      "id": "video-understanding-01",
+      "url": "/video-understanding-01.html",
+      "title": "看着杯子的人，下一秒就会去拿吗？",
+      "date": "2026-12-29T02:00:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "同一个厨房，换个机位，连「谁在看」都变了。从 LookAnything 的注视点，到 EgoEMG 的手指角度和 EMHI 的全身姿态，逐项看清一帧画面能告诉我们什么。",
+      "minutes": 8,
+      "toc": [
+        {
+          "id": "observer",
+          "title": "一、先把画面里的那个人圈出来",
+          "level": 1
+        },
+        {
+          "id": "wearer",
+          "title": "二、镜头朝外，我可以只转眼珠",
+          "level": 1
+        },
+        {
+          "id": "fingers",
+          "title": "三、杯把挡住了食指",
+          "level": 1
+        },
+        {
+          "id": "body",
+          "title": "四、杯子没动，人站起来了",
+          "level": 1
+        }
+      ],
+      "body_sha256": "2684c32e7f9de340582faa92bc3a003e41ba7456571a4abdfae43207e43453b0",
+      "category": "视频理解",
+      "category_url": "/topics/video-understanding/",
+      "tags": [
+        "multimodal"
+      ],
+      "tag": "multimodal",
+      "tag_url": "/tags/multimodal/",
+      "cover": "/assets/blog/covers/video-understanding-01.svg"
+    },
+    {
+      "id": "video-understanding-02",
+      "url": "/video-understanding-02.html",
+      "title": "摘掉腕带，还能认出刚才的动作吗？",
+      "date": "2026-12-29T02:00:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "MotorSense 用肌电教模型看视频，IS-CLIP 用惯性信号给画面加权。再把手势、动作和运动功能分开，看看训练和使用时各要戴什么。",
+      "minutes": 9,
+      "toc": [
+        {
+          "id": "teacher",
+          "title": "一、录的时候戴，认的时候摘",
+          "level": 1
+        },
+        {
+          "id": "gesture",
+          "title": "二、把相机挪到手腕上",
+          "level": 1
+        },
+        {
+          "id": "how",
+          "title": "三、拿的是什么，和拿得怎么样",
+          "level": 1
+        },
+        {
+          "id": "imu",
+          "title": "四、手腕还在动，画面却快静止了",
+          "level": 1
+        },
+        {
+          "id": "prompts",
+          "title": "给「喝水」多写几种开头",
+          "level": 2
+        }
+      ],
+      "body_sha256": "f283074338f04a729d7196486b6fd42935c903d27aae89f541606d45a8855162",
+      "category": "视频理解",
+      "category_url": "/topics/video-understanding/",
+      "tags": [
+        "multimodal",
+        "training"
+      ],
+      "tag": "multimodal",
+      "tag_url": "/tags/multimodal/",
+      "cover": "/assets/blog/covers/video-understanding-02.svg"
+    },
+    {
+      "id": "video-understanding-03",
+      "url": "/video-understanding-03.html",
+      "title": "提前一秒，究竟该在哪一帧停下来？",
+      "date": "2026-12-29T02:00:00.000Z",
+      "year": "2026",
+      "month": "2026-12",
+      "summary": "杯子已经离桌，抹布只在十秒前露过一次。给半小时的第一视角视频设计一场实验，分别测当前动作、下一步和误报。",
+      "minutes": 8,
+      "toc": [
+        {
+          "id": "cut",
+          "title": "一、先在时间轴上钉一根钉子",
+          "level": 1
+        },
+        {
+          "id": "clock",
+          "title": "二、是谁告诉模型该在第 11 秒开口的",
+          "level": 1
+        },
+        {
+          "id": "memory",
+          "title": "三、十秒前的抹布，要记到什么时候",
+          "level": 1
+        },
+        {
+          "id": "record",
+          "title": "先录几段很容易猜错的录像",
+          "level": 2
+        },
+        {
+          "id": "history",
+          "title": "让旧画面有机会被改写",
+          "level": 2
+        },
+        {
+          "id": "score",
+          "title": "四、把漏掉的和多说的都记下来",
+          "level": 1
+        },
+        {
+          "id": "leak",
+          "title": "五、把未来换掉，再播一遍",
+          "level": 1
+        }
+      ],
+      "body_sha256": "c6a76fcce3cf951ac2bacaead355879c9763e86bae7054fe724061936cbefeaa",
+      "category": "视频理解",
+      "category_url": "/topics/video-understanding/",
+      "tags": [
+        "multimodal",
+        "long-context"
+      ],
+      "tag": "multimodal",
+      "tag_url": "/tags/multimodal/",
+      "cover": "/assets/blog/covers/video-understanding-03.svg"
+    },
+    {
       "id": "intelligence-core-01",
       "url": "/intelligence-core-01.html",
       "title": "剪掉约 97% 的路由专家通道，留下了什么？",
@@ -3982,6 +4127,11 @@
   ],
   "categories": [
     {
+      "name": "视频理解",
+      "url": "/topics/video-understanding/",
+      "count": 3
+    },
+    {
       "name": "智能可以有多小？",
       "url": "/topics/intelligence-core/",
       "count": 3
@@ -4051,7 +4201,7 @@
     {
       "name": "training",
       "url": "/tags/training/",
-      "count": 15
+      "count": 16
     },
     {
       "name": "agent",
@@ -4076,7 +4226,7 @@
     {
       "name": "multimodal",
       "url": "/tags/multimodal/",
-      "count": 8
+      "count": 11
     },
     {
       "name": "diffusion",
@@ -4116,7 +4266,7 @@
     {
       "name": "long-context",
       "url": "/tags/long-context/",
-      "count": 2
+      "count": 3
     },
     {
       "name": "optimizer",

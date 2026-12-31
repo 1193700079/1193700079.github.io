@@ -1,0 +1,126 @@
+---
+layout: "blog"
+title: "读 Jeff Dean · 资料与自测"
+description: "按问题查找 49 篇研究、53 条讲座和活动、9 篇年度回顾与 6 组系统，另有 6 个算例、5 个研究设想和 12 道自测。"
+mathjax: false
+---
+<style>
+  #dean-index{max-width:900px;margin:2rem auto 4rem;line-height:1.85;overflow-wrap:anywhere}
+  #dean-index :is(section,details,header){scroll-margin-top:100px}
+  #dean-index a{color:var(--accent);text-underline-offset:.25em;text-decoration:underline;text-decoration-thickness:1px}
+  #dean-index h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.35;margin:1rem 0}
+  #dean-index h2{font-size:clamp(1.2rem,3vw,1.55rem);line-height:1.55;margin:0}
+  #dean-index p{font-size:1rem;margin:.65rem 0 1rem}
+  #dean-index nav{display:flex;gap:.35rem 1.3rem;flex-wrap:wrap;margin:1.2rem 0}
+  #dean-index section{margin-top:2.5rem}
+  #dean-index summary{font-size:1.08rem;font-weight:600;cursor:pointer;line-height:1.6;padding:.9rem .3rem}
+  #dean-index summary::marker{color:var(--accent);font-size:.8em}
+  #dean-index summary span{color:var(--accent);font-size:.92rem;margin-right:.65rem;font-variant-numeric:tabular-nums}
+  #dean-index small{display:block;color:var(--muted);font-size:.91rem;font-weight:400;margin:.3rem 0 0 1.25rem}
+  #dean-index details{border-top:1px solid var(--line)}
+  #dean-index details[open]{padding-bottom:.8rem}
+  #dean-index details:target{border-top:2px solid var(--accent)}
+  #dean-index details p{margin:.1rem 1.35rem .8rem}
+  #dean-index .jd-links{display:flex;flex-wrap:wrap;gap:.25rem 1.2rem;font-size:.95rem}
+  #dean-index .jd-links a{max-width:100%}
+  #dean-index .jd-tools{margin:1.6rem 0}
+  #dean-index .jd-tools label{display:block;font-size:.95rem;font-weight:600}
+  #dean-index .jd-tools input{width:100%;background:transparent;border:1px solid var(--muted);color:inherit;border-radius:10px;padding:.75rem;font:inherit;font-size:1rem;margin:.4rem 0}
+  #dean-index output,#dean-index .jd-up{font-size:.9rem}
+  #dean-index .jd-up{display:inline-block;margin-top:1rem}
+  #dean-index [hidden]{display:none}
+  @media(max-width:550px){
+    #dean-index .series-panel{padding:18px 15px}
+    #dean-index summary{font-size:1rem}
+    #dean-index details p{margin-left:.4rem;margin-right:.4rem}
+  }
+</style>
+<article id="dean-index">
+  <header id="lookup" class="series-panel">
+    <a href="/topics/jeff-dean/">← 读 Jeff Dean · 四篇正文</a>
+    <h1>资料与自测</h1>
+    <p>想找那道缩略图题，可以搜「缩略图」，也可以从 <a href="#T53">CS295 讲义</a>翻到<a href="#P26">尾延迟论文</a>。点开条目能看到出处。题名旁边的小号字标出我读到的部分，短评里也有我自己出的题。</p>
+    <p>截至 2027 年 1 月 1 日，我按 <a href="https://jeffdean.info/">Jeff Dean 个人主页</a>的精选条目编了号。<a href="https://jeffdean.info/#publications">49 篇研究</a>里，48 篇选读正文，含技术报告和学位论文。<a href="#P19">Epi Info</a> 只读到论文摘要，另查了 CDC 手册。</p>
+    <p><a href="https://jeffdean.info/#talks">53 条讲座和活动</a>中，17 条有讲义或同题技术原文，8 条读了文字记录片段，10 条参考报道或听讲笔记，14 条据活动摘要，4 条只核到题目或日程。没有看完所有录像。<a href="https://jeffdean.info/#reviews">年度回顾</a>另计 9 篇。</p>
+    <nav aria-label="资料分组">
+      <a href="#cases">推导 6</a><a href="#systems">系统 6</a><a href="#papers">研究 49</a>
+      <a href="#talks">讲座与活动 53</a><a href="#reviews">回顾 9</a><a href="#ideas">课题 5</a><a href="#quiz">自测 12</a>
+    </nav>
+    <div hidden class="jd-tools">
+      <label for="jd-query">按编号、题名或关键词查找</label>
+      <input type="search" id="jd-query" placeholder="例如 P35、蒸馏、Protobuf" autocomplete="off">
+      <output id="jd-count" for="jd-query" aria-live="polite"></output>
+    </div>
+    <noscript>可以用上面的分组链接浏览，也可以用浏览器的页内查找搜索题名。</noscript>
+  </header>
+  {% for group in site.data.jeff_dean %}
+  <section id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">
+    <h2 id="{{ group.id }}-title">{{ group.title | escape }}</h2>
+    <p>{{ group.lead | escape }}</p>
+    {% if group.id == 'papers' %}
+    <nav aria-label="研究分组"><a href="#models">语言与模型</a><a href="#vision">视觉与数据</a><a href="#hardware">架构与能耗</a><a href="#compilers">编译器</a></nav>
+    {% elsif group.id == 'talks' %}
+    <nav aria-label="更早的讲座"><a href="#events">2017—2023</a><a href="#lectures">2007—2016</a></nav>
+    {% endif %}
+    {% for item in group.items %}
+    <details id="{{ item.id }}">
+      <summary><span>{{ item.id }}</span>{{ item.title | escape }}{% if item.meta %}<small>{{ item.meta | escape }}</small>{% endif %}</summary>
+      <p>{{ item.note | escape }}</p>
+      <p class="jd-links">
+        {% for link in item.links %}<a href="{{ link[1] | escape }}">{{ link[0] | escape }}</a>{% endfor %}
+        {% for related in item.see %}<a href="#{{ related }}">参见 {{ related }}</a>{% endfor %}
+        <a href="#{{ item.id }}" aria-label="{{ item.id }} 的固定链接">#{{ item.id }}</a>
+      </p>
+    </details>
+    {% endfor %}
+    <a class="jd-up" href="#lookup">返回检索 ↑</a>
+  </section>
+  {% endfor %}
+  <footer class="series-panel">
+    <h2>从人物读回系统</h2>
+    <p>还可以读<a href="https://www.newyorker.com/magazine/2018/12/10/the-friendship-that-made-google-huge">《纽约客》写 Dean 和 Sanjay Ghemawat 的报道</a>。两个人一起排查故障的片段，让我想到一个读论文的办法。一个人先给出足以解释结果的猜想，另一个人设计一次能把它推翻的观测。</p>
+    <p><a href="https://jeffdean.info/#honors">荣誉</a>有时在工作发表许多年后才颁发。沿着年份回到<a href="#P43">选择性特化</a>和<a href="#P41">调用图</a>，还能看到今天谈模型加速时也会遇到的问题。要不要为一种常见输入，单独准备一条快路？</p>
+    <a href="/topics/jeff-dean/">回到专题导读 ↗</a>
+  </footer>
+</article>
+<script>
+(() => {
+  const root = document.getElementById('dean-index');
+  const query = root.querySelector('#jd-query');
+  const count = root.querySelector('#jd-count');
+  const groups = [...root.querySelectorAll('section')];
+  const rows = [...root.querySelectorAll('details')].map(row => ({
+    row, text: [row.id, row.querySelector('summary').textContent,
+      row.querySelector('p').textContent,
+      ...[...row.querySelectorAll('.jd-links a:not([href^="#"])')].map(a => a.textContent)
+    ].join(' ').toLowerCase()
+  }));
+  function filter() {
+    const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let hits = 0;
+    for (const {row, text} of rows) {
+      row.hidden = !terms.every(term => text.includes(term));
+      if (!row.hidden) hits++;
+    }
+    for (const section of groups) section.hidden = !section.querySelector('details:not([hidden])');
+    count.textContent = hits ? '显示 ' + hits + ' / ' + rows.length + ' 条' : '没有匹配项，清空搜索框可看全部。';
+  }
+  function reveal(hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (!target || !root.contains(target)) return;
+    query.value = '';
+    filter();
+    if (target.tagName === 'DETAILS') target.open = true;
+    target.scrollIntoView({block: 'start'});
+  }
+  root.querySelector('.jd-tools').hidden = false;
+  query.addEventListener('input', filter);
+  root.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash) reveal(link.hash);
+  });
+  window.addEventListener('hashchange', () => reveal(location.hash));
+  filter();
+  if (location.hash) reveal(location.hash);
+})();
+</script>

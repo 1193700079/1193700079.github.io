@@ -1,6 +1,174 @@
 {
   "posts": [
     {
+      "id": "jeff-dean-01",
+      "url": "/jeff-dean-01.html",
+      "title": "等最后一张缩略图，要多久？",
+      "date": "2027-01-01T01:00:00+08:00",
+      "year": "2027",
+      "month": "2027-01",
+      "summary": "按 2007 年的磁盘参数，30 张图串着读要半秒，理想并行约 18 毫秒。把这一页的完成时间改成第 29 张图出现的时刻，再算一遍。",
+      "minutes": 7,
+      "toc": [
+        {
+          "id": "disk",
+          "title": "一、那半秒花在什么地方",
+          "level": 1
+        },
+        {
+          "id": "last",
+          "title": "二、把三十只秒表同时按下去",
+          "level": 1
+        },
+        {
+          "id": "missing",
+          "title": "三、缺一张行不行",
+          "level": 1
+        },
+        {
+          "id": "hedge",
+          "title": "四、再请一台机器帮忙",
+          "level": 1
+        }
+      ],
+      "body_sha256": "9be336d2bbf362feaa149ab13606438d01fa7a0c3c2d9774edee620070674eb5",
+      "category": "读 Jeff Dean",
+      "category_url": "/topics/jeff-dean/",
+      "tags": [
+        "engineering",
+        "efficiency"
+      ],
+      "tag": "engineering",
+      "tag_url": "/tags/engineering/",
+      "cover": "/assets/blog/covers/jeff-dean-01.svg"
+    },
+    {
+      "id": "jeff-dean-02",
+      "url": "/jeff-dean-02.html",
+      "title": "旧网关把消息转走了，谁把请求做了两遍？",
+      "date": "2027-01-01T01:00:00+08:00",
+      "year": "2027",
+      "month": "2027-01",
+      "summary": "一条 Protobuf 搜索消息多了四个字节。从旧网关到 MapReduce 的临时文件，再到 Spanner 的时钟，看看重试会在哪里留下两份结果。",
+      "minutes": 9,
+      "toc": [
+        {
+          "id": "wire",
+          "title": "一、读出 150，离看懂消息还有多远",
+          "level": 1
+        },
+        {
+          "id": "gateway",
+          "title": "二、四个字节在哪儿丢的",
+          "level": 1
+        },
+        {
+          "id": "retry",
+          "title": "三、我把网线拔在哪一步",
+          "level": 1
+        },
+        {
+          "id": "wait",
+          "title": "四、写完了，怎么还不答应",
+          "level": 1
+        }
+      ],
+      "body_sha256": "c918721d139befb9ace14ba457eee404b281433e4b075d439bd18a2953e7f0b5",
+      "category": "读 Jeff Dean",
+      "category_url": "/topics/jeff-dean/",
+      "tags": [
+        "engineering",
+        "architecture"
+      ],
+      "tag": "engineering",
+      "tag_url": "/tags/engineering/",
+      "cover": "/assets/blog/covers/jeff-dean-02.svg"
+    },
+    {
+      "id": "jeff-dean-03",
+      "url": "/jeff-dean-03.html",
+      "title": "没见过 3 的学生，怎么认出了 3？",
+      "date": "2027-01-01T01:00:00+08:00",
+      "year": "2027",
+      "month": "2027-01",
+      "summary": "从蒸馏论文里减两次，算出调偏置后其他数字多错的 22 张。再把教师给 3 留的那一列盖住，看看还剩几种学会它的办法。",
+      "minutes": 7,
+      "toc": [
+        {
+          "id": "column",
+          "title": "一、两张都写着 8 的卡片",
+          "level": 1
+        },
+        {
+          "id": "subtract",
+          "title": "二、顺手再减一次",
+          "level": 1
+        },
+        {
+          "id": "rank",
+          "title": "三、不许动偏置，还能问什么",
+          "level": 1
+        },
+        {
+          "id": "erase",
+          "title": "四、把老师那一列也遮起来",
+          "level": 1
+        }
+      ],
+      "body_sha256": "fa5aeb0929fde36bdcb2abe10aafbaed9de4f2e761e75774cc573d38e3fc83c6",
+      "category": "读 Jeff Dean",
+      "category_url": "/topics/jeff-dean/",
+      "tags": [
+        "training",
+        "efficiency"
+      ],
+      "tag": "training",
+      "tag_url": "/tags/training/",
+      "cover": "/assets/blog/covers/jeff-dean-03.svg"
+    },
+    {
+      "id": "jeff-dean-04",
+      "url": "/jeff-dean-04.html",
+      "title": "验证快了，为什么出字反而慢了？",
+      "date": "2027-01-01T01:00:00+08:00",
+      "year": "2027",
+      "month": "2027-01",
+      "summary": "把 PaLM 540B 论文里的两列分开读，再给每秒 200 个输出 token 算一笔账。如果一轮只肯留下三个半，20 毫秒够不够？",
+      "minutes": 8,
+      "toc": [
+        {
+          "id": "columns",
+          "title": "一、从摘要走到表 2",
+          "level": 1
+        },
+        {
+          "id": "bytes",
+          "title": "二、每五毫秒能从显存搬出什么",
+          "level": 1
+        },
+        {
+          "id": "draft",
+          "title": "三、草稿写了四个，交卷能有几个",
+          "level": 1
+        },
+        {
+          "id": "clock",
+          "title": "四、在聊天框旁边放一只钟",
+          "level": 1
+        }
+      ],
+      "body_sha256": "7c11893364cde2bab3d1492c070a4437fad4162f11ca9dfd2b3f534e060c18e0",
+      "category": "读 Jeff Dean",
+      "category_url": "/topics/jeff-dean/",
+      "tags": [
+        "inference",
+        "efficiency"
+      ],
+      "tag": "inference",
+      "tag_url": "/tags/inference/",
+      "cover": "/assets/blog/covers/jeff-dean-04.svg"
+    },
+    {
       "id": "video-understanding-01",
       "url": "/video-understanding-01.html",
       "title": "看着杯子的人，下一秒就会去拿吗？",
@@ -4127,6 +4295,11 @@
   ],
   "categories": [
     {
+      "name": "读 Jeff Dean",
+      "url": "/topics/jeff-dean/",
+      "count": 4
+    },
+    {
       "name": "视频理解",
       "url": "/topics/video-understanding/",
       "count": 3
@@ -4196,12 +4369,12 @@
     {
       "name": "inference",
       "url": "/tags/inference/",
-      "count": 14
+      "count": 15
     },
     {
       "name": "training",
       "url": "/tags/training/",
-      "count": 16
+      "count": 17
     },
     {
       "name": "agent",
@@ -4211,12 +4384,12 @@
     {
       "name": "architecture",
       "url": "/tags/architecture/",
-      "count": 12
+      "count": 13
     },
     {
       "name": "engineering",
       "url": "/tags/engineering/",
-      "count": 10
+      "count": 12
     },
     {
       "name": "loop-transformer",
@@ -4251,7 +4424,7 @@
     {
       "name": "efficiency",
       "url": "/tags/efficiency/",
-      "count": 5
+      "count": 8
     },
     {
       "name": "quantization",

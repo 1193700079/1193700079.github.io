@@ -480,7 +480,63 @@ def m_anticipation(a, al, _label):
 {txt(179, 82, "−1 s", 29, a, True)}'''
 
 
+def m_last_photo(a, al, _label):
+    # A 6 x 5 contact sheet. Only the last cell is still waiting.
+    rows = [card(12, 27, 291, 226, -1.5), '<g transform="rotate(-1.5 158 140)">']
+    for i in range(30):
+        x, y = 27 + (i % 6) * 44, 44 + (i // 6) * 39
+        if i == 29:
+            rows.append(f'<rect x="{x}" y="{y}" width="37" height="31" rx="5" '
+                        f'fill="none" stroke="{INK}" stroke-width="2" stroke-dasharray="4 4"/>')
+            continue
+        tint = [al, PAL["green"][1], PAL["amber"][1]][(i + i // 6) % 3]
+        rows.append(f'<g transform="translate({x} {y})"><rect width="37" height="31" rx="5" '
+                    f'fill="{tint}" stroke="{INK}" stroke-width="1.6"/>'
+                    f'<path d="M3 26 L14 {10+i%7} L21 21 L27 15 L34 26 Z" fill="{a}" opacity=".72"/>'
+                    f'<circle cx="{26-i%9}" cy="7" r="3.2" fill="#D99A34"/></g>')
+    rows += ['</g>', arrow('M191,284 Q259,304 266,242', PAL['red'][0], 4, rough=True),
+             spark(290, 7, 1.3)]
+    return ''.join(rows)
+
+
+def m_save_again(a, al, _label):
+    return (card(13, 58, 175, 183, -10, al) + card(75, 37, 168, 186, 6) +
+            f'<g transform="rotate(6 159 130)"><rect x="90" y="52" width="138" height="120" '
+            f'rx="6" fill="{al}" stroke="{INK}" stroke-width="2.5"/>'
+            '<circle cx="186" cy="86" r="17" fill="#D99A34"/>'
+            f'<path d="M91 127 Q130 100 167 126 T227 120 V171 H91 Z" fill="{a}"/>'
+            '<path d="M105 146 Q125 130 150 143 T213 143" stroke="#FFFDF8" fill="none" stroke-width="5"/>'
+            + txt(159, 207, "#7", 30, INK, True) + '</g>' +
+            arrow('M245,82 C331,118 313,243 224,248', PAL["red"][0], 7, rough=True) +
+            spark(38, 23, 1.3))
+
+
+def m_missing_three(a, al, _label):
+    return (card(24, 42, 138, 177, -12, al) + card(120, 70, 145, 184, 9) +
+            f'<g stroke="{INK}" fill="none" stroke-linecap="round" stroke-width="10">'
+            '<path d="M97 127 C18 96 106 36 113 96 C119 134 32 143 91 181 Q99 185 110 181"/>'
+            f'<path d="M166 126 C216 77 259 141 188 158 C256 152 222 246 153 204" stroke="{a}"/>'
+            '</g>' + txt(282, 85, "?", 78, PAL["red"][0], True) + spark(51, 255, 1.4))
+
+
+def m_draft_tokens(a, al, _label):
+    parts = [spark(274, 27, 1.3), card(3, 58, 309, 92, -1)]
+    for i, s in enumerate("甲乙丙丁"):
+        x = i * 73 + 16
+        parts += [card(x, 73, 62, 60, (-1)**i * 3, al if i < 2 else CARD),
+                  txt(x + 31, 115, s, 32, INK, True)]
+    parts += [arrow('M28,171 L43,183 L70,153', PAL["green"][0], 6, marker=False),
+              arrow('M101,171 L116,183 L143,153', PAL["green"][0], 6, marker=False),
+              arrow('M166,78 L218,130 M218,78 L166,130', PAL["red"][0], 5, marker=False),
+              arrow('M238,104 L290,104', PAL["red"][0], 4, marker=False),
+              arrow('M194,143 L186,186', a, 4),
+              card(150, 201, 64, 62, -6, PAL["green"][1]), txt(182, 244, "戊", 32, INK, True)]
+    return ''.join(parts)
+
+
 MOTIFS = {
+    "last-photo": m_last_photo, "save-again": m_save_again,
+    "missing-three": m_missing_three, "draft-tokens": m_draft_tokens,
     "gaze": m_gaze, "wrist": m_wrist, "anticipation": m_anticipation,
     "loop": m_loop, "chip": m_chip, "stairs": m_stairs, "doc": m_doc, "plug": m_plug,
     "branch": m_branch, "shield": m_shield, "play": m_play, "brain": m_brain,

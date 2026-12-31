@@ -1,0 +1,52 @@
+---
+layout: "blog-post"
+post_id: "jeff-dean-02"
+title: "旧网关把消息转走了，谁把请求做了两遍？"
+description: "一条 Protobuf 搜索消息多了四个字节。从旧网关到 MapReduce 的临时文件，再到 Spanner 的时钟，看看重试会在哪里留下两份结果。"
+mathjax: false
+---
+{% raw %}
+<p>在<a href="/jeff-dean-01.html">上一页搜索结果</a>里挑中一张照片，按一下「存到相册」。转了几秒，按钮又亮了。你再按一次。</p>
+<p>先别看相册里多了几张。假如这两下发出去的字节一模一样，服务器就该只存一次吗？</p>
+<p>我觉得这道题最难的地方在按钮。第一次按下去，本来就可以选「存一份副本」。第二下究竟是要重试，还是确实想再要一份？在调用方还知道区别的时候，得给这次操作起个名字。下面借用一条虚构的搜索消息，把这个名字送过一台旧网关。</p>
+
+<h1 id="wire">一、读出 150，离看懂消息还有多远</h1>
+<p>Dean 在 <a href="https://static.googleusercontent.com/media/research.google.com/en//people/jeff/stanford-295-talk.pdf#page=10">CS295 第 10 页</a>写过一段早期的 <code>SearchResult</code>。那一页把「自描述」列为协议语言的愿望之一。拿今天的 Protobuf 来试，先只给你三个十六进制字节。</p>
+<pre><code>08 96 01</code></pre>
+<p><a href="https://protobuf.dev/programming-guides/encoding/">编码文档</a>正好从这个例子讲起。把 08 写成二进制的 00001000，低三位是 000，表示随后是变长整数。剩下的部分是 1，字段号有了。96 的最高位是 1，后面还得再读一个字节。去掉续位，低七位是十进制的 22。下一组是 1，往高处挪七位。拼完等于 22 + 128 = 150。</p>
+<p>现在我说这是查询编号，你有办法反驳吗？在讲义的旧例里，1 号字段偏偏是搜索结果的估计条数。两种解释甚至都能给出一个说得通的数。换成 <code>sint32</code>，同一个 150 再过一遍 ZigZag 解码，值又成了 75。</p>
+<p>普通消息没有随身带着字段名和完整类型。要让一个没见过这种消息的工具读懂它，可以另带<a href="https://protobuf.dev/programming-guides/techniques/#self-description">描述符集合和消息类型</a>。这也解释了为什么删掉字段以后，我宁愿在定义里用 <code>reserved</code> 把旧号留空。一份躺在磁盘里的旧消息，不会随新版本一起改口。</p>
+
+<h1 id="gateway">二、四个字节在哪儿丢的</h1>
+<p>这次把约定写明白。旧网关只认下面的第一行字段。新端另外给每次保存一个操作号，再用开关表示是否保存。图片和相册由请求路径指定，这里只看消息体。</p>
+<pre><code>syntax = "proto3";
+message Request {
+  uint32 query_id = 1;
+  uint32 operation_id = 2;
+  bool save = 3;
+}</code></pre>
+<p>给查询 150 加上操作号 7，打开保存开关。按字段号顺序写下来是 <code>08 96 01 10 07 18 01</code>。10 和 18 仍按十六进制读，右移三位，正好是 2 和 3。它们都用变长整数，旧网关知道各跳过多少字节。</p>
+<figure class="article-figure">
+  <img src="/assets/blog/figures/jeff-dean-wire.svg" width="1200" height="675" loading="lazy" decoding="async" alt="输入分为查询号 08 96 01、操作号 10 07 和开关 18 01。旧对象按二进制转发保留三段，经过 JSON 往返或只抄旧字段都只留第一段。">
+  <figcaption>三种转发路径。图中按语义对齐字段，实际序列化顺序可以变化。旧端从始至终只认识第一段。</figcaption>
+</figure>
+<p>想验证这张图，可以把同一份二进制喂给旧定义生成的类。第一份直接把解析得到的对象序列化。第二份让旧对象转一趟 ProtoJSON，再读回旧对象。第三份新建一个旧对象，亲手把查询编号抄过去。最后全用新版类解析，看 <code>operation_id</code> 和 <code>save</code>。</p>
+<p>按现行 <a href="https://protobuf.dev/programming-guides/proto3/#unknowns">proto3 未知字段规则</a>，第一份能读到 7 和真。后两份只有查询号，新端读到的是默认值 0 和假。要是换个顺序，由新端先写 JSON，再把带新字段名的 JSON 发给旧端，<a href="https://protobuf.dev/programming-guides/json/#json-options">解析器默认还应该报错</a>。选择忽略陌生名字，也救不回那些值。</p>
+<p>于是有了一种很难靠成功率发现的故障。三条路的搜索都能成功，两条路没存照片。即便第一条路把字节送到了，最终负责写入的程序也得认识这个操作号，才谈得上去重。</p>
+
+<h1 id="retry">三、我把网线拔在哪一步</h1>
+<p>设新服务依次做三件事，给相册添一条记录，给照片作者的下载计数加一，回一声「好了」。在第二步之后断线。客户端看见的是超时，服务器上已经有一张照片和一次计数。再照单做一遍，两个数字都变成二。</p>
+<p>有个看似干净的修补办法。相册记录的键改成「用户、相册、操作号」，重试写到同一个位置。现在相册里确实只有一张照片了。去看看作者那边的计数。</p>
+<p>我读 <a href="https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf#page=5">MapReduce §3.3</a> 时很喜欢它对文件的交代。每个 map 任务往私有临时文件写，把各分区的文件名报给主节点。已经登记完成的 map 又来报到，主节点忽略那轮重复报告。reduce 任务则把自己的临时文件原子重命名到最终位置。两台机器即使都做了重命名，文件系统最后留下的也只是一份完整输出。</p>
+<p>对确定性的 map 和 reduce，论文由此给出了与一次无故障顺序执行相符的结果。那个计数器可没参加重命名。甚至不用真的断网，<a href="https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf#page=6">§3.6 的备用任务</a>就可能主动让两台机器同时算。</p>
+<p>如果两项写入都归我管，我会把操作号、请求内容的校验信息、相册记录和计数变更放进同一笔事务。让唯一性约束裁决谁第一次写入，重复的同一请求取回原结果。同号却改了照片就拒绝。操作号得在整个允许重试的时间里有效。把判重记录提前一天清掉，第二天重放的旧包又变成了新客人。</p>
+<p>若只能用原始 <a href="https://www.cs.utexas.edu/~dahlin/Classes/GradOS/papers/chang06bigtable.pdf#page=3">Bigtable 的单行事务</a>，相册和作者各占一行，这份设计就得重画。比如只在相册这一行落下带操作号的事件，作者侧按事件号去重并更新计数，允许数字迟一会儿才追上。中间若有丢件，还得有办法找回没送达的事件。</p>
+
+<h1 id="wait">四、写完了，怎么还不答应</h1>
+<p>再加一个要求。我存好照片，等到确认，才叫你从另一座城市打开相册。假定中间没人删图，你发起一次读最新数据的事务，能看到我刚存的那张吗？</p>
+<p><a href="https://www.usenix.org/system/files/conference/osdi12/osdi12-final-16.pdf#page=7">Spanner §4.1.2</a> 把这个日常的「才」写成了时间顺序。第一笔事务结束在第二笔开始之前，提交时间戳也得按这个顺序排列。副本组里用 Paxos 复制日志，跨组读写事务用两阶段提交协调决定。要把决定和现实中的先后连起来，还得看时钟。</p>
+<p>取一个已经选好的提交时间戳 105。过了一会儿，TrueTime 给出当前时间的可能区间 [101, 108]。现在也许才 102，光看 108 还不够。区间变成 [105, 111] 呢？还差一点，105 本身仍有可能。直到读到 [106, 112]，下界严格越过 105，才满足 <code>TT.after(105)</code>。</p>
+<p>这些数字是我举的例子，只演示提交等待。<a href="https://www.usenix.org/system/files/conference/osdi12/osdi12-final-16.pdf#page=8">论文 §4.2.1</a> 还写了如何选时间戳，以及怎样把等待和复制通信部分重叠。即使数据库把这条真实时间顺序守得很好，拿两个不同的操作号来存同一张照片，它也完全可以依次存两次。</p>
+<p>所以回到最初那个按钮，我会让「上次结果未知，重试」沿用 7，把「再存一份」分给 8。后端花了那么多力气保住的区别，原来在界面上只有几个字。</p>
+<p><a href="/topics/jeff-dean/">专题导读</a>　<a href="/topics/jeff-dean/notes/#C01">三个算例与原文</a>　下一篇看另一种信息传递，<a href="/jeff-dean-03.html">把 3 全部抽走，学生还能学到什么？</a></p>
+{% endraw %}

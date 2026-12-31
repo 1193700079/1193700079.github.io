@@ -1,0 +1,233 @@
+[
+  {
+    "id": "cases",
+    "title": "六个推导",
+    "lead": "条件和原始数字可以回到随附的论文、讲义和文档核对。题设里另加的照片、重试窗口、时钟读数和单卡预算是我的例子。",
+    "items": [
+      {"id":"C04","title":"30 张图要读多久，100 路请求又有多大机会迟到？","note":"按 30 MB/s、每次寻道 10 ms、原图每张 0.256 MB 粗算，串读 30 张要 556 ms，独立理想并行约 18.5 ms。另设每路独立有 1% 迟到，百路等齐时，至少一路迟到的概率为 1 − (0.99)¹⁰⁰，约 63.4%。","links":[["Tail at Scale","https://research.google/pubs/the-tail-at-scale/"],["论文实例","https://cs.brown.edu/courses/csci2950-u/s18/papers/p74-dean.pdf"],["2012 年讲义","https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44875.pdf"],["性能估算","https://abseil.io/fast/hints.html"],["正文推导","/jeff-dean-01.html#last"],["CS295 第 16 页","https://static.googleusercontent.com/media/research.google.com/en//people/jeff/stanford-295-talk.pdf#page=16"]]},
+      {"id":"C01","title":"一条搜索消息经过旧网关，新增字段还在吗？","note":"把 08 96 01 10 07 18 01 按字段切成三段。旧定义只认第一段，按 uint32 解出 22 + 128 = 150。用旧对象转二进制，另两段仍在。走一趟 ProtoJSON 或只抄旧字段，新端就读不到 7 和真了。","links":[["CS295 讲义","https://static.googleusercontent.com/media/research.google.com/en//people/jeff/stanford-295-talk.pdf"],["线格式","https://protobuf.dev/programming-guides/encoding/"],["未知字段","https://protobuf.dev/programming-guides/proto3/#unknowns"],["类型描述符","https://protobuf.dev/programming-guides/techniques/"],["ProtoJSON","https://protobuf.dev/programming-guides/json/"],["正文推导","/jeff-dean-02.html#wire"]]},
+      {"id":"C02","title":"工作节点断线，哪些事情可以安全重做？","note":"把「相册加一张、作者计数加一、应答」写成三步。在第二步后断线，重试并覆盖同一张相册记录，计数仍可变成二。要让一件事只记一次，操作标识和业务更新需要在接收端一起判定并持久化。","links":[["MapReduce §3.3","https://web.eecs.umich.edu/~manosk/assets/papers/mapreduce.pdf"],["Bigtable","https://www.cs.utexas.edu/~dahlin/Classes/GradOS/papers/chang06bigtable.pdf"],["Chubby 补读","https://www.usenix.org/legacy/event/osdi06/tech/full_papers/burrows/burrows.pdf"],["正文推导","/jeff-dean-02.html#retry"]]},
+      {"id":"C03","title":"跨机房写入，为什么副本达成一致以后还要等？","note":"提交时间戳取 105。时钟区间 [101, 108] 仍允许真实时间是 102，[105, 111] 也还允许等于 105。读到 [106, 112] 时才确定已经越过它。这只演算提交等待，复制通信可以与等待重叠。","links":[["Spanner §4，提交等待","https://www.usenix.org/system/files/conference/osdi12/osdi12-final-16.pdf#page=7"],["正文推导","/jeff-dean-02.html#wait"]]},
+      {"id":"C05","title":"没有见过数字 3，究竟缺了哪种知识？","note":"1,010 张真 3 中，原先认出 877 张，调高 3 的偏置后认出 996 张。召回约从 86.8% 到 98.6%。偏置增量 3.5 用测试集的整体表现选定。其他类合计从错 73 张增加到错 95 张。","links":[["知识蒸馏 §3","https://arxiv.org/pdf/1503.02531#page=4"],["对读视觉选择性","https://arxiv.org/abs/1112.6209"],["正文推导","/jeff-dean-03.html#subtract"]]},
+      {"id":"C06","title":"每秒 200 个 token，一轮验证得留下几个？","note":"若希望单路每秒输出 200 个有效 token，平均要在 5 ms 内交一个。以 960 GB/s 峰值算，上界是每个 4.8 GB 显存流量。一轮 25 ms 留 5 个刚好达标，20 ms 留 3.5 个却只有每秒 175 个。这里是预算，未跑显卡。","links":[["推理性能模型","https://arxiv.org/abs/2211.05102"],["显卡规格","https://www.nvidia.com/en-us/geforce/news/rtx-50-series-graphics-cards-gpu-laptop-announcements/"],["投机解码原理","https://proceedings.mlr.press/v202/leviathan23a.html"],["正文推导","/jeff-dean-04.html#draft"]]}
+    ]
+  },
+  {
+    "id": "systems",
+    "title": "六组系统",
+    "lead": "从一个接口出发，追到另一端在做什么。产品和组织介绍只用来定位，讨论系统设计时以相应版本的公开材料为准。",
+    "items": [
+      {"id":"S01","title":"Discovery Loop","note":"把提出猜想、排实验顺序、运行、评价分开计时。新一轮的提案器如果反复看过同一张考卷，换一批独立问题还有效吗？这里仅据机构自述讨论目标。","links":[["机构自述","https://discoveryloop.com/"]]},
+      {"id":"S02","title":"Gemini","note":"给长视频中的目标动作标上起止时刻，再找出采样后实际送进模型的帧。输入放得下、证据找得到、答案推得出，要留三处记录。","see":["P20"],"links":[["长上下文技术报告","https://arxiv.org/abs/2403.05530"]]},
+      {"id":"S03","title":"DistBelief、TensorFlow 与 Pathways","note":"先在 DistBelief 里画出副本和参数，再到 TensorFlow 里标更新依赖，最后让 Pathways 把计算排到多块设备。哪条边跨过机器，就在那条边上记通信费。","see":["P18","P03","P06"],"links":[["Pathways 系统论文","https://arxiv.org/abs/2203.12533"]]},
+      {"id":"S04","title":"TPU","note":"拿机器的峰值运算量除以带宽，再和任务每搬一字节能做的运算数比较。若供给赶不上，添更多乘法单元也得等。","see":["P13"],"links":[["第一代 TPU 实证","https://arxiv.org/abs/1704.04760"]]},
+      {"id":"S05","title":"分布式系统与协议","note":"让 Protobuf 管消息，MapReduce 管批处理。用 LevelDB 的单机有序键值接口对照 Bigtable 的行和分区，再问 Spanner 如何协调跨组写入。","see":["C01","C02","C03","C04"],"links":[["Performance Hints","https://abseil.io/fast/hints.html"]]},
+      {"id":"S06","title":"搜索与产品","note":"把搜索拆成建索引、检索和合并。延迟下降可能伴随索引变旧或少搜一个分片，得同时保留时效和召回。这里借早期论文讨论，今天产品的实现另当别论。","see":["P34","P26"],"links":[["早期搜索集群论文","https://storage.googleapis.com/gweb-research2023-media/pubtools/4448.pdf"]]}
+    ]
+  },
+  {
+    "id": "papers",
+    "title": "研究 · 检索、存储与计算平台",
+    "lead": "P 编号沿用主页的精选研究顺序。这里重排成五组，保留不同版本的年份和阅读位置。",
+    "items": [
+      {"id":"P34","title":"早期搜索集群，两类并行的区别","meta":"2003 · 正文选读 · 索引划分与复制","note":"多做一个副本，多接待一批查询。把文档多切一份，同一条查询可能多等一路。读集群图时，我用两种颜色标这两种机器。","links":[["Web search for a planet: The Google cluster architecture","https://storage.googleapis.com/gweb-research2023-media/pubtools/4448.pdf"],["交叉入口","https://static.googleusercontent.com/media/research.google.com/en//archive/googlecluster-ieee.pdf"]]},
+      {"id":"P26","title":"扇出如何放大尾延迟","meta":"2013 · 正文选读 · 延迟备用请求、互相取消的请求","note":"备用请求在原请求还没回答时才出发。把队列中的取消和开始工作后的取消分开数，同样多的备用包有时只占队列，有时真会多读一遍盘。","see":["C04"],"links":[["The tail at scale","https://cs.brown.edu/courses/csci2950-u/s18/papers/p74-dean.pdf"],["交叉入口","https://research.google/pubs/the-tail-at-scale/"]]},
+      {"id":"P05","title":"MapReduce，重试怎样只留下一个结果","meta":"2004 / 2008 · 正文选读 · OSDI 2004，§3.3、§3.6","note":"读 §3.3 时画两列文件名。map 把各分区的临时文件名报给主节点，reduce 才把临时输出原子重命名到最终位置。重复执行的两条路径用了两种处理办法。","see":["C02"],"links":[["MapReduce: Simplified data processing on large clusters","https://web.eecs.umich.edu/~manosk/assets/papers/mapreduce.pdf"],["交叉入口","https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf"],["原子重命名 · 第 5 页","https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf#page=5"]]},
+      {"id":"P32","title":"第二篇 MapReduce，比较系统先固定工作负载","meta":"2010 · 正文选读 · CACM 2010 的对比与回应","note":"若要反复问同一个问题，预先建索引的代价可以摊薄。给只扫一次的工作也收好这笔账，再比较 MapReduce 和并行数据库。","links":[["MapReduce: A flexible data processing tool","https://webpages.charlotte.edu/sakella/courses/cloud/papers/DeanGhemawatACMJan2010.pdf"],["交叉入口","https://research.google/pubs/mapreduce-a-flexible-data-processing-tool/"]]},
+      {"id":"P12","title":"Bigtable，行键决定相邻关系","meta":"2006 / 2008 · 正文选读 · OSDI 2006，数据模型及 tablet 服务","note":"排好行键，就大致排好了哪些行会在同一段里。想一想连续写入递增编号的情形，最新的数据将落到谁手上？另看单行原子性究竟覆盖了哪些列。","links":[["Bigtable: A distributed storage system for structured data","https://www.cs.utexas.edu/~dahlin/Classes/GradOS/papers/chang06bigtable.pdf"],["交叉入口","https://static.googleusercontent.com/media/research.google.com/pt//archive/bigtable-osdi06.pdf"]]},
+      {"id":"P28","title":"Spanner，三个不同层次的保证","meta":"2012 / 2013 · 正文选读 · OSDI 2012，§2.1、§4.1.2、§4.2.1","note":"先找复制日志的 Paxos 组，再找同时参与一笔写入的分片，最后沿着 §4.1.2 的证明走一遍。客户端得到完成通知的时间，恰好把两笔事务接起来。","see":["C03"],"links":[["Spanner: Google's globally distributed database","https://www.usenix.org/system/files/conference/osdi12/osdi12-final-16.pdf"]]},
+      {"id":"P33","title":"学习索引，用预测缩小确定性查找范围","meta":"2018 · 正文选读 · 范围索引与误差校正","note":"模型预测一把键大致排在哪里。给它一个刚插入的新键，看看预测窗口能不能包住正确位置，没包住时又由哪一步保证查找正确。","links":[["The case for learned index structures","https://arxiv.org/abs/1712.01208"]]},
+      {"id":"P03","title":"TensorFlow，哪些状态应写进计算图","meta":"2016 · 正文选读 · OSDI 2016 的数据流与状态设计","note":"顺着一条边追，看送过去的是一批数据，还是「上一步已完成」的消息。把变量更新挪到另一台机器以后，后一次读到底能见到哪个版本？","links":[["TensorFlow: A system for large-scale machine learning","https://www.usenix.org/system/files/conference/osdi16/osdi16-abadi.pdf"],["交叉入口","https://www.usenix.org/conference/osdi16/technical-sessions/presentation/abadi"]]},
+      {"id":"P06","title":"TensorFlow 白皮书，放置也决定性能","meta":"2015 / 2016 · 正文选读 · 异构执行与设备放置","note":"把同一个乘法移上 GPU，后一项操作还在 CPU 上等它。把边上的传输时间也写进图，才好比较挪动前后谁先交卷。","links":[["TensorFlow: Large-scale machine learning on heterogeneous systems","https://arxiv.org/abs/1603.04467"]]},
+      {"id":"P18","title":"DistBelief，区分模型并行与数据并行","meta":"2012 · 正文选读 · Downpour SGD 与 Sandblaster","note":"把一份模型拆到多台机器，再让好多份副本各读一批数据。Downpour SGD 允许异步更新，少等的时间可能换成更旧的参数。比较到达同一验证分数的时刻。","links":[["Large scale distributed deep networks","https://proceedings.neurips.cc/paper/2012/hash/6aca97005c68f1206823815f66102863-Abstract.html"],["交叉入口","https://papers.neurips.cc/paper/4687-large-scale-distributed-deep-networks.pdf"]]}
+    ]
+  },
+  {
+    "id": "models",
+    "title": "研究 · 从词向量到大模型",
+    "lead": "先从预测的对象和训练标签读起，再看抽掉一类样本、换语言和改评价方法之后会发生什么。",
+    "items": [
+      {"id":"P01","title":"训练词向量，先决定让模型预测谁","meta":"2013 · 正文选读 · §3 与图 1","note":"给「杯子 放在 桌上」挖一个空，让上下文补「放在」，就是 CBOW 的方向。固定「放在」再逐个猜邻词，换成了 Skip-gram。读训练速度时，把同一句话拆出了几对样本也写下来。","links":[["Efficient estimation of word representations in vector space","https://arxiv.org/abs/1301.3781"]]},
+      {"id":"P02","title":"把高频词、负样本和短语分开处理","meta":"2013 · 正文选读 · 词频采样与负采样","note":"删去一些高频词，改变了谁能挤进上下文。负采样决定每步和哪些词较量。再把 New York 合成一个词，连词表也变了。比较两个结果前，值得把这三个开关分开拨。","links":[["Distributed representations of words and phrases and their compositionality","https://arxiv.org/abs/1310.4546"]]},
+      {"id":"P39","title":"2007 年的大语言模型，分布式 n-gram","meta":"2007 · 正文选读 · §4、评估部分","note":"2007 年的「大语言模型」指大规模统计翻译里的 n-gram。长串没计数，就退回较短的串并给分数打折。Stupid Backoff 能排序，分数加起来却未必等于一。","links":[["Large language models in machine translation","https://aclanthology.org/D07-1090/"]]},
+      {"id":"P08","title":"GNMT，翻译时遗漏了哪段输入","meta":"2016 · 正文选读 · 摘要与系统设计","note":"一句话里放两个生僻地名和三个数词。切成词片以后，先数漏掉几个地名，再看束搜索加长度归一化和覆盖惩罚后，后半句还在不在。","links":[["Google's neural machine translation system: Bridging the gap between human and machine translation","https://arxiv.org/abs/1609.08144"]]},
+      {"id":"P29","title":"多语种翻译，控制标记到底控制什么","meta":"2017 · 正文选读 · 目标语言标记与零样本实验","note":"在句首指定要译成哪一种语言。留一个训练时没直接见过的翻译方向，比较直接翻、借第三种语言中转和译错目标语言的比例。","links":[["Google's multilingual neural machine translation system: Enabling zero-shot translation","https://arxiv.org/abs/1611.04558"]]},
+      {"id":"P04","title":"知识蒸馏，没有看过 3 的学生","meta":"2015 · 正文选读 · §2–3，PDF 第 3–4 页","note":"迁移集里抽走 3，教师批改别的数字时仍给 3 一列概率。偏置上调后，整卷少错 97 张。分开数才看得出另外九类合起来多错了 22 张。","see":["C05"],"links":[["Distilling the knowledge in a neural network","https://arxiv.org/abs/1503.02531"],["第 3 节","https://arxiv.org/pdf/1503.02531#page=4"]]},
+      {"id":"P09","title":"PaLM，扩展参数之前先排通信","meta":"2022 / 2023 · 正文选读 · Pathways 训练设置","note":"540B 版本用到 6,144 颗 TPU v4。把一个训练步画到两个 Pod 上，给梯度同步单独计时，才能判断多出来的算力有多少用在了更新上。","links":[["PaLM: Scaling language modeling with Pathways","https://arxiv.org/abs/2204.02311"],["交叉入口","https://research.google/pubs/palm-scaling-language-modeling-with-pathways/"]]},
+      {"id":"P11","title":"稀疏门控 MoE，少算也可能更慢","meta":"2017 · 正文选读 · 稀疏门控与附录 A","note":"一位专家接到很多权重很小的样本，另一位只接到几个权重很大的样本。把门控权重相加，两边可能一样忙。再数分到各设备的样本和要送出的字节。","see":["F03"],"links":[["Outrageously large neural networks: The sparsely-gated mixture-of-experts layer","https://arxiv.org/abs/1701.06538"]]},
+      {"id":"P15","title":"指令微调，泛化到什么才算迁移","meta":"2022 / 2024 · 正文选读 · 任务数量与训练规模","note":"把同一道题改写十遍，和留下整个任务族不参与训练，考的是两种泛化。比较指令微调的收益，我会各留一套卷子。","links":[["Scaling instruction-finetuned language models","https://arxiv.org/abs/2210.11416"]]},
+      {"id":"P16","title":"涌现能力，指标会不会制造台阶","meta":"2022 · 正文选读 · 定义与反例","note":"设十步都对才给分，各步独立，单步正确率从 80% 涨到 90%，全对的概率就从约 11% 涨到 35%。把连续评分和全对率并排画，看看台阶还在不在。","links":[["Emergent abilities of large language models","https://arxiv.org/abs/2206.07682"],["交叉入口","https://research.google/pubs/emergent-abilities-of-large-language-models/"],["关于测量方法的批评","https://arxiv.org/abs/2304.15004"]]},
+      {"id":"P17","title":"Gemini 2.5，推理预算也影响比较","meta":"2025 · 正文选读 · Gemini 2.X 报告正文","note":"两次作答一快一慢，先记下允许思考多少 token、能试几次、能否调用工具。固定这些条件，再把预算逐级放宽，画成功率随时间怎么变。","links":[["Gemini 2.5: Pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities","https://arxiv.org/html/2507.06261v1"],["交叉入口","https://arxiv.org/abs/2507.06261"]]},
+      {"id":"P25","title":"Gemma，模型权重之外还要记录什么","meta":"2024 · 正文选读 · 模型版本与评估设置","note":"重放 2B 或 7B 的答案，除了模型文件还要找回分词器、聊天模板、基础或指令版本以及解码设置。少一行模板，就可能给出另一道题。","links":[["Gemma: Open models based on Gemini research and technology","https://arxiv.org/abs/2403.08295"]]},
+      {"id":"P27","title":"Gemma 2，分开看蒸馏和缓存收益","meta":"2024 · 正文选读 · 模型设计与训练策略","note":"2B、9B 的训练用到了蒸馏。交替使用局部和全局注意力、多个查询共享键值，都会改变缓存成本。想说明小模型为何有效，得把训练信号和推理结构分开比较。","links":[["Gemma 2: Improving open language models at a practical size","https://arxiv.org/abs/2408.00118"]]},
+      {"id":"P23","title":"Gemma 3，长上下文的缓存账单","meta":"2025 · 正文选读 · 模型架构与局部注意力","note":"报告用五层局部注意力配一层全局注意力。把输入长度翻倍，局部窗口已满的层和仍要访问整段的层，缓存增长各有多少？1B 的上下文长度单独查表。","links":[["Gemma 3 technical report","https://arxiv.org/abs/2503.19786"]]},
+      {"id":"P35","title":"Transformer 推理，吞吐与延迟对应哪一段","meta":"2022 / 2023 · 正文选读 · 摘要、分区策略与性能分析","note":"表 2 里容易看混的是两个 64。一个是同时服务的序列数，一个是每条生成的长度。摘要的 29 ms 来自 INT8 生成，76% MFU 另属大批量输入处理。","see":["C06"],"links":[["Efficiently scaling transformer inference","https://arxiv.org/abs/2211.05102"],["表 2 · 第 10 页","https://arxiv.org/pdf/2211.05102#page=10"]]}
+    ]
+  },
+  {
+    "id": "vision",
+    "title": "研究 · 视觉、跨模态与数据",
+    "lead": "把视觉表征、视频回查和使用实际记录做预测放在一起读。Epi Info 只据摘要与手册，其余研究均为正文选读。",
+    "items": [
+      {"id":"P49","title":"无监督视觉特征，区分学到选择性与学会任务","meta":"2012 · 正文选读 · 特征选择性与迁移测试","note":"无标签视频帧参与训练，挑出对面孔等概念敏感的单元时又用到了有标签的例子。遮住该单元和只留下该单元，分别在问必要性和充分性。","see":["F04"],"links":[["Building high-level features using large scale unsupervised learning","https://arxiv.org/abs/1112.6209"],["交叉入口","https://icml.cc/2012/papers/73.pdf"]]},
+      {"id":"P24","title":"DeViSE，视觉识别借用词义几何","meta":"2013 · 正文选读 · 跨模态映射与排序损失","note":"把图像送到词向量所在的空间里，再按相似度找类别。若新标签恰好是训练标签的近义词，和一个语义上很远的新概念，零样本成绩应分开看。","links":[["DeViSE: A deep visual-semantic embedding model","https://www.cs.toronto.edu/~ranzato/publications/frome_nips2013.pdf"],["交叉入口","https://papers.nips.cc/paper/5204-devise-a-deep-visual-semantic-embedding-model"]]},
+      {"id":"P37","title":"ConSE，不为新类别重新训练分类器","meta":"2013 / 2014 · 正文选读 · 凸组合构造与零样本分类","note":"拿模型认得的几个类别，按预测分数把语义向量加权平均，再找最近的陌生标签。若已知向量都挤在词义空间一角，组合能到多远？","links":[["Zero-shot learning by convex combination of semantic embeddings","https://arxiv.org/abs/1312.5650"]]},
+      {"id":"P07","title":"Gemini 1.0，比较多模态能力的前提","meta":"2023 · 正文选读 · 模型家族与多模态评估","note":"Gemini 的不同成员面向不同设备。碰到同一张榜，先给每个数字补上版本、输入模态、示例数和可调用的工具，常常就能少做几次不公平的比较。","links":[["Gemini: A family of highly capable multimodal models","https://deepmind.google/gemini/gemini_1_report.pdf"],["交叉入口","https://arxiv.org/abs/2312.11805"]]},
+      {"id":"P20","title":"Gemini 1.5，长上下文中的视频检索","meta":"2024 · 正文选读 · 长上下文检索实验，PDF 第 11–13 页","note":"附录 12.5.1 把暗号叠到抽出的单帧上，长片由纪录片重复拼接而成。找到暗号，和原始录像里闪过的一个动作有没有被采到，是相邻的两道题。","see":["F01"],"links":[["Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context","https://arxiv.org/abs/2403.05530"],["附录 12.5.1","https://arxiv.org/pdf/2403.05530#page=109"]]},
+      {"id":"P19","title":"Epi Info，数据录入到分析的连续性","meta":"1991 · 仅论文摘要和 CDC 第 6 版手册","note":"问卷、录入、统计与制图连在一起，一道题从采集到分析还能沿用同一套字段。我能查到的是 1991 年论文摘要。另附 CDC 后来的第 6 版手册，版本不同。","links":[["Epi Info: A general-purpose microcomputer program for public health information systems","https://pubmed.ncbi.nlm.nih.gov/1657068/"],["配套手册","https://stacks.cdc.gov/view/cdc/23189"]]},
+      {"id":"P10","title":"医疗深度学习，先确定预测发生的时刻","meta":"2019 · 正文选读 · 综述正文，方法学笔记","note":"给预测任务画一根竖线。即使一份记录写的是昨天的事，若今天下午才录进去，上午的模型就不该读到它。这里关心的是研究设计里的时间泄漏。","links":[["A guide to deep learning in healthcare","https://med.stanford.edu/content/dam/sm/dbds/documents/biostats-workshop/s41591-018-0316-z.pdf"],["交叉入口","https://doi.org/10.1038/s41591-018-0316-z"]]},
+      {"id":"P14","title":"医疗机器学习，准确率之后还有谁做决定","meta":"2019 · 正文选读 · NEJM 综述，案例推演","note":"模型提出建议，人做选择，随后才有可观察的结局。综述里的例子适合拿来给这三步各定一个指标，防止把第一步的离线分数当成最后一步的收益。","links":[["Machine learning in medicine","https://med.stanford.edu/content/dam/sm/shvca/documents/july-31-ai-homework3.pdf"],["交叉入口","https://doi.org/10.1056/NEJMra1814259"]]},
+      {"id":"P22","title":"电子病历建模，样本切分要贴近部署","meta":"2018 · 正文选读 · 数据表示与多中心验证","note":"把每次预测能见到的历史截出来。训练集和测试集若同时出现同一个人的多次就诊，换成按人留出、再换成整家机构留出，分数回答的问题也会变。","links":[["Scalable and accurate deep learning with electronic health records","https://arxiv.org/abs/1801.07860"],["交叉入口","https://www.nature.com/articles/s41746-018-0029-1"]]},
+      {"id":"P31","title":"医疗视觉，按帧切分会带来什么","meta":"2021 · 正文选读 · 医学影像与视频综述","note":"一段录像相邻两帧几乎相同。随机按帧分组，模型可能凭背景认出同一段录像。先按个体留出，再按设备或机构留出，逐项看误差。","links":[["Deep learning-enabled medical computer vision","https://pmc.ncbi.nlm.nih.gov/articles/PMC7794558/pdf/"],["交叉入口","https://doi.org/10.1038/s41746-020-00376-2"]]}
+    ]
+  },
+  {
+    "id": "hardware",
+    "title": "研究 · 搜索架构、芯片与能耗",
+    "lead": "一次值得做的搜索，要把候选筛选和最终验证都算进去。",
+    "items": [
+      {"id":"P21","title":"ENAS，共享权重怎样改变搜索成本","meta":"2018 · 正文选读 · 控制器与共享计算图","note":"几个候选子网共用权重，筛选时省掉大量训练。若只够把十个候选各自从头再练一次，就拿这十个比较两份排名，看看谁被共享权重高估了。","links":[["Efficient neural architecture search via parameters sharing","https://arxiv.org/abs/1802.03268"]]},
+      {"id":"P36","title":"芯片布局，奖励只是代理","meta":"2021 · 正文选读 · 方法与评估设置，另读设计者后续回应","note":"逐个摆宏单元时，线长、拥塞、密度可以给出较快的反馈。要把候选拿去和别人的布局比，还得对齐网表、起点、时间预算和末端布线检查。另附作者回应。","links":[["A graph placement methodology for fast chip design","https://sands.kaust.edu.sa/classes/CS294E/F21/papers/chip.pdf"],["交叉入口","https://www.nature.com/articles/s41586-021-03544-w"],["作者后续回应","https://arxiv.org/abs/2411.10053"]]},
+      {"id":"P13","title":"第一代 TPU 为哪种负载设计","meta":"2017 · 正文选读 · ISCA 2017，硬件设计与性能分析","note":"第一代 TPU 论文给吞吐比较加上了响应时间限制。给矩阵单元加一倍算力后，若供给它的权重还堵在路上，有多少乘法能提前完成？","links":[["In-datacenter performance analysis of a tensor processing unit","https://arxiv.org/abs/1704.04760"]]},
+      {"id":"P30","title":"训练能耗，改变的是哪一个因子","meta":"2021 · 正文选读 · 训练任务的计量边界","note":"从设备功率乘以运行时长开始，再算机房额外用电和当地供电的排放因子。只算最后一次训练和把前面所有失败的试验也算上，分母得写清。","links":[["Carbon emissions and large neural network training","https://arxiv.org/abs/2104.10350"]]},
+      {"id":"P38","title":"训练碳足迹，效率趋势不是总量承诺","meta":"2022 · 正文选读 · 四项实践与趋势判断","note":"单次训练省电和所有训练加起来省电之间，还差一年跑多少次。读文中的外推时，把架构、设备、机房、供电地区逐项固定再问一遍。","links":[["The carbon footprint of machine learning training will plateau, then shrink","https://arxiv.org/abs/2204.05149"],["交叉入口","https://research.google/pubs/the-carbon-footprint-of-machine-learning-training-will-level-out-and-then-reduce/"]]}
+    ]
+  },
+  {
+    "id": "compilers",
+    "title": "研究 · 编译器",
+    "lead": "从确定一次调用可能去哪里，读到怎样只重新编译受影响的部分。",
+    "items": [
+      {"id":"P40","title":"类层次分析，何时可以去掉动态分派","meta":"1995 · 正文选读 · 类层次与静态绑定","note":"继承树里一个调用点只剩一种实现，编译器才有机会把调用写死。程序运行中再加载一个重写了方法的子类，原来的推断由谁撤回？","links":[["Optimization of Object-Oriented Programs Using Static Class Hierarchy Analysis","https://web.cs.ucla.edu/~palsberg/tba/papers/dean-grove-chambers-ecoop95.pdf"]]},
+      {"id":"P41","title":"调用图，精度本身要付费","meta":"1997 · 正文选读 · OOPSLA 1997 原文及后续框架","note":"把 Cecil 和 Java 的构图实验并排读。更精细的调用图会删掉一些不可能的目标。数完删掉几条边，还得看换来了几次值得做的内联。","links":[["Call Graph Construction in Object-Oriented Languages","https://projectsweb.cs.washington.edu/research/projects/cecil/pubs/call-graph.html"],["交叉入口","https://www.researchgate.net/profile/David-Grove/publication/221321481_Call_Graph_Construction_in_Object-Oriented_Languages/links/0912f50b6c1a372edb000000/Call-Graph-Construction-in-Object-Oriented-Languages.pdf?origin=scientificContributions"]]},
+      {"id":"P42","title":"Vortex，统一中间表示的价值","meta":"1996 · 正文选读 · 编译器设计及跨语言实验","note":"不同语言的前端共用一套中间表示和优化器。比较两种程序的加速比，先找出动态分派原先各占了多少运行时间。","links":[["Vortex: An Optimizing Compiler for Object-Oriented Languages","https://projectsweb.cs.washington.edu/research/projects/cecil/www/Papers/hybrid.html"],["交叉入口","https://static.aminer.org/pdf/PDF/000/522/052/vortex_an_optimizing_compiler_for_object_oriented_languages.pdf"]]},
+      {"id":"P43","title":"选择性特化，什么时候值得复制方法","meta":"1995 · 正文选读 · 目标驱动的特化","note":"为一种参数类型多造一个方法版本，收益可能在很远的下游，那里的动态分派终于可以消掉。要是这条路径一年才走一次，多出来的代码还值得吗？","links":[["Selective Specialization for Object-Oriented Languages","https://projectsweb.cs.washington.edu/research/projects/cecil/www/Papers/specialize-pldi.html"],["交叉入口","https://www.researchgate.net/publication/213882042_Selective_Specialization_for_Object-Oriented_Languages"]]},
+      {"id":"P44","title":"接收者类型预测，热路径需要后备分支","meta":"1995 · 正文选读 · 动态剖面及跨输入稳定性","note":"把常见的接收者类型放在快速分支，类型对不上就走通用分派。换一批输入，看昨天统计出来的高频类型今天还常不常见。","links":[["Profile-Guided Receiver Class Prediction","https://projectsweb.cs.washington.edu/research/projects/cecil/www/pubs/profiles.html"],["ACM 出版页","https://doi.org/10.1145/217838.217848"]]},
+      {"id":"P45","title":"内联试验，用小规模试编译校准启发式","meta":"1994 · 正文选读 · 内联试验与结果复用","note":"先试着把调用展开，再看常量传播等后续优化能消掉多少代码。若把试验结果缓存下来，调用处变了哪些条件才需要重试？","links":[["Towards Better Inlining Decisions Using Inlining Trials","https://projectsweb.cs.washington.edu/research/projects/cecil/pubs/auto-inlining.html"],["课程 PDF（可能需要登录）","https://courses.cs.washington.edu/courses/cse501/04wi/papers/dean-lfp94.pdf"],["ACM 出版页","https://dl.acm.org/doi/pdf/10.1145/182409.182489"]]},
+      {"id":"P46","title":"博士论文，把局部优化连成证据链","meta":"1996 · 正文选读 · 论文摘要及正文选段","note":"把博士论文和前面几篇并读。类层次限定了哪些目标合法，剖面告诉我们哪些更常见，内联又给后续优化腾出空间。最后还得回来数代码多大了。","links":[["Whole-Program Optimization of Object-Oriented Languages","https://projectsweb.cs.washington.edu/research/projects/cecil/pubs/jdean-thesis.html"],["交叉入口","https://www.academia.edu/6963883/Whole_Program_Optimization_of_Object_Oriented_Languages"]]},
+      {"id":"P47","title":"选择性重编译，精确描述依赖","meta":"1995 · 正文选读 · 依赖图、失效传播与过滤","note":"一份源码改过，依赖它的编译单元却未必都得重编。写下优化时真正借用的事实，再算维护这些依赖要多少空间。","links":[["A Framework for Selective Recompilation in the Presence of Complex Intermodule Dependencies","https://dada.cs.washington.edu/research/tr/1994/09/UW-CSE-94-09-07.pdf"]]},
+      {"id":"P48","title":"Swift，Java 到 Alpha 的优化编译器","meta":"2000 · 正文选读 · WRL 2000/2，IR 与优化","note":"这里的 Swift 把 Java 编译到 Alpha。沿静态单赋值表示追踪一个值，看看哪次检查可省，再换一条会抛异常的路径试试。","links":[["The Swift Java Compiler: Design and Implementation","https://bitsavers.org/pdf/dec/tech_reports/WRL-2000-2.pdf"]]}
+    ]
+  },
+  {
+    "id": "talks",
+    "title": "讲座与活动 · 2024—2026",
+    "lead": "T 编号和月份照录自主页。标注的是读到的材料，不代表看完了录像。下列短评和问题是我的延伸，文字记录也可能听错术语。",
+    "items": [
+      {"id":"T01","title":"Stanford HAI · Discovery Loop","meta":"Nov 2026 · 文字记录选段","note":"我把这段对谈拆成两次考核。一个候选方案做得好，和一个反复提方案的系统越来越会选择实验，要到两批不同的问题上去考。","links":[["视频","https://www.youtube.com/watch?v=ooGKNwJWdb8"],["文字记录","https://ceointerviews.ai/interview/3197192/"]]},
+      {"id":"T02","title":"OpenXLA · 与 Bill Jia 对谈","meta":"Sep 2026 · 文字记录选段","note":"训练结束时，回头数一数真正保留下来的更新。故障前白做的那几步、芯片间等数据的空当，都能让「机器有多忙」和「训练前进了多少」分道扬镳。","links":[["视频","https://www.youtube.com/watch?v=BVQSWeK2Nrw"],["文字记录","https://www.druckfin.com/en/articles/google-transcript-co-designing-tpus-distributed-systems-and-frontier-ai-models-20260920"]]},
+      {"id":"T03","title":"KDD · 十五年的技术积累","meta":"Aug 2026 · 活动摘要","note":"看到十五年的跨度，我想把同一项任务放回当时的硬件和数据条件下，再问算法、工具与团队各解开了哪一道限制。","links":[["活动","https://kdd2026.kdd.org/keynote-speakers/"]]},
+      {"id":"T04","title":"AASF · 与 Dawn Song 对谈","meta":"Aug 2026 · 活动摘要","note":"一个模型能想出新假设，能否低成本排除错的？给它一份实验预算，最后能留下几项旁人可以复验的发现？","links":[["视频","https://www.youtube.com/watch?v=0kC3xOZChdA"],["摘要材料","https://www.aasforum.org/webinars/2026-aasf-frontier-pioneer-symposium/"]]},
+      {"id":"T05","title":"Y Combinator · 怎样发现改进机会","meta":"Jul 2026 · 文字记录选段","note":"把最近一次工具卡住的地方记下来，先试着换输入或反馈，再判断是否值得重训。标题里的 1% 可以启发选题，我不会拿它当经验公式。","links":[["视频","https://www.youtube.com/watch?v=CxXgV54KzpQ"],["文字记录","https://ulisten.ai/channels/y-combinator/jeff-dean-the-1-rule-for-building-in-ai_CxXgV54KzpQ/transcript"]]},
+      {"id":"T06","title":"华盛顿大学毕业演讲","meta":"Jun 2026 · 报道或听讲笔记","note":"原型变得很便宜以后，我会给毕业设计多添一页。列出谁会使用它，出错时由谁发觉，哪种后果很难挽回。","links":[["视频","https://youtu.be/Pvkmwh7Mito?t=198"],["报道","https://www.geekwire.com/2026/what-a-longtime-google-ai-leader-told-uw-computer-science-students-at-their-graduation/"]]},
+      {"id":"T07","title":"NVIDIA GTC · 与 Bill Dally 对谈","meta":"Mar 2026 · 活动摘要","note":"把长提示的读入和一个字一个字的生成分成两张图。给两张图各加一条延迟上限，看看硬件的峰值算力在哪张图里派得上用场。","links":[["视频","https://www.youtube.com/watch?v=DqMIYc-keBQ"],["摘要材料","https://www.nvidia.com/en-us/on-demand/session/gtc26-s82167/"],["对谈提纲","https://greptalks.com/c/gtc-2026/gtc26-013/"]]},
+      {"id":"T08","title":"New Turing Institute · 机器学习趋势","meta":"Feb 2026 · 活动摘要","note":"给视频问答做个遮挡试验。抽掉画面只放字幕，再把声音也关掉，哪些问题还答得出？这能暴露题目里藏着的提示。","links":[["视频","https://www.youtube.com/watch?v=iPSzSZNZtwU"],["摘要材料","https://podwise.ai/episodes/8616105"]]},
+      {"id":"T09","title":"Princeton · 大型研究团队怎样工作","meta":"Feb 2026 · 文字记录选段","note":"转写约 28:56 谈稀疏路由，约 30:16 转到 Pathways。前者问样本送给谁，后者还要把这些决定落实到很多块芯片上。定位时间以转写为线索。","links":[["视频","https://www.youtube.com/watch?v=UTTeXZrpMR0"],["摘要材料","https://www.cs.princeton.edu/events/important-trends-ai-how-did-we-get-here-what-can-we-do-now-and-where-are-we-headed"],["文字记录","https://www.usetranscribe.io/yt/UTTeXZrpMR0/ai-advancements-jeff-dean"]]},
+      {"id":"T10","title":"Radical Ventures · 与 Geoffrey Hinton 对谈","meta":"Dec 2025 · 报道或听讲笔记","note":"假如语音识别足够好，用户每天会多说几分钟？把这几分钟乘以使用人数和每秒音频的计算量，专用硬件的需求就有了数量级。","links":[["视频","https://www.youtube.com/watch?v=ue9MWfvMylE"],["辅助核读","https://radical.vc/articles/the-collaboration-that-built-modern-ai/"]]},
+      {"id":"T11","title":"Laude · 哪些机会需要多年投入","meta":"Dec 2025 · 报道或听讲笔记","note":"有些工程得投好几年才见效。若只给两天时间，哪一个小实验最有希望提前证明这条路走不通？","links":[["视频","https://www.youtube.com/watch?v=9u21oWjI7Xk"],["辅助核读","https://videohighlight.com/v/9u21oWjI7Xk?language=en&view=defaultSummary"]]},
+      {"id":"T12","title":"Stanford AI Club · 需求如何推导出硬件","meta":"Nov 2025 · 文字记录选段","note":"拿语音时长估机房规模，分别填入低、中、高三档用户量。若只在最乐观一档才值得造芯片，最该弄准的是哪一个数字？","links":[["视频","https://www.youtube.com/watch?v=AnTw_t21ayE"],["文字记录","https://tnn1t1s.github.io/transcripts/20251125_101642_Stanford_AI_Club%EF%BC%9A_Jeff_Dean_on_Important_AI_Trends.html"]]},
+      {"id":"T13","title":"Sequoia · AI 带来的变化","meta":"May 2025 · 报道或听讲笔记","note":"一张新芯片的低精度峰值很高。把模型移过去之后，先固定任务成功率，看看转换、排队和重算各吃掉多少收益。","links":[["视频","https://www.youtube.com/watch?v=dq8MhTFCs80"],["辅助核读","https://kini-ai.com/googles-jeff-dean-on-the-coming-transformations-in-ai/"]]},
+      {"id":"T14","title":"明尼苏达大学毕业演讲","meta":"May 2025 · 报道或听讲笔记","note":"跨到陌生学科，我愿意把阅读收尾的问题换成「哪位使用者可以指出我把题目想错了」，再带着对方给的反例回去读。","links":[["视频","https://www.youtube.com/live/fApD-qZLMiA?t=4895"],["报道","https://cse.umn.edu/college/news/computer-science-alumnus-and-chief-scientist-google-offers-key-lessons-graduates"]]},
+      {"id":"T15","title":"ETH Zürich · AI 的技术路线","meta":"Apr 2025 · 讲义或同题原文","note":"从反向传播一路读到多模态系统。给时间线上的每代硬件补两行小字，当时算什么，算到几位精度就够。","links":[["讲义","https://drive.google.com/file/d/12RAfy-nYi1ypNMIqbYHjkPXF_jILJYJP/view?usp=sharing"],["视频","https://www.youtube.com/watch?v=q6pAWOG_10k"]]},
+      {"id":"T16","title":"Khipu · 架构、硬件与推理计算","meta":"Mar 2025 · 讲义或同题原文","note":"同一道题，可以多挑几位专家来做，也可以多想几步。一个改每步计算量，一个改步数。视频为活动合辑，链接保留 4:12:55 的定位，题名以讲义为线索。","links":[["讲义","https://drive.google.com/file/d/1YvkRdcUM4A5GPkeG3h3Q1vVX89Xz4Z74/view?usp=sharing"],["合辑 4:12:55","https://www.youtube.com/watch?v=NApGucxFERo&t=15175s"],["活动页","https://research.google/conferences-and-events/google-at-khipu-2025/"]]},
+      {"id":"T17","title":"Dwarkesh · 与 Noam Shazeer 对谈","meta":"Feb 2025 · 文字记录选段","note":"一个输入走少数模型组件，省的是那条路径上的计算。把许多不同输入凑到一起，调度器能不能给各条路径都凑出合适的批量？","links":[["视频","https://www.youtube.com/watch?v=v0gjI__RyCY"],["文字记录","https://www.dwarkesh.com/p/jeff-dean-and-noam-shazeer"]]},
+      {"id":"T18","title":"NeurIPS 系统研讨会 · ML 如何优化系统","meta":"Dec 2024 · 讲义或同题原文","note":"给线程数调一次参，花几秒也许值得。让缓存每次访问都请一个模型作决定，光决策本身就可能比要省的时间长。","links":[["讲义","https://drive.google.com/file/d/1TQtWwqhLXvFC8qrFQvCgV_u-c2hf9Mfq/view?usp=drive_link"],["视频","https://www.youtube.com/watch?v=2A3tiAmaq_c"]]},
+      {"id":"T19","title":"NSF · AI 辅助芯片设计","meta":"Dec 2024 · 讲义或同题原文","note":"把架构选择、寄存器传输级设计、物理布局和验证依次列开。前一步里的便宜打分，到了后一步还有多少预测力？","links":[["讲义","https://drive.google.com/file/d/1Gq8baK6aUBwNSNXG5U7V8zJligr3gvHU/view?usp=drive_link"],["相关论文","https://arxiv.org/abs/2411.10053"]]},
+      {"id":"T20","title":"MLSys · 训练系统的可靠性","meta":"May 2024 · 报道或听讲笔记","note":"会议页能确认题名。关于静默计算错误，另参考所附教材。节点退出容易被发现，节点还在持续产出错误数字时，训练日志里有什么证据可查？","links":[["会议页","https://mlsys.org/virtual/2024/invited-talk/2592"],["辅助核读","https://harvard-edge.github.io/cs249r_book_dev/vol2/07_fault_tolerance/07_fault_tolerance.html"]]},
+      {"id":"T21","title":"Purdue · 机器学习的新方向","meta":"Apr 2024 · 活动摘要","note":"比较两种模型设计，用同样的设备和一周时间，分别能验证几个想法？最好的那次成绩还得附上试过几次。","links":[["视频","https://www.youtube.com/watch?v=L9CM1u-x3Gk"],["摘要材料","https://engineering.purdue.edu/Engr/AboutUs/News/Events/DistinguishedLectures/2023-2024/dean-lecture"]]},
+      {"id":"T22","title":"Rice · 从通用模型到具体应用","meta":"Feb 2024 · 报道或听讲笔记","note":"把通用模型放进一项具体工作，我先补上三个人能回答的问题。谁在等，最迟何时得给出结果，错一次如何补救？","links":[["视频","https://www.youtube.com/watch?v=oSCRZkSQ1CE"],["辅助核读","https://kenkennedy.rice.edu/news/current-news/googles-chief-scientist-discusses-artificial-intelligence-history-and-future-rice"]]}
+    ]
+  },
+  {
+    "id": "events",
+    "title": "讲座与活动 · 2017—2023",
+    "lead": "T23、T24、T33、T34 只列题名或日程，相关的配读建议不当作讲者发言。",
+    "items": [
+      {"id":"T23","title":"DevFest Japan · 2021 年及之后的研究趋势","meta":"Jan 2023 · 仅题目或日程","note":"主页标 2023 年 1 月，原视频点开却是 Open Web。Google Developers Japan 的同题页面标有 Jeff Dean 寄语，介绍列中井悦司。活动议程日期为 2022 年 12 月 16 日。保留两条视频供辨认，技术内容可另读 R04。","see":["R04"],"links":[["主页所链，Open Web","https://www.youtube.com/watch?v=Xvcjwm5ie40"],["议程","https://techplay.jp/event/882486"],["主办方 ML 同题视频","https://www.youtube.com/watch?v=_TvdiKCUKnE"]]},
+      {"id":"T24","title":"MIT · 气候科学与计算","meta":"Apr 2022 · 仅题目或日程","note":"主页标 2022 年 4 月。MIT 议程列的是 3 月 3 至 4 日。视频指向整个第一场，保留 1:44 的定位，不据此确定个人发言的时间和原话。计算的排放和气候研究的收益可对读 P30、P38。","see":["P30","P38"],"links":[["整场录像 1:44","https://www.youtube.com/watch?v=QpXpEivKp28&t=104s"],["MIT 公开议程","https://www.aihardware.mit.edu/climate-implications-of-computing-communications/"]]},
+      {"id":"T25","title":"TED · 当前 AI 的能力边界","meta":"Jan 2022 · 文字记录选段","note":"图里仍是同一把椅子和同一只猫，只把猫从椅子上搬到下面。识别出两个名词的模型，能不能跟着改掉那个介词？","links":[["视频","https://www.youtube.com/watch?v=J-FzHIQ7SOs"],["文字记录","https://www.tapesearch.com/episode/ai-isn-t-as-smart-as-you-think-but-it-could-be-jeff-dean/inugpUiKc7tX7tiwhpLdGn"]]},
+      {"id":"T26","title":"DAC · 用机器学习设计硬件","meta":"Dec 2021 · 活动摘要","note":"第一次为电路布局训练模型要花多久？第二张网表送来时还得花多久？把复用次数添进时间表，最后留出布线和验证的时间。","links":[["视频","https://www.youtube.com/watch?v=FraDFZ2t__A"],["摘要材料","https://58dac.conference-program.com/presentation/?id=KEY101&sess=sess232"]]},
+      {"id":"T27","title":"ISSCC · 深度学习与计算机架构","meta":"Feb 2020 · 讲义或同题原文","note":"矩阵单元快了一倍以后，再画一次数据怎么送到它面前。原先被计算盖住的访存和互连时间，会不会露出来？","links":[["视频","https://www.youtube.com/watch?v=eRlmruhTulU"],["同题论文","https://arxiv.org/abs/1911.05289"]]},
+      {"id":"T28","title":"华盛顿大学 · 深度学习与工程难题","meta":"Oct 2019 · 活动摘要","note":"模型训练工具更容易用，芯片也更快。分开记录学生跑通第一个实验所需时间，和最后一个模型在测试集上的分数。","links":[["活动","https://news.cs.washington.edu/2019/10/02/allen-schools-2019-2020-distinguished-lecture-series-will-explore-leading-edge-innovation-and-real-world-impact/"],["摘要材料","https://www.cs.washington.edu/news-events/event-details/?id=3087"]]},
+      {"id":"T29","title":"Stanford AI Salon · 灵活的学习系统","meta":"Jun 2019 · 活动摘要","note":"「灵活」可以指换任务、换设备，或共用同一份表征。要把三种含义分开，至少要动一次任务和一次硬件。","links":[["视频","https://www.youtube.com/watch?v=Jnunp-EymJQ"]]},
+      {"id":"T30","title":"Stanford Medicine · 精准健康与数据","meta":"May 2019 · 报道或听讲笔记","note":"附听众笔记。和 P31 一起读时，我会先弄清哪些病例被拍下来、谁给了标签、模型的输出在哪个环节被看到。","links":[["视频","https://www.youtube.com/watch?v=VYQtO3zFOVI"],["辅助核读","https://www.linkedin.com/pulse/summary-jeff-dean-presentation-anu-pradhan"]]},
+      {"id":"T31","title":"UC Berkeley · 让学习系统面对工程挑战","meta":"Nov 2018 · 活动摘要","note":"从一行实验想法到另一位研究者能跑出相同结果，经过多少道手工准备？用这段时间来衡量基础设施对研究的帮助。","links":[["视频","https://www.youtube.com/watch?v=v1zlvT2-4_Y"],["摘要材料","https://eecs.berkeley.edu/research/colloquium/181128-2/"]]},
+      {"id":"T32","title":"ETH Zürich · 从团队研究到通用工具","meta":"Sep 2018 · 活动摘要","note":"把同一方法放到两个产品中，圈出代码里反复出现的部分。共用这部分之后，各自最怕出错的样本仍要单独留下。","links":[["视频","https://www.youtube.com/watch?v=ljBOzdKuX7A"],["摘要材料","https://inf.ethz.ch/news-and-events/spotlights/2018/09/JeffDean.html"]]},
+      {"id":"T33","title":"Deep Learning Indaba · 真实工作流里的 TensorFlow","meta":"Sep 2018 · 仅题目或日程","note":"议程列有 TensorFlow 相关主题。沿 P03、P06 追一条样本从读取到导出，找出训练时做了、服务时可能漏掉的变换。这是配套练习。","see":["P03","P06"],"links":[["视频","https://www.youtube.com/watch?v=PqQE8I3ZSBw&t=121s"],["议程","https://deeplearningindaba.com/2018/indaba/programme/"],["分时日程","https://deeplearningindaba.weebly.com/schedule-2018.html"]]},
+      {"id":"T34","title":"SysML · 系统与机器学习的双向关系","meta":"Feb 2018 · 仅题目或日程","note":"只据会议资料与视频题名定位。配读 T35，一张图画系统怎样缩短训练，另一张图画训练出来的策略怎样安排系统工作。","see":["T35"],"links":[["视频","https://www.youtube.com/watch?v=Nj6uxDki6-0"],["会议日程","https://mlsys.org/Conferences/2018/"]]},
+      {"id":"T35","title":"NIPS 系统研讨会 · 双向优化","meta":"Dec 2017 · 讲义或同题原文","note":"给一张计算图的节点选设备。把找出摆法所用的时间也算上，这个图要反复跑多少次，学习得到的摆法才划算？","links":[["讲义","http://learningsys.org/nips17/assets/slides/dean-nips17.pdf"]]},
+      {"id":"T36","title":"Hot Chips · 神经网络给硬件提出什么要求","meta":"Aug 2017 · 讲义或同题原文","note":"给打算做进专用芯片的运算列张清单。若下一代模型把其中一步拿掉，余下的硬件还能用多久？","links":[["视频","https://www.youtube.com/watch?v=VWdReme_5Vg"],["正文","https://old.hotchips.org/wp-content/uploads/hc_archives/hc29/HC29.22-Tuesday-Pub/HC29.22.69-Key2-AI-ML-Pub/HotChips%20keynote%20Jeff%20Dean%20-%20August%202017.pdf"]]},
+      {"id":"T37","title":"Y Combinator · 从研究到产品","meta":"Aug 2017 · 报道或听讲笔记","note":"几个产品共用学习方法，最值得比较的是它们各自改了什么。拿一个场景的训练数据、优化目标和服务方式去套另一个，最先碰壁的是哪项？","links":[["视频","https://www.youtube.com/watch?v=HcStlHGpjN8"],["辅助核读","https://developer.cloud.tencent.com/article/1075572"]]},
+      {"id":"T38","title":"TEDxLA · 日常应用中的 AI","meta":"Jan 2017 · 文字记录选段","note":"机器人根据上一帧决定往哪儿走，走完看到的下一帧也跟着改变。离线录像固定了路线，漏掉了哪些错误的后果？","links":[["视频","https://www.youtube.com/watch?v=BfDQNrVphLQ"],["文字记录","https://www.vexplode.com/en/tedx/how-will-artificial-intelligence-affect-your-life-jeff-dean-tedxla/"]]}
+    ]
+  },
+  {
+    "id": "lectures",
+    "title": "讲座与活动 · 2007—2016",
+    "lead": "读完 CS295 的例题，可以回头对照 T47 讨论的波动，再看 P26 的备用请求。",
+    "items": [
+      {"id":"T39","title":"Stanford CS231n · 大规模学习客座课","meta":"Mar 2016 · 报道或听讲笔记","note":"把语音、翻译和图片搜索的例子放在一起，跟着一批数据走一圈。哪些参数真的收到了梯度，哪些只在等待？","links":[["视频","https://www.youtube.com/watch?v=T7YkPWpwFD4"],["辅助核读","https://cs231n.kantarcise.com/lectures/lecture15/"]]},
+      {"id":"T40","title":"WSDM · 智能系统中的大规模深度学习","meta":"Feb 2016 · 讲义或同题原文","note":"训练标签写着「狗」，用户想搜的是「跳起来接飞盘的狗」。图片库里明明有，检索却失败了，究竟该补动作还是物体间的关系？","links":[["讲义","https://www.wsdm-conference.org/2016/slides/WSDM2016-Jeff-Dean.pdf"]]},
+      {"id":"T41","title":"SOSP History Day · 云计算系统的兴起","meta":"Oct 2015 · 讲义或同题原文","note":"一台服务器按年计的罕见故障，乘上很大的机器数就成了日常。画正常路径时也把恢复和允许缺失的结果画进去。","links":[["讲义","https://sigops.org/s/conferences/sosp/2015/history/10-dean-slides.pdf"],["视频","https://www.youtube.com/watch?v=4_BeSgiNoQ0"]]},
+      {"id":"T42","title":"NIPS · 快速训练神经网络","meta":"Dec 2014 · 讲义或同题原文","note":"异步更新、数据并行和试不同超参数都能占满机器。选定一个验证分数，再问第一次达到它花了多长时间和多少次尝试。","links":[["讲义","https://stanford.edu/~rezab/nips2014workshop/slides/jeff.pdf"]]},
+      {"id":"T43","title":"RecSys · 预测任务中的规模化学习","meta":"Oct 2014 · 活动摘要","note":"用户昨天的反馈什么时候会改变今天的推荐？模型更新的延迟和离线打分可能朝相反方向走。","links":[["视频","https://www.youtube.com/watch?v=Zuwf6WXgffQ"],["摘要材料","https://recsys.acm.org/recsys14/keynotes/"]]},
+      {"id":"T44","title":"Velocity · 大规模服务响应时间","meta":"Jun 2014 · 活动摘要","note":"固定请求到达速度，再记平均吞吐、P95 和 P99。让一小撮请求等上很久，有时也能得到一张很漂亮的平均成绩单。","links":[["视频","https://www.youtube.com/watch?v=1-3Ahy7Fxsc"],["摘要材料","https://research.google/pubs/achieving-rapid-response-times-in-large-online-services/"]]},
+      {"id":"T45","title":"SF Bay ACM · 延迟波动与训练扩展","meta":"Oct 2013 · 活动摘要","note":"每次训练同步都等最慢的参与者。把各自开始和结束的时刻排在一起，看看输掉的一步是在等数据，还是一直没排上机器。","links":[["视频","https://www.youtube.com/watch?v=S9twUcX1Zp0"]]},
+      {"id":"T46","title":"XLDB · 基础设施经验","meta":"Sep 2013 · 讲义或同题原文","note":"把服务可用性、往返时延和费用写成三个约束，再选副本数和摆放位置。另看选主期间还剩哪几种请求能被回答。","links":[["讲义","https://www.slideshare.net/slideshow/google-jeff-dean-lessons-learned-while-building-infrastructure-software-at-google/27646652"],["视频","https://www.youtube.com/watch?v=gCGvneeHbPQ"],["正文","https://lintool.github.io/my-data-is-bigger-than-your-data/data/2013-09-10-JeffDean.pdf"]]},
+      {"id":"T47","title":"Berkeley AMPLab · 扇出与响应时间","meta":"Mar 2012 · 讲义或同题原文","note":"把大任务切小、多放一份副本、等片刻再补请求，都有机会减轻尾部。先查最慢的那一路为什么慢，再决定哪一招值得花代价。","links":[["讲义","https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44875.pdf"]]},
+      {"id":"T48","title":"Stanford EE380 · 搜索服务的演进","meta":"Nov 2010 · 讲义或同题原文","note":"把最热门也最费劲的查询放入缓存。再让它们同一秒过期，看看原来省掉的工作挤回哪条队列。","links":[["讲义","https://static.googleusercontent.com/media/research.google.com/en//people/jeff/Stanford-DL-Nov-2010.pdf"],["视频","https://www.youtube.com/watch?v=modXC5IWTJI"]]},
+      {"id":"T49","title":"SoCC · 计算与存储的放置","meta":"Jun 2010 · 讲义或同题原文","note":"应用报出时延要求和副本约束，系统按访问地点决定放哪里。热点搬家时，迁移和故障恢复得共用多少带宽？","links":[["讲义","https://research.google.com/people/jeff/SOCC2010-keynote.html"],["正文","https://pages.cs.wisc.edu/~remzi/Classes/739/Papers/dean-socc10.pdf"]]},
+      {"id":"T50","title":"LADIS · 分布式系统设计经验","meta":"Oct 2009 · 讲义或同题原文","note":"从几个服务里提取相同的调度、容错和负载均衡工作。轮到定义接口时，离线重算所有数据和在线按键取一条，仍然要给出不同的承诺。","links":[["讲义","https://www.cs.cornell.edu/projects/ladis2009/talks/dean-keynote-ladis2009.pdf"]]},
+      {"id":"T51","title":"WSDM · 大规模检索","meta":"Feb 2009 · 讲义或同题原文","note":"按文档切，每块都能算出一些候选。按词项切，两个词的倒排表可能分在两台机器。拿同一个双词查询，把两种布置各画一遍。","links":[["讲义","https://static.googleusercontent.com/media/research.google.com/en//people/jeff/WSDM09-keynote.pdf"],["视频","https://www.youtube.com/watch?v=IQuSuyUVkoE"]]},
+      {"id":"T52","title":"Seattle · 处理大规模数据的抽象","meta":"Jun 2007 · 活动摘要","note":"晚上用 MapReduce 造新索引，白天从 Bigtable 读。新表只写好一半就失败，明早第一位用户会看到哪个版本？","links":[["视频","https://www.youtube.com/watch?v=oRwFpQKgRps"],["摘要材料","https://www.youtube.com/watch?v=rjBJx8gD_D8"]]},
+      {"id":"T53","title":"Stanford CS295 · 工程、接口与协议","meta":"Spring 2007 · 讲义或同题原文","note":"讲义第 10 页有早期协议的例子，第 14 至 16 页是一页缩略图的读盘估算。把磁盘常数换成手边设备的数字，看看会不会换一种设计。","see":["C01","C04"],"links":[["讲义","https://static.googleusercontent.com/media/research.google.com/en//people/jeff/stanford-295-talk.pdf"]]}
+    ]
+  },
+  {
+    "id": "reviews",
+    "title": "九篇年度回顾",
+    "lead": "按研究年份排，发布月份随主页。2017 年回顾有上下两篇，放在同一项里。",
+    "items": [
+      {"id":"R01","title":"2024 · 从演示功能到完整任务","meta":"发布于 Jan 2025","note":"把 Gemini 的图像、视频和工具演示拆成三格，论文提供了哪些测试，产品接入了哪些功能，读者自己可以从头做完哪些任务？","see":["P07","P20","T19"],"links":[["原文","https://blog.google/technology/ai/2024-ai-extraordinary-progress-advancement/"]]},
+      {"id":"R02","title":"2023 · 从训练基础模型到适配产品","meta":"发布于 Dec 2023","note":"先读 PaLM 2 和 Gemini 的基础能力，再挑一个具体应用，找出微调、检索和外部工具各自补上的那一步。","see":["P07","P09","P15"],"links":[["原文","https://deepmind.google/discover/blog/2023-a-year-of-groundbreaking-advances-in-ai-and-computing/"]]},
+      {"id":"R03","title":"2022 · 语言、视觉和生成共享了哪些条件","meta":"发布于 Jan 2023","note":"循着 Pathways 看 PaLM 跨 Pod 训练，再看视觉和语言如何对齐。同一批图文对既能做检索也能做生成，评测办法要跟着换。","see":["P09","P24","P37"],"links":[["原文","https://www.research.google/blog/google-research-2022-beyond-language-vision-and-generative-models/"]]},
+      {"id":"R04","title":"2021 · 怎样检验通用模型的愿景","meta":"发布于 Jan 2022","note":"回顾里写到对通用模型的期待。和后来的 Pathways 系统论文并读，能高效安排多份计算，与一门任务学到的东西能帮另一门多少，各找一份证据。","see":["P09","P11","T17"],"links":[["原文","https://research.google/blog/google-research-themes-from-2021-and-beyond/"]]},
+      {"id":"R05","title":"2020 · 让实验的输入也能被复查","meta":"发布于 Jan 2021","note":"把公开数据和分析工具一起保存。若来年分数变了，能否找回当时的数据快照、预处理和一次实验的用量？","see":["P22","T18"],"links":[["原文","https://research.google/blog/google-research-looking-back-at-2020-and-forward-to-2021/"]]},
+      {"id":"R06","title":"2019 · 约束条件进入评估","meta":"发布于 Jan 2020","note":"从部署环境倒推评估分组。模型改善了平均值，有没有哪类用户反而更常出错？算分之前还得确定哪些信息适合收集。","see":["P10","P14","P31"],"links":[["原文","https://research.google/blog/google-research-looking-back-at-2019-and-forward-to-2020-and-beyond/"]]},
+      {"id":"R07","title":"2018 · 预训练和专用硬件的配合","meta":"发布于 Jan 2019","note":"预训练表征能复用，专用硬件能缩短试验。想把这两份收益拆开，分别固定训练数据、计算预算和下游模板。","see":["P01","P15","P21"],"links":[["原文","https://www.research.google/blog/looking-back-at-googles-research-efforts-in-2018/"]]},
+      {"id":"R08","title":"2017 · 自动搜索与落地验证是两道题","meta":"发布于 Jan 2018","note":"第一篇看 AutoML、语音与系统，第二篇接着看医疗、机器人和团队如何工作。搜出的结构要在搜索没见过的数据和部署条件里再考一次。","see":["P21","P36","T35"],"links":[["原文","https://research.google/blog/the-google-brain-team-looking-back-on-2017-part-1-of-2/"],["第二部分","https://research.google/blog/the-google-brain-team-looking-back-on-2017-part-2-of-2/"]]},
+      {"id":"R09","title":"2016 · 平台把单项模型变成可复用工具","meta":"发布于 Jan 2017","note":"从自然语言、机器人读回 TensorFlow。哪些运算可以留在共用平台，哪些错误只能回到任务里才能发现？","see":["P03","P06","P08"],"links":[["原文","https://research.google/blog/the-google-brain-team-looking-back-on-2016/"]]}
+    ]
+  },
+  {
+    "id": "ideas",
+    "title": "五个可检验的想法",
+    "lead": "下面是我从材料里引出的实验设计，都还没有运行。每一组都可以沿编号回到相关研究或讲座。",
+    "items": [
+      {"id":"F01","title":"第一视角视频","note":"把找回片段、认出当前动作、提前一秒预判分开。若每秒均匀取一帧，采样相位随机，且一处细节只在连续 0.2 秒内可见，理想采到的概率是 20%。记录最后可见帧，再检查错误落在哪一步。","see":["P20","P23","T31"],"links":[["视频理解","/topics/video-understanding/"]]},
+      {"id":"F02","title":"实时多模态","note":"在同一条时间线上记下说话声到达、作出决定、第一段声音可听、首帧画面出现和旧动作停止。把视觉分支加速一半，若声音仍被另一项依赖堵住，打断对话的等待会缩短多少？","see":["P03","P26","T47"]},
+      {"id":"F03","title":"单卡 30B 推理","note":"用同一批问题轮流开关投机解码。确认草稿确实加载后，把改写固定格式和自由生成分开。记首字、每轮交付数、耗时、峰值显存与正确率，按总交付量除以总解码时间。","see":["P11","P13","P35"]},
+      {"id":"F04","title":"最小推理核心","note":"固定关系图，只换实体名，然后分别给齐证据、让模型自己检索、移走外部知识。若直接给证据能恢复，先查检索。若仍退化，再把剪枝、校准、证据读取和生成拆开测。","see":["P04","P11","P16","P49"],"links":[["智能可以有多小？","/topics/intelligence-core/"]]},
+      {"id":"F05","title":"玻璃光学计算","note":"给一套假想玻璃光学计算装置画能量流。光源、编码、光路、探测和数字后处理全要计入。固定照明与识别质量，再比每次正确识别花多少电。无源器件也需要照明。这里借用硬件评估方法，主页没有给出这套装置的实验。","see":["P13","P30","P36","T19"]}
+    ]
+  },
+  {
+    "id": "quiz",
+    "title": "十二道自测",
+    "lead": "先想一个能把自己的解释推翻的例子，再展开看答案。",
+    "items": [
+      {"id":"Q01","title":"把字段号 1 的值 150 编成 08 96 01，单凭字节能恢复字段名吗？","note":"恢复不了。08 给出 1 号字段和变长整型的线类型。给它配上两种不同字段名的定义，二进制可以完全相同。","see":["C01"]},
+      {"id":"Q02","title":"只认识旧消息的代理会保存新增字段吗？","note":"要看它怎样转发。试一遍二进制原对象、一次 JSON 往返，再抄一遍认识的字段。比较下游的新字段值。","see":["C01"]},
+      {"id":"Q03","title":"输出文件只发布一份，能推断任务只执行过一次吗？","note":"即使两个执行者先后把各自的文件原子重命名到同一位置，最后也只看得到一份。去查执行日志和文件以外的副作用。","see":["C02"]},
+      {"id":"Q04","title":"TrueTime 区间跨过提交时间戳就能宣布提交吗？","note":"下界还要严格晚于提交时间戳。这只是时间条件，其他事务步骤也得满足。","see":["C03"]},
+      {"id":"Q05","title":"单服务超阈概率 1%，100 路都要等，整体也慢 1% 吗？","note":"各路独立时，所有分支都按时的机会只有约 36.6%。共同阻塞会改变这道乘法题。","see":["C04"]},
+      {"id":"Q06","title":"30 份各 256 KB 的图，理想并发会必然加速 30 倍吗？","note":"理想情况要求各路资源充足，还要忽略波动。三十个请求若共用一个磁头，排队的时间也要算。","see":["C04"]},
+      {"id":"Q07","title":"训练图片里没有 3，能推出模型没得到关于 3 的监督吗？","note":"教师给其他数字批改的概率里还可能留着 3。还要查调偏置时用过哪一袋标签。","see":["C05"]},
+      {"id":"Q08","title":"一个神经元对猫脸很敏感，能断言只保留它便足够吗？","note":"只保留它、把它遮掉、再把它接回去，得到三份结果才能开始区分相关、必要和充分。还要说明哪些上下游连接保留了。","see":["P49"]},
+      {"id":"Q09","title":"专家每次只激活一小部分，显存占用也一定等比缩小吗？","note":"每步用到的权重可以很少，下一步可能选中另一批专家。分开算常驻权重、当前激活和跨设备流量。","see":["P11"]},
+      {"id":"Q10","title":"一轮共 25 ms，留下 4 个有效 token，能到 200 token/s 吗？","note":"4 ÷ 0.025 = 160 token/s。若每轮只能交 4 个，耗时要降到 20 ms 才能打平。","see":["C06"]},
+      {"id":"Q11","title":"视频里某个 200 ms 的信号没有被整秒采样看见，增加上下文一定能找回吗？","note":"加长上下文可以多装一些旧帧。若唯一的证据在两次采样之间消失，得改采样时刻或找另一种信号。","see":["F01"]},
+      {"id":"Q12","title":"预测位置的学习索引能省掉全部核验吗？","note":"在预测窗口内还得核对真实键。用更新过的数据试一次窗口落空的情形，看看系统怎样退回精确查找。","see":["P33"]}
+    ]
+  }
+]

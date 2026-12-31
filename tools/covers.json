@@ -1,5 +1,45 @@
 [
  {
+  "id": "jeff-dean-01",
+  "fig": 54,
+  "title": "等最后一张图",
+  "sub": "01   /   TAIL LATENCY",
+  "hook": "整页只差一张图，停表吗？",
+  "motif": "last-photo",
+  "accent": "blue",
+  "cap": "扇出与延迟"
+ },
+ {
+  "id": "jeff-dean-02",
+  "fig": 55,
+  "title": "再按一次保存",
+  "sub": "02   /   RETRIES",
+  "hook": "一张照片，两次操作？",
+  "motif": "save-again",
+  "accent": "green",
+  "cap": "消息与提交"
+ },
+ {
+  "id": "jeff-dean-03",
+  "fig": 56,
+  "title": "没见过的 3",
+  "sub": "03   /   DISTILLATION",
+  "hook": "请翻到卡片背面。",
+  "motif": "missing-three",
+  "accent": "purple",
+  "cap": "蒸馏与偏置"
+ },
+ {
+  "id": "jeff-dean-04",
+  "fig": 57,
+  "title": "草稿能留几字",
+  "sub": "04   /   DECODING",
+  "hook": "一轮省下五毫秒，最后多跑了几轮？",
+  "motif": "draft-tokens",
+  "accent": "amber",
+  "cap": "投机解码"
+ },
+ {
   "id": "video-understanding-01",
   "fig": 51,
   "title": "谁在看杯子",

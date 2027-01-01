@@ -1,6 +1,48 @@
 {
   "posts": [
     {
+      "id": "agent-understanding",
+      "url": "/agent-understanding.html",
+      "title": "Agent 跑完了，我真的懂了吗？",
+      "date": "2027-01-01T23:35:00+08:00",
+      "year": "2027",
+      "month": "2027-01",
+      "summary": "限速 100 Mbps，实测 98–99 Mbps。一条能跑 110 Mbps 的线和一条能跑 950 Mbps 的线，都可能交出这份成绩单。",
+      "minutes": 6,
+      "toc": [
+        {
+          "id": "cap",
+          "title": "一、如果换一条慢得多的线",
+          "level": 1
+        },
+        {
+          "id": "client",
+          "title": "二、配置一样，能用吗？",
+          "level": 1
+        },
+        {
+          "id": "review",
+          "title": "三、再找一个 Agent 复核呢？",
+          "level": 1
+        },
+        {
+          "id": "practice",
+          "title": "四、给自己留一次猜错的机会",
+          "level": 1
+        }
+      ],
+      "body_sha256": "4538514bae93dd7d5563da4a94321d1bf330d996ce4d78e5bb2be0de184edb9a",
+      "category": "工程实践",
+      "category_url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
+      "tags": [
+        "engineering",
+        "agent"
+      ],
+      "tag": "engineering",
+      "tag_url": "/tags/engineering/",
+      "cover": "/assets/blog/covers/agent-understanding.svg"
+    },
+    {
       "id": "jeff-dean-01",
       "url": "/jeff-dean-01.html",
       "title": "等最后一张缩略图，要多久？",
@@ -4337,7 +4379,7 @@
     {
       "name": "工程实践",
       "url": "/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/",
-      "count": 5
+      "count": 6
     },
     {
       "name": "多模态生成",
@@ -4379,7 +4421,7 @@
     {
       "name": "agent",
       "url": "/tags/agent/",
-      "count": 11
+      "count": 12
     },
     {
       "name": "architecture",
@@ -4389,7 +4431,7 @@
     {
       "name": "engineering",
       "url": "/tags/engineering/",
-      "count": 12
+      "count": 13
     },
     {
       "name": "loop-transformer",
